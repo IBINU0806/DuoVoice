@@ -1,0 +1,25 @@
+# DuoVoice — Real-Time Speech Translation Pipeline
+# ==================================================
+# Core ML / DL
+torch>=2.1.0
+torchaudio>=2.1.0
+transformers>=4.45.0
+accelerate>=0.30.0
+
+# Audio I/O & processing
+sounddevice>=0.4.7
+numpy>=1.24.0
+scipy>=1.10.0
+soundfile>=0.12.0
+
+# Moonshine ASR — loaded via HF transformers (trust_remote_code)
+# No separate moonshine pip package needed; HF downloads model automatically.
+
+# NMT (already covered by transformers + sentencepiece)
+sentencepiece>=0.2.0
+
+# TTS — Edge-TTS for lightweight Chinese speech synthesis
+edge-tts>=6.1.0
+
+# Existing project deps
+onnxruntime>=1.18.0

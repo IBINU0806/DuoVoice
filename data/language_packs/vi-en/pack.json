@@ -1,0 +1,30 @@
+{
+  "metadata": {
+    "source_lang": "vi",
+    "target_lang": "en",
+    "source_name": "Tiếng Việt",
+    "target_name": "English",
+    "version": "1.0.0",
+    "total_terms": 5,
+    "total_phrases": 10
+  },
+  "terminology": {
+    "bo mạch": "circuit board",
+    "điện áp": "voltage",
+    "chập mạch": "short circuit",
+    "băng chuyền": "conveyor belt",
+    "cảm biến": "sensor"
+  },
+  "common_phrases": {
+    "xin chào": "hello",
+    "cảm ơn": "thank you",
+    "tôi không hiểu": "I don't understand",
+    "làm ơn nói lại": "please repeat",
+    "máy bị lỗi": "machine is broken",
+    "dừng máy": "stop the machine",
+    "khẩn cấp": "emergency",
+    "an toàn": "safety",
+    "kiểm tra": "inspect",
+    "sửa chữa": "repair"
+  }
+}
