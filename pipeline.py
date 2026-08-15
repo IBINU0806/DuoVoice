@@ -11,7 +11,7 @@ from config import cfg, MAX_AUDIO_QUEUE_SIZE
 from audio.preprocess import AudioPreprocessor
 from audio.vad import VoiceActivityDetector
 from audio.deepfilternet import HybridNoiseSuppressor
-from asr.moonshine import StreamingASR
+from asr.phowhisper import StreamingASR
 from asr.whisper import WhisperASR
 from config import ASR_ENGINE as _ASR_ENGINE, HF_ASR_MODEL_ID as _ASR_MODEL_ID
 from nmt.nllb import StreamingNMT
@@ -23,7 +23,7 @@ from cache_manager import CacheManager
 class OneVoicePipeline:
     """
     Real-time speech-to-speech translation pipeline:
-    PC MIC → VAD → Noise Suppression → Moonshine ASR (vi) → NLLB NMT (vi→zh) → Edge-TTS (zh) → Speaker.
+    PC MIC → VAD → Noise Suppression → PhoWhisper ASR (vi) → NLLB NMT (vi→zh) → Edge-TTS (zh) → Speaker.
     """
 
     def __init__(self):
@@ -39,12 +39,8 @@ class OneVoicePipeline:
         # AI stages (lazy-loaded on first use)
         print("[Pipeline] Initializing AI models (first run will download from HuggingFace) …")
         print(f"  ASR engine: {_ASR_ENGINE}")
-        if _ASR_ENGINE == "whisper":
-            self.asr = StreamingASR(asr_engine=WhisperASR(model_id="openai/whisper-small", language="vi"))
-        else:
-            # Moonshine — pass model_id from config for Vietnamese support
-            from asr.moonshine import MoonshineASR
-            self.asr = StreamingASR(asr_engine=MoonshineASR(model_id=_ASR_MODEL_ID))
+        # PhoWhisper is the only ASR engine now (Moonshine removed).
+        self.asr = StreamingASR(asr_engine=WhisperASR(model_id=_ASR_MODEL_ID, language="vi"))
         self.nmt = StreamingNMT()
         self.tts = StreamingTTS()
 
@@ -140,7 +136,7 @@ class OneVoicePipeline:
         """
         start_time = time.time()
 
-        # ── STAGE 1: Preprocess for ASR (HPF + pre-emphasis, no DRC) ──
+        # ── STAGE 1: Preprocess for ASR (HPF; no pre-emphasis for Whisper) ──
         clean = self.preprocessor.process_for_asr(audio_frame)
 
         # ── STAGE 2: VAD (Silero ONNX only) ──
@@ -168,7 +164,9 @@ class OneVoicePipeline:
         self._drain_queue()
 
         # ── STAGE 5: NMT ──
-        translated_text = self.nmt.translate(partial_text)
+        translated_text = self.nmt.translate(
+            partial_text, src_lang=cfg.src_lang, tgt_lang=cfg.tgt_lang
+        )
         if not translated_text:
             print("[NMT] Translation returned empty.")
             self.asr.reset_buffer()

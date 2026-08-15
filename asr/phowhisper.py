@@ -1,14 +1,15 @@
 """
-Moonshine ASR — Real Inference Module
-Uses HuggingFace `UsefulSensors/moonshine-tiny` via transformers (trust_remote_code).
-Includes buffer overflow protection and anti-hallucination filter.
+PhoWhisper ASR — real-time streaming pipeline.
+Wraps the on-device model (vinai/PhoWhisper-small, in asr/whisper.py) with
+buffer management, end-of-utterance (endpoint) detection, and an
+anti-hallucination filter.
 """
 import re
 import time
 import warnings
 from collections import deque
 
-# Suppress BPE cleanup warning (irrelevant for Moonshine/Whisper)
+# Suppress BPE cleanup warning (irrelevant for Whisper-family models)
 warnings.filterwarnings("ignore", message=".*clean_up_tokenization.*")
 from typing import Optional, List
 
@@ -23,7 +24,15 @@ from config import (
     AH_MAX_REPEATED_PHRASE_LENGTH,
     AH_DEDUP_WINDOW,
     AH_BLACKLIST,
+    AH_MAX_WORD_REPETITION_RATIO,
+    AH_MIN_WORDS_FOR_REP_CHECK,
+    ASR_VAD_RMS_THRESHOLD,
+    ASR_SPEECH_FRAME_MS,
+    ASR_ENDPOINT_SILENCE_MS,
+    ASR_MIN_SPEECH_SECONDS,
 )
+
+from asr.whisper import WhisperASR
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -47,12 +56,16 @@ class AntiHallucinationFilter:
         min_alpha_ratio: float = AH_MIN_ALPHA_RATIO,
         max_repeated_phrase: int = AH_MAX_REPEATED_PHRASE_LENGTH,
         dedup_window: int = AH_DEDUP_WINDOW,
+        max_word_repetition_ratio: float = AH_MAX_WORD_REPETITION_RATIO,
+        min_words_for_rep_check: int = AH_MIN_WORDS_FOR_REP_CHECK,
     ):
         self.min_text_length = min_text_length
         self.max_repetition_ratio = max_repetition_ratio
         self.min_alpha_ratio = min_alpha_ratio
         self.max_repeated_phrase = max_repeated_phrase
         self.dedup_window = dedup_window
+        self.max_word_repetition_ratio = max_word_repetition_ratio
+        self.min_words_for_rep_check = min_words_for_rep_check
         self._recent: deque = deque(maxlen=dedup_window)
 
     def validate(self, text: str) -> Optional[str]:
@@ -92,6 +105,12 @@ class AntiHallucinationFilter:
         if len(clean) > 0 and (alpha_count / len(clean)) < self.min_alpha_ratio:
             return None  # e.g. "??? 123 ..."
 
+        # ── Check 4b: Word/phrase repetition ──
+        # Catches phrase-loop hallucinations like "Xin chào. Xin chào. Xin chào."
+        # Each word has distinct characters, so the char-level checks above pass.
+        if self._has_word_repetition(clean):
+            return None
+
         # ── Check 5: Duplicate suppression ──
         clean_lower = clean.lower().strip()
         if clean_lower in self._recent:
@@ -122,115 +141,61 @@ class AntiHallucinationFilter:
         # Only flag if the repeated char is non-space
         return max_run > self.max_repeated_phrase
 
+    def _has_word_repetition(self, text: str) -> bool:
+        """Detect a single word dominating the output (phrase-loop hallucination).
+
+        E.g. "Xin chào. Xin chào. Xin chào. …" — "xin" ≈ 50% of tokens.
+        Distinct words/characters mean the char-level checks don't catch it,
+        so we count whole-word frequency instead.
+        """
+        words = [w for w in re.split(r"[^\w]+", text.lower(), flags=re.UNICODE) if w]
+        if len(words) < self.min_words_for_rep_check:
+            return False
+
+        from collections import Counter
+        top_word, top_count = Counter(words).most_common(1)[0]
+        return (top_count / len(words)) >= self.max_word_repetition_ratio
+
     def reset(self):
         """Clear the dedup history."""
         self._recent.clear()
 
 
 # ──────────────────────────────────────────────────────────────────────────────
-# Core Moonshine ASR
-# ──────────────────────────────────────────────────────────────────────────────
-
-class MoonshineASR:
-    """On-device ASR using Moonshine-tiny via HuggingFace Transformers.
-    
-    Moonshine-tiny (27M params) is the system-design choice for edge ASR:
-    lower latency and memory than base (61M) while maintaining <15% WER for
-    Vietnamese. Greedy decoding (num_beams=1) keeps decoding simple and fast.
-    """
-
-    def __init__(self, model_id: str = "UsefulSensors/moonshine-base"):
-        self._model = None
-        self._processor = None
-        self._loaded = False
-        self._model_id = model_id
-
-    def _ensure_loaded(self):
-        if self._loaded:
-            return
-        import torch
-        from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor
-
-        model_id = self._model_id
-        print(f"[MoonshineASR] Loading {model_id} from HuggingFace …")
-        self._processor = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)
-        self._model = AutoModelForSpeechSeq2Seq.from_pretrained(
-            model_id,
-            trust_remote_code=True,
-            torch_dtype=torch.float16 if torch.cuda.is_available() else torch.float32,
-        )
-        self._model.eval()
-
-        if torch.cuda.is_available():
-            self._model = self._model.to("cuda")
-            print("[MoonshineASR] ✓ Loaded on GPU (CUDA).")
-        else:
-            print("[MoonshineASR] ✓ Loaded on CPU.")
-
-        self._loaded = True
-
-    def transcribe(self, audio: np.ndarray, sample_rate: int = 16000) -> str:
-        """Transcribe float32 mono audio to text (Vietnamese).
-        
-        Uses beam search with n-gram blocking for better tonal accuracy.
-        """
-        self._ensure_loaded()
-
-        if len(audio) == 0:
-            return ""
-
-        # Ensure float32, mono
-        if audio.dtype != np.float32:
-            audio = audio.astype(np.float32)
-        if audio.ndim > 1:
-            audio = audio.mean(axis=1)
-
-        import torch
-
-        inputs = self._processor(audio, sampling_rate=16000, return_tensors="pt")
-        if hasattr(self._model, "device"):
-            inputs = {k: v.to(self._model.device) for k, v in inputs.items()}
-
-        # ── Beam search for better Vietnamese tonal accuracy ──
-        # Greedy decoding per system design: single best token at each step.
-        #   num_beams=1:    greedy → lowest latency, simpler on-device
-        #   max_new_tokens=128: generous ceiling for long Vietnamese utterances
-        with torch.no_grad():
-            outputs = self._model.generate(
-                **inputs,
-                max_new_tokens=128,
-                num_beams=1,
-            )
-
-        text = self._processor.batch_decode(outputs, skip_special_tokens=True)[0]
-        return text.strip()
-
-
-# ──────────────────────────────────────────────────────────────────────────────
-# Streaming ASR with Buffer Overflow Protection & Anti-Hallucination
+# Streaming ASR with Endpoint Detection & Anti-Hallucination
 # ──────────────────────────────────────────────────────────────────────────────
 
 class StreamingASR:
-    """Streaming wrapper: accumulates 30ms chunks, transcribes every ~300ms.
+    """Streaming wrapper: accumulates 30ms chunks and transcribes a WHOLE
+    utterance once the speaker has finished (endpoint detection).
+
+    Instead of transcribing on a fixed interval — which cuts the speaker off
+    mid-sentence — this buffers audio, tracks speech vs silence per short frame,
+    and only runs ASR after speech is followed by a silence gap (or when the
+    10s hard cap is reached). The full utterance is transcribed in one pass,
+    giving cleaner Vietnamese and no interruption.
 
     Features:
+      - Endpoint detection: transcribe only after the speaker pauses
       - Buffer overflow protection: caps buffer to MAX_ASR_BUFFER_SAMPLES
       - Anti-hallucination filter: validates ASR output before returning
-      - Queue-depth aware: skips transcription when buffer is fresh (avoid phantom)
     """
 
     def __init__(self, session=None, model_path=None, asr_engine=None):
-        self.asr = asr_engine if asr_engine is not None else MoonshineASR()
+        self.asr = asr_engine if asr_engine is not None else WhisperASR()
         self.buffer: np.ndarray = np.zeros(0, dtype=np.float32)
         self.last_call_time = time.time()
-        self.chunk_accum = 0
-        # Trigger ASR every 9600 samples (600ms at 16kHz) — was 4800 (300ms)
-        # Increased because Moonshine-tiny on CPU takes 800-1500ms per inference
-        self.transcribe_interval = 9600
-        # Minimum buffer samples before we allow transcription (avoids phantom on first chunk)
-        self.min_buffer_for_transcribe = 8000  # 500ms minimum audio (was 3200)
-        # Minimum RMS energy in buffer before transcription (filter silence)
-        self.min_rms_energy = 0.00005  # very low — tolerate quiet speech (was 0.0001)
+
+        # ── End-of-utterance (endpoint) detection tuning ──
+        self.vad_rms_threshold = ASR_VAD_RMS_THRESHOLD  # speech vs silence RMS
+        self._speech_frame = int(ASR_SPEECH_FRAME_MS * SAMPLE_RATE / 1000)           # 120ms
+        self._endpoint_silence_samples = int(ASR_ENDPOINT_SILENCE_MS * SAMPLE_RATE / 1000)  # 600ms
+        self._min_speech_samples = int(ASR_MIN_SPEECH_SECONDS * SAMPLE_RATE)          # 0.35s
+
+        # Per-utterance state (reset by reset_buffer())
+        self._speech_seen = False
+        self._speech_samples = 0
+        self._trailing_silence_samples = 0
 
         # Anti-hallucination filter
         self.hallucination_filter = AntiHallucinationFilter()
@@ -238,16 +203,17 @@ class StreamingASR:
         # Stats counters
         self._overflow_drops = 0
         self._hallucination_drops = 0
-        self._silence_skips = 0
         self._total_chunks = 0
         self._transcribe_count = 0
+        self._endpoint_triggers = 0
+        self._max_utterance_triggers = 0
 
     def process_stream(self, chunk: np.ndarray) -> Optional[str]:
         """Process an incoming audio chunk.
 
-        Returns:
-            Transcribed text if enough audio accumulated AND output passes
-            the anti-hallucination filter. Returns None otherwise.
+        Endpoint detection: buffers audio and only returns a transcription once
+        speech has been followed by a silence gap (end of utterance), or when
+        the buffer hits the hard cap (10s) mid-speech. Returns None otherwise.
         """
         now = time.time()
 
@@ -255,8 +221,14 @@ class StreamingASR:
         if now - self.last_call_time > 0.8:
             self.reset_buffer()
             self.hallucination_filter.reset()
-
         self.last_call_time = now
+
+        # ── Hard cap: buffer full while speaking → flush BEFORE dropping ──
+        if self._speech_seen and (len(self.buffer) + len(chunk) > MAX_ASR_BUFFER_SAMPLES):
+            text = self._transcribe("max-utterance")
+            if text:
+                return text
+            # else fall through: nothing transcribable, start fresh below
 
         # ── Buffer overflow protection: cap size ──
         if len(self.buffer) + len(chunk) > MAX_ASR_BUFFER_SAMPLES:
@@ -266,48 +238,63 @@ class StreamingASR:
             self._overflow_drops += 1
 
         self.buffer = np.concatenate([self.buffer, chunk])
-        self.chunk_accum += len(chunk)
         self._total_chunks += 1
+
+        # ── Per-frame voice-activity detection ──
+        frame = self.buffer[-self._speech_frame:]
+        frame_rms = np.sqrt(np.mean(frame ** 2)) if len(frame) > 0 else 0.0
+        is_speech = frame_rms >= self.vad_rms_threshold
+
+        if is_speech:
+            self._speech_seen = True
+            self._speech_samples += len(chunk)
+            self._trailing_silence_samples = 0
+        elif self._speech_seen:
+            self._trailing_silence_samples += len(chunk)
 
         # Diagnostic every ~2s (50 chunks at 30ms)
         if self._total_chunks % 50 == 0:
-            rms_now = np.sqrt(np.mean(self.buffer ** 2)) if len(self.buffer) > 0 else 0
-            print(f"[ASR] buffer={len(self.buffer)} samp ({len(self.buffer)/16000:.2f}s), "
-                  f"accum={self.chunk_accum}/{self.transcribe_interval}, "
-                  f"rms={rms_now:.4f}, skipped={self._silence_skips}, "
+            print(f"[ASR] buffer={len(self.buffer)} samp ({len(self.buffer)/SAMPLE_RATE:.2f}s), "
+                  f"rms={frame_rms:.4f}, speech={self._speech_seen}, "
+                  f"sil={self._trailing_silence_samples}/{self._endpoint_silence_samples}, "
                   f"trans={self._transcribe_count}")
 
-        # ── Trigger transcription ──
-        if self.chunk_accum >= self.transcribe_interval:
-            self.chunk_accum = 0
-
-            # Don't transcribe if buffer is too small (avoids phantom on startup)
-            if len(self.buffer) < self.min_buffer_for_transcribe:
-                return None
-
-            # ── Silence check: skip if RMS energy is too low ──
-            rms = np.sqrt(np.mean(self.buffer ** 2))
-            if rms < self.min_rms_energy:
-                self._silence_skips += 1
-                return None
-
-            self._transcribe_count += 1
-            print(f"[ASR] ▶ Transcribing {len(self.buffer)} samples, rms={rms:.4f}…")
-
-            raw_text = self.asr.transcribe(self.buffer)
-
-            # ── Anti-hallucination filter ──
-            if not raw_text:
-                return None
-
-            filtered = self.hallucination_filter.validate(raw_text)
-            if filtered is None:
-                self._hallucination_drops += 1
-                return None
-
-            return filtered
+        # ── Endpoint: speech ended + trailing silence gap → transcribe once ──
+        if (self._speech_seen
+                and self._trailing_silence_samples >= self._endpoint_silence_samples
+                and self._speech_samples >= self._min_speech_samples):
+            return self._transcribe("endpoint")
 
         return None
+
+    def _transcribe(self, reason: str) -> Optional[str]:
+        """Run ASR on the buffered utterance, apply the anti-hallucination filter,
+        then reset the buffer + speech state. Returns cleaned text or None."""
+        if len(self.buffer) < self._min_speech_samples:
+            return None
+
+        self._transcribe_count += 1
+        print(f"[ASR] ▶ Transcribing {len(self.buffer)} samples "
+              f"({len(self.buffer)/SAMPLE_RATE:.2f}s, trigger={reason})…")
+
+        raw_text = self.asr.transcribe(self.buffer)
+
+        # Consume the utterance regardless of outcome (avoid re-processing it)
+        self.reset_buffer()
+
+        if not raw_text:
+            return None
+
+        filtered = self.hallucination_filter.validate(raw_text)
+        if filtered is None:
+            self._hallucination_drops += 1
+            return None
+
+        if reason == "endpoint":
+            self._endpoint_triggers += 1
+        else:
+            self._max_utterance_triggers += 1
+        return filtered
 
     def reset(self):
         """Full reset: clear buffer, counters, and hallucination dedup."""
@@ -315,18 +302,21 @@ class StreamingASR:
         self.hallucination_filter.reset()
 
     def reset_buffer(self):
-        """Reset audio buffer and chunk counter."""
+        """Reset audio buffer and end-of-utterance (endpoint) state."""
         self.buffer = np.zeros(0, dtype=np.float32)
-        self.chunk_accum = 0
+        self._speech_seen = False
+        self._speech_samples = 0
+        self._trailing_silence_samples = 0
 
     def get_stats(self) -> dict:
         """Return diagnostic counters."""
         return {
             "overflow_drops": self._overflow_drops,
             "hallucination_drops": self._hallucination_drops,
-            "silence_skips": self._silence_skips,
             "total_chunks": self._total_chunks,
             "transcribe_count": self._transcribe_count,
+            "endpoint_triggers": self._endpoint_triggers,
+            "max_utterance_triggers": self._max_utterance_triggers,
             "buffer_samples": len(self.buffer),
             "buffer_duration_sec": len(self.buffer) / SAMPLE_RATE,
         }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 OneVoice — Real-Time Speech Translation Demo
-PC Microphone → VAD → Noise Suppression → Moonshine ASR (Vietnamese)
+PC Microphone → VAD → Noise Suppression → PhoWhisper ASR (Vietnamese)
 → NLLB NMT (vi→zh) → Edge-TTS (Chinese) → Speaker Output
 
 Usage:
@@ -57,6 +57,11 @@ class OneVoiceApp:
         self._cb_healthy = False
         self._cb_start_time = time.time()
 
+        # Running mic-level average for the "too quiet" warning
+        self._level_sum = 0.0
+        self._level_count = 0
+        self._level_warned = False
+
         try:
             self._stream = sd.InputStream(
                 samplerate=SAMPLE_RATE,
@@ -80,6 +85,18 @@ class OneVoiceApp:
                           "  → Try: python app.py --list-devices to find your actual mic\n"
                           "  → Try: python app.py --mic-device <number> for a different device\n")
                     self._cb_start_time = float('inf')  # only warn once
+
+                # Warn if mic level is too low (wrong device / low gain)
+                if (not self._level_warned and self._level_count > 50
+                        and (time.time() - self._cb_start_time) > 5.0):
+                    avg = self._level_sum / max(1, self._level_count)
+                    if avg < 0.01:
+                        self._level_warned = True
+                        print("\n[Microphone] ⚠ WARNING: Mic level is very low "
+                              f"(avg {avg:.4f}, want ≥ 0.01).\n"
+                              "  → Likely the wrong input device or low gain.\n"
+                              "  → Try: python app.py --list-devices, then --mic-device <n>\n"
+                              "  → Windows: Settings → System → Sound → Input → pick your mic & raise volume\n")
 
         except KeyboardInterrupt:
             print("\n[OneVoice] Shutting down …")
@@ -123,9 +140,14 @@ class OneVoiceApp:
         audio_chunk = indata[:, 0].copy() if indata.ndim > 1 else indata.copy()
 
         self._cb_count += 1
+
+        # Running level average (cheap — chunk is only ~480 samples)
+        rms = float(np.sqrt(np.mean(audio_chunk**2)))
+        self._level_sum += rms
+        self._level_count += 1
+
         # Quick level peek every ~1s (every 30th callback)
         if self._cb_count % 30 == 0:
-            rms = float(np.sqrt(np.mean(audio_chunk**2)))
             bar = '#' * min(40, int(rms * 2000))
             print(f"\r[Mic] level: {rms:.4f} |{bar:<40}|  (device default)  ", end='', flush=True)
 

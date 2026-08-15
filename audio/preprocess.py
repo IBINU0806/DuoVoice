@@ -106,28 +106,30 @@ class AudioPreprocessor:
         # 3. Peak Normalization
         return self.normalize(drc_out)
 
-    def process_for_asr(self, audio_chunk: np.ndarray) -> np.ndarray:
-        """ASR-friendly processing: HPF + pre-emphasis, NO DRC, NO normalization.
-        
-        DRC squashes tonal dynamics which hurts Vietnamese tone recognition.
-        Pre-emphasis boosts high frequencies (2-5 kHz) where consonant
-        distinctions live — critical for Vietnamese initial consonants.
-        Keeps audio at native levels since Moonshine expects ~0 dBFS signals.
+    def process_for_asr(self, audio_chunk: np.ndarray, pre_emphasis: bool = False) -> np.ndarray:
+        """ASR-friendly processing: HPF only — NO DRC, NO normalization, NO pre-emphasis.
+
+        - DRC squashes tonal dynamics which hurts Vietnamese tone recognition.
+        - Pre-emphasis (coef=0.97) is a legacy option kept for the removed
+          Moonshine engine; Whisper/PhoWhisper wants *raw* speech (its log-mel
+          feature extractor isn't trained for pre-emphasized audio), so it stays
+          off by default.
         """
         # Ensure float32, convert from PCM16 if needed
         audio = audio_chunk.astype(np.float32)
         if np.max(np.abs(audio)) > 1.0:
             audio /= 32768.0
 
-        # 1. 4th-order High-Pass Filter (80 Hz) — remove DC offset + rumble
+        # 1. 4th-order High-Pass Filter (80 Hz) — remove DC offset + rumble.
+        #    Benign for Whisper (speech F0 is ~100-300 Hz, so 80 Hz HPF is safe).
         hp_out = self._filter_biquad(audio, self.b_coef, self.a_coef, self.hpf_state1)
         hp_out = self._filter_biquad(hp_out, self.b_coef, self.a_coef, self.hpf_state2)
 
-        # 2. Pre-emphasis (coef=0.97) — boost 2-5 kHz consonants
-        #    Critical for Vietnamese: /t/ vs /th/, /d/ vs /đ/, /s/ vs /x/
-        #    Uses a SEPARATE state array so it doesn't interfere with DRC path
-        emph = np.append(hp_out[0], hp_out[1:] - 0.97 * hp_out[:-1])
-        return emph.astype(np.float32)
+        # 2. Optional pre-emphasis — legacy, unused for Whisper.
+        if pre_emphasis:
+            emph = np.append(hp_out[0], hp_out[1:] - 0.97 * hp_out[:-1])
+            return emph.astype(np.float32)
+        return hp_out.astype(np.float32)
 
     def load(self, audio_input: Union[str, Path, np.ndarray, bytes]) -> np.ndarray:
         """

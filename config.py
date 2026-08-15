@@ -9,9 +9,9 @@ CACHE_DIR = PROJECT_ROOT / "cache"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
 # ── HuggingFace model IDs ────────────────────────────────────────────────────
-# ASR engine: "whisper" or "moonshine"
-ASR_ENGINE = "moonshine"
-HF_ASR_MODEL_ID = "moonshine-ai/moonshine-tiny-vi"  # Vietnamese Moonshine (tiny, 27M params per system design)
+# ASR engine. Only "whisper" (PhoWhisper) is supported now; Moonshine removed.
+ASR_ENGINE = "whisper"
+HF_ASR_MODEL_ID = "vinai/PhoWhisper-small"  # Vietnamese Whisper-small (VinAI, 244M params, ~970MB fp32)
 HF_NMT_MODEL_ID = "facebook/nllb-200-distilled-600M"
 
 # ── Audio Config ─────────────────────────────────────────────────────────────
@@ -20,9 +20,19 @@ CHUNK_DURATION_MS = 30           # 30ms chunks (480 samples at 16kHz)
 VAD_AGGRESSIVENESS = 2
 
 # ── Buffer Overflow Protection ───────────────────────────────────────────────
-MAX_AUDIO_QUEUE_SIZE = 256        # Max pending audio chunks in pipeline queue (7.68s at 30ms)
-MAX_ASR_BUFFER_SECONDS = 10.0     # Max ASR buffer duration before trimming oldest
-MAX_ASR_BUFFER_SAMPLES = int(SAMPLE_RATE * MAX_ASR_BUFFER_SECONDS)  # 160000 samples
+MAX_AUDIO_QUEUE_SIZE = 1024       # Max pending audio chunks in pipeline queue (~30s at 30ms)
+MAX_ASR_BUFFER_SECONDS = 30.0     # Max ASR buffer before trimming (30s = Whisper's native window)
+MAX_ASR_BUFFER_SAMPLES = int(SAMPLE_RATE * MAX_ASR_BUFFER_SECONDS)  # 480000 samples
+
+# ── End-of-utterance (endpoint) detection ────────────────────────────────────
+# PhoWhisper-small runs at ~1x real-time on CPU, so it can't be re-run on a
+# fixed interval without cutting the speaker off mid-sentence. Instead we detect
+# speech vs silence per short frame, then transcribe the WHOLE utterance once it
+# is followed by a silence gap. This yields cleaner Vietnamese + no interruption.
+ASR_VAD_RMS_THRESHOLD = 0.01    # frame RMS above this = speech (raw float32 mic level)
+ASR_SPEECH_FRAME_MS = 120       # RMS window length for per-frame voice activity
+ASR_ENDPOINT_SILENCE_MS = 600   # trailing silence that marks end of utterance
+ASR_MIN_SPEECH_SECONDS = 0.35   # drop utterances shorter than this (clicks/noise)
 
 # ── Anti-Hallucination Filter ────────────────────────────────────────────────
 AH_MIN_TEXT_LENGTH = 4            # Minimum characters for valid ASR output (increased from 2)
@@ -30,9 +40,11 @@ AH_MAX_REPETITION_RATIO = 0.45    # Max ratio of most frequent char (catches "a 
 AH_MIN_ALPHA_RATIO = 0.3          # Min ratio of alphabetic chars (catches "???? 123")
 AH_MAX_REPEATED_PHRASE_LENGTH = 4 # Max length of consecutively repeated chars
 AH_DEDUP_WINDOW = 5               # Remember last N transcriptions to suppress dupes
+AH_MAX_WORD_REPETITION_RATIO = 0.4  # Reject if one word is >40% of tokens (catches "Xin chào Xin chào …")
+AH_MIN_WORDS_FOR_REP_CHECK = 5      # Only run word-repetition check when >= this many words
 
 # ── Common hallucinated phrases from silence ────────────────────────────────
-# Moonshine-tiny on CPU often outputs short English words from silence.
+# Small on-device ASR models on CPU often emit short words from silence.
 # Blacklist them so they never reach the NMT stage.
 AH_BLACKLIST = frozenset({
     "you", "You", "YOU",
@@ -52,8 +64,32 @@ TARGET_REPEAT_LATENCY_MS = 100
 TARGET_FIRST_TRANSLATION_MS = 500
 FALLBACK_SPEECH_RATE = 180
 
-# ── Model Paths (for model_manager.py ONNX/QNN runtime) ──────────────────────
-ASR_MODEL_PATH = MODELS_DIR / "asr" / "moonshine_tiny_int8.onnx"
+# ── ASR / NMT Inference Tuning ───────────────────────────────────────────────
+# Compute device. "auto" => CUDA when available, else CPU.
+# This machine is CPU-only (torch 2.11.0+cpu), so everything runs on CPU.
+TORCH_DEVICE = "auto"
+
+# PhoWhisper-small generation (consumed by asr/whisper.py).
+# Accuracy-first (no longer CPU-optimized): beam search + a high token ceiling so
+# long utterances are never truncated mid-sentence.
+ASR_NUM_BEAMS = 3              # beam search — better WER; ~3x latency (lower to 1-2 for speed)
+ASR_MAX_NEW_TOKENS = 444       # Whisper max_target_positions(448) − 4 decoder prompt tokens; ~30s of speech
+
+# Streaming segmentation (consumed by StreamingASR in asr/phowhisper.py).
+# Endpoint detection (see above) replaces the old fixed-interval trigger: the
+# stream buffers audio until the speaker finishes (trailing silence), then
+# transcribes once. Hard cap = MAX_ASR_BUFFER_SECONDS (10s) — if someone talks
+# non-stop that long without pausing, the buffer flushes to bound latency.
+
+# NLLB (NMT) generation (consumed by nmt/nllb.py).
+NMT_MAX_NEW_TOKENS = 128       # room for longer source sentences (ASR now returns longer text)
+NMT_NUM_BEAMS = 1              # greedy — translation is not the accuracy bottleneck
+
+# ── Model Paths (for model_manager.py ONNX/QNN edge runtime) ────────────────
+# NOTE: these are the *ONNX quantization* targets for mobile/edge deployment.
+# The PC path (this demo) uses HuggingFace transformers + HF_*_MODEL_ID directly,
+# so these .onnx paths are currently UNUSED at runtime.
+ASR_MODEL_PATH = MODELS_DIR / "asr" / "phowhisper_small_int8.onnx"
 NMT_MODEL_PATH = MODELS_DIR / "nmt" / "nllb_quantized.onnx"
 TTS_MODEL_PATH = MODELS_DIR / "tts" / "cosyvoice_int8.onnx"
 VAD_MODEL_PATH = MODELS_DIR / "vad" / "silero_vad.onnx"

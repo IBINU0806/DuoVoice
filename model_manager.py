@@ -105,7 +105,7 @@ class ModelManager:
         return ONNX_RUNTIME
 
     def load_asr(self) -> Any:
-        """Load Moonshine ASR ONNX."""
+        """Load PhoWhisper ASR ONNX."""
         return self._load_model("asr", ASR_MODEL_PATH)
 
     def load_nmt(self) -> Any:

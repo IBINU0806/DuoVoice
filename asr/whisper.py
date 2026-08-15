@@ -1,66 +1,110 @@
 """
-Whisper ASR — Vietnamese speech recognition via openai/whisper-small
-Uses HuggingFace transformers pipeline. Supports vi, en, zh, and 96+ languages.
+PhoWhisper ASR — Vietnamese speech recognition via vinai/PhoWhisper-small.
+
+PhoWhisper (VinAI) is Whisper-small fine-tuned on Vietnamese. Same architecture
+as openai/whisper-small (~244M params) but far better Vietnamese WER.
+
+Accuracy-first generation (config-driven via ASR_NUM_BEAMS / ASR_MAX_NEW_TOKENS):
+  - Loads processor + model once, reuses for every utterance (no `pipeline`
+    wrapper overhead, no 30s chunk scaffolding).
+  - Beam search (num_beams>1) instead of greedy: better WER, fewer hallucinations,
+    at the cost of ~beam-width × latency (acceptable — CPU speed is no longer
+    the binding constraint).
+  - max_new_tokens=444 (Whisper's 448 max_target_positions minus 4 decoder prompt tokens):
+    long utterances are never truncated mid-sentence.
+  - language="vi", task="transcribe": skips the language-detection prologue
+    Whisper normally runs, saving a forward pass and preventing mis-detection.
+  - dtype: fp16 only on CUDA; fp32 on CPU (x86 CPU has no fp16 speedup).
+  - low_cpu_mem_usage=True: avoids a transient second full copy of weights.
+
+Note on the classic Whisper "Xin chào Xin chào …" loop: in transformers ≥5.x the
+`condition_on_prev_text` generate flag was renamed `condition_on_prev_tokens` and
+applies only to long-form (>30s) transcription. Utterances are capped at 30s here
+(single window), so there is no previous-segment conditioning; the pipeline's
+repeat filter remains as a second line of defence.
 """
 import time
-import numpy as np
 from typing import Optional
+
+import numpy as np
+
+from config import ASR_NUM_BEAMS, ASR_MAX_NEW_TOKENS
 
 
 class WhisperASR:
-    """On-device ASR using OpenAI Whisper-small via HuggingFace Transformers.
+    """On-device ASR using PhoWhisper-small via HuggingFace Transformers."""
 
-    Whisper-small (~500MB) supports Vietnamese natively and runs at ~2-5x real-time
-    on a modern CPU — much faster than Moonshine for Vietnamese.
-    """
-
-    def __init__(self, model_id: str = "openai/whisper-small", language: str = "vi"):
+    def __init__(
+        self,
+        model_id: str = "vinai/PhoWhisper-small",
+        language: str = "vi",
+        device: Optional[str] = None,      # None => auto (cuda if available else cpu)
+        num_beams: int = ASR_NUM_BEAMS,
+        max_new_tokens: int = ASR_MAX_NEW_TOKENS,
+    ):
         self.model_id = model_id
         self.language = language
-        self._pipe = None
+        self.device = device
+        self.num_beams = num_beams
+        self.max_new_tokens = max_new_tokens
+
+        self._model = None
+        self._processor = None
+        self._device = None
         self._loaded = False
 
     def _ensure_loaded(self):
         if self._loaded:
             return
         import torch
-        from transformers import pipeline
+        from transformers import AutoProcessor, AutoModelForSpeechSeq2Seq
 
-        print(f"[WhisperASR] Loading {self.model_id} (language={self.language}) from HuggingFace …")
+        device = self.device or ("cuda:0" if torch.cuda.is_available() else "cpu")
+        use_fp16 = device.startswith("cuda")
+
+        print(f"[WhisperASR] Loading {self.model_id} (language={self.language}) on {device} …")
         t0 = time.time()
 
-        device = "cuda:0" if torch.cuda.is_available() else "cpu"
-        torch_dtype = torch.float16 if torch.cuda.is_available() else torch.float32
-
-        self._pipe = pipeline(
-            "automatic-speech-recognition",
-            model=self.model_id,
-            torch_dtype=torch_dtype,
-            device=device,
-            chunk_length_s=30,
-            generate_kwargs={"language": self.language, "task": "transcribe"},
+        self._processor = AutoProcessor.from_pretrained(self.model_id)
+        self._model = AutoModelForSpeechSeq2Seq.from_pretrained(
+            self.model_id,
+            dtype=torch.float16 if use_fp16 else torch.float32,
+            low_cpu_mem_usage=True,   # avoids a transient second full copy of weights in RAM
         )
+        self._model.to(device)
+        self._model.eval()
+        self._device = device
         self._loaded = True
-        elapsed = time.time() - t0
-        if torch.cuda.is_available():
-            print(f"[WhisperASR] ✓ Loaded on GPU (CUDA) in {elapsed:.1f}s.")
-        else:
-            print(f"[WhisperASR] ✓ Loaded on CPU in {elapsed:.1f}s.")
+
+        print(f"[WhisperASR] ✓ Loaded in {time.time() - t0:.1f}s "
+              f"({torch.float16 if use_fp16 else torch.float32}).")
 
     def transcribe(self, audio: np.ndarray, sample_rate: int = 16000) -> str:
         """Transcribe float32 mono audio to Vietnamese text."""
         self._ensure_loaded()
 
-        if len(audio) == 0:
+        if audio is None or len(audio) == 0:
             return ""
 
         # Ensure float32, mono
-        if audio.dtype != np.float32:
-            audio = audio.astype(np.float32)
+        audio = np.asarray(audio, dtype=np.float32)
         if audio.ndim > 1:
             audio = audio.mean(axis=1)
 
-        # Whisper pipeline expects a dict with raw audio and sampling_rate
-        result = self._pipe({"raw": audio, "sampling_rate": sample_rate})
-        text = result.get("text", "").strip()
-        return text
+        import torch
+
+        inputs = self._processor(audio, sampling_rate=sample_rate, return_tensors="pt")
+        inputs = {k: v.to(self._device) for k, v in inputs.items()}
+
+        with torch.inference_mode():
+            generated = self._model.generate(
+                **inputs,
+                language=self.language,
+                task="transcribe",
+                num_beams=self.num_beams,
+                max_new_tokens=self.max_new_tokens,
+                use_cache=True,
+            )
+
+        text = self._processor.batch_decode(generated, skip_special_tokens=True)[0]
+        return text.strip()

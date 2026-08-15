@@ -12,8 +12,8 @@ numpy>=1.24.0
 scipy>=1.10.0
 soundfile>=0.12.0
 
-# Moonshine ASR — loaded via HF transformers (trust_remote_code)
-# No separate moonshine pip package needed; HF downloads model automatically.
+# PhoWhisper ASR — loaded via HF transformers (vinai/PhoWhisper-small)
+# No separate ASR pip package needed; HF downloads the model automatically.
 
 # NMT (already covered by transformers + sentencepiece)
 sentencepiece>=0.2.0
