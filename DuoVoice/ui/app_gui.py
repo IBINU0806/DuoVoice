@@ -82,6 +82,7 @@ class DuoVoiceGUI:
         self.pipeline.on_transcription = self._handle_asr
         self.pipeline.on_translation = self._handle_nmt
         self.pipeline.on_latency = self._handle_latency
+        self.pipeline.on_status = self._handle_status
 
         # Safe close protocol
         self.root.protocol("WM_DELETE_WINDOW", self._on_close)
@@ -203,9 +204,9 @@ class DuoVoiceGUI:
 
         self.lbl_mic_status = tk.Label(
             ctrl_frame,
-            text="Microphone Idle. Click Start to speak, or pick a factory test sentence below.",
+            text="⏳ Đang nạp Dual-Engine AI (PhoWhisper INT8 + Whisper INT8)... Chờ vài giây để dịch tức thì.",
             font=("Segoe UI", 9),
-            fg="#94a3b8",
+            fg="#38bdf8",
             bg="#1e293b",
             padx=14
         )
@@ -538,6 +539,13 @@ class DuoVoiceGUI:
         self.root.after(0, self.card_tot.configure, {"text": f"{tot_ms:.0f} ms"})
         self.root.after(0, self._append_log, "Timing Breakdown",
                         f"ASR: {asr_ms:.0f}ms | NMT: {nmt_txt} | TTS: {tts_ms:.0f}ms | Total: {tot_ms:.0f}ms")
+
+    def _handle_status(self, status):
+        if status == "ready":
+            self.root.after(0, self.lbl_mic_status.configure, {
+                "text": "✓ Dual-Engine AI Sẵn Sàng (PhoWhisper INT8 + Whisper INT8). Nhấn Start để nói hoặc chọn câu mẫu bên dưới.",
+                "fg": "#10b981"
+            })
 
     def _on_pair_changed(self, event=None):
         val = self.combo_pair.get()

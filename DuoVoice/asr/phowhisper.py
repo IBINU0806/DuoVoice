@@ -82,41 +82,48 @@ class AntiHallucinationFilter:
         if clean in AH_BLACKLIST:
             return None
 
-        # ── Check 1: Minimum length ──
-        if len(clean) < self.min_text_length:
+        # ── Check 1: Minimum length (Chinese CJK words can be 1-2 characters, e.g. 你好, 进, 停) ──
+        has_cjk = any("\u4e00" <= ch <= "\u9fff" for ch in clean)
+        min_len = 1 if has_cjk else self.min_text_length
+        if len(clean) < min_len:
             return None
 
-        # ── Check 2: Repeated character ratio ──
-        # Count the most frequent character
-        char_counts = {}
-        for ch in clean:
-            char_counts[ch] = char_counts.get(ch, 0) + 1
-        if char_counts:
-            top_char_ratio = max(char_counts.values()) / len(clean)
-            if top_char_ratio > self.max_repetition_ratio:
-                return None  # e.g. "aaaaa aaaa aaa"
+        # ── Check 2: Repeated character ratio (only for strings > 4 chars so 谢谢, haha pass) ──
+        if len(clean) > 4:
+            char_counts = {}
+            for ch in clean:
+                char_counts[ch] = char_counts.get(ch, 0) + 1
+            if char_counts:
+                top_char_ratio = max(char_counts.values()) / len(clean)
+                if top_char_ratio > self.max_repetition_ratio:
+                    return None  # e.g. "aaaaa aaaa aaa"
 
         # ── Check 3: Consecutive repeated characters ──
         if self._has_long_repetition(clean):
             return None
 
-        # ── Check 4: Alphabetic character ratio ──
-        alpha_count = sum(1 for ch in clean if ch.isalpha())
-        if len(clean) > 0 and (alpha_count / len(clean)) < self.min_alpha_ratio:
-            return None  # e.g. "??? 123 ..."
+        # ── Check 4: Alphanumeric character ratio (allows industrial tags like 24V, 150 bar) ──
+        alnum_count = sum(1 for ch in clean if ch.isalnum())
+        if len(clean) > 0 and (alnum_count / len(clean)) < self.min_alpha_ratio:
+            return None  # e.g. "??? ..."
 
         # ── Check 4b: Word/phrase repetition ──
         # Catches phrase-loop hallucinations like "Xin chào. Xin chào. Xin chào."
-        # Each word has distinct characters, so the char-level checks above pass.
         if self._has_word_repetition(clean):
             return None
 
-        # ── Check 5: Duplicate suppression ──
+        # ── Check 5: Duplicate suppression (only within 2.0s to suppress phantom echo loops) ──
         clean_lower = clean.lower().strip()
-        if clean_lower in self._recent:
-            return None  # Same text was recently transcribed (phantom re-trigger)
+        now = time.time()
+        for item in self._recent:
+            if isinstance(item, tuple):
+                prev_text, prev_time = item
+                if clean_lower == prev_text and (now - prev_time) < 2.0:
+                    return None
+            elif clean_lower == item:
+                return None
 
-        self._recent.append(clean_lower)
+        self._recent.append((clean_lower, now))
         return clean
 
     def _has_long_repetition(self, text: str) -> bool:
@@ -216,11 +223,6 @@ class StreamingASR:
         the buffer hits the hard cap (10s) mid-speech. Returns None otherwise.
         """
         now = time.time()
-
-        # ── Utterance boundary: 800ms gap = new utterance ──
-        if now - self.last_call_time > 0.8:
-            self.reset_buffer()
-            self.hallucination_filter.reset()
         self.last_call_time = now
 
         # ── Hard cap: buffer full while speaking → flush BEFORE dropping ──
@@ -278,7 +280,8 @@ class StreamingASR:
         print(f"[ASR] ▶ Transcribing {len(self.buffer)} samples "
               f"({len(self.buffer)/SAMPLE_RATE:.2f}s, trigger={reason})…")
 
-        raw_text = self.asr.transcribe(self.buffer)
+        active_lang = getattr(self.asr, "language", None)
+        raw_text = self.asr.transcribe(self.buffer, language=active_lang)
 
         # Consume the utterance regardless of outcome (avoid re-processing it)
         self.reset_buffer()

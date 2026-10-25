@@ -44,13 +44,13 @@ MAX_ASR_BUFFER_SAMPLES = int(SAMPLE_RATE * MAX_ASR_BUFFER_SECONDS)  # 480000 sam
 # is followed by a silence gap. This yields cleaner Vietnamese + no interruption.
 ASR_VAD_RMS_THRESHOLD = 0.0005   # Lowered threshold: sensitive to normal speaking voices
 ASR_SPEECH_FRAME_MS = 120       # RMS window length for per-frame voice activity
-ASR_ENDPOINT_SILENCE_MS = 500   # trailing silence that marks end of utterance (500ms)
-ASR_MIN_SPEECH_SECONDS = 0.30   # drop utterances shorter than this (clicks/noise)
+ASR_ENDPOINT_SILENCE_MS = 800   # trailing silence that marks end of utterance (800ms prevents cutting off speech)
+ASR_MIN_SPEECH_SECONDS = 0.35   # drop utterances shorter than this (clicks/noise)
 
 # ── Anti-Hallucination Filter ────────────────────────────────────────────────
-AH_MIN_TEXT_LENGTH = 4            # Minimum characters for valid ASR output (increased from 2)
+AH_MIN_TEXT_LENGTH = 2            # Minimum characters for valid ASR output (supports Chinese 2-char words: 你好, 谢谢)
 AH_MAX_REPETITION_RATIO = 0.45    # Max ratio of most frequent char (catches "a a a a")
-AH_MIN_ALPHA_RATIO = 0.3          # Min ratio of alphabetic chars (catches "???? 123")
+AH_MIN_ALPHA_RATIO = 0.3          # Min ratio of alphabetic/alphanumeric chars (catches "???? 123")
 AH_MAX_REPEATED_PHRASE_LENGTH = 4 # Max length of consecutively repeated chars
 AH_DEDUP_WINDOW = 5               # Remember last N transcriptions to suppress dupes
 AH_MAX_WORD_REPETITION_RATIO = 0.4  # Reject if one word is >40% of tokens (catches "Xin chào Xin chào …")
@@ -69,7 +69,6 @@ AH_BLACKLIST = frozenset({
     "um", "Um", "UM",
     "uh", "Uh", "UH",
     "no", "No", "NO",
-    "đi", "đi",  # common Vietnamese noise artifact
 })
 
 # ── Performance Targets ──────────────────────────────────────────────────────
@@ -86,8 +85,8 @@ TORCH_DEVICE = "auto"
 # Accuracy-first (no longer CPU-optimized): beam search + a high token ceiling so
 # long utterances are never truncated mid-sentence.
 ASR_NUM_BEAMS = 1              # greedy search for fast CPU / Edge execution (< 1s)
-ASR_MAX_NEW_TOKENS = 48        # 48 tokens = ~30 words (ample for factory commands), prevents slow CPU decode
-TORCH_NUM_THREADS = 4          # multi-threaded CPU acceleration
+ASR_MAX_NEW_TOKENS = 64        # 64 tokens = ~40 words (ample for factory commands), prevents slow CPU decode
+TORCH_NUM_THREADS = 8          # multi-threaded CPU acceleration (optimized for modern multi-core CPUs)
  
 # Streaming segmentation (consumed by StreamingASR in asr/phowhisper.py).
 # Endpoint detection (see above) replaces the old fixed-interval trigger: the

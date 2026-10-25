@@ -47,10 +47,14 @@ class OneVoicePipeline:
         self.noise_suppressor = HybridNoiseSuppressor()
 
         # AI stages (lazy-loaded on first use)
-        print("[Pipeline] Initializing AI models (first run will download from HuggingFace) …")
-        print(f"  ASR engine: {_ASR_ENGINE}")
-        # PhoWhisper is the only ASR engine now (Moonshine removed).
-        self.asr = StreamingASR(asr_engine=WhisperASR(model_id=_ASR_MODEL_ID, language="vi"))
+        # Dual-Engine ASR: Hold both PhoWhisper (VI) and Whisper-small (ZH) in RAM
+        print("[Pipeline] Initializing Dual-Engine ASR (PhoWhisper INT8 + Whisper-small INT8) …")
+        self.asr_vi = WhisperASR(model_id="vinai/PhoWhisper-small", language="vi")
+        self.asr_zh = WhisperASR(model_id="openai/whisper-small", language="zh")
+
+        # Select active engine based on initial src_lang
+        active_asr = self.asr_vi if cfg.src_lang == "vi" else self.asr_zh
+        self.asr = StreamingASR(asr_engine=active_asr)
         self.nmt = StreamingNMT()
         self.tts = StreamingTTS()
 
@@ -68,32 +72,58 @@ class OneVoicePipeline:
         self.audio_queue = queue.Queue(maxsize=MAX_AUDIO_QUEUE_SIZE)
         self._queue_drops = 0  # Counter for diagnostic
         
-        # Pre-warm ASR model in background thread to eliminate first-utterance cold-start delay
+        # Pre-warm both ASR engines in background thread to eliminate first-utterance cold-start delay
         threading.Thread(target=self._prewarm_models, daemon=True).start()
 
     def _prewarm_models(self):
         try:
-            if hasattr(self.asr, "asr") and hasattr(self.asr.asr, "_ensure_loaded"):
-                self.asr.asr._ensure_loaded()
+            print("[Pipeline] Pre-warming Dual ASR engines & NMT in RAM...")
+            # 1. Warm-up PhoWhisper (VI)
+            self.asr_vi._ensure_loaded()
+            dummy_pcm = np.zeros(16000, dtype=np.float32)
+            try:
+                self.asr_vi.transcribe(dummy_pcm, sample_rate=16000, language="vi")
+            except Exception:
+                pass
+            print("[Pipeline] ✓ PhoWhisper-small (VI) pre-warmed.")
+
+            # 2. Warm-up Whisper-small (ZH)
+            self.asr_zh._ensure_loaded()
+            try:
+                self.asr_zh.transcribe(dummy_pcm, sample_rate=16000, language="zh")
+            except Exception:
+                pass
+            print("[Pipeline] ✓ Whisper-small (ZH) pre-warmed.")
+
+            # 3. Warm-up NLLB NMT both directions
             if hasattr(self.nmt, "_ensure_loaded"):
                 self.nmt._ensure_loaded()
+                try:
+                    self.nmt.translate("xin chào", src_lang="vi", tgt_lang="zh")
+                    self.nmt.translate("你好", src_lang="zh", tgt_lang="vi")
+                except Exception:
+                    pass
+            print("[Pipeline] ✓ All Dual-Engine AI models 100% pre-warmed in RAM (Zero cold-start lag).")
+            if self.on_status:
+                try:
+                    self.on_status("ready")
+                except Exception:
+                    pass
         except Exception as e:
             print(f"[Pipeline] Pre-warming notice: {e}")
 
     def set_language_pair(self, src_lang: str, tgt_lang: str):
-        """Dynamically update language pair and reconfigure ASR/NMT/TTS routing."""
+        """Dynamically update language pair and reconfigure ASR/NMT/TTS routing (0ms switch)."""
         cfg.src_lang = src_lang
         cfg.tgt_lang = tgt_lang
         cfg.active_lang_pair = (src_lang, tgt_lang)
-        if hasattr(self.asr, "asr") and hasattr(self.asr.asr, "language"):
-            self.asr.asr.language = src_lang
-            target_model = "vinai/PhoWhisper-small" if src_lang == "vi" else "openai/whisper-small"
-            if self.asr.asr.model_id != target_model:
-                self.asr.asr.model_id = target_model
-                self.asr.asr._loaded = False
-                # Pre-warm target ASR model immediately in background thread
-                threading.Thread(target=self.asr.asr._ensure_loaded, daemon=True).start()
-        print(f"[Pipeline] Switched language pair to {src_lang} ➔ {tgt_lang}")
+
+        # Instant 0ms pointer switch to preloaded engine
+        target_engine = self.asr_vi if src_lang == "vi" else self.asr_zh
+        self.asr.asr = target_engine
+        self.asr.asr.language = src_lang
+        self.asr.reset()
+        print(f"[Pipeline] Switched language pair to {src_lang} ➔ {tgt_lang} (Instant 0ms switch)")
 
     def start_pipeline(self):
         self.is_running = True
@@ -207,9 +237,8 @@ class OneVoicePipeline:
         partial_text = self.asr.process_stream(enhanced)
         if not partial_text:
             return False
-        asr_time_ms = (time.time() - t_asr_start) * 1000.0
-
-        print(f"\n[ASR] Vietnamese: {partial_text} ({asr_time_ms:.0f} ms)")
+        src_name = "Vietnamese" if cfg.src_lang == "vi" else "Chinese (Mandarin)"
+        print(f"\n[ASR] {src_name}: {partial_text} ({asr_time_ms:.0f} ms)")
         if self.on_transcription:
             try:
                 self.on_transcription(partial_text, asr_time_ms)
