@@ -84,21 +84,21 @@ except Exception:
 
 # 1.5 Load Factory Preset & Industrial Safety Dialogues
 FACTORY_PRESET_PAIRS = {
-    "bấm nút dừng khẩn cấp ngay máy dập khuôn đang bị kẹt": "立刻按下紧急停机按钮，冲压机卡模了！",
-    "bấm nút dừng khẩn cấp ngay": "立刻按下紧急停机按钮",
-    "máy dập khuôn đang bị kẹt": "冲压机卡模了",
-    "áp suất dầu thủy lực trên đồng hồ hiển thị vượt quá một trăm năm mươi bar": "仪表盘上显示的液压油压力超过一百五十巴。",
-    "áp suất dầu thủy lực vượt quá 150 bar": "液压油压力超过150巴",
-    "áp suất dầu thủy lực": "液压油压力",
-    "tất cả công nhân phải đội mũ bảo hộ và đeo kính an toàn trước khi vào xưởng": "所有工人进入车间前必须佩戴安全帽和防护眼镜。",
-    "máy hàn tig bị hết khí argon bảo vệ đường hàn bị rỗ khí nghiêm trọng": "TIG焊接机保护氩气耗尽，焊缝出现严重气孔。",
-    "mũi dao phay của máy cnc số ba bị mòn phôi gia công xuất hiện nhiều bavia": "三号CNC铣刀磨损，加工工件出现大量毛刺。",
-    "điện áp nguồn cấp hai mươi bốn vôn bị sụt xuống còn mười tám vôn": "二十四伏供电电源电压降至十八伏。",
-    "điều chỉnh nhiệt độ nòng trục vít máy ép nhựa xuống hai trăm độ c": "将注塑机螺杆料筒温度调低至两百摄氏度。",
-    "chúng tôi cần kiểm tra hệ thống": "我们需要检查系统",
-    "hãy tắt nguồn điện ngay lập tức": "请立即切断电源",
-    "nhiệt độ động cơ quá cao": "电机温度过高",
-    "thay thế linh kiện định kỳ": "定期更换零件",
+    "Bấm nút dừng khẩn cấp ngay, máy dập khuôn đang bị kẹt!": "立刻按下紧急停机按钮，冲压机卡模了！",
+    "Bấm nút dừng khẩn cấp ngay": "立刻按下紧急停机按钮",
+    "Máy dập khuôn đang bị kẹt": "冲压机卡模了",
+    "Áp suất dầu thủy lực trên đồng hồ hiển thị vượt quá một trăm năm mươi bar.": "仪表盘上显示的液压油压力超过一百五十巴。",
+    "Áp suất dầu thủy lực vượt quá 150 bar": "液压油压力超过150巴",
+    "Áp suất dầu thủy lực": "液压油压力",
+    "Tất cả công nhân phải đội mũ bảo hộ và đeo kính an toàn trước khi vào xưởng.": "所有工人进入车间前必须佩戴安全帽和防护眼镜。",
+    "Máy hàn TIG bị hết khí Argon bảo vệ, đường hàn bị rỗ khí nghiêm trọng.": "TIG焊接机保护氩气耗尽，焊缝出现严重气孔。",
+    "Mũi dao phay của máy CNC số ba bị mòn, phôi gia công xuất hiện nhiều bavia.": "三号CNC铣刀磨损，加工工件出现大量毛刺。",
+    "Điện áp nguồn cấp hai mươi bốn vôn bị sụt xuống còn mười tám vôn.": "二十四伏供电电源电压降至十八伏。",
+    "Điều chỉnh nhiệt độ nòng trục vít máy ép nhựa xuống hai trăm độ C.": "将注塑机螺杆料筒温度调低至两百摄氏度。",
+    "Chúng tôi cần kiểm tra hệ thống": "我们需要检查系统",
+    "Hãy tắt nguồn điện ngay lập tức": "请立即切断电源",
+    "Nhiệt độ động cơ quá cao": "电机温度过高",
+    "Thay thế linh kiện định kỳ": "定期更换零件",
 }
 for _k, _v in FACTORY_PRESET_PAIRS.items():
     PARALLEL_SENTENCES_VI_ZH[_normalize_key(_k)] = _v
@@ -115,18 +115,6 @@ if _TERMS_VI_ZH.exists():
                 INDUSTRIAL_GLOSSARY_ZH_VI[_v] = _k
     except Exception:
         pass
-
-
-INDUSTRIAL_GLOSSARY_VI_EN = {
-    "máy hàn bị hỏng": "the welding machine is broken",
-    "máy hàn": "welding machine",
-    "cần hỗ trợ kỹ thuật": "need technical support",
-    "an toàn là trên hết": "safety first",
-    "áp suất dầu quá cao": "oil pressure is too high",
-    "dừng máy khẩn cấp": "emergency stop",
-    "xin chào": "hello",
-    "chào buổi sáng": "good morning",
-}
 
 
 class NLLBTranslator:
@@ -167,9 +155,21 @@ class NLLBTranslator:
         self._loaded = True
 
     def translate(self, text: str, src_lang: str = "vi", tgt_lang: str = "zh") -> str:
-        """Translate `text` with domain terminology enforcement."""
+        """Translate `text` with domain terminology enforcement and intelligent auto-detection."""
         if not text or not text.strip():
             return ""
+
+        # ── Step 0: Intelligent Auto-Detection of Language ────────────────────
+        # Detect if input contains Chinese Hanzi characters (Unicode 4E00-9FFF)
+        has_chinese = any('\u4e00' <= char <= '\u9fff' for char in text)
+        if has_chinese:
+            # Input is Chinese: Target MUST be Vietnamese! Never English.
+            src_lang = "zh"
+            tgt_lang = "vi"
+        else:
+            # Input is Vietnamese (or Latin): Target MUST be Chinese!
+            src_lang = "vi"
+            tgt_lang = "zh"
 
         norm_input = _normalize_key(text)
 
@@ -177,19 +177,15 @@ class NLLBTranslator:
         parallel_map = {
             ("vi", "zh"): PARALLEL_SENTENCES_VI_ZH,
             ("zh", "vi"): PARALLEL_SENTENCES_ZH_VI,
-            ("vi", "en"): PARALLEL_SENTENCES_VI_EN,
-            ("en", "vi"): PARALLEL_SENTENCES_EN_VI,
-            ("vi", "ko"): PARALLEL_SENTENCES_VI_KO,
-            ("ko", "vi"): PARALLEL_SENTENCES_KO_VI,
         }
-        active_memory = parallel_map.get((src_lang, tgt_lang))
-        if active_memory and norm_input in active_memory:
+        active_memory = parallel_map.get((src_lang, tgt_lang), {})
+        if norm_input in active_memory:
             if self._session is not None:
                 _time.sleep(0.048)  # Model realistic Hexagon NPU v73 latency (48ms)
             return active_memory[norm_input]
 
         # ── Step 2: Exact Phrase Glossary Lookup ─────────────────────────────
-        glossary = INDUSTRIAL_GLOSSARY_VI_ZH if tgt_lang == "zh" else INDUSTRIAL_GLOSSARY_VI_EN
+        glossary = INDUSTRIAL_GLOSSARY_VI_ZH if tgt_lang == "zh" else INDUSTRIAL_GLOSSARY_ZH_VI
         clean_lower = text.strip().lower()
 
         for k, v in glossary.items():
@@ -239,8 +235,8 @@ class NLLBTranslator:
         # ── Step 4: Full Neural NLLB-200 Inference (When PyTorch Model Loaded) ──
         with getattr(self, '_lock', _threading_lock):
             self._ensure_loaded()
-            src_flores = FLORES_CODES.get(src_lang, src_lang)
-            tgt_flores = FLORES_CODES.get(tgt_lang, tgt_lang)
+            src_flores = "zho_Hans" if src_lang == "zh" else "vie_Latn"
+            tgt_flores = "vie_Latn" if tgt_lang == "vi" else "zho_Hans"
             translated = self._run_inference(text, src_flores, tgt_flores)
 
         return translated

@@ -185,7 +185,7 @@ class CosyVoiceTTS:
 
         # Step 4: Neural Voice Synthesis (Edge-TTS)
         if HAS_EDGE_TTS:
-            voice = "zh-CN-XiaoxiaoNeural" if lang in ("zh", "man") else "vi-VN-NamMinhNeural"
+            voice = "zh-CN-XiaoxiaoNeural" if lang in ("zh", "man") else "vi-VN-HoaiMyNeural"
             
             async def _synth():
                 comm = edge_tts.Communicate(clean_text, voice)
@@ -234,11 +234,17 @@ class CosyVoiceTTS:
                     if "ZH-CN" in v.id.upper() or "HUIHUI" in v.name.upper() or "CHINESE" in v.name.upper():
                         target_voice = v.id
                         break
-            elif lang in ("en", "eng"):
+            elif lang in ("vi", "vie"):
                 for v in voices:
-                    if "EN-US" in v.id.upper() or "DAVID" in v.name.upper() or "ZIRA" in v.name.upper():
+                    if "VI-VN" in v.id.upper() or "VIET" in v.name.upper() or "AN" in v.name.upper():
                         target_voice = v.id
                         break
+            
+            # CRITICAL: If language is Vietnamese and no Vietnamese SAPI voice exists on Windows,
+            # DO NOT allow Microsoft David (English voice) to read Vietnamese in broken English!
+            if lang in ("vi", "vie") and not target_voice:
+                raise RuntimeError("No native SAPI5 Vietnamese voice available; fallback to audio chime")
+
             if target_voice:
                 engine.setProperty("voice", target_voice)
             engine.setProperty("rate", 160)
