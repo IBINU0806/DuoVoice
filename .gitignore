@@ -1,1 +1,37 @@
-myenv/
+# Python Virtual Environments
+**/myenv/
+**/venv/
+**/env/
+.env
+
+# Python Bytecode & Cache
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+**/.pytest_cache/
+
+# Large Media & Video recordings (> 100MB exceeds GitHub limit)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.zip
+*.tar.gz
+
+# Temporary Test & Audio files
+**/test_vi.mp3
+**/test_zh.mp3
+**/test_export.onnx
+**/*.tmp
+**/*.log
+
+# Database & Generated Cache
+**/cache/phrase_cache.db
+**/cache/*.db
+
+# IDE & OS files
+.DS_Store
+Thumbs.db
+~$*
+.~lock.*

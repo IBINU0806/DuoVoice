@@ -1,0 +1,11 @@
+{
+  "model_name": "nllb_200_distilled_600m_int8",
+  "source_path": "D:\\IBINU\\Contest\\OneVoice\\models\\nmt\\nllb_quantized.onnx",
+  "target_device": "Samsung Galaxy S23",
+  "status": "COMPLETED",
+  "compile_job_id": "jgj3x1zxp",
+  "profile_job_id": null,
+  "inference_time_ms": null,
+  "npu_percent": null,
+  "peak_memory_mb": null
+}

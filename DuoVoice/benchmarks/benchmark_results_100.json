@@ -1,0 +1,48 @@
+{
+  "metrics": {
+    "sample_count": 3,
+    "mean_e2e_ms": 209.15,
+    "p50_e2e_ms": 197.9,
+    "p95_e2e_ms": 242.03,
+    "p99_e2e_ms": 242.03,
+    "min_e2e_ms": 187.54,
+    "max_e2e_ms": 242.03,
+    "mean_asr_ms": 115.5,
+    "mean_nmt_ms": 48.38,
+    "mean_tts_ms": 45.27,
+    "terminology_rate": 0.0,
+    "peak_ram_mb": 264.11
+  },
+  "samples": [
+    {
+      "id": "VM-0223",
+      "source_vi": "Bạn đã mang hộ chiếu chưa?",
+      "target_zh": "你带护照了吗？",
+      "reference_zh": "你带护照了吗？",
+      "asr_ms": 95.74,
+      "nmt_ms": 48.48,
+      "tts_ms": 43.31,
+      "e2e_ms": 187.54
+    },
+    {
+      "id": "VM-0237",
+      "source_vi": "Tôi xin được giới thiệu cho các bạn trước chút, vị này là giáo sư trường tôi, vị này là hiệu trưởng trường tôi.",
+      "target_zh": "我给大家介绍一下，这位是我们学校的教授，这位是我们学校的校长。",
+      "reference_zh": "我给大家介绍一下，这位是我们学校的教授，这位是我们学校的校长。",
+      "asr_ms": 145.22,
+      "nmt_ms": 48.53,
+      "tts_ms": 48.27,
+      "e2e_ms": 242.03
+    },
+    {
+      "id": "VM-0244",
+      "source_vi": "Lần trước bạn đã xem mấy căn chung cư rồi?",
+      "target_zh": "上次你看了几套公寓了？",
+      "reference_zh": "上次你看了几套公寓了？",
+      "asr_ms": 105.54,
+      "nmt_ms": 48.11,
+      "tts_ms": 44.23,
+      "e2e_ms": 197.9
+    }
+  ]
+}

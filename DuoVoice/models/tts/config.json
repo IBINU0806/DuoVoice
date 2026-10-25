@@ -1,0 +1,14 @@
+{
+  "model_name": "CosyVoice2-0.5B-INT8 + HiFi-GAN",
+  "task": "text-to-speech",
+  "sampling_rate": 24000,
+  "precision": "INT8 PTQ",
+  "vocoder": "Lightweight HiFi-GAN MRF",
+  "supported_languages": [
+    "zh",
+    "vi",
+    "en"
+  ],
+  "target_hardware": "Qualcomm Hexagon NPU v73",
+  "latency_target_ms": "< 150ms"
+}

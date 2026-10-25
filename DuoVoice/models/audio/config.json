@@ -1,0 +1,11 @@
+{
+  "model_name": "DeepFilterNet3-INT8",
+  "task": "speech-enhancement-noise-suppression",
+  "sample_rate": 16000,
+  "precision": "INT8 PTQ",
+  "stages": [
+    "Frequency-Domain NLMS",
+    "DeepFilterNet3 Neural Spectral Subtraction"
+  ],
+  "attenuation_target_db": "18-22 dB"
+}
