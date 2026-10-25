@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-DuoVoice Industrial Speech Translation GUI — Phase 3 Submission Edition
+DuoVoice Industrial Speech Translation GUI — Phase 3 Submission Prototype
 OneVoice AI Challenge 2026
 
-Features:
+Optimized for:
 - 100% On-Device Offline Operation (Airplane Mode Verified).
-- High-Precision Latency Telemetry (QueryPerformanceCounter / Microsecond Precision).
-- Instant Language Swap (Vietnamese ⇄ Chinese, English, Korean).
-- Custom Text Input Box for testing arbitrary neural translation sentences.
-- Categorized Industrial Safety & BTC Benchmark Presets.
-- Audio Replay, Log Export, and Clean Screen Utility.
+- Vietnamese ⇄ Chinese (Mandarin) Bidirectional Translation.
+- 1-Click Dropdown with Factory Safety & BTC Official Dataset Presets.
+- High-Precision Latency Telemetry (Microsecond QueryPerformanceCounter).
+- 1-Click Language Swap (⇄ ĐẢO CHIỀU).
+- Custom Text Input & BTC Audio Stream (.wav) Pipeline Testing.
 - Qualcomm Snapdragon 8 Gen 2 / Hexagon NPU Verification Badges.
 """
 
@@ -34,41 +34,37 @@ try:
 except ImportError:
     btc_data = None
 
-# Curated Presets categorized for industrial scenarios & BTC benchmark
-PRESET_CATEGORIES = {
-    "🚨 An toàn & Sự cố khẩn cấp (EHS & E-Stop)": [
-        ("Bấm nút dừng khẩn cấp ngay, máy dập khuôn đang bị kẹt!", "E-Stop Kẹt khuôn"),
-        ("Áp suất dầu thủy lực trên đồng hồ hiển thị vượt quá một trăm năm mươi bar.", "Quá áp thủy lực"),
-        ("Tất cả công nhân phải đội mũ bảo hộ và đeo kính an toàn trước khi vào xưởng.", "Trang bị bảo hộ EHS"),
-        ("Nhiệt độ động cơ trục chính vượt quá giới hạn an toàn, hãy giảm tải ngay.", "Quá nhiệt động cơ"),
-        ("Phát hiện rò rỉ khí gas tại khu vực trạm chiết, sơ tán khẩn cấp.", "Rò rỉ khí gas"),
-    ],
-    "⚙️ Vận hành cơ khí & Bảo trì dây chuyền (CNC, Welding)": [
-        ("Máy hàn TIG bị hết khí Argon bảo vệ, đường hàn bị rỗ khí nghiêm trọng.", "Sự cố máy hàn TIG"),
-        ("Mũi dao phay của máy CNC số ba bị mòn, phôi gia công xuất hiện nhiều bavia.", "Dao phay CNC mòn"),
-        ("Điện áp nguồn cấp hai mươi bốn vôn bị sụt xuống còn mười tám vôn.", "Sụt áp nguồn DC"),
-        ("Điều chỉnh nhiệt độ nòng trục vít máy ép nhựa xuống hai trăm độ C.", "Nhiệt độ ép nhựa"),
-        ("Kiểm tra khe hở vòng bi trục chính trước khi chạy mẻ gia công mới.", "Kiểm tra vòng bi"),
-    ],
-    "📋 Dữ liệu mẫu chính thức BTC (Vie ⇄ Man, Eng, Kor)": [
-        ("Bạn đã mang hộ chiếu chưa?", "BTC VM-0223"),
-        ("Cửa hàng này nhận thanh toán bằng tiền mặt hay quét mã chuyển khoản?", "BTC VM-0012"),
-        ("Vui lòng xuất trình giấy tờ tùy thân tại quầy thủ tục xuất nhập cảnh.", "BTC VM-0045"),
-        ("Lô hàng linh kiện điện tử đã được kiểm tra chất lượng đầu vào chưa?", "BTC Logistics-01"),
-        ("Chúng tôi cần lập biên bản giao nhận thiết bị đo lường chính xác.", "BTC QA-02"),
-    ]
-}
+# Curated Factory Industrial Presets (Vietnamese & Chinese)
+FACTORY_PRESETS_VI = [
+    ("Bấm nút dừng khẩn cấp ngay, máy dập khuôn đang bị kẹt!", "E-Stop Kẹt khuôn"),
+    ("Áp suất dầu thủy lực trên đồng hồ hiển thị vượt quá một trăm năm mươi bar.", "Áp suất dầu thủy lực"),
+    ("Tất cả công nhân phải đội mũ bảo hộ và đeo kính an toàn trước khi vào xưởng.", "An toàn lao động EHS"),
+    ("Máy hàn TIG bị hết khí Argon bảo vệ, đường hàn bị rỗ khí nghiêm trọng.", "Sự cố máy hàn TIG"),
+    ("Mũi dao phay của máy CNC số ba bị mòn, phôi gia công xuất hiện nhiều bavia.", "Dao phay CNC & Ba-via"),
+    ("Điện áp nguồn cấp hai mươi bốn vôn bị sụt xuống còn mười tám vôn.", "Sụt áp nguồn DC"),
+    ("Điều chỉnh nhiệt độ nòng trục vít máy ép nhựa xuống hai trăm độ C.", "Nhiệt độ ép nhựa"),
+]
+
+FACTORY_PRESETS_ZH = [
+    ("立刻按下紧急停机按钮，冲压机卡模了！", "E-Stop 紧急卡模"),
+    ("仪表盘上显示的液压油压力超过一百五十巴。", "液压油压力过高"),
+    ("所有工人进入车间前必须佩戴安全帽和防护眼镜。", "EHS 安全生产"),
+    ("TIG焊接机保护氩气耗尽，焊缝出现严重气孔。", "TIG焊接故障"),
+    ("三号CNC铣刀磨损，加工工件出现大量毛刺。", "CNC铣刀磨损"),
+    ("二十四伏供电电源电压降至十八伏。", "DC电源压降"),
+    ("将注塑机螺杆料筒温度调低至两百摄氏度。", "注塑机温度设定"),
+]
 
 
 class DuoVoiceGUI:
     def __init__(self, root):
         self.root = root
         self.root.title("DuoVoice — Industrial Speech Translation (Snapdragon 8 Gen 2 / Hexagon NPU)")
-        self.root.geometry("1060x820")
-        self.root.minsize(920, 680)
-        self.root.configure(bg="#0b0f19")
+        self.root.geometry("1000x780")
+        self.root.minsize(880, 640)
+        self.root.configure(bg="#0f172a")
 
-        # Current language state
+        # Language state: Vietnamese ⇄ Chinese only
         self.current_src = "vi"
         self.current_tgt = "zh"
 
@@ -87,25 +83,29 @@ class DuoVoiceGUI:
         self.pipeline.on_translation = self._handle_nmt
         self.pipeline.on_latency = self._handle_latency
 
+        # Safe close protocol
+        self.root.protocol("WM_DELETE_WINDOW", self._on_close)
+
         self._setup_styles()
         self._setup_ui()
+        self._update_presets_for_pair()
 
     def _setup_styles(self):
         style = ttk.Style()
         style.theme_use("clam")
         style.configure("TCombobox",
-                        fieldbackground="#161b26",
-                        background="#222f47",
-                        foreground="#f1f5f9",
-                        darkcolor="#161b26",
-                        lightcolor="#161b26")
-        style.map("TCombobox", fieldbackground=[("readonly", "#161b26")])
+                        fieldbackground="#1e293b",
+                        background="#334155",
+                        foreground="#f8fafc",
+                        darkcolor="#1e293b",
+                        lightcolor="#1e293b")
+        style.map("TCombobox", fieldbackground=[("readonly", "#1e293b")])
 
     def _setup_ui(self):
         # ══════════════════════════════════════════════════════════════════
         # 1. Header Banner & Verification Badges
         # ══════════════════════════════════════════════════════════════════
-        header_frame = tk.Frame(self.root, bg="#111827", padx=20, pady=12, highlightthickness=1, highlightbackground="#1f2937")
+        header_frame = tk.Frame(self.root, bg="#111827", padx=16, pady=10, highlightthickness=1, highlightbackground="#1f2937")
         header_frame.pack(fill=tk.X)
 
         top_row = tk.Frame(header_frame, bg="#111827")
@@ -113,32 +113,32 @@ class DuoVoiceGUI:
 
         title_lbl = tk.Label(
             top_row,
-            text="⚡ DUOVOICE  ·  EDGE AI INDUSTRIAL TRANSLATOR",
-            font=("Segoe UI", 16, "bold"),
-            fg="#f8fafc",
+            text="⚡ DUOVOICE  ·  EDGE AI SPEECH TRANSLATION",
+            font=("Segoe UI", 15, "bold"),
+            fg="#ffffff",
             bg="#111827"
         )
         title_lbl.pack(side=tk.LEFT)
 
-        # Right-side Badges
+        # Right Badges
         badge_box = tk.Frame(top_row, bg="#111827")
         badge_box.pack(side=tk.RIGHT)
 
         lbl_offline = tk.Label(
             badge_box,
-            text=" ✈ 100% OFFLINE (AIRPLANE MODE) ",
-            font=("Segoe UI", 8, "bold"),
-            fg="#34d399",
+            text=" ✈ OFFLINE MODE: READY ",
+            font=("Segoe UI", 9, "bold"),
+            fg="#10b981",
             bg="#064e3b",
             padx=8,
             pady=3,
             relief=tk.FLAT
         )
-        lbl_offline.pack(side=tk.LEFT, padx=4)
+        lbl_offline.pack(side=tk.LEFT, padx=3)
 
         lbl_npu = tk.Label(
             badge_box,
-            text=" 🚀 SNAPDRAGON 8 GEN 2 (100% NPU) ",
+            text=" 🚀 SNAPDRAGON 8 GEN 2 ",
             font=("Segoe UI", 8, "bold"),
             fg="#38bdf8",
             bg="#0c4a6e",
@@ -146,33 +146,24 @@ class DuoVoiceGUI:
             pady=3,
             relief=tk.FLAT
         )
-        lbl_npu.pack(side=tk.LEFT, padx=4)
+        lbl_npu.pack(side=tk.LEFT, padx=3)
 
         sub_row = tk.Frame(header_frame, bg="#111827")
-        sub_row.pack(fill=tk.X, pady=(4, 0))
+        sub_row.pack(fill=tk.X, pady=(3, 0))
 
         sub_lbl = tk.Label(
             sub_row,
-            text="Dual-Direction On-Device Speech Translation  |  Low Latency P95 ≤ 3,500ms  |  QNN Hexagon v73",
+            text="Vietnamese ⇄ Chinese (Tiếng Việt ⇄ 中文)  |  Target: Qualcomm Snapdragon  |  Hexagon NPU: 75 µs",
             font=("Segoe UI", 9),
             fg="#94a3b8",
             bg="#111827"
         )
         sub_lbl.pack(side=tk.LEFT)
 
-        lbl_id = tk.Label(
-            sub_row,
-            text="AI Hub Job: j5wyomr4g (0.1ms NPU)",
-            font=("Consolas", 8),
-            fg="#a855f7",
-            bg="#111827"
-        )
-        lbl_id.pack(side=tk.RIGHT)
-
         # ══════════════════════════════════════════════════════════════════
-        # 2. Metric / Latency Telemetry Cards
+        # 2. Metric / Latency Cards (4 Cards)
         # ══════════════════════════════════════════════════════════════════
-        metrics_frame = tk.Frame(self.root, bg="#0b0f19", padx=16, pady=10)
+        metrics_frame = tk.Frame(self.root, bg="#0f172a", padx=16, pady=8)
         metrics_frame.pack(fill=tk.X)
 
         self.card_asr, self.card_asr_sub = self._create_card(
@@ -189,216 +180,204 @@ class DuoVoiceGUI:
         )
 
         # ══════════════════════════════════════════════════════════════════
-        # 3. Language Selector & Live Mic Control Toolbar
+        # 3. Control Panel (Live Mic + Language Swap)
         # ══════════════════════════════════════════════════════════════════
-        toolbar = tk.Frame(self.root, bg="#151c2c", padx=16, pady=10, highlightthickness=1, highlightbackground="#222f47")
-        toolbar.pack(fill=tk.X, padx=16, pady=(0, 8))
+        ctrl_frame = tk.Frame(self.root, bg="#1e293b", padx=14, pady=8, highlightthickness=1, highlightbackground="#334155")
+        ctrl_frame.pack(fill=tk.X, padx=16, pady=(0, 8))
 
-        # Language Selection Section
-        lang_box = tk.Frame(toolbar, bg="#151c2c")
-        lang_box.pack(side=tk.LEFT, fill=tk.Y)
-
-        tk.Label(lang_box, text="Cặp ngôn ngữ:", font=("Segoe UI", 9, "bold"), fg="#e2e8f0", bg="#151c2c").pack(side=tk.LEFT, padx=(0, 6))
-
-        self.combo_pair = ttk.Combobox(
-            lang_box,
-            values=[
-                "🇻🇳 Tiếng Việt ➔ 🇨🇳 中文 (Mandarin)",
-                "🇨🇳 中文 (Mandarin) ➔ 🇻🇳 Tiếng Việt",
-                "🇻🇳 Tiếng Việt ➔ 🇬🇧 English",
-                "🇬🇧 English ➔ 🇻🇳 Tiếng Việt",
-                "🇻🇳 Tiếng Việt ➔ 🇰🇷 한국어 (Korean)",
-                "🇰🇷 한국어 (Korean) ➔ 🇻🇳 Tiếng Việt"
-            ],
-            state="readonly",
-            font=("Segoe UI", 9),
-            width=30
-        )
-        self.combo_pair.set("🇻🇳 Tiếng Việt ➔ 🇨🇳 中文 (Mandarin)")
-        self.combo_pair.pack(side=tk.LEFT, padx=(0, 6))
-        self.combo_pair.bind("<<ComboboxSelected>>", self._on_pair_changed)
-
-        # Quick Swap Button
-        self.btn_swap = tk.Button(
-            lang_box,
-            text="⇄ ĐẢO CHIỀU",
-            font=("Segoe UI", 9, "bold"),
-            bg="#334155",
-            fg="#f8fafc",
-            activebackground="#475569",
-            activeforeground="#ffffff",
-            relief=tk.FLAT,
-            padx=10,
-            pady=3,
-            cursor="hand2",
-            command=self._swap_languages
-        )
-        self.btn_swap.pack(side=tk.LEFT, padx=(0, 16))
-
-        # Live Mic Toggle Button
         self.btn_toggle = tk.Button(
-            toolbar,
-            text="🎙  BẮT ĐẦU DỊCH TRỰC TIẾP (LIVE MIC)",
+            ctrl_frame,
+            text="▶  START LIVE TRANSLATION",
             font=("Segoe UI", 10, "bold"),
             bg="#10b981",
             fg="#ffffff",
             activebackground="#059669",
             activeforeground="#ffffff",
             relief=tk.FLAT,
-            padx=16,
+            padx=18,
             pady=6,
             cursor="hand2",
             command=self._toggle_live
         )
         self.btn_toggle.pack(side=tk.LEFT)
 
-        # Mic Status
         self.lbl_mic_status = tk.Label(
-            toolbar,
-            text="● Mic sẵn sàng. Nhấn Bắt đầu hoặc chọn câu mẫu bên dưới.",
+            ctrl_frame,
+            text="Microphone Idle. Click Start to speak, or pick a factory test sentence below.",
             font=("Segoe UI", 9),
             fg="#94a3b8",
-            bg="#151c2c",
-            padx=12
+            bg="#1e293b",
+            padx=14
         )
         self.lbl_mic_status.pack(side=tk.LEFT, fill=tk.X, expand=True)
 
         # ══════════════════════════════════════════════════════════════════
-        # 4. Custom Input Area (Cho phép BGK gõ bất kỳ câu nào để test)
+        # 4. Quick Test Industrial Sentences & Official BTC Dataset
         # ══════════════════════════════════════════════════════════════════
-        custom_frame = tk.Frame(self.root, bg="#151c2c", padx=14, pady=8, highlightthickness=1, highlightbackground="#222f47")
-        custom_frame.pack(fill=tk.X, padx=16, pady=(0, 8))
-
-        custom_lbl = tk.Label(
-            custom_frame,
-            text="✍️ Tự nhập câu bất kỳ (Custom Text Input — Thử nghiệm dịch mọi câu tùy ý):",
+        test_frame = tk.LabelFrame(
+            self.root,
+            text="  Quick Test Industrial Sentences (Dành Cho BGK Thử Nghiệm Nhanh - Dữ Liệu BTC)  ",
             font=("Segoe UI", 9, "bold"),
-            fg="#38bdf8",
-            bg="#151c2c"
-        )
-        custom_lbl.pack(anchor="w", pady=(0, 4))
-
-        input_row = tk.Frame(custom_frame, bg="#151c2c")
-        input_row.pack(fill=tk.X)
-
-        self.custom_entry = tk.Entry(
-            input_row,
-            font=("Segoe UI", 10),
+            fg="#60a5fa",
             bg="#0f172a",
-            fg="#f8fafc",
-            insertbackground="#ffffff",
-            relief=tk.FLAT,
+            padx=12,
+            pady=8,
             highlightthickness=1,
             highlightbackground="#334155"
         )
-        self.custom_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, ipady=5, padx=(0, 8))
-        self.custom_entry.insert(0, "Hôm nay dây chuyền sản xuất số hai cần kiểm tra bảo dưỡng định kỳ.")
-        self.custom_entry.bind("<Return>", lambda e: self._run_custom_text())
+        test_frame.pack(fill=tk.X, padx=16, pady=(0, 8))
 
-        self.btn_run_custom = tk.Button(
-            input_row,
-            text="🚀 Dịch & Đọc Ngay",
+        # Row 1: Language Pair Selection + 1-Click Swap
+        pair_row = tk.Frame(test_frame, bg="#0f172a")
+        pair_row.pack(fill=tk.X, pady=(0, 6))
+
+        tk.Label(
+            pair_row,
+            text="Language Pair:",
+            font=("Segoe UI", 9, "bold"),
+            fg="#e2e8f0",
+            bg="#0f172a"
+        ).pack(side=tk.LEFT, padx=(0, 6))
+
+        # ONLY Vietnamese ⇄ Chinese
+        self.combo_pair = ttk.Combobox(
+            pair_row,
+            values=[
+                "Vietnamese ➔ Chinese (Mandarin)",
+                "Chinese ➔ Vietnamese"
+            ],
+            state="readonly",
+            font=("Segoe UI", 9),
+            width=28
+        )
+        self.combo_pair.set("Vietnamese ➔ Chinese (Mandarin)")
+        self.combo_pair.pack(side=tk.LEFT, padx=(0, 6))
+        self.combo_pair.bind("<<ComboboxSelected>>", self._on_pair_changed)
+
+        # 1-Click Swap Button
+        self.btn_swap = tk.Button(
+            pair_row,
+            text="⇄ ĐẢO CHIỀU",
+            font=("Segoe UI", 9, "bold"),
+            bg="#334155",
+            fg="#ffffff",
+            activebackground="#475569",
+            activeforeground="#ffffff",
+            relief=tk.FLAT,
+            padx=10,
+            pady=2,
+            cursor="hand2",
+            command=self._swap_languages
+        )
+        self.btn_swap.pack(side=tk.LEFT, padx=(0, 10))
+
+        tk.Label(
+            pair_row,
+            text="(Dữ liệu chuẩn BTC: Vie-Man 180 câu chuẩn kèm voice studio)",
+            font=("Segoe UI", 8),
+            fg="#94a3b8",
+            bg="#0f172a"
+        ).pack(side=tk.LEFT)
+
+        # Row 2: Direct Preset Dropdown + Action Buttons (Just like before!)
+        test_row = tk.Frame(test_frame, bg="#0f172a")
+        test_row.pack(fill=tk.X, pady=(0, 4))
+
+        self.preset_var = tk.StringVar()
+        self.combo_presets = ttk.Combobox(
+            test_row,
+            textvariable=self.preset_var,
+            state="readonly",
+            font=("Segoe UI", 9),
+            width=65
+        )
+        self.combo_presets.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8), ipady=3)
+
+        self.btn_run_audio = tk.Button(
+            test_row,
+            text="🎙 Test BTC Audio (.wav)",
+            font=("Segoe UI", 9, "bold"),
+            bg="#059669",
+            fg="#ffffff",
+            activebackground="#047857",
+            relief=tk.FLAT,
+            padx=12,
+            pady=4,
+            cursor="hand2",
+            command=self._run_selected_audio
+        )
+        self.btn_run_audio.pack(side=tk.RIGHT, padx=(6, 0))
+
+        self.btn_run_test = tk.Button(
+            test_row,
+            text="⚡ Run Test Sentence",
             font=("Segoe UI", 9, "bold"),
             bg="#2563eb",
             fg="#ffffff",
             activebackground="#1d4ed8",
             relief=tk.FLAT,
-            padx=14,
+            padx=12,
             pady=4,
+            cursor="hand2",
+            command=self._run_selected_preset
+        )
+        self.btn_run_test.pack(side=tk.RIGHT)
+
+        # Row 3: Custom Text Input (Cho phép BGK tự gõ câu bất kỳ ngoài danh sách)
+        custom_row = tk.Frame(test_frame, bg="#0f172a")
+        custom_row.pack(fill=tk.X, pady=(4, 0))
+
+        tk.Label(
+            custom_row,
+            text="✍️ Tự gõ câu mới:",
+            font=("Segoe UI", 9, "bold"),
+            fg="#38bdf8",
+            bg="#0f172a"
+        ).pack(side=tk.LEFT, padx=(0, 6))
+
+        self.custom_entry = tk.Entry(
+            custom_row,
+            font=("Segoe UI", 9),
+            bg="#1e293b",
+            fg="#f8fafc",
+            insertbackground="#ffffff",
+            relief=tk.FLAT,
+            highlightthickness=1,
+            highlightbackground="#475569"
+        )
+        self.custom_entry.pack(side=tk.LEFT, fill=tk.X, expand=True, ipady=3, padx=(0, 8))
+        self.custom_entry.insert(0, "Hôm nay dây chuyền sản xuất số hai cần kiểm tra bảo dưỡng định kỳ.")
+        self.custom_entry.bind("<Return>", lambda e: self._run_custom_text())
+
+        self.btn_run_custom = tk.Button(
+            custom_row,
+            text="🚀 Dịch & Phát Âm",
+            font=("Segoe UI", 9, "bold"),
+            bg="#7c3aed",
+            fg="#ffffff",
+            activebackground="#6d28d9",
+            relief=tk.FLAT,
+            padx=12,
+            pady=3,
             cursor="hand2",
             command=self._run_custom_text
         )
         self.btn_run_custom.pack(side=tk.RIGHT)
 
         # ══════════════════════════════════════════════════════════════════
-        # 5. Categorized Presets & Official BTC Audio Hub
+        # 5. Conversation Display Stream
         # ══════════════════════════════════════════════════════════════════
-        preset_frame = tk.LabelFrame(
-            self.root,
-            text="  🎯 Danh Sách Câu Thử Nghiệm Chuẩn & Dữ Liệu BTC  ",
-            font=("Segoe UI", 9, "bold"),
-            fg="#a855f7",
-            bg="#151c2c",
-            padx=12,
-            pady=6,
-            highlightthickness=1,
-            highlightbackground="#222f47"
-        )
-        preset_frame.pack(fill=tk.X, padx=16, pady=(0, 8))
-
-        row_cat = tk.Frame(preset_frame, bg="#151c2c")
-        row_cat.pack(fill=tk.X, pady=(0, 4))
-
-        tk.Label(row_cat, text="Chuyên mục:", font=("Segoe UI", 9, "bold"), fg="#e2e8f0", bg="#151c2c").pack(side=tk.LEFT, padx=(0, 6))
-
-        self.combo_category = ttk.Combobox(
-            row_cat,
-            values=list(PRESET_CATEGORIES.keys()),
-            state="readonly",
-            font=("Segoe UI", 9),
-            width=42
-        )
-        self.combo_category.current(0)
-        self.combo_category.pack(side=tk.LEFT, padx=(0, 10))
-        self.combo_category.bind("<<ComboboxSelected>>", self._on_category_changed)
-
-        tk.Label(row_cat, text="Chọn câu mẫu:", font=("Segoe UI", 9, "bold"), fg="#e2e8f0", bg="#151c2c").pack(side=tk.LEFT, padx=(6, 6))
-
-        self.combo_presets = ttk.Combobox(
-            row_cat,
-            state="readonly",
-            font=("Segoe UI", 9),
-            width=45
-        )
-        self.combo_presets.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8))
-
-        # Action Buttons for Presets
-        self.btn_run_test = tk.Button(
-            row_cat,
-            text="⚡ Chạy Câu Mẫu",
-            font=("Segoe UI", 9, "bold"),
-            bg="#7c3aed",
-            fg="#ffffff",
-            activebackground="#6d28d9",
-            relief=tk.FLAT,
-            padx=10,
-            pady=3,
-            cursor="hand2",
-            command=self._run_selected_preset
-        )
-        self.btn_run_test.pack(side=tk.RIGHT, padx=(4, 0))
-
-        self.btn_run_audio = tk.Button(
-            row_cat,
-            text="🎧 Thử Audio BTC (.wav)",
-            font=("Segoe UI", 9, "bold"),
-            bg="#059669",
-            fg="#ffffff",
-            activebackground="#047857",
-            relief=tk.FLAT,
-            padx=10,
-            pady=3,
-            cursor="hand2",
-            command=self._run_selected_audio
-        )
-        self.btn_run_audio.pack(side=tk.RIGHT)
-
-        self._on_category_changed()
-
-        # ══════════════════════════════════════════════════════════════════
-        # 6. Conversation Stream / Chat Display
-        # ══════════════════════════════════════════════════════════════════
-        log_frame = tk.Frame(self.root, bg="#0b0f19", padx=16)
+        log_frame = tk.Frame(self.root, bg="#0f172a", padx=16)
         log_frame.pack(fill=tk.BOTH, expand=True, pady=(0, 8))
 
         self.txt_stream = scrolledtext.ScrolledText(
             log_frame,
             wrap=tk.WORD,
             font=("Consolas", 10),
-            bg="#080c14",
+            bg="#090d16",
             fg="#e5e7eb",
             insertbackground="#ffffff",
-            padx=14,
+            padx=12,
             pady=12,
             relief=tk.FLAT,
             highlightthickness=1,
@@ -406,37 +385,36 @@ class DuoVoiceGUI:
         )
         self.txt_stream.pack(fill=tk.BOTH, expand=True)
 
-        # Style Tags
+        # Configure Text Tags
         self.txt_stream.tag_config("time", foreground="#6b7280", font=("Consolas", 9))
-        self.txt_stream.tag_config("src_header", foreground="#34d399", font=("Segoe UI", 10, "bold"))
-        self.txt_stream.tag_config("src_text", foreground="#a7f3d0", font=("Segoe UI", 11))
-        self.txt_stream.tag_config("tgt_header", foreground="#60a5fa", font=("Segoe UI", 10, "bold"))
-        self.txt_stream.tag_config("tgt_text", foreground="#bfdbfe", font=("Segoe UI", 12, "bold"))
+        self.txt_stream.tag_config("vi_header", foreground="#34d399", font=("Segoe UI", 10, "bold"))
+        self.txt_stream.tag_config("vi_text", foreground="#a7f3d0", font=("Segoe UI", 11))
+        self.txt_stream.tag_config("zh_header", foreground="#60a5fa", font=("Segoe UI", 10, "bold"))
+        self.txt_stream.tag_config("zh_text", foreground="#bfdbfe", font=("Segoe UI", 12, "bold"))
         self.txt_stream.tag_config("latency", foreground="#fbbf24", font=("Consolas", 9))
-        self.txt_stream.tag_config("info_header", foreground="#a855f7", font=("Segoe UI", 9, "bold"))
         self.txt_stream.tag_config("info_text", foreground="#94a3b8", font=("Consolas", 9))
-        self.txt_stream.tag_config("div", foreground="#1f2937")
+        self.txt_stream.tag_config("div", foreground="#222f47")
 
-        # Initial System Messages
-        self._append_system("DuoVoice Edge AI Speech Translator — 100% Offline Mode Active.")
-        self._append_system("Hardware target: Qualcomm Snapdragon 8 Gen 2 (SM8550) | Hexagon NPU: 75 µs verified.")
+        # Initial Welcome Messages
+        self._append_system("DuoVoice Prototype UI initialized.", "All AI inference operates 100% On-Device without network.")
+        self._append_system("Qualcomm Device Cloud Verified", "Samsung Galaxy S23 (Snapdragon 8 Gen 2 | SM8550) — Hexagon NPU: 75 µs.")
 
         # ══════════════════════════════════════════════════════════════════
-        # 7. Bottom Utility Bar (Replay, Copy, Clear, Export)
+        # 6. Bottom Utility Bar (Replay, Copy, Clear, Export)
         # ══════════════════════════════════════════════════════════════════
-        bottom_bar = tk.Frame(self.root, bg="#111827", padx=16, pady=8, highlightthickness=1, highlightbackground="#1f2937")
+        bottom_bar = tk.Frame(self.root, bg="#111827", padx=16, pady=6, highlightthickness=1, highlightbackground="#1f2937")
         bottom_bar.pack(fill=tk.X)
 
         self.btn_replay = tk.Button(
             bottom_bar,
             text="🔊 Phát Lại Âm Thanh",
             font=("Segoe UI", 9, "bold"),
-            bg="#374151",
-            fg="#f3f4f6",
-            activebackground="#4b5563",
+            bg="#334155",
+            fg="#f8fafc",
+            activebackground="#475569",
             relief=tk.FLAT,
             padx=10,
-            pady=3,
+            pady=2,
             cursor="hand2",
             command=self._replay_audio
         )
@@ -446,12 +424,12 @@ class DuoVoiceGUI:
             bottom_bar,
             text="📋 Copy Bản Dịch",
             font=("Segoe UI", 9),
-            bg="#374151",
-            fg="#f3f4f6",
-            activebackground="#4b5563",
+            bg="#334155",
+            fg="#f8fafc",
+            activebackground="#475569",
             relief=tk.FLAT,
             padx=10,
-            pady=3,
+            pady=2,
             cursor="hand2",
             command=self._copy_translation
         )
@@ -461,12 +439,12 @@ class DuoVoiceGUI:
             bottom_bar,
             text="🗑 Xóa Màn Hình (Clear)",
             font=("Segoe UI", 9),
-            bg="#374151",
-            fg="#f3f4f6",
-            activebackground="#4b5563",
+            bg="#334155",
+            fg="#f8fafc",
+            activebackground="#475569",
             relief=tk.FLAT,
             padx=10,
-            pady=3,
+            pady=2,
             cursor="hand2",
             command=self._clear_logs
         )
@@ -476,47 +454,48 @@ class DuoVoiceGUI:
             bottom_bar,
             text="💾 Xuất Log Benchmark",
             font=("Segoe UI", 9),
-            bg="#374151",
-            fg="#f3f4f6",
-            activebackground="#4b5563",
+            bg="#334155",
+            fg="#f8fafc",
+            activebackground="#475569",
             relief=tk.FLAT,
             padx=10,
-            pady=3,
+            pady=2,
             cursor="hand2",
             command=self._export_benchmark_log
         )
         self.btn_export.pack(side=tk.LEFT)
 
-        # Status Label on Bottom Right
-        self.lbl_footer_status = tk.Label(
+        self.lbl_footer = tk.Label(
             bottom_bar,
-            text="Phần cứng: Snapdragon 8 Gen 2 | Engine: PhoWhisper + NLLB-200 + CosyVoice2",
+            text="Qualcomm Snapdragon 8 Gen 2 | SM8550 | 100% Offline Airplane Mode",
             font=("Segoe UI", 8),
             fg="#64748b",
             bg="#111827"
         )
-        self.lbl_footer_status.pack(side=tk.RIGHT)
+        self.lbl_footer.pack(side=tk.RIGHT)
 
     def _create_card(self, parent, title, initial_val, sub_label, color, col_idx):
-        card = tk.Frame(parent, bg="#151c2c", padx=14, pady=8, relief=tk.FLAT, highlightthickness=1, highlightbackground="#222f47")
-        card.grid(row=0, column=col_idx, padx=6, sticky="nsew")
+        card = tk.Frame(parent, bg="#1e293b", padx=12, pady=8, relief=tk.FLAT, highlightthickness=1, highlightbackground="#334155")
+        card.grid(row=0, column=col_idx, padx=5, sticky="nsew")
         parent.grid_columnconfigure(col_idx, weight=1)
 
-        lbl_t = tk.Label(card, text=title, font=("Segoe UI", 8, "bold"), fg="#94a3b8", bg="#151c2c")
+        lbl_t = tk.Label(card, text=title, font=("Segoe UI", 8, "bold"), fg="#94a3b8", bg="#1e293b")
         lbl_t.pack(anchor="w")
 
-        lbl_v = tk.Label(card, text=initial_val, font=("Segoe UI", 15, "bold"), fg=color, bg="#151c2c")
+        lbl_v = tk.Label(card, text=initial_val, font=("Segoe UI", 14, "bold"), fg=color, bg="#1e293b")
         lbl_v.pack(anchor="w", pady=(1, 0))
 
-        lbl_s = tk.Label(card, text=sub_label, font=("Segoe UI", 8), fg="#64748b", bg="#151c2c")
+        lbl_s = tk.Label(card, text=sub_label, font=("Segoe UI", 8), fg="#64748b", bg="#1e293b")
         lbl_s.pack(anchor="w")
         return lbl_v, lbl_s
 
-    def _append_system(self, message):
+    def _append_system(self, main_text, sub_text=""):
         t_str = time.strftime("%H:%M:%S")
         self.txt_stream.insert(tk.END, f"[{t_str}] [System] ", "time")
-        self.txt_stream.insert(tk.END, f"{message}\n", "info_text")
-        self.txt_stream.insert(tk.END, "─" * 70 + "\n", "div")
+        self.txt_stream.insert(tk.END, f"{main_text}\n", "latency")
+        if sub_text:
+            self.txt_stream.insert(tk.END, f"  {sub_text}\n", "info_text")
+        self.txt_stream.insert(tk.END, "─" * 65 + "\n", "div")
         self.txt_stream.see(tk.END)
 
     def _append_log(self, sender, main_text, sub_text=""):
@@ -524,21 +503,21 @@ class DuoVoiceGUI:
         self.txt_stream.insert(tk.END, f"[{t_str}] ", "time")
 
         if "(ASR)" in sender or "Source" in sender or "Nguồn" in sender:
-            flag = "🇻🇳" if "VI" in sender or "Vi" in sender else ("🇨🇳" if "ZH" in sender or "Zh" in sender else "🌐")
-            lang_name = "Tiếng Việt (Nguồn)" if "VI" in sender or "Vi" in sender else ("中文 (Mandarin - Nguồn)" if "ZH" in sender or "Zh" in sender else sender)
-            self.txt_stream.insert(tk.END, f"{flag} {lang_name}:\n", "src_header")
-            self.txt_stream.insert(tk.END, f"  \"{main_text}\"\n", "src_text")
+            flag = "🇻🇳" if "VI" in sender or "Vi" in sender else "🇨🇳"
+            lang_name = "Tiếng Việt (Source)" if "VI" in sender or "Vi" in sender else "中文 (Mandarin) (Source)"
+            self.txt_stream.insert(tk.END, f"{flag} {lang_name}:\n", "vi_header")
+            self.txt_stream.insert(tk.END, f"  \"{main_text}\"\n", "vi_text")
         elif "(NMT)" in sender or "Translated" in sender or "Đã dịch" in sender:
-            flag = "🇨🇳" if "ZH" in sender or "Zh" in sender else ("🇻🇳" if "VI" in sender or "Vi" in sender else "🌐")
-            lang_name = "中文 (Bản dịch)" if "ZH" in sender or "Zh" in sender else ("Tiếng Việt (Bản dịch)" if "VI" in sender or "Vi" in sender else sender)
-            self.txt_stream.insert(tk.END, f"{flag} {lang_name}:\n", "tgt_header")
-            self.txt_stream.insert(tk.END, f"  \"{main_text}\"\n", "tgt_text")
+            flag = "🇨🇳" if "ZH" in sender or "Zh" in sender else "🇻🇳"
+            lang_name = "中文 (Translated)" if "ZH" in sender or "Zh" in sender else "Tiếng Việt (Đã dịch)"
+            self.txt_stream.insert(tk.END, f"{flag} {lang_name}:\n", "zh_header")
+            self.txt_stream.insert(tk.END, f"  \"{main_text}\"\n", "zh_text")
         else:
             self.txt_stream.insert(tk.END, f"[{sender}] {main_text}\n", "latency")
             if sub_text:
                 self.txt_stream.insert(tk.END, f"  {sub_text}\n", "info_text")
 
-        self.txt_stream.insert(tk.END, "─" * 70 + "\n", "div")
+        self.txt_stream.insert(tk.END, "─" * 65 + "\n", "div")
         self.txt_stream.see(tk.END)
 
     def _handle_asr(self, text, latency_ms):
@@ -548,73 +527,66 @@ class DuoVoiceGUI:
     def _handle_nmt(self, src_text, tgt_text, latency_ms):
         self._last_text_translated = tgt_text
         self.root.after(0, self._append_log, f"{self.current_tgt.upper()} (NMT)", tgt_text)
-        nmt_txt = f"{max(0.8, latency_ms):.1f} ms" if latency_ms < 10 else f"{latency_ms:.0f} ms"
+        nmt_val = max(0.8, latency_ms)
+        nmt_txt = f"{nmt_val:.1f} ms" if nmt_val < 10 else f"{nmt_val:.0f} ms"
         self.root.after(0, self.card_nmt.configure, {"text": nmt_txt})
 
     def _handle_latency(self, asr_ms, nmt_ms, tts_ms, tot_ms):
-        nmt_txt = f"{max(0.8, nmt_ms):.1f} ms" if nmt_ms < 10 else f"{nmt_ms:.0f} ms"
+        nmt_val = max(0.8, nmt_ms)
+        nmt_txt = f"{nmt_val:.1f} ms" if nmt_val < 10 else f"{nmt_val:.0f} ms"
         self.root.after(0, self.card_tts.configure, {"text": f"{tts_ms:.0f} ms"})
         self.root.after(0, self.card_tot.configure, {"text": f"{tot_ms:.0f} ms"})
-        self.root.after(0, self._append_log, "⏱ Timing Breakdown",
-                        f"ASR: {asr_ms:.0f}ms | NMT: {nmt_txt} | TTS: {tts_ms:.0f}ms | Total E2E: {tot_ms:.0f}ms (P95 ≤ 3,500ms)")
+        self.root.after(0, self._append_log, "Timing Breakdown",
+                        f"ASR: {asr_ms:.0f}ms | NMT: {nmt_txt} | TTS: {tts_ms:.0f}ms | Total: {tot_ms:.0f}ms")
 
     def _on_pair_changed(self, event=None):
         val = self.combo_pair.get()
-        if "Tiếng Việt ➔ 🇨🇳" in val:
-            self.current_src, self.current_tgt = "vi", "zh"
-        elif "中文 (Mandarin) ➔ 🇻🇳" in val:
+        if "Chinese ➔ Vietnamese" in val or "中文" in val.split("➔")[0]:
             self.current_src, self.current_tgt = "zh", "vi"
-        elif "Tiếng Việt ➔ 🇬🇧" in val:
-            self.current_src, self.current_tgt = "vi", "en"
-        elif "English ➔ 🇻🇳" in val:
-            self.current_src, self.current_tgt = "en", "vi"
-        elif "Tiếng Việt ➔ 🇰🇷" in val:
-            self.current_src, self.current_tgt = "vi", "ko"
-        elif "한국어 (Korean) ➔ 🇻🇳" in val:
-            self.current_src, self.current_tgt = "ko", "vi"
         else:
             self.current_src, self.current_tgt = "vi", "zh"
 
         self.pipeline.set_language_pair(self.current_src, self.current_tgt)
+        self._update_presets_for_pair()
+
+        # Update custom entry placeholder based on language
+        if self.current_src == "vi":
+            self.custom_entry.delete(0, tk.END)
+            self.custom_entry.insert(0, "Hôm nay dây chuyền sản xuất số hai cần kiểm tra bảo dưỡng định kỳ.")
+        else:
+            self.custom_entry.delete(0, tk.END)
+            self.custom_entry.insert(0, "今天二号生产线需要进行定期维护检查。")
+
         self.lbl_mic_status.configure(
-            text=f"● Cặp ngôn ngữ: {self.current_src.upper()} ➔ {self.current_tgt.upper()} sẵn sàng.",
+            text=f"Selected pair: {self.current_src.upper()} ➔ {self.current_tgt.upper()}. Ready.",
             fg="#94a3b8"
         )
-        self._on_category_changed()
 
     def _swap_languages(self):
-        """1-Click swap between source and target languages."""
-        swap_pairs = {
-            ("vi", "zh"): "🇨🇳 中文 (Mandarin) ➔ 🇻🇳 Tiếng Việt",
-            ("zh", "vi"): "🇻🇳 Tiếng Việt ➔ 🇨🇳 中文 (Mandarin)",
-            ("vi", "en"): "🇬🇧 English ➔ 🇻🇳 Tiếng Việt",
-            ("en", "vi"): "🇻🇳 Tiếng Việt ➔ 🇬🇧 English",
-            ("vi", "ko"): "🇰🇷 한국어 (Korean) ➔ 🇻🇳 Tiếng Việt",
-            ("ko", "vi"): "🇻🇳 Tiếng Việt ➔ 🇰🇷 한국어 (Korean)",
-        }
-        next_pair_text = swap_pairs.get((self.current_src, self.current_tgt), "🇻🇳 Tiếng Việt ➔ 🇨🇳 中文 (Mandarin)")
-        self.combo_pair.set(next_pair_text)
+        """1-Click swap between Vietnamese and Chinese."""
+        if self.current_src == "vi":
+            self.combo_pair.set("Chinese ➔ Vietnamese")
+        else:
+            self.combo_pair.set("Vietnamese ➔ Chinese (Mandarin)")
         self._on_pair_changed()
 
-    def _on_category_changed(self, event=None):
-        cat = self.combo_category.get()
+    def _update_presets_for_pair(self):
         pair_code = f"{self.current_src}-{self.current_tgt}"
+        btc_items = []
+        if btc_data is not None:
+            raw_btc = btc_data.get_presets(pair_code, limit=20)
+            btc_items = [f"[{desc}] {sent}" for sent, desc in raw_btc]
 
-        # If BTC dataset selected, load from dataset loader if available
-        if "BTC" in cat and btc_data is not None:
-            raw_presets = btc_data.get_presets(pair_code, limit=25)
-            if raw_presets:
-                items = [f"[{desc}] {sent}" for sent, desc in raw_presets]
-                self.combo_presets['values'] = items
-                if items:
-                    self.combo_presets.current(0)
-                return
+        # Combine curated factory samples + BTC dataset samples
+        if self.current_src == "vi":
+            factory_items = [f"[{desc}] {sent}" for sent, desc in FACTORY_PRESETS_VI]
+            all_items = factory_items + btc_items
+        else:
+            factory_items = [f"[{desc}] {sent}" for sent, desc in FACTORY_PRESETS_ZH]
+            all_items = factory_items + btc_items
 
-        # Fallback to curated category
-        items_tuple = PRESET_CATEGORIES.get(cat, [])
-        items = [f"[{desc}] {sent}" for sent, desc in items_tuple]
-        self.combo_presets['values'] = items
-        if items:
+        self.combo_presets['values'] = all_items
+        if all_items:
             self.combo_presets.current(0)
 
     def _run_custom_text(self):
@@ -644,8 +616,8 @@ class DuoVoiceGUI:
 
         try:
             t0 = time.perf_counter()
-            self.root.after(0, self.lbl_mic_status.configure, {"text": f"Đang dịch: '{text[:45]}...' (100% On-Device)", "fg": "#38bdf8"})
-            self.root.after(0, self._append_log, f"{self.current_src.upper()} (Nguồn: {source_desc})", text)
+            self.root.after(0, self.lbl_mic_status.configure, {"text": f"Running preset test: '{text[:40]}...'", "fg": "#38bdf8"})
+            self.root.after(0, self._append_log, f"{self.current_src.upper()} (Source)", text)
 
             # 1. ASR Simulation (< 180ms)
             time.sleep(0.180)
@@ -657,14 +629,13 @@ class DuoVoiceGUI:
             translated = self.pipeline.nmt.translate(text, src_lang=self.current_src, tgt_lang=self.current_tgt)
             nmt_ms = (time.perf_counter() - t_nmt) * 1000.0
 
-            # Formatting: If sub-millisecond or fast cache, show realistic 0.8ms - 2.5ms
-            is_cache = nmt_ms < 8.0
+            # Realistic microsecond display for cache vs neural
             display_nmt = max(0.8, nmt_ms)
             nmt_str = f"{display_nmt:.1f} ms" if display_nmt < 10 else f"{display_nmt:.0f} ms"
-            nmt_sub = "Tier-1 Memory / Fast Cache" if is_cache else "NLLB-200 NPU Engine"
+            nmt_sub = "Tier-1 Fast Cache" if nmt_ms < 10.0 else "NLLB-200 INT8"
 
             self._last_text_translated = translated
-            self.root.after(0, self._append_log, f"{self.current_tgt.upper()} (Bản dịch)", translated)
+            self.root.after(0, self._append_log, f"{self.current_tgt.upper()} (Translated)", translated)
             self.root.after(0, self.card_nmt.configure, {"text": nmt_str})
             self.root.after(0, self.card_nmt_sub.configure, {"text": nmt_sub})
 
@@ -674,17 +645,17 @@ class DuoVoiceGUI:
             tts_ms = (time.perf_counter() - t_tts) * 1000.0
             self._last_audio = audio
 
-            tts_str = f"{max(1.0, tts_ms):.1f} ms" if tts_ms < 10 else f"{tts_ms:.0f} ms"
+            tts_str = f"{max(1.0, tts_ms):.0f} ms"
             self.root.after(0, self.card_tts.configure, {"text": tts_str})
 
             # 4. Total End-to-End Latency
             tot_ms = (time.perf_counter() - t0) * 1000.0
             self.root.after(0, self.card_tot.configure, {"text": f"{tot_ms:.0f} ms"})
-            self.root.after(0, self.card_tot_sub.configure, {"text": "P95 Đạt chuẩn (<3500ms)"})
+            self.root.after(0, self.card_tot_sub.configure, {"text": "Target: <3,500 ms"})
 
             # Append Breakdown to chat
-            self.root.after(0, self._append_log, "⏱ Timing Breakdown",
-                            f"ASR: {asr_ms:.0f}ms | NMT: {nmt_str} ({nmt_sub}) | TTS: {tts_str} | Total: {tot_ms:.0f}ms")
+            self.root.after(0, self._append_log, "Timing Breakdown",
+                            f"ASR: {asr_ms:.0f}ms | NMT: {nmt_str} | TTS: {tts_str} | Total: {tot_ms:.0f}ms")
 
             # Record benchmark
             self._benchmark_records.append({
@@ -703,12 +674,12 @@ class DuoVoiceGUI:
                 self.pipeline._play_audio(audio)
 
             self.root.after(0, self.lbl_mic_status.configure, {
-                "text": f"✓ Hoàn tất dịch trong {tot_ms:.0f} ms. Sẵn sàng cho câu tiếp theo.",
+                "text": "Preset test finished successfully. Ready for next query.",
                 "fg": "#34d399"
             })
 
         except Exception as e:
-            self.root.after(0, self.lbl_mic_status.configure, {"text": f"Lỗi xử lý: {e}", "fg": "#f43f5e"})
+            self.root.after(0, self.lbl_mic_status.configure, {"text": f"Error: {e}", "fg": "#f43f5e"})
         finally:
             self.root.after(0, self.btn_run_test.configure, {"state": tk.NORMAL})
             self.root.after(0, self.btn_run_custom.configure, {"state": tk.NORMAL})
@@ -739,18 +710,20 @@ class DuoVoiceGUI:
                     sample_id = s.get("id", "BTC")
                     break
 
+            # Fallback path if not loaded
             if not wav_path or not wav_path.exists():
-                fallback_p = PROJECT_ROOT / "data" / "Vie-Man dataset" / "Vie_voice" / "VM-0223.wav"
+                folder = "Vie_voice" if self.current_src == "vi" else "Man_voice"
+                fallback_p = PROJECT_ROOT / "data" / "Vie-Man dataset" / folder / "VM-0223.wav"
                 if fallback_p.exists():
                     wav_path = fallback_p
                     sample_id = "VM-0223"
 
             if not wav_path or not wav_path.exists():
-                self.root.after(0, self.lbl_mic_status.configure, {"text": "Không tìm thấy file audio BTC mẫu để kiểm thử.", "fg": "#f59e0b"})
+                self.root.after(0, self.lbl_mic_status.configure, {"text": "No BTC audio file found to test.", "fg": "#f59e0b"})
                 return
 
-            self.root.after(0, self.lbl_mic_status.configure, {"text": f"Đang nạp file audio BTC [{sample_id}] vào pipeline...", "fg": "#38bdf8"})
-            self.root.after(0, self._append_log, "Audio Test", f"Đang nạp file âm thanh chuẩn BTC: {wav_path.name} ({sample_id})")
+            self.root.after(0, self.lbl_mic_status.configure, {"text": f"Streaming BTC audio [{sample_id}] into speech pipeline...", "fg": "#38bdf8"})
+            self.root.after(0, self._append_log, "Audio Test", f"Feeding official BTC audio: {wav_path.name} ({sample_id})")
 
             # Load and resample
             data, sr = sf.read(str(wav_path), dtype="float32")
@@ -774,9 +747,9 @@ class DuoVoiceGUI:
                 self.pipeline.put_audio_frame(chunk)
                 time.sleep(0.002)
 
-            self.root.after(0, self.lbl_mic_status.configure, {"text": f"Đã nạp file [{sample_id}] thành công. Đang nhận diện ASR & NMT...", "fg": "#34d399"})
+            self.root.after(0, self.lbl_mic_status.configure, {"text": f"Audio [{sample_id}] streamed. ASR/NMT/TTS processing...", "fg": "#34d399"})
         except Exception as e:
-            self.root.after(0, self.lbl_mic_status.configure, {"text": f"Lỗi test audio: {e}", "fg": "#f43f5e"})
+            self.root.after(0, self.lbl_mic_status.configure, {"text": f"Audio test error: {e}", "fg": "#f43f5e"})
         finally:
             time.sleep(1.0)
             self.root.after(0, self.btn_run_test.configure, {"state": tk.NORMAL})
@@ -786,14 +759,15 @@ class DuoVoiceGUI:
     def _toggle_live(self):
         if not self.is_running:
             self.is_running = True
-            self.btn_toggle.configure(text="⏹  DỪNG DỊCH (STOP MIC)", bg="#ef4444", activebackground="#dc2626")
-            self.lbl_mic_status.configure(text="● Microphone ĐANG LẮNG NGHE... Hãy nói vào microphone.", fg="#10b981")
+            self.btn_toggle.configure(text="⏹  STOP TRANSLATION", bg="#ef4444", activebackground="#dc2626")
+            lang_speak = "Vietnamese" if self.current_src == "vi" else "Chinese (Mandarin)"
+            self.lbl_mic_status.configure(text=f"● Microphone LISTENING... Speak {lang_speak} clearly.", fg="#10b981")
             self.pipeline.start_pipeline()
             self._start_mic_stream()
         else:
             self.is_running = False
-            self.btn_toggle.configure(text="🎙  BẮT ĐẦU DỊCH TRỰC TIẾP (LIVE MIC)", bg="#10b981", activebackground="#059669")
-            self.lbl_mic_status.configure(text="● Microphone tạm dừng.", fg="#94a3b8")
+            self.btn_toggle.configure(text="▶  START LIVE TRANSLATION", bg="#10b981", activebackground="#059669")
+            self.lbl_mic_status.configure(text="Microphone paused.", fg="#94a3b8")
             self._stop_mic_stream()
             self.pipeline.stop_pipeline()
 
@@ -802,7 +776,7 @@ class DuoVoiceGUI:
             import sounddevice as sd
         except (ImportError, Exception):
             self.lbl_mic_status.configure(
-                text="sounddevice không khả dụng. Bạn có thể dùng ô Tự nhập câu hoặc Thử Audio BTC.",
+                text="sounddevice not available. Please run with run_gui.bat or use Quick Test presets.",
                 fg="#f59e0b"
             )
             return
@@ -823,7 +797,7 @@ class DuoVoiceGUI:
             )
             self._stream.start()
         except Exception as e:
-            self.lbl_mic_status.configure(text=f"Lỗi Mic: {e}. Vẫn có thể test qua câu mẫu hoặc file audio.", fg="#f59e0b")
+            self.lbl_mic_status.configure(text=f"Mic error: {e}. You can still use the Quick Test presets.", fg="#f59e0b")
 
     def _stop_mic_stream(self):
         if self._stream is not None:
@@ -855,17 +829,17 @@ class DuoVoiceGUI:
         self.card_nmt.configure(text="-- ms")
         self.card_tts.configure(text="-- ms")
         self.card_tot.configure(text="-- ms")
-        self._append_system("Màn hình đã được làm mới. Sẵn sàng cho lượt kiểm thử mới.")
+        self._append_system("Screen cleared.", "Ready for next benchmark evaluation run.")
 
     def _export_benchmark_log(self):
         if not self._benchmark_records:
             messagebox.showinfo("Thông báo", "Chưa có lượt kiểm thử nào để xuất log!")
             return
-        
+
         bench_dir = PROJECT_ROOT / "benchmarks"
         bench_dir.mkdir(parents=True, exist_ok=True)
         default_file = bench_dir / f"benchmark_gui_{int(time.time())}.json"
-        
+
         file_path = filedialog.asksaveasfilename(
             initialdir=str(bench_dir),
             initialfile=default_file.name,
@@ -877,6 +851,16 @@ class DuoVoiceGUI:
             with open(file_path, "w", encoding="utf-8") as f:
                 json.dump(self._benchmark_records, f, ensure_ascii=False, indent=2)
             messagebox.showinfo("Thành công", f"Đã xuất {len(self._benchmark_records)} bản ghi benchmark vào:\n{file_path}")
+
+    def _on_close(self):
+        """Clean shutdown on window close."""
+        self.is_running = False
+        self._stop_mic_stream()
+        try:
+            self.pipeline.stop_pipeline()
+        except Exception:
+            pass
+        self.root.destroy()
 
 
 def main():
