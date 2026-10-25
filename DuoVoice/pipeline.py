@@ -75,6 +75,8 @@ class OneVoicePipeline:
         try:
             if hasattr(self.asr, "asr") and hasattr(self.asr.asr, "_ensure_loaded"):
                 self.asr.asr._ensure_loaded()
+            if hasattr(self.nmt, "_ensure_loaded"):
+                self.nmt._ensure_loaded()
         except Exception as e:
             print(f"[Pipeline] Pre-warming notice: {e}")
 

@@ -142,6 +142,8 @@ class NLLBTranslator:
             HF_NMT_MODEL_ID,
             low_cpu_mem_usage=True,
         )
+        if hasattr(self._model, "generation_config"):
+            self._model.generation_config.max_length = None
 
         if torch.cuda.is_available():
             self._model = self._model.to("cuda")
