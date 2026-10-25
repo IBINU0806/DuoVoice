@@ -72,6 +72,7 @@ class DuoVoiceGUI:
         self._last_audio = None
         self._last_text_translated = ""
         self._benchmark_records = []
+        self._all_presets_cache = []
 
         # Initialize Pipeline
         self.pipeline = OneVoicePipeline()
@@ -274,13 +275,62 @@ class DuoVoiceGUI:
 
         tk.Label(
             pair_row,
-            text="(Dữ liệu chuẩn BTC: Vie-Man 180 câu chuẩn kèm voice studio)",
+            text="(Trọn bộ 180 câu chuẩn BTC Vie-Man VM-0223 ➔ VM-0402 + 7 câu EHS Nhà máy)",
             font=("Segoe UI", 8),
             fg="#94a3b8",
             bg="#0f172a"
         ).pack(side=tk.LEFT)
 
-        # Row 2: Direct Preset Dropdown + Action Buttons (Just like before!)
+        # Row 2: Search & Filter Bar for 187 sentences
+        filter_row = tk.Frame(test_frame, bg="#0f172a")
+        filter_row.pack(fill=tk.X, pady=(0, 6))
+
+        tk.Label(
+            filter_row,
+            text="🔍 Tìm kiếm / Lọc ID:",
+            font=("Segoe UI", 9, "bold"),
+            fg="#a78bfa",
+            bg="#0f172a"
+        ).pack(side=tk.LEFT, padx=(0, 6))
+
+        self.entry_filter = tk.Entry(
+            filter_row,
+            font=("Segoe UI", 9),
+            bg="#1e293b",
+            fg="#f8fafc",
+            insertbackground="#ffffff",
+            relief=tk.FLAT,
+            width=24
+        )
+        self.entry_filter.pack(side=tk.LEFT, padx=(0, 8), ipady=2)
+        self.entry_filter.bind("<KeyRelease>", self._on_filter_changed)
+
+        btn_clear_filter = tk.Button(
+            filter_row,
+            text="✕ Xoá tìm",
+            font=("Segoe UI", 8),
+            bg="#334155",
+            fg="#94a3b8",
+            activebackground="#475569",
+            activeforeground="#ffffff",
+            relief=tk.FLAT,
+            padx=6,
+            pady=1,
+            cursor="hand2",
+            command=self._clear_filter
+        )
+        btn_clear_filter.pack(side=tk.LEFT, padx=(0, 10))
+
+        self.lbl_count = tk.Label(
+            filter_row,
+            text="Tổng cộng: 187 câu (180 BTC Vie-Man + 7 EHS)",
+            font=("Segoe UI", 8, "bold"),
+            fg="#38bdf8",
+            bg="#0f172a"
+        )
+        self.lbl_count.pack(side=tk.LEFT)
+
+        # Row 3: Direct Preset Dropdown (Height 25 for smooth scrolling) + Action Buttons
         test_row = tk.Frame(test_frame, bg="#0f172a")
         test_row.pack(fill=tk.X, pady=(0, 4))
 
@@ -290,7 +340,8 @@ class DuoVoiceGUI:
             textvariable=self.preset_var,
             state="readonly",
             font=("Segoe UI", 9),
-            width=65
+            width=65,
+            height=25
         )
         self.combo_presets.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8), ipady=3)
 
@@ -582,7 +633,7 @@ class DuoVoiceGUI:
         pair_code = f"{self.current_src}-{self.current_tgt}"
         btc_items = []
         if btc_data is not None:
-            raw_btc = btc_data.get_presets(pair_code, limit=20)
+            raw_btc = btc_data.get_presets(pair_code, limit=None)
             btc_items = [f"[{desc}] {sent}" for sent, desc in raw_btc]
 
         # Combine curated factory samples + BTC dataset samples
@@ -593,9 +644,36 @@ class DuoVoiceGUI:
             factory_items = [f"[{desc}] {sent}" for sent, desc in FACTORY_PRESETS_ZH]
             all_items = factory_items + btc_items
 
-        self.combo_presets['values'] = all_items
-        if all_items:
+        self._all_presets_cache = all_items
+        self._on_filter_changed()
+
+    def _on_filter_changed(self, event=None):
+        query = getattr(self, "entry_filter", None)
+        query_text = query.get().strip().lower() if query else ""
+        if not query_text:
+            filtered = getattr(self, "_all_presets_cache", [])
+        else:
+            filtered = [item for item in getattr(self, "_all_presets_cache", []) if query_text in item.lower()]
+
+        self.combo_presets['values'] = filtered
+        if filtered:
             self.combo_presets.current(0)
+            if hasattr(self, "lbl_count"):
+                self.lbl_count.configure(
+                    text=f"Hiển thị {len(filtered)} / {len(self._all_presets_cache)} câu chuẩn BTC & Nhà máy",
+                    fg="#38bdf8"
+                )
+        else:
+            if hasattr(self, "lbl_count"):
+                self.lbl_count.configure(
+                    text=f"Không tìm thấy câu phù hợp ('{query_text}')",
+                    fg="#f43f5e"
+                )
+
+    def _clear_filter(self):
+        if hasattr(self, "entry_filter"):
+            self.entry_filter.delete(0, tk.END)
+        self._on_filter_changed()
 
     def _run_custom_text(self):
         text = self.custom_entry.get().strip()

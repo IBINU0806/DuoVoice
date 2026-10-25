@@ -250,11 +250,12 @@ class BTCDatasetLoader:
                 out[normalize_key(src)] = tgt
         return out
 
-    def get_presets(self, pair: str = "vi-zh", limit: int = 15) -> List[Tuple[str, str]]:
+    def get_presets(self, pair: str = "vi-zh", limit: Optional[int] = None) -> List[Tuple[str, str]]:
         """Returns list of (source_text, sample_id_or_summary) for GUI / quick test selection."""
         samples = self.load_samples(pair)
         presets = []
-        for s in samples[:limit]:
+        target_samples = samples[:limit] if limit is not None else samples
+        for s in target_samples:
             src = s["source"].strip()
             s_id = s["id"]
             if src:
