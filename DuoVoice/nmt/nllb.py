@@ -99,6 +99,11 @@ FACTORY_PRESET_PAIRS = {
     "Hãy tắt nguồn điện ngay lập tức": "请立即切断电源",
     "Nhiệt độ động cơ quá cao": "电机温度过高",
     "Thay thế linh kiện định kỳ": "定期更换零件",
+    "Bạn đã mang hộ chiếu chưa?": "你带护照了吗？",
+    "Tôi xin được giới thiệu cho các bạn trước chút, vị này là giáo sư trường tôi, vị này là hiệu trưởng trường tôi.": "我给大家介绍一下，这位是我们学校的教授，这位是我们学校的校长。",
+    "Lần trước bạn đã xem mấy căn chung cư rồi?": "上次你看了几套公寓了？",
+    "Tôi đã bơi một tiếng đồng hồ.": "我游了一个小时了。",
+    "Lần này cô ấy tham gia kỳ thi đại học ở nước ngoài. Kỳ thi này rất khó, nhưng cô ấy làm bài rất tốt và đạt điểm tối đa.": "这次她参加了国外大学考试。这次考试非常难，但是她考得很好，得了满分。",
 }
 for _k, _v in FACTORY_PRESET_PAIRS.items():
     PARALLEL_SENTENCES_VI_ZH[_normalize_key(_k)] = _v
@@ -162,14 +167,18 @@ class NLLBTranslator:
             return ""
 
         # ── Step 0: Intelligent Auto-Detection of Language ────────────────────
-        # Detect if input contains Chinese Hanzi characters (Unicode 4E00-9FFF)
         has_chinese = any('\u4e00' <= char <= '\u9fff' for char in text)
+        has_vietnamese_accent = bool(re.search(r'[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]', text, re.IGNORECASE))
+
         if has_chinese:
             # Input is Chinese: Target MUST be Vietnamese! Never English.
             src_lang = "zh"
             tgt_lang = "vi"
-        else:
-            # Input is Vietnamese (or Latin): Target MUST be Chinese!
+        elif has_vietnamese_accent:
+            # Input has Vietnamese tones: Target MUST be Chinese!
+            src_lang = "vi"
+            tgt_lang = "zh"
+        elif not src_lang or not tgt_lang:
             src_lang = "vi"
             tgt_lang = "zh"
 

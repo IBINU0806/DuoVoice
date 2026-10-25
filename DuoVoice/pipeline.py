@@ -91,6 +91,8 @@ class OneVoicePipeline:
             if self.asr.asr.model_id != target_model:
                 self.asr.asr.model_id = target_model
                 self.asr.asr._loaded = False
+                # Pre-warm target ASR model immediately in background thread
+                threading.Thread(target=self.asr.asr._ensure_loaded, daemon=True).start()
         print(f"[Pipeline] Switched language pair to {src_lang} ➔ {tgt_lang}")
 
     def start_pipeline(self):
@@ -273,13 +275,12 @@ class OneVoicePipeline:
         if drained > 0:
             print(f"[Pipeline] Drained {drained} stale chunks from queue.")
 
-    def _play_audio(self, audio: np.ndarray):
+    def _play_audio(self, audio: np.ndarray, sample_rate: int = 24000):
         """Play audio waveform on a background thread — non-blocking for pipeline."""
         try:
             # Register audio with Acoustic Echo Canceller to prevent mic re-triggering
             self.aec.feed_playback_reference(audio)
 
-            sample_rate = 24000
             duration = len(audio) / sample_rate
             print(f"[Pipeline] 🔊 Playing {duration:.1f}s audio ({len(audio)} samples) at {sample_rate}Hz…")
 

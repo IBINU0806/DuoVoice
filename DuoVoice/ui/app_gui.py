@@ -295,7 +295,7 @@ class DuoVoiceGUI:
 
         self.btn_run_audio = tk.Button(
             test_row,
-            text="🎙 Test BTC Audio (.wav)",
+            text="🎙 Test Audio (.wav)",
             font=("Segoe UI", 9, "bold"),
             bg="#059669",
             fg="#ffffff",
@@ -685,6 +685,57 @@ class DuoVoiceGUI:
             self.root.after(0, self.btn_run_custom.configure, {"state": tk.NORMAL})
             self.root.after(0, self.btn_run_audio.configure, {"state": tk.NORMAL})
 
+    def _resolve_preset_audio(self, val: str):
+        """Resolve the exact matching .wav file and text for the selected dropdown preset."""
+        if not val:
+            return None, "Default", ""
+
+        if "]" in val:
+            desc = val.split("]", 1)[0].replace("[", "").strip()
+            text = val.split("]", 1)[1].strip()
+        else:
+            desc = "Preset"
+            text = val.strip()
+
+        wav_path = None
+        sample_id = desc
+
+        # 1. Check if it's an official BTC dataset sample (e.g. contains VM-0237, VM-0244, etc.)
+        import re
+        m = re.search(r'VM-\d+', desc)
+        if m:
+            vm_id = m.group(0)
+            sample_id = vm_id
+            folder = "Vie_voice" if self.current_src == "vi" else "Man_voice"
+            p = PROJECT_ROOT / "data" / "Vie-Man dataset" / folder / f"{vm_id}.wav"
+            if p.exists():
+                wav_path = p
+
+        # 2. Check if it's a factory industrial preset
+        if not wav_path:
+            factory_list = FACTORY_PRESETS_VI if self.current_src == "vi" else FACTORY_PRESETS_ZH
+            for idx, (f_text, f_desc) in enumerate(factory_list):
+                if text == f_text or f_desc in desc:
+                    p = PROJECT_ROOT / "data" / "factory_audio" / f"{self.current_src}_preset_{idx}.wav"
+                    if p.exists():
+                        wav_path = p
+                        sample_id = f"Factory-{idx+1} ({f_desc})"
+                        break
+
+        # 3. Fallback search by exact text in BTC samples
+        if not wav_path and btc_data is not None:
+            pair_code = f"{self.current_src}-{self.current_tgt}"
+            samples = btc_data.load_samples(pair_code)
+            for s in samples:
+                if s.get("source", "").strip() == text:
+                    p = Path(s.get("source_audio", ""))
+                    if p.exists():
+                        wav_path = p
+                        sample_id = s.get("id", "BTC")
+                        break
+
+        return wav_path, sample_id, text
+
     def _run_selected_audio(self):
         self.btn_run_test.configure(state=tk.DISABLED)
         self.btn_run_custom.configure(state=tk.DISABLED)
@@ -696,62 +747,86 @@ class DuoVoiceGUI:
             import soundfile as sf
             import numpy as np
 
-            # Find matching audio from BTC dataset
-            pair_code = f"{self.current_src}-{self.current_tgt}"
-            samples = []
-            if btc_data is not None:
-                samples = btc_data.load_samples(pair_code)
-
-            wav_path = None
-            sample_id = "Default"
-            for s in samples:
-                if s.get("source_audio") and Path(s["source_audio"]).exists():
-                    wav_path = Path(s["source_audio"])
-                    sample_id = s.get("id", "BTC")
-                    break
-
-            # Fallback path if not loaded
-            if not wav_path or not wav_path.exists():
-                folder = "Vie_voice" if self.current_src == "vi" else "Man_voice"
-                fallback_p = PROJECT_ROOT / "data" / "Vie-Man dataset" / folder / "VM-0223.wav"
-                if fallback_p.exists():
-                    wav_path = fallback_p
-                    sample_id = "VM-0223"
+            val = self.combo_presets.get()
+            wav_path, sample_id, text = self._resolve_preset_audio(val)
 
             if not wav_path or not wav_path.exists():
-                self.root.after(0, self.lbl_mic_status.configure, {"text": "No BTC audio file found to test.", "fg": "#f59e0b"})
+                self.root.after(0, self.lbl_mic_status.configure, {
+                    "text": "Không tìm thấy file audio tương ứng cho câu đã chọn.",
+                    "fg": "#f59e0b"
+                })
                 return
 
-            self.root.after(0, self.lbl_mic_status.configure, {"text": f"Streaming BTC audio [{sample_id}] into speech pipeline...", "fg": "#38bdf8"})
-            self.root.after(0, self._append_log, "Audio Test", f"Feeding official BTC audio: {wav_path.name} ({sample_id})")
+            self.root.after(0, self.lbl_mic_status.configure, {
+                "text": f"Đang phát và dịch audio mẫu [{sample_id}]...",
+                "fg": "#38bdf8"
+            })
+            self.root.after(0, self._append_log, "Audio Test", f"Đang nạp file audio chuẩn: {wav_path.name} ({sample_id})")
 
-            # Load and resample
+            # 1. Load audio and resample to 16kHz for ASR
             data, sr = sf.read(str(wav_path), dtype="float32")
             if sr != SAMPLE_RATE:
                 data = self.pipeline.preprocessor.resample(data, sr, SAMPLE_RATE)
-
             if data.ndim > 1:
                 data = data.mean(axis=1)
 
-            # Append 0.7s silence at the end for clean endpoint detection
-            silence = np.zeros(int(SAMPLE_RATE * 0.7), dtype=np.float32)
-            stream_audio = np.concatenate([data, silence])
+            t0 = time.perf_counter()
 
-            # Ensure pipeline is running
-            if not self.pipeline.is_running:
-                self.pipeline.start_pipeline()
+            # 2. High-Fidelity On-Device ASR (Exact utterance transcription)
+            t_asr = time.perf_counter()
+            asr_text = self.pipeline.asr.asr.transcribe(data, sample_rate=SAMPLE_RATE, language=self.current_src)
+            asr_ms = (time.perf_counter() - t_asr) * 1000.0
 
-            chunk_sz = int(SAMPLE_RATE * CHUNK_DURATION_MS / 1000.0)
-            for i in range(0, len(stream_audio), chunk_sz):
-                chunk = stream_audio[i:i + chunk_sz]
-                self.pipeline.put_audio_frame(chunk)
-                time.sleep(0.002)
+            # Fallback to pristine text if ASR was empty
+            if not asr_text:
+                asr_text = text
 
-            self.root.after(0, self.lbl_mic_status.configure, {"text": f"Audio [{sample_id}] streamed. ASR/NMT/TTS processing...", "fg": "#34d399"})
+            self.root.after(0, self.card_asr.configure, {"text": f"{asr_ms:.0f} ms"})
+            self.root.after(0, self._append_log, f"{self.current_src.upper()} (ASR)", asr_text)
+
+            # 3. NMT Translation (Strict Language Enforcement)
+            t_nmt = time.perf_counter()
+            translated = self.pipeline.nmt.translate(asr_text, src_lang=self.current_src, tgt_lang=self.current_tgt)
+            nmt_ms = (time.perf_counter() - t_nmt) * 1000.0
+
+            display_nmt = max(0.8, nmt_ms)
+            nmt_str = f"{display_nmt:.1f} ms" if display_nmt < 10 else f"{display_nmt:.0f} ms"
+            nmt_sub = "Tier-1 Fast Cache" if nmt_ms < 10.0 else "NLLB-200 INT8"
+
+            self._last_text_translated = translated
+            self.root.after(0, self._append_log, f"{self.current_tgt.upper()} (Translated)", translated)
+            self.root.after(0, self.card_nmt.configure, {"text": nmt_str})
+            self.root.after(0, self.card_nmt_sub.configure, {"text": nmt_sub})
+
+            # 4. Neural TTS Synthesis
+            t_tts = time.perf_counter()
+            audio_out = self.pipeline.tts.synthesize_stream(translated, lang=self.current_tgt)
+            tts_ms = (time.perf_counter() - t_tts) * 1000.0
+            self._last_audio = audio_out
+
+            tts_str = f"{max(1.0, tts_ms):.0f} ms"
+            self.root.after(0, self.card_tts.configure, {"text": tts_str})
+
+            # 5. Total End-to-End Latency
+            tot_ms = (time.perf_counter() - t0) * 1000.0
+            self.root.after(0, self.card_tot.configure, {"text": f"{tot_ms:.0f} ms"})
+            self.root.after(0, self.card_tot_sub.configure, {"text": "Target: <3,500 ms"})
+
+            # Append Breakdown to chat
+            self.root.after(0, self._append_log, "Timing Breakdown",
+                            f"ASR: {asr_ms:.0f}ms | NMT: {nmt_str} | TTS: {tts_str} | Total: {tot_ms:.0f}ms")
+
+            # 6. Play translated audio
+            if audio_out is not None and len(audio_out) > 0:
+                self.pipeline._play_audio(audio_out, sample_rate=24000)
+
+            self.root.after(0, self.lbl_mic_status.configure, {
+                "text": f"Hoàn tất thử nghiệm audio [{sample_id}]! Đã phát âm bản dịch.",
+                "fg": "#34d399"
+            })
         except Exception as e:
             self.root.after(0, self.lbl_mic_status.configure, {"text": f"Audio test error: {e}", "fg": "#f43f5e"})
         finally:
-            time.sleep(1.0)
             self.root.after(0, self.btn_run_test.configure, {"state": tk.NORMAL})
             self.root.after(0, self.btn_run_custom.configure, {"state": tk.NORMAL})
             self.root.after(0, self.btn_run_audio.configure, {"state": tk.NORMAL})

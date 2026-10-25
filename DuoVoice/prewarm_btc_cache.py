@@ -91,24 +91,14 @@ def main():
     from tts.cosyvoice import CosyVoiceTTS
     tts = CosyVoiceTTS()
 
-    from ui.app_gui import SAMPLE_PRESETS
+    from ui.app_gui import FACTORY_PRESETS_VI, FACTORY_PRESETS_ZH
     preset_count = 0
-    for text_vi, _ in SAMPLE_PRESETS:
-        # Pre-synthesize translated Chinese
-        from pipeline import OneVoicePipeline
-        # Simple rule / translated text for presets
-        preset_translations = {
-            "Bấm nút dừng khẩn cấp ngay, máy dập khuôn đang bị kẹt!": "立刻按下紧急停机按钮，冲压机卡模了！",
-            "Áp suất dầu thủy lực trên đồng hồ hiển thị vượt quá một trăm năm mươi bar.": "压力表上显示的液压油压力超过一百五十巴。",
-            "Tất cả công nhân phải đội mũ bảo hộ và đeo kính an toàn trước khi vào xưởng.": "所有工人进入车间前必须佩戴安全帽和防护眼镜。",
-            "Máy hàn TIG bị hết khí Argon bảo vệ, đường hàn bị rỗ khí nghiêm trọng.": "TIG焊机缺少氩气保护，焊缝出现严重气孔。",
-            "Mũi dao phay của máy CNC số ba bị mòn, phôi gia công xuất hiện nhiều bavia.": "三号CNC铣刀磨损，加工工件出现大量毛刺。",
-        }
-        zh_text = preset_translations.get(text_vi)
-        if zh_text:
-            tts.synthesize(zh_text, lang="zh")
-            preset_count += 1
+    for text_vi, _ in FACTORY_PRESETS_VI:
         tts.synthesize(text_vi, lang="vi")
+        preset_count += 1
+    for text_zh, _ in FACTORY_PRESETS_ZH:
+        tts.synthesize(text_zh, lang="zh")
+        preset_count += 1
 
     total_cached = len(list(TTS_CACHE_DIR.glob("*.wav")))
     print(f"  [OK] UI Presets cached: {preset_count}")
