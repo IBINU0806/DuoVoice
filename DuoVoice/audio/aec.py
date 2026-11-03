@@ -1,142 +1,103 @@
-"""
-Acoustic Echo Cancellation (AEC) Module
-Cancels acoustic feedback leakage from the open-ear bone-conduction transducer
-back into the dual-MEMS microphone array.
-Employs an adaptive Normalized Least Mean Squares (NLMS) filter with Geigel Double-Talk Detection (DTD).
-"""
+"""Reference NLMS AEC with timestamped render reference.
 
+Software baseline only: acoustic delay/double-talk must be validated on hardware.
+Energy reduction is not acoustic ERLE when near-end speech is present.
+"""
+from collections import deque
+import threading
 import numpy as np
-from typing import Tuple, Optional
+from audio.preprocess import AudioPreprocessor
 from config import SAMPLE_RATE
 
 
 class AcousticEchoCanceller:
-    """
-    On-device Acoustic Echo Cancellation (AEC) for DuoVoice Wearable.
-    Eliminates speaker playback leakage without distorting the wearer's near-end speech.
-    """
+    def __init__(self, filter_length=256, step_size=0.15, leakage_factor=0.99999,
+                 dtd_threshold=0.5, sample_rate=SAMPLE_RATE, delay_ms=0):
+        self.L, self.mu = filter_length, step_size
+        self.leakage, self.dtd_threshold = leakage_factor, dtd_threshold
+        self.sample_rate, self.delay_ms = sample_rate, delay_ms
+        self.w = np.zeros(filter_length, np.float32)
+        self.x_buf = np.zeros(filter_length, np.float32)
+        self._lock = threading.Lock()
+        self._references = deque()
+        self._fifo = np.zeros(0, np.float32)
+        self.last_erle_db = 0.0
+        self.reference_available = False
+        self.last_reference = np.zeros(0, np.float32)
 
-    def __init__(
-        self,
-        filter_length: int = 256,
-        step_size: float = 0.08,
-        leakage_factor: float = 0.9999,
-        dtd_threshold: float = 0.5,
-        sample_rate: int = SAMPLE_RATE,
-    ):
-        self.L = filter_length
-        self.mu = step_size
-        self.leakage = leakage_factor
-        self.dtd_threshold = dtd_threshold
-        self.sample_rate = sample_rate
-
-        # Adaptive filter weight vector (impulse response of echo path)
-        self.w = np.zeros(self.L, dtype=np.float32)
-
-        # Far-end (playback) tapped delay line buffer
-        self.x_buf = np.zeros(self.L, dtype=np.float32)
-
-        # Internal ring buffer storing recent far-end playback for asynchronous feed
-        self.playback_history = np.zeros(sample_rate * 2, dtype=np.float32)
-        self.playback_ptr = 0
-
-        # Metrics
-        self.last_erle_db: float = 0.0
-
-    def feed_playback_reference(self, playback_chunk: np.ndarray):
-        """
-        Feed audio data being played out to the bone-conduction / open-ear transducers.
-        This serves as the far-end reference signal x[n].
-        """
-        chunk = playback_chunk.astype(np.float32)
-        n = len(chunk)
-        if n >= len(self.playback_history):
-            self.playback_history[:] = chunk[-len(self.playback_history):]
-            self.playback_ptr = 0
-        else:
-            end_ptr = self.playback_ptr + n
-            if end_ptr <= len(self.playback_history):
-                self.playback_history[self.playback_ptr:end_ptr] = chunk
-                self.playback_ptr = end_ptr % len(self.playback_history)
+    def feed_playback_reference(self, playback_chunk, sample_rate=None, timestamp=None):
+        chunk = np.asarray(playback_chunk, np.float32)
+        if chunk.ndim > 1:
+            chunk = chunk.mean(axis=1)
+        chunk = AudioPreprocessor(self.sample_rate).resample(chunk, sample_rate or self.sample_rate, self.sample_rate)
+        with self._lock:
+            if timestamp is None:
+                self._fifo = np.concatenate([self._fifo, chunk])[-self.sample_rate * 5:]
             else:
-                first_part = len(self.playback_history) - self.playback_ptr
-                self.playback_history[self.playback_ptr:] = chunk[:first_part]
-                self.playback_history[:n - first_part] = chunk[first_part:]
-                self.playback_ptr = n - first_part
+                self._references.append((float(timestamp), chunk.copy()))
+                while self._references and self._references[0][0] < timestamp - 5:
+                    self._references.popleft()
 
-    def cancel(
-        self,
-        nearend_mic: np.ndarray,
-        farend_ref: Optional[np.ndarray] = None,
-    ) -> Tuple[np.ndarray, float]:
-        """
-        Process microphone input d[n] = s[n] + y[n] + v[n]
-        where s[n] is near-end speech, y[n] is echo, v[n] is noise.
-        
-        Returns:
-          cleaned_speech: e[n] after echo removal.
-          erle_db: Echo Return Loss Enhancement achieved in this frame.
-        """
-        mic_len = len(nearend_mic)
-        out = np.zeros(mic_len, dtype=np.float32)
+    def _reference(self, length, timestamp):
+        out = np.zeros(length, np.float32)
+        with self._lock:
+            if timestamp is None:
+                used = min(length, len(self._fifo))
+                out[:used] = self._fifo[:used]
+                self._fifo = self._fifo[used:]
+            else:
+                capture_start = timestamp - self.delay_ms / 1000
+                for render_start, data in self._references:
+                    offset = int(round((render_start - capture_start) * self.sample_rate))
+                    dst, src = max(0, offset), max(0, -offset)
+                    count = min(length - dst, len(data) - src)
+                    if count > 0:
+                        out[dst:dst + count] = data[src:src + count]
+        return out
 
-        # If far-end reference is not supplied explicitly, pull from circular buffer
-        if farend_ref is None:
-            # Simple fallback: take latest samples from playback history
-            farend_ref = np.zeros(mic_len, dtype=np.float32)
-
-        ref_len = min(mic_len, len(farend_ref))
-        eps = 1e-6
-
-        echo_in_power = 0.0
-        echo_res_power = 0.0
-
-        for n in range(ref_len):
-            # Shift reference buffer x_buf
-            self.x_buf[1:] = self.x_buf[:-1]
-            self.x_buf[0] = farend_ref[n]
-
-            # Echo estimate y_hat = w^T * x
-            y_hat = float(np.dot(self.w, self.x_buf))
-
-            # Error signal: e = d - y_hat
-            d_val = float(nearend_mic[n])
-            e_val = d_val - y_hat
-            out[n] = e_val
-
-            # Accumulate powers for ERLE computation
-            echo_in_power += d_val * d_val
-            echo_res_power += e_val * e_val
-
-            # Geigel Double-Talk Detection (DTD)
-            # Freeze weight updates if near-end wearer is speaking simultaneously
-            x_max = np.max(np.abs(self.x_buf)) + eps
-            geigel_stat = abs(d_val) / x_max
-
-            if geigel_stat < self.dtd_threshold and x_max > 0.01:
-                # Far-end active and near-end silent: safe to update weights
-                norm_energy = float(np.dot(self.x_buf, self.x_buf)) + eps
-                alpha = self.mu / norm_energy
-                self.w = self.leakage * self.w + alpha * e_val * self.x_buf
-
-        # Remainder if lengths differ
-        if mic_len > ref_len:
-            out[ref_len:] = nearend_mic[ref_len:]
-
-        # Calculate ERLE (Echo Return Loss Enhancement in dB)
-        if echo_res_power > 1e-9 and echo_in_power > 1e-9:
-            self.last_erle_db = float(10.0 * np.log10(echo_in_power / echo_res_power))
-            # Clip between 0 and 45 dB
-            self.last_erle_db = max(0.0, min(45.0, self.last_erle_db))
-        else:
+    def cancel(self, nearend_mic, farend_ref=None, timestamp=None):
+        mic = np.asarray(nearend_mic, np.float32)
+        ref = self._reference(len(mic), timestamp) if farend_ref is None else np.asarray(farend_ref, np.float32)
+        if len(ref) != len(mic):
+            raise ValueError("AEC microphone and reference must have equal lengths")
+        self.last_reference = ref.copy()
+        self.reference_available = bool(np.max(np.abs(ref), initial=0) > 1e-5)
+        if not self.reference_available:
             self.last_erle_db = 0.0
-
+            self.x_buf.fill(0)
+            return mic.copy(), 0.0
+        # Freeze learning on weakly correlated near-end speech. AEC3 is preferable
+        # for unknown acoustic delay and robust double-talk detection.
+        # Search every causal lag supported by the adaptive filter, including
+        # reference history from the previous block (a plain echo is delayed).
+        history = np.concatenate([self.x_buf[::-1], ref])
+        products = np.correlate(history, mic, mode="valid")
+        powers = np.concatenate([[0.0], np.cumsum(history.astype(np.float64)**2)])
+        window_power = powers[len(mic):] - powers[:-len(mic)]
+        correlation = float(np.max(np.abs(products) / (np.sqrt(window_power * np.sum(mic**2)) + 1e-9)))
+        adapt = correlation >= self.dtd_threshold
+        out = np.zeros_like(mic)
+        for index, value in enumerate(mic):
+            self.x_buf[1:] = self.x_buf[:-1]
+            self.x_buf[0] = ref[index]
+            error = value - np.dot(self.w, self.x_buf)
+            out[index] = error
+            if adapt:
+                energy = float(np.dot(self.x_buf, self.x_buf)) + 1e-6
+                self.w *= self.leakage
+                self.w += self.mu * error * self.x_buf / energy
+        self.last_erle_db = float(10 * np.log10((np.mean(mic**2) + 1e-12) / (np.mean(out**2) + 1e-12)))
         return out, self.last_erle_db
 
     def reset(self):
-        """Reset internal filter states."""
-        self.w.fill(0.0)
-        self.x_buf.fill(0.0)
-        self.playback_history.fill(0.0)
-        self.playback_ptr = 0
+        self.w.fill(0)
+        self.x_buf.fill(0)
+        self.clear_playback_reference()
         self.last_erle_db = 0.0
+
+    def clear_playback_reference(self):
+        """Revoke scheduled playback after abort without inventing future echo."""
+        with self._lock:
+            self._references.clear()
+            self._fifo = np.zeros(0, np.float32)
+        self.reference_available = False

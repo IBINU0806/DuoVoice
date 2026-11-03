@@ -1,331 +1,358 @@
-# pipeline.py (OneVoice — Real Inference)
-import numpy as np
-import threading
-import queue
-import time
+"""Local speech translation: independent capture, inference and playback workers.
 
-try:
-    import sounddevice as sd
-    HAS_SOUNDDEVICE = True
-except (ImportError, Exception):
-    sd = None
-    HAS_SOUNDDEVICE = False
+Whisper is endpointed utterance ASR, not a native token-streaming model. Audio is
+captured continuously while earlier utterances are decoded/synthesized/played.
+"""
+from dataclasses import dataclass
+import queue
+import threading
+import time
+from typing import Optional
+
+import numpy as np
 
 from config import cfg, MAX_AUDIO_QUEUE_SIZE
-
-# Import 5 core stages + Audio Hardware DSP
 from audio.preprocess import AudioPreprocessor
-from audio.vad import VoiceActivityDetector
-from audio.deepfilternet import HybridNoiseSuppressor
 from audio.dual_mic import DualMEMSBeamformer
 from audio.aec import AcousticEchoCanceller
-from asr.phowhisper import StreamingASR
+from audio.playback import PlaybackManager
+from asr.phowhisper import StreamingASR, AntiHallucinationFilter
 from asr.whisper import WhisperASR
-from config import ASR_ENGINE as _ASR_ENGINE, HF_ASR_MODEL_ID as _ASR_MODEL_ID
 from nmt.nllb import StreamingNMT
 from tts.cosyvoice import StreamingTTS
 
-from cache_manager import CacheManager
+
+@dataclass(frozen=True)
+class Utterance:
+    audio: np.ndarray
+    pair: tuple[str, str]
+    generation: int
+    conversation: int
+    speech_ended_at: float
+    queued_at: float
 
 
 class OneVoicePipeline:
-    """
-    Real-time speech-to-speech translation pipeline:
-    PC MIC → VAD → Noise Suppression → PhoWhisper ASR (vi) → NLLB NMT (vi→zh) → Edge-TTS (zh) → Speaker.
-    """
-
-    def __init__(self):
-        print("\n=== OneVoice Real-Time Speech Translator ===")
-        print(f"  Language pair: {cfg.src_lang} → {cfg.tgt_lang}")
-        print(f"  Audio: {cfg.audio.sample_rate} Hz, {cfg.audio.chunk_duration_ms} ms chunks\n")
-
-        # Audio Hardware Frontend (Dual-MEMS + AEC + HPF Preprocessing + VAD + Noise Suppressor)
-        self.beamformer = DualMEMSBeamformer(mic_distance_mm=65.0)
-        self.aec = AcousticEchoCanceller()
+    def __init__(self, prewarm=True, playback_enabled=True):
+        self.playback_enabled = playback_enabled
+        self.on_transcription = self.on_translation = self.on_latency = None
+        self.on_status = self.on_interim_transcription = self.on_interim_translation = None
+        self.on_audio_level = self.on_voice_state = self.on_audio_output = None
+        self.on_result = None
+        self.speaker_device: Optional[int] = None
         self.preprocessor = AudioPreprocessor()
-        self.vad = VoiceActivityDetector()
-        self.noise_suppressor = HybridNoiseSuppressor()
-
-        # AI stages (lazy-loaded on first use)
-        # Dual-Engine ASR: Hold both PhoWhisper (VI) and Whisper-small (ZH) in RAM
-        print("[Pipeline] Initializing Dual-Engine ASR (PhoWhisper INT8 + Whisper-small INT8) …")
+        self.beamformer = DualMEMSBeamformer()
+        self.aec = AcousticEchoCanceller(delay_ms=cfg.aec_delay_ms)
         self.asr_vi = WhisperASR(model_id="vinai/PhoWhisper-small", language="vi")
         self.asr_zh = WhisperASR(model_id="openai/whisper-small", language="zh")
-
-        # Select active engine based on initial src_lang
-        active_asr = self.asr_vi if cfg.src_lang == "vi" else self.asr_zh
-        self.asr = StreamingASR(asr_engine=active_asr)
-        self.nmt = StreamingNMT()
-        self.tts = StreamingTTS()
-
-        # Callbacks for UI and external monitoring
-        self.on_transcription = None
-        self.on_translation = None
-        self.on_latency = None
-        self.on_status = None
-
-        # Cache
-        self.cache_enabled = cfg.cache_enabled
-        self.cache_manager = CacheManager() if self.cache_enabled else None
-
-        # Queues (bounded to prevent input overflow)
+        self._pair = tuple(cfg.active_lang_pair)
+        self._capture_pair = self._pair
+        self.asr = StreamingASR(asr_engine=self.asr_vi if self._pair[0] == "vi" else self.asr_zh)
+        self.asr.on_utterance = self._queue_segment
+        self.asr.on_audio_level = self._handle_audio_level
+        self.asr.on_state_change = self._handle_voice_state
+        self.nmt, self.tts = StreamingNMT(), StreamingTTS()
+        self.playback = PlaybackManager(self.aec.feed_playback_reference, self._playback_error,
+                                        self.aec.clear_playback_reference)
         self.audio_queue = queue.Queue(maxsize=MAX_AUDIO_QUEUE_SIZE)
-        self._queue_drops = 0  # Counter for diagnostic
-        
-        # Pre-warm both ASR engines in background thread to eliminate first-utterance cold-start delay
-        threading.Thread(target=self._prewarm_models, daemon=True).start()
+        self.utterance_queue = queue.Queue(maxsize=cfg.max_pending_utterances)
+        self._capture_lock = threading.RLock()
+        self._lifecycle_lock = threading.RLock()
+        self._conversation_lock = threading.Lock()
+        self._nmt_lock = threading.Lock()
+        self._stop_event = threading.Event()
+        self._capture_gap = threading.Event()
+        self._capture_sequence = self._processed_sequence = 0
+        self._ready_event = threading.Event()
+        self._initialization_done = threading.Event()
+        self._load_error = None
+        self._generation = self._conversation = self._segment_conversation = 0
+        self._last_capture_at = self._last_speech_at = time.monotonic()
+        self._queue_drops = self._utterance_drops = self._cancelled = 0
+        self.results = []
+        self.worker_thread = self.inference_thread = None
+        self.is_running = False
+        if prewarm:
+            self._warmup_thread = threading.Thread(target=self._prewarm_models, daemon=True)
+            self._warmup_thread.start()
+
+    def _emit(self, name, *args):
+        callback = getattr(self, name, None)
+        if callback:
+            try:
+                callback(*args)
+            except Exception as exc:
+                print(f"[Pipeline] {name} callback failed: {exc}")
 
     def _prewarm_models(self):
+        self._ready_event.clear()
+        self._load_error = None
+        self._initialization_done.clear()
         try:
-            print("[Pipeline] Pre-warming Dual ASR engines & NMT in RAM...")
-            # 1. Warm-up PhoWhisper (VI)
-            self.asr_vi._ensure_loaded()
-            dummy_pcm = np.zeros(16000, dtype=np.float32)
-            try:
-                self.asr_vi.transcribe(dummy_pcm, sample_rate=16000, language="vi")
-            except Exception:
-                pass
-            print("[Pipeline] ✓ PhoWhisper-small (VI) pre-warmed.")
+            # Non-silent input exercises model generation instead of the silence gate.
+            warm_audio = (0.1 * np.sin(2 * np.pi * 220 * np.arange(16000) / 16000)).astype(np.float32)
+            for lang, engine in (("vi", self.asr_vi), ("zh", self.asr_zh)):
+                self._emit("on_status", f"initializing: {lang} ASR model")
+                engine._ensure_loaded()
+                engine.transcribe(warm_audio, sample_rate=16000, language=lang)
+            self._emit("on_status", "initializing: NLLB translation model")
+            self.nmt.translate("model warmup request", "vi", "zh")
+            self.nmt.translate("模型预热请求", "zh", "vi")
+            self._ready_event.set()
+            self._emit("on_status", "ready")
+        except Exception as exc:
+            self._load_error = exc
+            self._emit("on_status", f"error: Model initialization failed: {exc}")
+        finally:
+            self._initialization_done.set()
 
-            # 2. Warm-up Whisper-small (ZH)
-            self.asr_zh._ensure_loaded()
-            try:
-                self.asr_zh.transcribe(dummy_pcm, sample_rate=16000, language="zh")
-            except Exception:
-                pass
-            print("[Pipeline] ✓ Whisper-small (ZH) pre-warmed.")
+    @property
+    def is_ready(self):
+        return self._ready_event.is_set() and self._load_error is None
 
-            # 3. Warm-up NLLB NMT both directions
-            if hasattr(self.nmt, "_ensure_loaded"):
-                self.nmt._ensure_loaded()
-                try:
-                    self.nmt.translate("xin chào", src_lang="vi", tgt_lang="zh")
-                    self.nmt.translate("你好", src_lang="zh", tgt_lang="vi")
-                except Exception:
-                    pass
-            print("[Pipeline] ✓ All Dual-Engine AI models 100% pre-warmed in RAM (Zero cold-start lag).")
-            if self.on_status:
-                try:
-                    self.on_status("ready")
-                except Exception:
-                    pass
-        except Exception as e:
-            print(f"[Pipeline] Pre-warming notice: {e}")
+    def wait_until_ready(self, timeout=None):
+        if self.is_ready:
+            return True
+        if not self._initialization_done.wait(timeout):
+            return False
+        if self._load_error:
+            raise RuntimeError(f"Model initialization failed: {self._load_error}") from self._load_error
+        return self.is_ready
 
-    def set_language_pair(self, src_lang: str, tgt_lang: str):
-        """Dynamically update language pair and reconfigure ASR/NMT/TTS routing (0ms switch)."""
-        cfg.src_lang = src_lang
-        cfg.tgt_lang = tgt_lang
-        cfg.active_lang_pair = (src_lang, tgt_lang)
+    def set_language_pair(self, src_lang, tgt_lang):
+        if (src_lang, tgt_lang) not in {("vi", "zh"), ("zh", "vi")}:
+            raise ValueError("Live ASR/TTS supports vi-zh and zh-vi only")
+        # Existing audio/jobs retain their own pair; switching cannot relabel them.
+        with self._capture_lock:
+            self._pair = (src_lang, tgt_lang)
+            cfg.src_lang, cfg.tgt_lang = src_lang, tgt_lang
+            cfg.active_lang_pair = self._pair
+            self.asr.asr = self.asr_vi if src_lang == "vi" else self.asr_zh
 
-        # Instant 0ms pointer switch to preloaded engine
-        target_engine = self.asr_vi if src_lang == "vi" else self.asr_zh
-        self.asr.asr = target_engine
-        self.asr.asr.language = src_lang
-        self.asr.reset()
-        print(f"[Pipeline] Switched language pair to {src_lang} ➔ {tgt_lang} (Instant 0ms switch)")
+    def transcribe_audio(self, audio, sample_rate=16000, pair=None):
+        pair = pair or self._pair
+        engine = self.asr_vi if pair[0] == "vi" else self.asr_zh
+        return engine.transcribe(audio, sample_rate=sample_rate, language=pair[0])
 
     def start_pipeline(self):
-        self.is_running = True
-        self.worker_thread = threading.Thread(target=self._pipeline_worker, daemon=True)
-        self.worker_thread.start()
+        with self._lifecycle_lock:
+            if self.is_running:
+                return
+            if any(t and t.is_alive() for t in (self.worker_thread, self.inference_thread)):
+                raise RuntimeError("Previous inference is still stopping; wait before restarting")
+            if not self.is_ready:
+                raise RuntimeError(f"Models are not ready: {self._load_error or 'initializing'}")
+            self._clear_queue(self.audio_queue)
+            self._clear_queue(self.utterance_queue)
+            self.asr.reset()
+            self.aec.reset()
+            self._capture_gap.clear()
+            self._stop_event = threading.Event()
+            self._generation += 1
+            self.is_running = True
+            self.worker_thread = threading.Thread(target=self._pipeline_worker, daemon=True)
+            self.inference_thread = threading.Thread(target=self._inference_worker, daemon=True)
+            self.worker_thread.start()
+            self.inference_thread.start()
 
-    def stop_pipeline(self):
-        self.is_running = False
-        # Print ASR diagnostics
-        stats = self.asr.get_stats()
-        print(f"[Pipeline] ASR stats: buffer={stats['buffer_duration_sec']:.1f}s, "
-              f"overflow_drops={stats['overflow_drops']}, "
-              f"hallucination_drops={stats['hallucination_drops']}")
+    def stop_pipeline(self, timeout=5):
+        with self._lifecycle_lock:
+            self.is_running = False
+            self._stop_event.set()
+            with self._conversation_lock:
+                self._conversation += 1
+            self.playback.cancel()
+            deadline = time.monotonic() + timeout
+            for thread in (self.worker_thread, self.inference_thread):
+                if thread and thread is not threading.current_thread():
+                    thread.join(max(0, deadline - time.monotonic()))
+            stopped = not any(t and t.is_alive() for t in (self.worker_thread, self.inference_thread))
+            if stopped:
+                self._clear_queue(self.audio_queue)
+                self._clear_queue(self.utterance_queue)
+                self.asr.reset()
+            else:
+                self._emit("on_status", "stopping: Waiting for native model inference to finish")
+            return stopped
 
-    def put_audio_frame(self, audio_frame: np.ndarray):
-        """Receive raw audio chunk from microphone (single-channel float32).
+    def close(self):
+        self.stop_pipeline()
+        self.playback.close()
 
-        Non-blocking: drops frames when the queue is full to prevent
-        input buffer overflow. The worker keeps up under normal load;
-        drops only happen during transient CPU spikes.
-        """
-        if self.is_running:
+    @staticmethod
+    def _clear_queue(target):
+        while True:
             try:
-                self.audio_queue.put_nowait(audio_frame)
-            except queue.Full:
-                self._queue_drops += 1
-                if self._queue_drops % 50 == 1:
-                    print(f"[Pipeline] [!] Audio queue full ({MAX_AUDIO_QUEUE_SIZE} chunks) — "
-                          f"dropped {self._queue_drops} frames so far")
+                target.get_nowait()
+                target.task_done()
+            except queue.Empty:
+                return
+
+    def put_audio_frame(self, audio_frame, stream_time=None):
+        if not self.is_running:
+            return False
+        packet = (np.asarray(audio_frame, np.float32).copy(), self._pair,
+                  time.monotonic(), stream_time, self._generation, self._capture_sequence)
+        try:
+            self.audio_queue.put_nowait(packet)
+            return True
+        except queue.Full:
+            self._queue_drops += 1
+            self._capture_sequence += 1
+            self._emit("on_status", f"overload: {self._queue_drops} microphone frames dropped")
+            return False
 
     def _pipeline_worker(self):
-        """Main processing loop — congestion-aware for CPU inference.
-        
-        Strategy: accumulate audio into ASR buffer at full speed
-        (drain queue → feed all chunks). When ASR triggers transcription:
-          1. Run ASR + NMT + TTS (blocking, ~1s on CPU)
-          2. Drain the stale queue that accumulated during #1
-          3. Reset ASR buffer and start fresh with latest audio
-        """
-        while self.is_running:
+        while not self._stop_event.is_set():
             try:
-                # ── Phase 1: Accumulate audio ──
-                audio_frame = self.audio_queue.get(timeout=0.05)  # ~1.5 chunks worth
-                result = self._process_chunk(audio_frame)
-
-                # While waiting for ASR to trigger, drain and accumulate
-                # all incoming chunks at full speed
-                while not self.audio_queue.empty():
-                    try:
-                        chunk = self.audio_queue.get_nowait()
-                        result = self._process_chunk(chunk)
-                        if result:
-                            # ASR triggered mid-drain — process immediately,
-                            # then drain remaining stale chunks
-                            self._drain_queue()
-                            break
-                    except queue.Empty:
-                        break
-
-                # ── Phase 2: If ASR triggered, drain accumulated stale audio ──
-                if result:
-                    # Drain audio that piled up during NMT+TTS (not needed now — _process_chunk handles it)
-                    self._drain_queue()
-                    # Small settle time for audio system, then reset ASR for next utterance
-                    time.sleep(0.1)
-                    self.asr.reset_buffer()
-
+                audio, pair, captured_at, stream_time, generation, sequence = self.audio_queue.get(timeout=0.05)
             except queue.Empty:
                 continue
-            except Exception as e:
-                print(f"[Pipeline] Error: {e}")
-                import traceback
-                traceback.print_exc()
-
-    def _process_chunk(self, audio_frame: np.ndarray) -> bool:
-        """Process one audio chunk through the full pipeline.
-        Returns True if ASR produced a transcription.
-
-        IMPORTANT: After ASR produces text, we drain the audio queue BEFORE
-        running NMT+TTS. This prevents the queue from overflowing while the
-        slow network-based Edge-TTS call runs (can take 1-2 seconds).
-        """
-        start_time = time.time()
-
-        # ── STAGE 0: Hardware Audio Frontend (Dual-MEMS Beamforming & AEC) ──
-        if audio_frame.ndim > 1 and audio_frame.shape[1] >= 2:
-            pri = audio_frame[:, 0]
-            sec = audio_frame[:, 1]
-            pri_no_echo, _ = self.aec.cancel(nearend_mic=pri)
-            spatial_clean = self.beamformer.process(primary=pri_no_echo, secondary=sec)
-        else:
-            mono = audio_frame.reshape(-1)
-            spatial_clean, _ = self.aec.cancel(nearend_mic=mono)
-
-        # ── STAGE 1: Preprocess for ASR (HPF; no pre-emphasis for Whisper) ──
-        clean = self.preprocessor.process_for_asr(spatial_clean)
-
-        # ── STAGE 2: VAD (Silero ONNX only) ──
-        if cfg.enable_vad and self.vad.session is not None:
-            if not self.vad.process(clean, clean * 0.1):
-                return False
-
-        # ── STAGE 3: Noise Suppression ──
-        if cfg.enable_deepfilternet:
-            enhanced = self.noise_suppressor.process(clean, clean * 0.1)
-        else:
-            enhanced = clean
-
-        # ── STAGE 4: ASR ──
-        t_asr_start = time.time()
-        partial_text = self.asr.process_stream(enhanced)
-        if not partial_text:
-            return False
-        src_name = "Vietnamese" if cfg.src_lang == "vi" else "Chinese (Mandarin)"
-        print(f"\n[ASR] {src_name}: {partial_text} ({asr_time_ms:.0f} ms)")
-        if self.on_transcription:
             try:
-                self.on_transcription(partial_text, asr_time_ms)
-            except Exception:
-                pass
+                if generation == self._generation:
+                    self._process_chunk(audio, pair, captured_at, stream_time, sequence)
+            except Exception as exc:
+                self._emit("on_status", f"error: Capture processing failed: {exc}")
+            finally:
+                self.audio_queue.task_done()
 
-        # ═══ DRAIN STALE AUDIO BEFORE SLOW NMT+TTS ═══
-        self._drain_queue()
+    def _process_chunk(self, audio_frame, pair=None, captured_at=None, stream_time=None, sequence=None):
+        with self._capture_lock:
+            pair = pair or self._pair
+            if sequence is not None and sequence != self._processed_sequence:
+                self.asr.reset_buffer()
+                self._processed_sequence = sequence
+            if pair != self._capture_pair:
+                # Flush the old language segment before changing its interpretation.
+                if len(self.asr.buffer):
+                    self.asr._transcribe("language-change")
+                self.asr.reset_buffer()
+                self._capture_pair = pair
+            self._last_capture_at = captured_at or time.monotonic()
+            frame = np.asarray(audio_frame, np.float32)
+            if cfg.enable_beamforming and frame.ndim > 1 and frame.shape[1] >= 2:
+                # Preserve real channels; never invent a noise-reference channel.
+                clean = self.beamformer.process(frame[:, 0], frame[:, 1])
+            else:
+                clean = frame.mean(axis=1) if frame.ndim > 1 else frame
+            if cfg.enable_aec:
+                clean, _ = self.aec.cancel(clean, timestamp=stream_time)
+            clean = self.preprocessor.process_for_asr(clean)
+            self.asr.process_stream(clean)
+        return False
 
-        # ── STAGE 5: NMT ──
-        t_nmt_start = time.time()
-        translated_text = self.nmt.translate(
-            partial_text, src_lang=cfg.src_lang, tgt_lang=cfg.tgt_lang
-        )
-        nmt_time_ms = (time.time() - t_nmt_start) * 1000.0
+    def _handle_audio_level(self, rms, peak, is_speech, status):
+        if is_speech:
+            self._last_speech_at = self._last_capture_at
+        self._emit("on_audio_level", rms, peak, is_speech, status)
 
-        if not translated_text:
-            print("[NMT] Translation returned empty.")
-            self.asr.reset_buffer()
-            return True
+    def _handle_voice_state(self, state):
+        if state == "speech_start":
+            if cfg.enable_barge_in:
+                self.interrupt_playback()
+            self._segment_conversation = self._conversation
+        self._emit("on_voice_state", state)
 
-        print(f"[NMT] [{cfg.tgt_lang.upper()}]:    {translated_text} ({nmt_time_ms:.0f} ms)")
-        if self.on_translation:
-            try:
-                self.on_translation(partial_text, translated_text, nmt_time_ms)
-            except Exception:
-                pass
+    def interrupt_playback(self):
+        with self._conversation_lock:
+            self._conversation += 1
+            self.playback.cancel()
+        self._emit("on_status", "interrupted: Playback and previous response cancelled")
 
-        # ── STAGE 6: TTS + Playback ──
-        t_tts_start = time.time()
-        out_audio = self.tts.synthesize_stream(translated_text, lang=cfg.tgt_lang)
-        tts_time_ms = (time.time() - t_tts_start) * 1000.0
+    def _queue_segment(self, audio, reason):
+        return self.submit_utterance(audio, self._capture_pair, self._last_speech_at,
+                                     self._segment_conversation)
 
-        total_latency_ms = (time.time() - start_time) * 1000.0
-        print("-" * 65)
-        print(f"[LATENCY BREAKDOWN] ASR: {asr_time_ms:.0f}ms | NMT: {nmt_time_ms:.0f}ms | TTS: {tts_time_ms:.0f}ms | Total: {total_latency_ms:.0f}ms")
-        print("-" * 65)
-
-        if self.on_latency:
-            try:
-                self.on_latency(asr_time_ms, nmt_time_ms, tts_time_ms, total_latency_ms)
-            except Exception:
-                pass
-
-        if out_audio is not None and len(out_audio) > 0:
-            self._play_audio(out_audio)
-        else:
-            print("[Pipeline] TTS produced no audio — text-only output.")
-            print(f"  → {translated_text}")
-
-        self.asr.reset_buffer()
-        return True
-
-    def _drain_queue(self):
-        """Drain all stale chunks from audio queue accumulated during slow inference."""
-        drained = 0
-        while not self.audio_queue.empty():
-            try:
-                self.audio_queue.get_nowait()
-                drained += 1
-            except queue.Empty:
-                break
-        if drained > 0:
-            print(f"[Pipeline] Drained {drained} stale chunks from queue.")
-
-    def _play_audio(self, audio: np.ndarray, sample_rate: int = 24000):
-        """Play audio waveform on a background thread — non-blocking for pipeline."""
+    def submit_utterance(self, audio, pair=None, speech_ended_at=None, conversation=None):
+        if not self.is_running:
+            raise RuntimeError("Start the pipeline before submitting an utterance")
+        job = Utterance(np.asarray(audio, np.float32).copy(), pair or self._pair,
+                        self._generation, self._conversation if conversation is None else conversation,
+                        speech_ended_at or time.monotonic(), time.monotonic())
         try:
-            # Register audio with Acoustic Echo Canceller to prevent mic re-triggering
-            self.aec.feed_playback_reference(audio)
+            self.utterance_queue.put_nowait(job)
+            return True
+        except queue.Full:
+            self._utterance_drops += 1
+            self._emit("on_status", f"overload: {self._utterance_drops} complete utterances rejected; inference cannot keep up")
+            return False
 
-            duration = len(audio) / sample_rate
-            print(f"[Pipeline] 🔊 Playing {duration:.1f}s audio ({len(audio)} samples) at {sample_rate}Hz…")
+    def _valid(self, job):
+        return (not self._stop_event.is_set() and job.generation == self._generation
+                and job.conversation == self._conversation)
 
-            def _play():
-                try:
-                    if HAS_SOUNDDEVICE and sd is not None:
-                        sd.play(audio, samplerate=sample_rate, blocking=True)
-                    else:
-                        time.sleep(min(1.0, duration))
-                        print(f"[Pipeline] [Audio Simulation] Rendered {duration:.1f}s audio.")
-                except Exception as e:
-                    print(f"[Pipeline] Playback error: {e}")
+    def _inference_worker(self):
+        while not self._stop_event.is_set():
+            try:
+                job = self.utterance_queue.get(timeout=0.05)
+            except queue.Empty:
+                continue
+            try:
+                if self._valid(job):
+                    self._translate_utterance(job)
+                else:
+                    self._cancelled += 1
+            except Exception as exc:
+                self._emit("on_status", f"error: Inference failed: {exc}")
+            finally:
+                self.utterance_queue.task_done()
 
-            t = threading.Thread(target=_play, daemon=True)
-            t.start()
-            # Don't wait — let the pipeline continue processing
-            print(f"[Pipeline] ✓ Playback started (non-blocking, {duration:.1f}s).")
-        except Exception as e:
-            print(f"[Pipeline] Playback error: {e}")
+    def _translate_utterance(self, job):
+        src, tgt = job.pair
+        started = time.monotonic()
+        # Windows monotonic can tick every 15.6 ms; stage timings need finer precision.
+        stage = time.perf_counter()
+        transcript = self.transcribe_audio(job.audio, pair=job.pair)
+        asr_ms = (time.perf_counter() - stage) * 1000
+        # Validate each utterance independently; legitimate repeated commands are allowed.
+        transcript = AntiHallucinationFilter().validate(transcript)
+        if not transcript:
+            raise RuntimeError("ASR returned empty or rejected text")
+        if not self._valid(job):
+            return
+        self._emit("on_transcription", transcript, asr_ms)
+        stage = time.perf_counter()
+        translated = self.nmt.translate(transcript, src_lang=src, tgt_lang=tgt)
+        nmt_ms = (time.perf_counter() - stage) * 1000
+        if not translated:
+            raise RuntimeError("NMT returned an empty translation")
+        if not self._valid(job):
+            return
+        self._emit("on_translation", transcript, translated, nmt_ms)
+        stage = time.perf_counter()
+        audio = self.tts.synthesize_stream(translated, lang=tgt)
+        tts_ms = (time.perf_counter() - stage) * 1000
+        if audio is None or not len(audio) or not np.isfinite(audio).all():
+            raise RuntimeError("TTS did not produce a valid speech waveform")
+        if not self._valid(job):
+            return
+        total_ms = (time.monotonic() - job.speech_ended_at) * 1000
+        record = {"pair": f"{src}-{tgt}", "transcript": transcript, "translation": translated,
+                  "asr_ms": asr_ms, "nmt_ms": nmt_ms, "tts_ms": tts_ms,
+                  "queue_wait_ms": (started - job.queued_at) * 1000,
+                  "speech_end_to_waveform_ms": total_ms,
+                  "asr_backend": (self.asr_vi if src == "vi" else self.asr_zh)._backend,
+                  "nmt_backend": self.nmt.last_backend, "tts_backend": self.tts.tts.last_backend,
+                  "physical_device_e2e": False, "playback_enabled": self.playback_enabled,
+                  "playback_started": False}
+        self.results.append(record)
+        self._emit("on_result", record)
+        self._emit("on_latency", asr_ms, nmt_ms, tts_ms, total_ms)
+        self._play_audio(audio, record=record, job=job)
+
+    def _playback_error(self, message):
+        self._emit("on_status", f"error: Playback failed: {message}")
+
+    def _play_audio(self, audio, sample_rate=24000, record=None, job=None):
+        self._emit("on_audio_output", audio)
+        if not self.playback_enabled:
+            return None
+        with self._conversation_lock:
+            if job and not self._valid(job):
+                return None
+            def started(at):
+                if record is not None:
+                    record["playback_started"] = True
+                    record["playback_timing"] = "driver_clock_and_latency_estimate"
+                    record["speech_end_to_playback_ms"] = (at - job.speech_ended_at) * 1000
+            return self.playback.play(audio, sample_rate, self.speaker_device, on_started=started)

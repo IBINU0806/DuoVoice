@@ -31,7 +31,19 @@
 **/cache/*.db
 
 # IDE & OS files
+.vscode/
+.idea/
 .DS_Store
 Thumbs.db
 ~$*
 .~lock.*
+
+# Standalone submission: publish from its own directory/repository.
+/OneVoice_Submission_2026_11_02/
+/OneVoice_Submission*/
+**/.venv/
+*.pem
+*.key
+**/client.ini
+.env.*
+!.env.example

@@ -41,12 +41,18 @@ class OneVoiceApp:
         self.pipeline = OneVoicePipeline()
         self.is_running = False
 
+        # Wire streaming interim callbacks
+        self.pipeline.on_interim_transcription = lambda text: print(f"\r[Streaming ASR] 🗣️  {text}...", end="", flush=True)
+        self.pipeline.on_interim_translation = lambda s, t: print(f"\r[Streaming NMT] ⚡  {t}...", end="", flush=True)
+
         # Audio stream handle
         self._stream = None
 
     def start(self):
         """Start the pipeline and microphone capture."""
         self.is_running = True
+        print("[OneVoice] Waiting for ASR/NMT warm-up before opening the microphone...")
+        self.pipeline.wait_until_ready()
         self.pipeline.start_pipeline()
 
         # List available audio devices
@@ -72,10 +78,18 @@ class OneVoiceApp:
             print("  Please launch using run_gui.bat or run_cli.bat to use the configured virtual environment.")
             return
 
+        in_channels = 1
+        if self.mic_device is not None:
+            try:
+                info = sd.query_devices(self.mic_device)
+                in_channels = min(2, max(1, info.get("max_input_channels", 1)))
+            except Exception:
+                in_channels = 1
+
         try:
             self._stream = sd.InputStream(
                 samplerate=SAMPLE_RATE,
-                channels=1,
+                channels=in_channels,
                 dtype="float32",
                 blocksize=chunk_samples,
                 callback=self._audio_callback,
@@ -126,7 +140,7 @@ class OneVoiceApp:
                 self._stream.close()
             except Exception:
                 pass
-        self.pipeline.stop_pipeline()
+        self.pipeline.close()
         print("[OneVoice] Stopped.")
 
     def _audio_callback(self, indata: np.ndarray, frames: int, time_info, status):
@@ -146,8 +160,13 @@ class OneVoiceApp:
         if not self.is_running:
             return
 
-        # indata shape: (frames, channels) — squeeze to 1D
-        audio_chunk = indata[:, 0].copy() if indata.ndim > 1 else indata.copy()
+        # indata shape: (frames, channels) — downmix to mono float32
+        if indata.ndim > 1 and indata.shape[1] > 1:
+            audio_chunk = indata.mean(axis=1).astype(np.float32)
+        elif indata.ndim > 1:
+            audio_chunk = indata[:, 0].copy().astype(np.float32)
+        else:
+            audio_chunk = indata.copy().astype(np.float32)
 
         self._cb_count += 1
 
@@ -161,7 +180,7 @@ class OneVoiceApp:
             bar = '#' * min(40, int(rms * 2000))
             print(f"\r[Mic] level: {rms:.4f} |{bar:<40}|  (device default)  ", end='', flush=True)
 
-        self.pipeline.put_audio_frame(audio_chunk)
+        self.pipeline.put_audio_frame(indata.copy(), stream_time=time_info.inputBufferAdcTime)
 
     def _list_devices(self):
         """Print available audio input devices."""
@@ -195,7 +214,15 @@ if __name__ == "__main__":
         "--list-devices", action="store_true",
         help="List all audio input devices and exit."
     )
+    parser.add_argument("--barge-in", action="store_true", help="Experimental cancel-on-speech; calibrate AEC first")
+    parser.add_argument("--aec-delay-ms", type=float, default=0.0, help="Measured speaker-to-microphone reference delay")
+    parser.add_argument("--dual-mic", action="store_true", help="Use calibrated independent microphone channels for beamforming")
     args = parser.parse_args()
+    if args.aec_delay_ms < 0:
+        parser.error("--aec-delay-ms cannot be negative")
+    cfg.enable_barge_in = args.barge_in
+    cfg.aec_delay_ms = args.aec_delay_ms
+    cfg.enable_beamforming = args.dual_mic
 
     if args.list_devices:
         devices = sd.query_devices()

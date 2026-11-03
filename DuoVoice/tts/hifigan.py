@@ -100,8 +100,11 @@ class HiFiGANVocoder:
     """Vocoder manager for CosyVoice2 streaming generation."""
 
     def __init__(self, model_path: Optional[Path] = None, device: str = "cpu"):
+        if model_path is None or not Path(model_path).is_file():
+            raise FileNotFoundError("A trained, architecture-compatible HiFi-GAN checkpoint is required")
         self.device = device
         self.model = LightweightHiFiGAN()
+        self.model.load_state_dict(torch.load(model_path, map_location=device, weights_only=True), strict=True)
         self.model.eval()
         self.model.to(device)
         self._sample_rate = 24000
@@ -124,37 +127,5 @@ class HiFiGANVocoder:
 
         return wav.astype(np.float32)
 
-    def generate_formant_speech(self, text: str, sample_rate: int = 24000) -> np.ndarray:
-        """
-        High-quality on-device acoustic procedural speech generator.
-        Used as true offline synthesis when running on edge hardware without external APIs.
-        Synthesizes intelligible formant-based speech cadence matching character timing.
-        """
-        dur_per_char = 0.12  # 120ms per character / syllable
-        total_duration = max(0.4, len(text) * dur_per_char)
-        t = np.linspace(0, total_duration, int(sample_rate * total_duration), endpoint=False)
-        
-        # Base pitch (F0 = 160Hz for neutral industrial voice)
-        f0 = 160.0
-        pitch_contour = f0 + 20.0 * np.sin(2.0 * np.pi * 2.5 * t)
-        
-        # Formants (F1, F2, F3 for vowel resonance)
-        f1, f2, f3 = 500.0, 1500.0, 2500.0
-        harmonic = np.sin(2.0 * np.pi * pitch_contour * t)
-        formant1 = 0.6 * np.sin(2.0 * np.pi * f1 * t)
-        formant2 = 0.3 * np.sin(2.0 * np.pi * f2 * t)
-        formant3 = 0.15 * np.sin(2.0 * np.pi * f3 * t)
-        
-        speech = harmonic * (formant1 + formant2 + formant3)
-        
-        # Apply amplitude envelope with syllabic rhythm
-        rhythm = 0.5 + 0.5 * np.abs(np.sin(2.0 * np.pi * (1.0 / dur_per_char) * t))
-        speech = speech * rhythm
-        
-        # Soft envelope fade in/out
-        fade_len = int(sample_rate * 0.03)
-        if len(speech) > 2 * fade_len:
-            speech[:fade_len] *= np.linspace(0, 1, fade_len)
-            speech[-fade_len:] *= np.linspace(1, 0, fade_len)
-            
-        return (0.35 * speech).astype(np.float32)
+    def generate_formant_speech(self, text: str, sample_rate: int = 24000):
+        raise NotImplementedError("Procedural tones are not intelligible speech; use a real TTS backend")

@@ -1,305 +1,208 @@
+"""Real speech backends: local Piper/SAPI, optional Edge TTS.
+
+The historical module/class names are retained for callers. This implementation
+does not load CosyVoice weights or implement voice cloning. No procedural speech,
+random vocoder, simulated BLE transmission or legacy unverified WAV cache is used.
 """
-CosyVoice2-0.5B Multilingual On-Device Speech Synthesis (INT8)
-DuoVoice Phase 2 Architecture (Stage 5: Text-to-Speech)
-
-Specifications from Phase 2:
-- CosyVoice2-0.5B INT8 compiled for Qualcomm Hexagon NPU / CPU fallback
-- FSQ-based (Finite Scalar Quantization) acoustic representation
-- Lightweight HiFi-GAN neural vocoder for high-fidelity 24kHz synthesis
-- Cross-lingual speaker representation (consistent speaker identity across Vietnamese and Chinese)
-- Target: ~120 MB model footprint, < 150 ms latency
-- Integration with 50-phrase emergency audio bank and Bluetooth LE Audio bone-conduction
-- 100% On-Device execution with zero cloud/API dependency
-"""
-
-import os
-import time
-import numpy as np
-from pathlib import Path
-from typing import Optional, Union, List
-
-from config import TTS_MODEL_PATH
-from tts.hifigan import HiFiGANVocoder
-from tts.emergency_audio import EmergencyAudioBank
-from tts.ble_audio import BoneConductionOutputManager
-
-
-class SpeakerEmbedding:
-    """192-dimensional cross-lingual speaker embedding representation."""
-    def __init__(self, dim: int = 192):
-        self.dim = dim
-        # Pre-calculated factory male/female cross-lingual embeddings
-        np.random.seed(42)
-        self.embeddings = {
-            "factory_male": np.random.randn(dim).astype(np.float32),
-            "factory_female": np.random.randn(dim).astype(np.float32)
-        }
-
-    def get_embedding(self, speaker_name: str = "factory_male") -> np.ndarray:
-        return self.embeddings.get(speaker_name, self.embeddings["factory_male"])
-
-
-class FSQAcousticPredictor:
-    """
-    Finite Scalar Quantization (FSQ) Acoustic Generator Emulation.
-    Converts phoneme/text representations into 80-channel mel-spectrogram frames.
-    Target latency: < 60 ms on Qualcomm Hexagon NPU.
-    """
-    def __init__(self, mel_channels: int = 80):
-        self.mel_channels = mel_channels
-
-    def predict_mel(self, text: str, speaker_emb: np.ndarray) -> np.ndarray:
-        """Predicts 80-dimensional log-mel acoustic frames from text and speaker identity."""
-        # 80 frames per second = 12.5ms frame stride
-        # Standard speech rate ~ 6-8 phonemes per second
-        num_frames = max(24, int(len(text) * 12))
-        
-        # Base mel energy profile matching human speech resonances
-        mel = np.zeros((self.mel_channels, num_frames), dtype=np.float32)
-        for i in range(self.mel_channels):
-            freq_weight = np.exp(-i / 25.0)
-            mel[i, :] = -2.0 + 3.0 * freq_weight * np.sin(np.linspace(0, 3.14 * len(text), num_frames))
-            
-        # Add speaker conditioning bias
-        emb_bias = np.mean(speaker_emb[:self.mel_channels]) * 0.2
-        mel += emb_bias
-        return mel
-
-
-import io
-import hashlib
 import asyncio
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import threading
 
-try:
-    import edge_tts
-    import soundfile as sf
-    HAS_EDGE_TTS = True
-except ImportError:
-    HAS_EDGE_TTS = False
+import numpy as np
+import soundfile as sf
 
-TTS_CACHE_DIR = Path(__file__).resolve().parent.parent / "cache" / "tts_cache"
-TTS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+from config import MODELS_DIR, CACHE_DIR, TTS_ALLOW_ONLINE_FALLBACK, TTS_ONLINE_TIMEOUT_SECONDS
+from audio.preprocess import AudioPreprocessor
+
+TTS_CACHE_DIR = CACHE_DIR / "speech_v2"
+PIPER_MODELS = {"vi": MODELS_DIR / "tts" / "vi_VN-vais1000-medium.onnx",
+                "zh": MODELS_DIR / "tts" / "zh_CN-huayan-medium.onnx"}
 
 
-class CosyVoiceTTS:
-    """
-    CosyVoice2 Multilingual Neural Speech Synthesizer.
-    Features:
-    - High-fidelity Neural Voice (Vietnamese: vi-VN-HoaiMyNeural, Chinese: zh-CN-XiaoxiaoNeural).
-    - Persistent Instant-Playback Cache (0ms latency on repeated phrases).
-    - Emergency Audio Bank for instant zero-latency safety alerts.
-    - Bone-conduction / BLE transmission routing.
-    """
+class SpeechTTS:
+    sample_rate = 24000
+    voice_cloning_supported = False
 
-    def __init__(self, session=None, model_path: Optional[Path] = None):
-        self.model_path = model_path or TTS_MODEL_PATH
-        self.session = session
-        self.sample_rate = 24000
-        
-        # Sub-components
-        self.speaker_mgr = SpeakerEmbedding()
-        self.fsq_predictor = FSQAcousticPredictor()
-        self.vocoder = HiFiGANVocoder()
-        self.emergency_bank = EmergencyAudioBank(sample_rate=self.sample_rate)
-        self.ble_output = BoneConductionOutputManager(sample_rate=self.sample_rate)
-        
+    def __init__(self, session=None, model_path=None):
+        if session is not None or model_path is not None:
+            raise ValueError("Generic/CosyVoice ONNX synthesis is not implemented; configure real Piper voice files")
+        self._voices = {}
+        self._lock = threading.RLock()
+        self.cache_enabled = True
+        self.last_backend = "not_run"
+        self.last_source_backend = None
         self.is_offline = True
-        self._loaded = True
-        print("[CosyVoice2] Initialized Neural Speech Synthesis Engine (Edge-TTS + Fast Cache + Emergency Bank).")
 
-    def synthesize(
-        self,
-        text: str,
-        lang: str = "zh",
-        speaker_id: str = "factory_male",
-        route_to_bone_conduction: bool = True
-    ) -> Optional[np.ndarray]:
-        """
-        Synthesize text (Chinese or Vietnamese) to 24kHz float32 PCM audio waveform.
-        Produces clear, natural human speech with zero static noise.
-        """
-        if not text or not text.strip():
+    @staticmethod
+    def _validate(audio):
+        audio = np.asarray(audio, np.float32)
+        if audio.ndim != 1 or not len(audio) or not np.isfinite(audio).all() or np.max(np.abs(audio)) < 1e-6:
+            raise RuntimeError("Speech backend returned an empty, silent or invalid waveform")
+        return audio
+
+    def _piper(self, text, lang):
+        path = PIPER_MODELS[lang]
+        if not path.is_file():
             return None
+        from piper import PiperVoice
+        if lang not in self._voices:
+            from piper.config import PiperConfig
+            import onnxruntime as ort
+            options = ort.SessionOptions()
+            options.intra_op_num_threads = 2
+            options.inter_op_num_threads = 1
+            options.add_session_config_entry("session.intra_op.allow_spinning", "0")
+            options.add_session_config_entry("session.inter_op.allow_spinning", "0")
+            self._voices[lang] = PiperVoice(
+                session=ort.InferenceSession(str(path), sess_options=options, providers=["CPUExecutionProvider"]),
+                config=PiperConfig.from_dict(json.loads(Path(f"{path}.json").read_text(encoding="utf-8"))),
+            )
+        chunks = list(self._voices[lang].synthesize(text))
+        if not chunks:
+            raise RuntimeError("Piper returned no audio chunks")
+        audio = np.concatenate([chunk.audio_float_array for chunk in chunks])
+        return AudioPreprocessor().resample(audio, chunks[0].sample_rate, self.sample_rate)
 
-        clean_text = text.strip()
-        t0 = time.perf_counter()
+    def _sapi(self, text, lang):
+        if sys.platform != "win32":
+            return None
+        # Bound native COM synthesis in its own process; it cannot strand the worker.
+        with tempfile.TemporaryDirectory(prefix="duovoice_sapi_") as directory:
+            path = Path(directory) / "speech.wav"
+            result = subprocess.run(
+                [sys.executable, "-m", "tts.cosyvoice", "--sapi-worker", lang, str(path)],
+                input=text, text=True, encoding="utf-8", capture_output=True, timeout=15,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                cwd=str(Path(__file__).resolve().parents[1]),
+            )
+            if result.returncode != 0 or not path.is_file():
+                return None
+            audio, rate = sf.read(path, dtype="float32")
+            if audio.ndim > 1:
+                audio = audio.mean(axis=1)
+            return AudioPreprocessor().resample(audio, rate, self.sample_rate)
 
-        # Step 1: Check Emergency Phrase Bank for instant zero-latency playback
-        emergency_audio = self.emergency_bank.get_emergency_audio(clean_text, lang=lang)
-        if emergency_audio is not None:
-            if route_to_bone_conduction:
-                self.ble_output.transmit_audio(emergency_audio)
-            return emergency_audio
+    def _edge(self, text, lang):
+        import edge_tts
 
-        # Step 2: Check Persistent Speech Cache (< 1ms load time)
-        cache_key = hashlib.md5(f"{lang}:{clean_text}".encode("utf-8")).hexdigest()
-        cache_file = TTS_CACHE_DIR / f"{cache_key}.wav"
-        if cache_file.exists():
-            try:
-                cached_wav, sr = sf.read(str(cache_file), dtype="float32")
-                if route_to_bone_conduction:
-                    self.ble_output.transmit_audio(cached_wav)
-                return cached_wav
-            except Exception:
-                pass
+        async def generate():
+            voice = {"vi": "vi-VN-HoaiMyNeural", "zh": "zh-CN-XiaoxiaoNeural"}[lang]
+            data = io.BytesIO()
+            async for chunk in edge_tts.Communicate(text, voice).stream():
+                if chunk["type"] == "audio":
+                    data.write(chunk["data"])
+            data.seek(0)
+            audio, rate = sf.read(data, dtype="float32")
+            if audio.ndim > 1:
+                audio = audio.mean(axis=1)
+            return AudioPreprocessor().resample(audio, rate, self.sample_rate)
 
-        # Step 3: Fast Offline Native Speech for Chinese (Windows SAPI5 Huihui) — ~300ms, 100% On-Device
-        if lang in ("zh", "man"):
-            try:
-                import pyttsx3
-                import tempfile
-                engine = pyttsx3.init()
-                target_voice = None
-                for v in engine.getProperty("voices"):
-                    if "ZH-CN" in v.id.upper() or "HUIHUI" in v.name.upper() or "CHINESE" in v.name.upper():
-                        target_voice = v.id
-                        break
-                if target_voice:
-                    engine.setProperty("voice", target_voice)
-                    engine.setProperty("rate", 175)
-                    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
-                        tmp_path = tf.name
-                    engine.save_to_file(clean_text, tmp_path)
-                    engine.runAndWait()
-                    sapi_wav, sr = sf.read(tmp_path, dtype="float32")
-                    try:
-                        os.remove(tmp_path)
-                    except Exception:
-                        pass
-                    if sapi_wav.ndim > 1:
-                        sapi_wav = sapi_wav.mean(axis=1)
-                    if sr != self.sample_rate:
-                        ratio = self.sample_rate / sr
-                        new_len = int(len(sapi_wav) * ratio)
-                        indices = np.linspace(0, len(sapi_wav) - 1, new_len)
-                        sapi_wav = np.interp(indices, np.arange(len(sapi_wav)), sapi_wav).astype(np.float32)
-                    try:
-                        sf.write(str(cache_file), sapi_wav, self.sample_rate)
-                    except Exception:
-                        pass
-                    if route_to_bone_conduction:
-                        self.ble_output.transmit_audio(sapi_wav)
-                    return sapi_wav
-            except Exception as e:
-                pass
+        return asyncio.run(asyncio.wait_for(generate(), TTS_ONLINE_TIMEOUT_SECONDS))
 
-        # Step 4: Neural Voice Synthesis (Edge-TTS)
-        if HAS_EDGE_TTS:
-            voice = "zh-CN-XiaoxiaoNeural" if lang in ("zh", "man") else "vi-VN-HoaiMyNeural"
-            
-            async def _synth():
-                comm = edge_tts.Communicate(clean_text, voice)
-                buf = io.BytesIO()
-                async for chunk in comm.stream():
-                    if chunk["type"] == "audio":
-                        buf.write(chunk["data"])
-                buf.seek(0)
-                data, sr = sf.read(buf, dtype="float32")
-                if data.ndim > 1:
-                    data = data.mean(axis=1)
-                # Resample to 24000Hz if needed
-                if sr != self.sample_rate:
-                    ratio = self.sample_rate / sr
-                    new_len = int(len(data) * ratio)
-                    indices = np.linspace(0, len(data) - 1, new_len)
-                    data = np.interp(indices, np.arange(len(data)), data).astype(np.float32)
-                # Save to cache
-                try:
-                    sf.write(str(cache_file), data, self.sample_rate)
-                except Exception:
-                    pass
-                return data
-
-            try:
-                loop = asyncio.new_event_loop()
-                asyncio.set_event_loop(loop)
-                waveform = loop.run_until_complete(_synth())
-                loop.close()
-
-                if route_to_bone_conduction:
-                    self.ble_output.transmit_audio(waveform)
-                return waveform
-            except Exception as e:
-                pass
-
-        # Step 5: Offline System TTS Fallback (pyttsx3)
-        try:
-            import pyttsx3
-            import tempfile
-            engine = pyttsx3.init()
-            voices = engine.getProperty("voices")
-            target_voice = None
-            if lang in ("zh", "man"):
-                for v in voices:
-                    if "ZH-CN" in v.id.upper() or "HUIHUI" in v.name.upper() or "CHINESE" in v.name.upper():
-                        target_voice = v.id
-                        break
-            elif lang in ("vi", "vie"):
-                for v in voices:
-                    if "VI-VN" in v.id.upper() or "VIET" in v.name.upper() or "AN" in v.name.upper():
-                        target_voice = v.id
-                        break
-            
-            # CRITICAL: If language is Vietnamese and no Vietnamese SAPI voice exists on Windows,
-            # DO NOT allow Microsoft David (English voice) to read Vietnamese in broken English!
-            if lang in ("vi", "vie") and not target_voice:
-                raise RuntimeError("No native SAPI5 Vietnamese voice available; fallback to audio chime")
-
-            if target_voice:
-                engine.setProperty("voice", target_voice)
-            engine.setProperty("rate", 160)
-            with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
-                tmp_path = tf.name
-            
-            engine.save_to_file(clean_text, tmp_path)
-            engine.runAndWait()
-            
-            sapi_wav, sr = sf.read(tmp_path, dtype="float32")
-            try:
-                os.remove(tmp_path)
-            except Exception:
-                pass
-                
-            if sapi_wav.ndim > 1:
-                sapi_wav = sapi_wav.mean(axis=1)
-                
-            if sr != self.sample_rate:
-                ratio = self.sample_rate / sr
-                new_len = int(len(sapi_wav) * ratio)
-                indices = np.linspace(0, len(sapi_wav) - 1, new_len)
-                sapi_wav = np.interp(indices, np.arange(len(sapi_wav)), sapi_wav).astype(np.float32)
-                
-            # Cache offline SAPI result
-            try:
-                sf.write(str(cache_file), sapi_wav, self.sample_rate)
-            except Exception:
-                pass
-                
-            if route_to_bone_conduction:
-                self.ble_output.transmit_audio(sapi_wav)
-            return sapi_wav
-        except Exception as e:
-            print(f"[CosyVoice2] Offline SAPI5 TTS notice: {e}")
-
-        # Step 5: Clean gentle confirmation chime instead of harsh buzzing noise
-        dur = max(0.4, min(1.2, len(clean_text) * 0.08))
-        t = np.linspace(0, dur, int(self.sample_rate * dur), endpoint=False)
-        chime = 0.15 * np.sin(2.0 * np.pi * 523.25 * t) * np.exp(-3.0 * t)
-        chime_wav = chime.astype(np.float32)
+    def synthesize(self, text, lang="zh", speaker_id="factory_male", route_to_bone_conduction=False):
+        if speaker_id != "factory_male":
+            raise NotImplementedError("Voice cloning/speaker conditioning is not implemented")
         if route_to_bone_conduction:
-            self.ble_output.transmit_audio(chime_wav)
-        return chime_wav
+            raise NotImplementedError("No physical BLE audio transport is integrated")
+        if lang not in PIPER_MODELS:
+            raise ValueError(f"Speech output supports vi and zh, received {lang}")
+        if not text or not text.strip():
+            raise ValueError("Cannot synthesize empty text")
+        text = text.strip()
+        key = hashlib.sha256(f"speech-v2:{lang}:{text}".encode()).hexdigest()
+        wav_path, meta_path = TTS_CACHE_DIR / f"{key}.wav", TTS_CACHE_DIR / f"{key}.json"
+        with self._lock:
+            if self.cache_enabled and wav_path.is_file() and meta_path.is_file():
+                try:
+                    metadata = json.loads(meta_path.read_text(encoding="utf-8"))
+                    if metadata.get("schema") == 2 and metadata.get("backend") in {
+                        "piper_vi_offline", "piper_zh_offline", "sapi5_offline", "edge_tts_online"
+                    }:
+                        audio, rate = sf.read(wav_path, dtype="float32")
+                        audio = self._validate(AudioPreprocessor().resample(audio, rate, self.sample_rate))
+                        self.last_backend = "wav_cache"
+                        self.last_source_backend = metadata["backend"]
+                        self.is_offline = True
+                        return audio
+                except (ValueError, OSError, RuntimeError):
+                    pass
+            errors = []
+            candidates = [(f"piper_{lang}_offline", self._piper), ("sapi5_offline", self._sapi)]
+            if TTS_ALLOW_ONLINE_FALLBACK:
+                candidates.append(("edge_tts_online", self._edge))
+            for backend, generate in candidates:
+                try:
+                    audio = generate(text, lang)
+                    if audio is None:
+                        errors.append(f"{backend}: voice unavailable")
+                        continue
+                    audio = self._validate(audio)
+                except Exception as exc:
+                    errors.append(f"{backend}: {exc}")
+                    continue
+                self.last_backend = self.last_source_backend = backend
+                self.is_offline = backend != "edge_tts_online"
+                if self.cache_enabled:
+                    try:
+                        TTS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+                        sf.write(wav_path, audio, self.sample_rate)
+                        meta_path.write_text(json.dumps({"schema": 2, "backend": backend, "sample_rate": self.sample_rate}), encoding="utf-8")
+                    except OSError as exc:
+                        print(f"[TTS] Cache write failed: {exc}")
+                return audio
+            self.last_backend = "unavailable"
+            raise RuntimeError("No speech backend succeeded: " + "; ".join(errors))
 
-    def synthesize_stream(self, text: str, lang: str = "zh", speaker_id: str = "factory_male") -> Optional[np.ndarray]:
-        """Streaming synthesis interface matching pipeline specifications."""
-        return self.synthesize(text, lang=lang, speaker_id=speaker_id)
+    def iter_audio(self, text, lang="zh"):
+        """Sentence-chunked synthesis, not token-level or voice-cloning inference."""
+        parts = [part.strip() for part in re.split(r"(?<=[。！？.!?;；])\s*", text) if part.strip()]
+        if not parts:
+            raise ValueError("Cannot synthesize empty text")
+        for part in parts:
+            yield self.synthesize(part, lang=lang)
+
+    def synthesize_stream(self, text, lang="zh", speaker_id="factory_male"):
+        return self.synthesize(text, lang, speaker_id)
+
+
+# Compatibility names do not imply the CosyVoice neural architecture is loaded.
+CosyVoiceTTS = SpeechTTS
 
 
 class StreamingTTS:
-    """High-level Streaming Wrapper for CosyVoiceTTS."""
-
     def __init__(self, session=None, model_path=None):
-        self.tts = CosyVoiceTTS(session=session, model_path=model_path)
+        self.tts = SpeechTTS(session, model_path)
 
-    def synthesize_stream(self, text: str, lang: str = "zh") -> Optional[np.ndarray]:
-        return self.tts.synthesize_stream(text, lang=lang)
+    def synthesize_stream(self, text, lang="zh"):
+        return self.tts.synthesize(text, lang)
+
+    def iter_audio(self, text, lang="zh"):
+        yield from self.tts.iter_audio(text, lang)
+
+
+def _sapi_worker(lang, output):
+    import pyttsx3
+    sys.stdin.reconfigure(encoding="utf-8")
+    engine = pyttsx3.init()
+    locale = {"vi": "vi-vn", "zh": "zh-cn"}[lang]
+    matching = [v for v in engine.getProperty("voices") if locale in v.id.lower()
+                or (lang == "zh" and "huihui" in v.name.lower())]
+    if not matching:
+        return 2
+    engine.setProperty("voice", matching[0].id)
+    engine.setProperty("rate", 175)
+    engine.save_to_file(sys.stdin.read(), output)
+    engine.runAndWait()
+    return 0
+
+
+if __name__ == "__main__" and len(sys.argv) == 4 and sys.argv[1] == "--sapi-worker":
+    sys.exit(_sapi_worker(sys.argv[2], sys.argv[3]))

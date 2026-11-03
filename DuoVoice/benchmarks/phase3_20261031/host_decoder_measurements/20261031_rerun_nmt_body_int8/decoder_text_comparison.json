@@ -1,0 +1,947 @@
+{
+  "scope": "cloud_encoder_plus_host_decoder_diagnostic",
+  "full_device_e2e": false,
+  "decoder_device": "local CPU",
+  "decoder_model": "facebook/nllb-200-distilled-600M",
+  "inference_job": "jp8r1mjkg",
+  "device_outputs_sha256": "f3a92a416ca4eabab78e9025d495ecb7b597625863316a9779e46807021fbdca",
+  "identical_token_sequences": 0,
+  "sample_count": 20,
+  "all_generations_ended_with_eos": true,
+  "quality_note": "Inspect real texts; token agreement is not translation accuracy or a corpus-quality score.",
+  "samples": [
+    {
+      "id": "vi/VM-0223",
+      "recorded_source_text": "Bạn đã mang hộ chiếu chưa?",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "你有没有护照?",
+        "tokens": [
+          2,
+          256200,
+          12695,
+          249113,
+          23938,
+          251660,
+          250963,
+          248130,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "现在,我们要做什么?",
+        "tokens": [
+          2,
+          256200,
+          248059,
+          84683,
+          248079,
+          14994,
+          249093,
+          250566,
+          70331,
+          248130,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "zh/VM-0223",
+      "recorded_source_text": "你带护照了吗？",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "Anh có hộ chiếu không?",
+        "tokens": [
+          2,
+          256193,
+          22199,
+          1601,
+          46094,
+          132552,
+          2772,
+          248130,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "Ông đã được nhận định là người có thể làm điều đó.",
+        "tokens": [
+          2,
+          256193,
+          35603,
+          3200,
+          2556,
+          12239,
+          11905,
+          1282,
+          3071,
+          1601,
+          3358,
+          5999,
+          7901,
+          4787,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "vi/VM-0237",
+      "recorded_source_text": "Tôi xin được giới thiệu cho các bạn trước chút, vị này là giáo sư trường tôi, vị này là hiệu trưởng trường tôi.",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "我首先要向大家介绍,你是我的校长,你是我的校长.",
+        "tokens": [
+          2,
+          256200,
+          4071,
+          208252,
+          249093,
+          249827,
+          105352,
+          251201,
+          254773,
+          248079,
+          249188,
+          249221,
+          26184,
+          250789,
+          251045,
+          248079,
+          249188,
+          249221,
+          26184,
+          250789,
+          251045,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "现在,我们要做什么?",
+        "tokens": [
+          2,
+          256200,
+          248059,
+          84683,
+          248079,
+          14994,
+          249093,
+          250566,
+          70331,
+          248130,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "zh/VM-0237",
+      "recorded_source_text": "我给大家介绍一下，这位是我们学校的教授，这位是我们学校的校长。",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "Tôi muốn giới thiệu với bạn rằng, đây là giáo sư của chúng tôi, và đây là giám đốc của chúng tôi.",
+        "tokens": [
+          2,
+          256193,
+          16090,
+          13425,
+          12772,
+          117138,
+          3362,
+          3278,
+          7891,
+          248079,
+          14138,
+          1282,
+          27975,
+          63176,
+          1440,
+          5044,
+          4164,
+          248079,
+          1153,
+          14138,
+          1282,
+          81865,
+          88665,
+          1440,
+          5044,
+          4164,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "Ông ấy đã làm việc với chúng tôi.",
+        "tokens": [
+          2,
+          256193,
+          35603,
+          18902,
+          3200,
+          5999,
+          6829,
+          3362,
+          5044,
+          4164,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "vi/VM-0244",
+      "recorded_source_text": "Lần trước bạn đã xem mấy căn chung cư rồi?",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "你看过最后几套公寓吗?",
+        "tokens": [
+          2,
+          256200,
+          12695,
+          250746,
+          250562,
+          159270,
+          252339,
+          253461,
+          249846,
+          254825,
+          251742,
+          248130,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "现在,我们要做什么呢?",
+        "tokens": [
+          2,
+          256200,
+          248059,
+          84683,
+          248079,
+          14994,
+          249093,
+          250566,
+          70331,
+          250118,
+          248130,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "zh/VM-0244",
+      "recorded_source_text": "上次你看了几套公寓了？",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "Lần cuối anh xem bao nhiêu căn hộ?",
+        "tokens": [
+          2,
+          256193,
+          155,
+          3890,
+          32070,
+          11728,
+          23329,
+          5952,
+          119885,
+          69111,
+          46094,
+          248130,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "Các bạn có thể thấy điều này khi bạn đang ở trong tình trạng khó khăn.",
+        "tokens": [
+          2,
+          256193,
+          18565,
+          3278,
+          1601,
+          3358,
+          10493,
+          7901,
+          4357,
+          4320,
+          3278,
+          9772,
+          5591,
+          2642,
+          20614,
+          61308,
+          35090,
+          72544,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "vi/VM-0370",
+      "recorded_source_text": "Tôi đã bơi một tiếng đồng hồ.",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "我游了一个小时.",
+        "tokens": [
+          2,
+          256200,
+          4071,
+          252311,
+          249568,
+          14257,
+          250014,
+          250230,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "现在,我知道,这是一个很好的选择.",
+        "tokens": [
+          2,
+          256200,
+          248059,
+          84683,
+          248079,
+          248956,
+          19980,
+          248079,
+          74640,
+          14257,
+          251563,
+          96339,
+          158846,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "zh/VM-0370",
+      "recorded_source_text": "我游了一个小时了。",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "Tôi đã đi bộ một giờ rồi.",
+        "tokens": [
+          2,
+          256193,
+          16090,
+          3200,
+          3596,
+          17883,
+          1777,
+          16665,
+          35394,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "Ông ta đã nói với chúng ta rằng:",
+        "tokens": [
+          2,
+          256193,
+          35603,
+          133,
+          3200,
+          8367,
+          3362,
+          5044,
+          133,
+          7891,
+          248144,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "vi/VM-0383",
+      "recorded_source_text": "Được điểm tối đa.",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "得到最多的分数.",
+        "tokens": [
+          2,
+          256200,
+          248059,
+          65483,
+          249263,
+          249352,
+          248506,
+          249072,
+          249603,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "现在,我们正在努力.",
+        "tokens": [
+          2,
+          256200,
+          248059,
+          84683,
+          248079,
+          14994,
+          117970,
+          31315,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "zh/VM-0383",
+      "recorded_source_text": "这次她参加了国外大学考试。这次考试非常难，但是她考得很好，得了满分。",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "Lần này cô tham gia kỳ thi đại học nước ngoài. Đây là một kỳ thi rất khó khăn, nhưng cô đã tốt, và đã đạt điểm tốt.",
+        "tokens": [
+          2,
+          256193,
+          155,
+          3890,
+          4357,
+          14907,
+          23450,
+          7251,
+          21313,
+          3721,
+          23399,
+          10115,
+          13595,
+          29618,
+          248075,
+          41734,
+          1282,
+          1777,
+          21313,
+          3721,
+          13309,
+          35090,
+          72544,
+          248079,
+          12001,
+          14907,
+          3200,
+          15701,
+          248079,
+          1153,
+          3200,
+          44426,
+          21048,
+          15701,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "Ông ấy đã làm việc với tôi.",
+        "tokens": [
+          2,
+          256193,
+          35603,
+          18902,
+          3200,
+          5999,
+          6829,
+          3362,
+          4164,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "vi/VM-0430",
+      "recorded_source_text": "Bạn còn muốn cái khác không?",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "你还想要什么?",
+        "tokens": [
+          2,
+          256200,
+          12695,
+          251293,
+          155543,
+          70331,
+          248130,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "现在,我在做什么?",
+        "tokens": [
+          2,
+          256200,
+          248059,
+          84683,
+          248079,
+          248956,
+          249057,
+          250566,
+          70331,
+          248130,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "zh/VM-0430",
+      "recorded_source_text": "你还要别的吗？",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "Anh muốn gì khác?",
+        "tokens": [
+          2,
+          256193,
+          22199,
+          13425,
+          9553,
+          8207,
+          248130,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "Ông ấy đã làm việc với chúng tôi.",
+        "tokens": [
+          2,
+          256193,
+          35603,
+          18902,
+          3200,
+          5999,
+          6829,
+          3362,
+          5044,
+          4164,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "vi/VM-0475",
+      "recorded_source_text": "Hàng ngày tôi đều kiên trì luyện tập một tiếng đồng hồ.",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "每天我坚持练习一个小时.",
+        "tokens": [
+          2,
+          256200,
+          96991,
+          249910,
+          248956,
+          253016,
+          249538,
+          253903,
+          253214,
+          14257,
+          250014,
+          250230,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "现在,我们需要一个人来做.",
+        "tokens": [
+          2,
+          256200,
+          248059,
+          84683,
+          248079,
+          14994,
+          24474,
+          14257,
+          248624,
+          249412,
+          250566,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "zh/VM-0475",
+      "recorded_source_text": "我每天都坚持练习一个小时。",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "Tôi cố gắng tập luyện một giờ mỗi ngày.",
+        "tokens": [
+          2,
+          256193,
+          16090,
+          34187,
+          57922,
+          24219,
+          109798,
+          1777,
+          16665,
+          27014,
+          10975,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "Ông ấy đã từng là một người đàn ông, và ông ấy đã từng là một người đàn ông.",
+        "tokens": [
+          2,
+          256193,
+          35603,
+          18902,
+          3200,
+          34421,
+          1282,
+          1777,
+          3071,
+          52356,
+          10163,
+          248079,
+          1153,
+          10163,
+          18902,
+          3200,
+          34421,
+          1282,
+          1777,
+          3071,
+          52356,
+          10163,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "vi/VM-0484",
+      "recorded_source_text": "Vậy 101 nhân dân tệ nhé, được không?",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "现在我们要做101元,好吗?",
+        "tokens": [
+          2,
+          256200,
+          248059,
+          84683,
+          14994,
+          249093,
+          250566,
+          4560,
+          248126,
+          250465,
+          248079,
+          249725,
+          251742,
+          248130,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "现在,我们要做什么?",
+        "tokens": [
+          2,
+          256200,
+          248059,
+          84683,
+          248079,
+          14994,
+          249093,
+          250566,
+          70331,
+          248130,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "zh/VM-0484",
+      "recorded_source_text": "那101块钱吧，行吗？",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "Đó là 101 đô la, phải không?",
+        "tokens": [
+          2,
+          256193,
+          34859,
+          1282,
+          68192,
+          54592,
+          82,
+          248079,
+          7005,
+          2772,
+          248130,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "Ông ấy đã làm gì để làm cho tôi biết.",
+        "tokens": [
+          2,
+          256193,
+          35603,
+          18902,
+          3200,
+          5999,
+          9553,
+          4225,
+          5999,
+          1925,
+          4164,
+          9820,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "vi/VM-0527",
+      "recorded_source_text": "Tôi cũng thường lên mạng xem phim HD Trung Quốc và phim bộ.",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "我也经常上网看中国高清电影和电影.",
+        "tokens": [
+          2,
+          256200,
+          4071,
+          250178,
+          233429,
+          249147,
+          251765,
+          250746,
+          16590,
+          249714,
+          251582,
+          143157,
+          249249,
+          143157,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "现在,我们要做什么?",
+        "tokens": [
+          2,
+          256200,
+          248059,
+          84683,
+          248079,
+          14994,
+          249093,
+          250566,
+          70331,
+          248130,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "zh/VM-0527",
+      "recorded_source_text": "我也经常上网看高清中国电影和电视剧。",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "Tôi cũng thường xuyên truy cập vào Internet để xem phim và truyền hình Trung Quốc cao cấp.",
+        "tokens": [
+          2,
+          256193,
+          16090,
+          7980,
+          16865,
+          76495,
+          22096,
+          47039,
+          5893,
+          13288,
+          4225,
+          23329,
+          44988,
+          1153,
+          31178,
+          16329,
+          23200,
+          19533,
+          18157,
+          15626,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "Các nhà văn đã nói rằng họ đã làm việc với nhau trong một thời gian dài.",
+        "tokens": [
+          2,
+          256193,
+          18565,
+          8569,
+          34643,
+          3200,
+          8367,
+          7891,
+          4116,
+          3200,
+          5999,
+          6829,
+          3362,
+          18923,
+          2642,
+          1777,
+          11823,
+          15906,
+          35610,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "vi/VM-0538",
+      "recorded_source_text": "Vali của bạn nặng không?",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "你的包装有没有重?",
+        "tokens": [
+          2,
+          256200,
+          12695,
+          248506,
+          250733,
+          251079,
+          249113,
+          23938,
+          249668,
+          248130,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "为了让我们可以找到一个好处的东西,我们需要一个好处.",
+        "tokens": [
+          2,
+          256200,
+          248059,
+          113068,
+          252190,
+          14994,
+          10906,
+          212396,
+          14257,
+          249725,
+          251383,
+          248506,
+          210207,
+          248079,
+          14994,
+          24474,
+          14257,
+          249725,
+          251383,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    },
+    {
+      "id": "zh/VM-0538",
+      "recorded_source_text": "你的行李箱重吗？",
+      "ground_truth": null,
+      "cpu_encoder_host_decoder": {
+        "text": "Thùng hành lý của anh nặng không?",
+        "tokens": [
+          2,
+          256193,
+          1793,
+          7740,
+          14019,
+          12181,
+          1440,
+          11728,
+          100655,
+          2772,
+          248130,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "device_encoder_host_decoder": {
+        "text": "Ông ấy đã làm việc với tôi.",
+        "tokens": [
+          2,
+          256193,
+          35603,
+          18902,
+          3200,
+          5999,
+          6829,
+          3362,
+          4164,
+          248075,
+          2
+        ],
+        "ended_with_eos": true
+      },
+      "identical_tokens": false
+    }
+  ]
+}

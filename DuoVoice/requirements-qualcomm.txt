@@ -1,0 +1,2 @@
+# Install on top of the runtime only for genuine AI Hub export/profile commands.
+qai-hub==0.50.0

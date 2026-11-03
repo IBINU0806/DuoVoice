@@ -70,56 +70,31 @@ EMERGENCY_50_PHRASES: Dict[str, Tuple[str, str, float]] = {
 
 
 class EmergencyAudioBank:
-    """Pre-rendered audio bank for zero-latency fail-safe playback."""
+    """Optional human-recorded WAV files. Missing recordings fall through to real TTS."""
 
-    def __init__(self, sample_rate: int = 24000):
+    def __init__(self, sample_rate=24000, audio_dir=None):
+        from pathlib import Path
         self.sample_rate = sample_rate
-        self._cached_waveforms: Dict[str, np.ndarray] = {}
-        self._init_audio_bank()
+        self.audio_dir = Path(audio_dir) if audio_dir else Path(__file__).resolve().parents[1] / "data" / "emergency_audio"
 
-    def _init_audio_bank(self):
-        """Synthesize and cache acoustic waveforms for all 50 emergency phrases."""
-        # Pre-cache procedural acoustic wave for critical signals
-        for key, (vi_text, zh_text, priority) in EMERGENCY_50_PHRASES.items():
-            self._cached_waveforms[f"{key}_vi"] = self._synthesize_alert_tone(vi_text, priority)
-            self._cached_waveforms[f"{key}_zh"] = self._synthesize_alert_tone(zh_text, priority)
-
-    def _synthesize_alert_tone(self, text: str, priority: float) -> np.ndarray:
-        """Synthesizes an immediate audible emergency announcement."""
-        dur = max(0.5, len(text) * 0.10)
-        t = np.linspace(0, dur, int(self.sample_rate * dur), endpoint=False)
-        
-        # Priority 1: High-urgency alert dual-tone (880Hz / 440Hz)
-        # Priority 2: Warning tone (587Hz)
-        # Priority 3: Operational chime (440Hz)
-        f_base = 880.0 if priority == 1.0 else (587.0 if priority == 2.0 else 440.0)
-        carrier = np.sin(2.0 * np.pi * f_base * t)
-        modulator = 0.5 + 0.5 * np.sin(2.0 * np.pi * 5.0 * t)
-        
-        waveform = 0.4 * carrier * modulator
-        # Apply smooth envelope
-        fade = int(self.sample_rate * 0.02)
-        waveform[:fade] *= np.linspace(0, 1, fade)
-        waveform[-fade:] *= np.linspace(1, 0, fade)
-        return waveform.astype(np.float32)
-
-    def get_emergency_audio(self, phrase_or_key: str, lang: str = "zh") -> Optional[np.ndarray]:
-        """Lookup emergency audio by phrase keyword or key."""
-        clean = phrase_or_key.strip().lower()
-        
-        # Direct key match
-        direct_key = f"{clean}_{lang}"
-        if direct_key in self._cached_waveforms:
-            return self._cached_waveforms[direct_key]
-            
-        # Search in phrases text
+    def get_emergency_audio(self, phrase_or_key, lang="zh"):
+        import soundfile as sf
+        from audio.preprocess import AudioPreprocessor
+        clean = phrase_or_key.strip().casefold()
         for key, (vi_text, zh_text, _) in EMERGENCY_50_PHRASES.items():
-            if clean in vi_text.lower() or clean in zh_text:
-                lookup_key = f"{key}_{lang}"
-                if lookup_key in self._cached_waveforms:
-                    return self._cached_waveforms[lookup_key]
-                    
+            target = vi_text if lang == "vi" else zh_text
+            if clean not in {key.casefold(), target.casefold()}:
+                continue
+            path = self.audio_dir / f"{key}_{lang}.wav"
+            if not path.is_file():
+                return None
+            audio, sr = sf.read(path, dtype="float32")
+            if audio.ndim > 1:
+                audio = audio.mean(axis=1)
+            if not len(audio) or not np.isfinite(audio).all() or np.max(np.abs(audio)) < 1e-6:
+                raise ValueError(f"Invalid emergency recording: {path}")
+            return AudioPreprocessor().resample(audio, sr, self.sample_rate)
         return None
 
-    def list_phrases(self) -> Dict[str, Tuple[str, str, float]]:
+    def list_phrases(self):
         return EMERGENCY_50_PHRASES.copy()

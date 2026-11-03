@@ -29,7 +29,13 @@ from typing import Optional
 
 import numpy as np
 
-from config import ASR_NUM_BEAMS, ASR_MAX_NEW_TOKENS
+from config import (
+    ASR_BACKEND,
+    ASR_CT2_MODEL_PATH,
+    ASR_MAX_NEW_TOKENS,
+    ASR_NUM_BEAMS,
+    ASR_USE_DOMAIN_PROMPT,
+)
 
 
 class WhisperASR:
@@ -54,13 +60,14 @@ class WhisperASR:
         self._device = None
         self._loaded = False
         self._lock = threading.Lock()
+        self._inference_lock = threading.Lock()
+        self._backend = "transformers"
 
     def _ensure_loaded(self):
         with self._lock:
             if self._loaded:
                 return
             import torch
-            from transformers import AutoProcessor, AutoModelForSpeechSeq2Seq
 
             device = self.device or ("cuda:0" if torch.cuda.is_available() else "cpu")
             if device == "cpu":
@@ -71,14 +78,54 @@ class WhisperASR:
                     torch.set_num_threads(4)
             use_fp16 = device.startswith("cuda")
 
+            from config import HF_ASR_MODEL_ID, HF_LOCAL_FILES_ONLY
+
+            if (
+                ASR_BACKEND == "faster-whisper"
+                and self.model_id == HF_ASR_MODEL_ID
+                and ASR_CT2_MODEL_PATH.exists()
+            ):
+                try:
+                    from faster_whisper import WhisperModel
+                except ImportError:
+                    print("[WhisperASR] faster-whisper is unavailable; using Transformers backend.")
+                else:
+                    compute_type = "float16" if use_fp16 else "int8"
+                    self._model = WhisperModel(
+                        str(ASR_CT2_MODEL_PATH),
+                        device="cuda" if use_fp16 else "cpu",
+                        compute_type=compute_type,
+                        cpu_threads=torch.get_num_threads(),
+                        num_workers=1,
+                    )
+                    self._device = device
+                    self._backend = "faster-whisper"
+                    self._loaded = True
+                    print(f"[WhisperASR] [OK] Loaded CTranslate2 model from {ASR_CT2_MODEL_PATH}.")
+                    return
+
+            from transformers import AutoProcessor, AutoModelForSpeechSeq2Seq
+
             print(f"[WhisperASR] Loading {self.model_id} (language={self.language}) on {device} …")
             t0 = time.time()
 
-            self._processor = AutoProcessor.from_pretrained(self.model_id)
+            load_target = self.model_id
+            if self.model_id == "openai/whisper-small":
+                try:
+                    from config import HF_WHISPER_SMALL_LOCAL_PATH
+                    if HF_WHISPER_SMALL_LOCAL_PATH.exists():
+                        load_target = str(HF_WHISPER_SMALL_LOCAL_PATH)
+                except Exception:
+                    pass
+
+            self._processor = AutoProcessor.from_pretrained(
+                load_target, local_files_only=HF_LOCAL_FILES_ONLY
+            )
             self._model = AutoModelForSpeechSeq2Seq.from_pretrained(
-                self.model_id,
+                load_target,
                 dtype=torch.float16 if use_fp16 else torch.float32,
                 low_cpu_mem_usage=True,   # avoids a transient second full copy of weights in RAM
+                local_files_only=HF_LOCAL_FILES_ONLY,
             )
             self._model.to(device)
             self._model.eval()
@@ -120,27 +167,75 @@ class WhisperASR:
             audio = np.interp(indices, np.arange(len(audio)), audio).astype(np.float32)
             sample_rate = 16000
 
-        # Whole-utterance peak normalization to optimal dynamic range
+        # Check energy levels — reject ambient noise / silence before running expensive inference
         peak = float(np.max(np.abs(audio))) if len(audio) > 0 else 0.0
-        if peak > 1e-5:
-            audio = (audio / peak) * 0.85
+        rms = float(np.sqrt(np.mean(audio ** 2))) if len(audio) > 0 else 0.0
+
+        from config import ASR_MIN_UTTERANCE_PEAK, ASR_MIN_UTTERANCE_RMS
+        if peak < ASR_MIN_UTTERANCE_PEAK or rms < ASR_MIN_UTTERANCE_RMS:
+            # Below human vocal energy floor: pure ambient hiss/room silence -> reject immediately
+            return ""
+
+        # Safe peak normalization only for genuine speech signals
+        audio = (audio / peak) * 0.85
+
+        active_lang = language or self.language
+
+        prompt_text = None
+        if ASR_USE_DOMAIN_PROMPT:
+            from config import ASR_INITIAL_PROMPT_VI, ASR_INITIAL_PROMPT_ZH
+            prompt_text = ASR_INITIAL_PROMPT_VI if active_lang == "vi" else ASR_INITIAL_PROMPT_ZH
+
+        if self._backend == "faster-whisper":
+            with self._inference_lock:
+                segments, _ = self._model.transcribe(
+                    audio,
+                    language=active_lang,
+                    task="transcribe",
+                    beam_size=self.num_beams,
+                    best_of=1,
+                    temperature=0.0,
+                    condition_on_previous_text=False,
+                    initial_prompt=prompt_text,
+                    vad_filter=False,
+                    without_timestamps=True,
+                )
+                return " ".join(
+                    segment.text.strip() for segment in segments if segment.text.strip()
+                ).strip()
 
         import torch
 
         inputs = self._processor(audio, sampling_rate=16000, return_tensors="pt")
         inputs = {k: v.to(self._device) for k, v in inputs.items()}
 
-        active_lang = language or self.language
+        # Retrieve or pre-compile domain prompt IDs to eliminate homophone phonetic confusion
+        prompt_ids = None
+        if ASR_USE_DOMAIN_PROMPT and not hasattr(self, "_prompt_cache"):
+            self._prompt_cache = {}
+        if ASR_USE_DOMAIN_PROMPT and active_lang in self._prompt_cache:
+            prompt_ids = self._prompt_cache[active_lang]
+        elif ASR_USE_DOMAIN_PROMPT:
+            try:
+                p_ids = self._processor.get_prompt_ids(prompt_text, return_tensors="pt")
+                self._prompt_cache[active_lang] = p_ids.to(self._device)
+                prompt_ids = self._prompt_cache[active_lang]
+            except Exception:
+                pass
 
-        with torch.inference_mode():
-            generated = self._model.generate(
-                **inputs,
-                language=active_lang,
-                task="transcribe",
-                num_beams=self.num_beams,
-                max_new_tokens=self.max_new_tokens,
-                use_cache=True,
-            )
+        gen_kwargs = {
+            "language": active_lang,
+            "task": "transcribe",
+            "num_beams": self.num_beams,
+            "max_new_tokens": self.max_new_tokens,
+            "use_cache": True,
+            "condition_on_prev_tokens": False,
+        }
+        if prompt_ids is not None:
+            gen_kwargs["prompt_ids"] = prompt_ids
+
+        with self._inference_lock, torch.inference_mode():
+            generated = self._model.generate(**inputs, **gen_kwargs)
 
         text = self._processor.batch_decode(generated, skip_special_tokens=True)[0]
         return text.strip()

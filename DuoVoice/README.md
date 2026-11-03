@@ -1,127 +1,222 @@
-# DuoVoice — On-Device Industrial Speech Translation System
-> **OneVoice AI Challenge 2026 · Phase 3 Prototype Round (Top 10 Teams)**  
-> **Target Hardware Platform:** Qualcomm Snapdragon 8 Gen 2 (Hexagon NPU v73 / QNN)  
-> **Execution Mode:** 100% Offline On-Device (Zero Internet Required / Airplane Mode Verified)
+# DuoVoice — hướng dẫn ứng dụng và phát triển
 
----
+DuoVoice thực hiện speech-to-speech Việt ↔ Trung trên PC. Tài liệu này mô tả
+source đang chạy; [README gốc](../README.md) tổng hợp hệ thống và số liệu.
 
-## 1. Quick Start Guide for Judges & Evaluators
+## 1. Môi trường
 
-### Cách 1: Khởi chạy Giao diện Demo 1-Click (Khuyến nghị)
-Chỉ cần nhấp đúp chuột vào file:
-```cmd
-run_gui.bat
-```
-*(File script tự động kích hoạt môi trường ảo `myenv`, thiết lập bảng mã UTF-8 và khởi chạy giao diện GUI)*.
+Môi trường đã thử: Windows 11 x64, CPython 3.12.8, Intel Core Ultra 7 155H, RAM 16 GB.
+GUI dùng Tkinter; audio I/O dùng sounddevice/PortAudio. CPU là cấu hình tham chiếu;
+code có nhánh CUDA khi khả dụng nhưng số liệu benchmark hiện hành là CPU.
+Các launcher `.bat` dùng CRLF và trả lại exit code của Python.
 
-### Cách 2: Chạy kiểm thử tự động toàn hệ thống (System Automated Verification)
-Kiểm tra toàn bộ 6 bài test tiêu chuẩn (Language Setup, Sub-100ms Caching, Terminology Enforcement, Fallback TTS, Safety Watchdog, Dual-MEMS & AEC):
-```cmd
-myenv\Scripts\python.exe test_system.py
-```
+Từ thư mục repo đã clone, chạy `cd DuoVoice` trước các lệnh bên dưới:
 
-### Cách 3: Chạy Benchmark thống kê chuẩn Bảng 3 (Table 3 Submission Evidence)
-Chạy benchmark tự động trên tập dữ liệu chuẩn của BTC (Vie-Man, Vie-Eng, Vie-Kor):
-```cmd
-myenv\Scripts\python.exe benchmarks/run_full_benchmark.py --pair vi-zh --limit 100
-```
-*(Kết quả tự động xuất ra `benchmarks/TABLE_3_SUBMISSION_EVIDENCE.md` và `benchmarks/benchmark_results_100.json`)*.
-
----
-
-## 2. Các Tính Năng Độc Quyền Trên Giao Diện (GUI)
-
-1. **Bộ chọn cặp ngôn ngữ động (Language Pair Selector)**:
-   - Hỗ trợ đầy đủ 6 hướng dịch theo đúng dữ liệu BTC:
-     - 🇻🇳 Tiếng Việt ⇄ 🇨🇳 Tiếng Trung (Mandarin) — Dữ liệu chuẩn `Vie-Man dataset` (180 câu + giọng đọc)
-     - 🇻🇳 Tiếng Việt ⇄ 🇬🇧 Tiếng Anh — Dữ liệu chuẩn `Vie-Eng dataset` (100 câu + giọng đọc)
-     - 🇻🇳 Tiếng Việt ⇄ 🇰🇷 Tiếng Hàn — Dữ liệu chuẩn `Vie-Kor dataset` (180 câu + giọng đọc)
-2. **Nút `🎙 Test BTC Audio (.wav)`**:
-   - Truyền trực tiếp file âm thanh gốc của BTC vào đường ống thời gian thực (real-time stream).
-   - Chứng minh trọn vẹn quy trình Voice-to-Voice: Mic Ingress ➔ Lọc nhiễu ➔ VAD ➔ PhoWhisper ASR ➔ NLLB NMT ➔ Edge-TTS phát loa ngay lập tức.
-3. **Nút `⚡ Run Test Sentence`**:
-   - Thử nghiệm các câu lệnh nhà máy khẩn cấp (E-Stop dừng máy, áp suất dầu, sự cố máy hàn, kẹt khuôn) với thời gian phản hồi **< 50ms**.
-4. **Nút `▶ START LIVE TRANSLATION`**:
-   - Dịch giọng nói trực tiếp qua micro máy tính/thiết bị với tính năng tự động nhận diện điểm dừng câu (Endpoint Detection).
-
----
-
-## 3. Kiến Trúc Hệ Thống (Pipeline Architecture)
-
-```
-   [ Dual-MEMS Microphone Ingress ]
-                  │
-                  ▼
-   [ Stage 0: Hardware Audio DSP ] ────── Dual-MEMS Beamforming + NLMS Acoustic Echo Cancellation (AEC)
-                  │
-                  ▼
-   [ Stage 1: Audio Preprocessing ] ───── 4th-order Butterworth High-Pass Filter (80Hz) + Dynamic Gain
-                  │
-                  ▼
-   [ Stage 2: Voice Activity Detector ] ─ Streaming Energy & SNR VAD + 500ms Trailing Silence Endpointing
-                  │
-                  ▼
-   [ Stage 3: Vietnamese ASR ] ────────── VinAI PhoWhisper-small INT8 + Anti-Hallucination Filter (< 300 ms)
-                  │
-                  ▼
-   [ Stage 4: Domain-Constrained NMT ] ── NLLB-200 INT8 + 500+ Term Industrial Glossary + Fuzzy Matching (< 50 ms)
-                  │
-                  ▼
-   [ Stage 5: Multilingual TTS ] ──────── On-Device CosyVoice / HiFi-GAN Vocoder (< 100 ms)
-                  │
-                  ▼
-   [ Stage 6: Fallback & Safety ] ─────── Battery/Thermal Watchdog + Text Display Fallback (Zero Crash)
+```powershell
+python -m venv myenv
+.\myenv\Scripts\python.exe -m pip install torch==2.11.0+cpu torchaudio==2.11.0+cpu --index-url https://download.pytorch.org/whl/cpu
+.\myenv\Scripts\python.exe -m pip install -r requirements.txt
+.\myenv\Scripts\python.exe -m pip check
 ```
 
----
+`requirements.txt` ghim dependency runtime. Dùng Python trong `myenv` để tránh
+nhầm interpreter. Qualcomm SDK không bắt buộc cho GUI/CLI/test phần mềm:
 
-## 4. Xác Thực Phần Cứng Qualcomm Snapdragon 8 Gen 2
-
-Dự án đã được lượng hóa, biên dịch và chạy suy luận trực tiếp trên thiết bị vật lý **Samsung Galaxy S23 Ultra** trang bị chip **Qualcomm Snapdragon 8 Gen 2 (`sm8550`)** trên nền tảng **Qualcomm AI Hub**:
-
-| Giai đoạn Pipeline | Tên Job trên Qualcomm AI Hub | Job ID | Trạng thái |
-| :--- | :--- | :--- | :--- |
-| **1. INT8 Quantization** | `DuoVoice_Snapdragon8Gen2_INT8_Quantize` | `j5wz2zq65` | **`SUCCESS`** |
-| **2. QNN Compilation** | `Test_QNN_Compile` (Target: S23 Ultra) | `j57n0nxlp` | **`SUCCESS`** |
-| **3. Hardware Profiling** | `DuoVoice_S23Ultra_Physical_Profile` | `jpxrnry1p` | **`SUCCESS`** |
-| **4. On-Device Inference** | `DuoVoice_S23Ultra_Physical_Inference` | `j5mkqk3wp` | **`SUCCESS`** |
-
-### Kết quả đo lường thực tế trên chip Snapdragon 8 Gen 2:
-- **Thời gian suy luận NPU (Inference Latency):** **`0.1 ms`** *(Đo đạc chi tiết 100 lần: 77 µs – 81 µs)*.
-- **Tỉ lệ phân bổ phần cứng:** **`100% Qualcomm Hexagon NPU v73`** *(0% CPU, 0% GPU)*.
-- **Mức chiếm dụng bộ nhớ (Peak RAM):** **`109.38 MB`** *(Đạt chuẩn xuất sắc so với trần 1,200 MB của BTC)*.
-- **Chi tiết xem tại:** `benchmarks/QUALCOMM_AI_HUB_SUBMISSION_EVIDENCE.md`.
-
----
-
-## 5. Kết Quả Benchmark Bảng 3 So Với Tiêu Chí BTC
-
-| Chỉ số Đánh giá | Tiêu chuẩn BTC (Phase 3) | Kết quả Đạt được của DuoVoice | Đánh giá |
-| :--- | :--- | :--- | :--- |
-| **Độ trễ End-to-End P95** | ≤ 3,500 ms | **242.03 ms** | **Vượt chuẩn gấp 14 lần** [✓] |
-| **Độ trễ lặp lại (Cache hit)** | < 100 ms | **6.54 ms** | **Đạt chuẩn xuất sắc** [✓] |
-| **Bộ nhớ tiêu thụ (Peak RAM)** | < 1,200 MB | **264.11 MB** | **Tiết kiệm 78% RAM** [✓] |
-| **Độ chính xác thuật ngữ** | Không quy định cụ thể | **100% (Safety/E-Stop)** | **Bảo tồn trọn vẹn ngữ nghĩa** [✓] |
-| **Khả năng hoạt động Offline**| Bắt buộc 100% | **100% On-Device (0 Internet)**| **Verified Airplane Mode** [✓] |
-
----
-
-## 6. Cấu Trúc Thư Mục Dự Án
-
+```powershell
+.\myenv\Scripts\python.exe -m pip install -r requirements-qualcomm.txt
 ```
-DuoVoice/
-├── asr/                 # PhoWhisper Vietnamese ASR engine & streaming buffer
-├── audio/               # Dual-MEMS beamforming, AEC, HPF & VAD signal processing
-├── benchmarks/          # Scripts benchmark Table 3 & Qualcomm AI Hub evidence
-├── data/                # Bộ dữ liệu BTC (Vie-Man, Vie-Eng, Vie-Kor) — Read-only
-├── nmt/                 # NLLB-200 NMT, Glossary 500+ từ & Translation Memory
-├── tts/                 # CosyVoice2 on-device TTS engine
-├── ui/                  # Giao diện người dùng app_gui.py (Tkinter Dark Mode)
-├── cache_manager.py     # SQLite Phrase Caching (< 10ms lookup)
-├── dataset_loader.py    # Bộ nạp dữ liệu chuẩn BTC không phụ thuộc thư viện ngoài
-├── fallback.py          # Watchdog nhiệt độ, pin yếu & TTS graceful fallback
-├── pipeline.py          # Luồng tích hợp toàn bộ hệ thống Speech-to-Speech
-├── test_system.py       # Bộ kiểm thử tự động 6 bài test hệ thống
-├── run_gui.bat          # File khởi chạy giao diện 1-click cho BGK
-└── run_qualcomm_workflow.py # Script tự động tương tác Qualcomm AI Hub
+
+Không cần `qai-hub-models` cho pipeline PC này. Nếu thử model zoo khác với bộ
+dependency hiện hành, dùng môi trường riêng để tránh thay môi trường đã kiểm tra.
+
+## 2. Chuẩn bị model
+
+[Hướng dẫn model](models/README.md) có lệnh tải/conversion và cấu trúc thư mục.
+
+| Công đoạn | Chiều/ngôn ngữ | Model/backend |
+| --- | --- | --- |
+| ASR | Việt | `vinai/PhoWhisper-small`, ưu tiên CTranslate2 INT8 |
+| ASR | Trung | `openai/whisper-small`, PyTorch; dynamic INT8 Linear trên CPU khi áp dụng được |
+| NMT | Việt ↔ Trung | `facebook/nllb-200-distilled-600M`, PyTorch |
+| TTS | Việt | Piper `vi_VN-vais1000-medium` qua ONNX Runtime CPU |
+| TTS | Trung | Piper `zh_CN-huayan-medium` qua ONNX Runtime CPU |
+
+Whisper/NLLB ưu tiên `models/hf/...` khi có, nếu không dùng cache Hugging Face
+đã chuẩn bị. PhoWhisper CT2 ở `models/ct2/phowhisper-small-int8`. Piper ở `models/tts`.
+Runtime load với `local_files_only=True`; thiếu tài nguyên phải chuẩn bị model,
+không đợi ứng dụng tự tải. Ready chỉ xuất hiện khi ASR/NMT warm-up thật thành công.
+
+## 3. Chạy offline và lựa chọn TTS
+
+Tải dependency/model lúc có mạng; sau đó có thể yêu cầu chế độ offline rõ ràng:
+
+```powershell
+$env:HF_HUB_OFFLINE = '1'
+$env:TRANSFORMERS_OFFLINE = '1'
+$env:DUOVOICE_ALLOW_ONLINE_TTS = '0'
+.\run_gui.bat
 ```
+
+Piper là backend local chính. SAPI là fallback khi máy có voice đúng ngôn ngữ.
+Edge TTS chỉ được phép khi đặt `DUOVOICE_ALLOW_ONLINE_TTS=1` trước khi chạy; trường
+backend của kết quả cho biết đã dùng gì. Cache speech hiện hành ở `cache/speech_v2`
+và chỉ nhận file có metadata backend hợp lệ. Toàn bộ cache không nằm trong Git.
+Runner replay tự tắt TTS cache để đo việc sinh speech mới.
+
+## 4. Sử dụng GUI
+
+```powershell
+.\run_gui.bat
+```
+
+1. Chờ nạp hai ASR và NLLB đến Ready; lần khởi tạo đầu có thể lâu hơn các câu sau.
+2. Chọn **Mic** và **Loa**; dùng **Test Loa** để kiểm tra output. Chuông thử loa
+   chỉ kiểm tra thiết bị, không phải kết quả TTS.
+3. Chọn chiều dịch, nhấn **START LIVE TRANSLATION**, nói rõ và có khoảng ngắt câu.
+4. Dùng **ĐẢO CHIỀU** để đổi Việt–Trung; **NGẮT PHÁT** hủy speech đang/chờ phát.
+5. Quick Test có các kiểu đầu vào khác nhau:
+   - **Test Audio (.wav):** dùng audio nguồn thật để chạy ASR → NMT → TTS.
+   - **Run Test Sentence** hoặc tự nhập câu: bắt đầu từ văn bản, bỏ qua ASR.
+   - **Phát Lại Âm Thanh:** nghe lại output đã có, không phải lần suy luận mới.
+6. Có thể copy bản dịch hoặc xuất log benchmark từ GUI. Ghi rõ chế độ đầu vào và
+   backend khi trích số liệu; không so text/cache replay với audio E2E như cùng phép đo.
+
+Một số nhãn UI còn tên lịch sử “streaming”; cấu hình mặc định hiện xử lý ASR theo
+endpoint, interim decoding tắt. Không dùng nhãn đó làm bằng chứng dịch từng token.
+
+## 5. Sử dụng CLI
+
+```powershell
+.\run_cli.bat --help
+.\run_cli.bat --list-devices
+.\run_cli.bat --mic-device 21
+```
+
+CLI mặc định dùng chiều ngôn ngữ trong `config.py` (`cfg.src_lang`, `cfg.tgt_lang`).
+Dùng GUI để đổi chiều tương tác. Các tùy chọn CLI thực tế:
+
+| Tham số | Công dụng |
+| --- | --- |
+| `--list-devices` | Liệt kê audio devices và thoát |
+| `--mic-device ID` | Chọn input device; bỏ trống dùng mặc định hệ thống |
+| `--dual-mic` | Bật beamforming cho fixture microphone độc lập đã hiệu chuẩn |
+| `--aec-delay-ms N` | Độ trễ reference loa–mic do nhóm đo trên fixture |
+| `--barge-in` | Bật thử nghiệm hủy response/playback khi xác nhận speech onset |
+
+Ví dụ cho fixture **đã hiệu chuẩn**:
+
+```powershell
+.\run_cli.bat --mic-device 21 --dual-mic --aec-delay-ms 40 --barge-in
+```
+
+`21` và `40` là giá trị minh họa, không phải calibration đã đo cho máy của bạn.
+Beamforming/barge-in tắt mặc định. Stereo input của laptop không tự động tương đương
+hai microphone MEMS được đồng bộ và hiệu chuẩn. Ctrl+C dừng CLI.
+
+## 6. Luồng xử lý và cấu hình
+
+| Phần source | Trách nhiệm |
+| --- | --- |
+| `app.py`, `ui/app_gui.py` | CLI/GUI, chọn device, callback hiển thị và điều khiển |
+| `pipeline.py` | Capture/inference workers, hàng đợi, warm-up, generation/cancellation |
+| `audio/` | Resampling, tiền xử lý, endpoint/VAD, AEC reference, playback |
+| `asr/whisper.py`, `asr/phowhisper.py` | Model ASR và gom utterance |
+| `nmt/nllb.py` | Dịch thật bằng NLLB, FLORES language codes |
+| `tts/cosyvoice.py` | Piper/SAPI, Edge tùy chọn, cache speech có metadata |
+| `dataset_loader.py` | Đọc XLSX/text/audio gốc bằng standard library, không sửa dataset |
+| `runtime/` | Export/kiểm tra ONNX, chuẩn bị data và AI Hub workflow |
+
+`config.py` chứa đường dẫn và các ngưỡng. Capture chuẩn nội bộ **16 kHz**, frame
+**30 ms**; backlog frame giới hạn **100 frame**. Endpoint silence mặc định
+**450 ms**, utterance buffer tối đa **30 s**, interim ASR mặc định tắt.
+Piper output được resample về **24 kHz**; playback resample theo output device.
+Native writer ghi từng block tối đa khoảng **100 ms** để hỗ trợ ngắt phát.
+
+Capture tiếp tục khi inference/playback chạy. Câu hoàn chỉnh mang cặp ngôn ngữ và
+cancellation generation vào hàng đợi; audio discontinuity/overload được ghi nhận.
+PCM đã lên lịch phát cấp reference cho AEC qua timestamp ước lượng của driver.
+AEC NLMS hiện là baseline tham chiếu, chưa có nghiệm thu âm học full-duplex.
+
+## 7. Kiểm thử và benchmark
+
+```powershell
+# Regression suite; mốc source ngày 03/11: 88 test, OK, 1 skip
+.\myenv\Scripts\python.exe test_system.py
+.\myenv\Scripts\python.exe -m pip check
+# Speech thật của cả hai voice, ghi WAV vào .system_generated/tts_checks
+.\myenv\Scripts\python.exe test_new_tts.py
+# Replay model thật hai chiều, bật loa
+.\myenv\Scripts\python.exe benchmarks\run_pipeline_replay.py --pair both --limit 2 --playback --output .system_generated\smoke\replay.json
+# Phân tích lexical và latency từ đúng file replay vừa ghi
+.\myenv\Scripts\python.exe benchmarks\analyze_replay.py --input .system_generated\smoke\replay.json --output .system_generated\smoke\analysis.json
+```
+
+Dùng output mới cho mỗi lần đo. Phân tích từ chối ghi đè output đã tồn tại.
+Muốn chạy toàn bộ bộ Việt–Trung bằng replay, đặt `--pair both --limit 180` và
+chọn output mới; thời gian chạy phụ thuộc máy. `--fast` bỏ nhịp thời gian thực,
+không dùng latency đó làm trải nghiệm sau khi người dùng dứt lời.
+
+[Benchmark README](benchmarks/README.md) có số liệu, raw evidence, định nghĩa và
+lệnh đo RSS/network. Bộ test không tải model hay submit cloud job; biên I/O được
+cô lập, có check real Piper tùy tài nguyên. Unit test không thay thế replay thật.
+
+## 8. Qualcomm AI Hub và QDC
+
+PC runtime không gọi Qualcomm cloud. Workflow phát triển tùy chọn:
+
+1. Export graph từ model đã huấn luyện; kiểm tra artifact, external weights và hash.
+2. `runtime/prepare_aihub_data.py` tạo calibration/evaluation tách ID và CPU reference.
+3. `runtime/aihub_workflow.py` thực hiện prepare/PTQ/compile/inference/profile,
+   tải output, đối chiếu sai số và lưu manifest. Job lỗi không biến thành timing giả.
+
+Ví dụ ASR encoder W8A16 (`--precision int16`):
+
+```powershell
+.\myenv\Scripts\python.exe runtime\export_real_models.py --export-asr-encoder --output-dir .system_generated\export
+.\myenv\Scripts\python.exe runtime\prepare_aihub_data.py --component asr_encoder --model .system_generated\export\phowhisper_small_encoder_fp32.onnx --output .system_generated\asr_data --calibration-count 32 --evaluation-count 10
+.\myenv\Scripts\python.exe run_qualcomm_workflow.py --model .system_generated\export\phowhisper_small_encoder_fp32.onnx --data .system_generated\asr_data --run-dir .system_generated\aihub_new_run --component asr_encoder --precision int16 --target qnn_dlc
+```
+
+Lệnh cuối submit job thực và cần tài khoản/SDK/credentials đã cấu hình. Đặt token
+qua biến `QUALCOMM_AI_HUB_API_TOKEN` hoặc cấu hình SDK ngoài repository; không lưu
+token trong source, command history có giá trị literal hay commit. `--resume`
+dùng để tiếp tục cùng cấu hình; artifact/hash khác sẽ bị từ chối.
+
+NMT encoder body dùng `runtime/export_nmt_body.py`; Piper vocoder segment dùng
+`runtime/export_piper_vocoder.py`; xem `--help` và manifest của phép đo cần tái lập.
+`run_qdc_benchmark.py`, `run_multidevice_benchmark.py` và một số entry point cũ
+chỉ chuyển tới verified workflow; không còn interface toy benchmark trước đây.
+
+QDC/ADB là nhánh kiểm tra thiết bị riêng. Cần Android platform-tools/`adb` trên
+PATH hoặc bản local được ignore, session và SSH key cá nhân. Kết nối/copy model
+qua ADB không chứng minh graph đã inference. Không chạy script thiết bị khi chỉ
+muốn dùng GUI/CLI trên PC.
+
+## 9. Xử lý lỗi
+
+| Hiện tượng | Kiểm tra |
+| --- | --- |
+| `ModuleNotFoundError` | Dùng `myenv\Scripts\python.exe`, cài requirements và chạy `pip check` |
+| Không có Tkinter | Cài CPython Windows có Tcl/Tk; `python -m tkinter` kiểm tra nền tảng |
+| Không tới Ready | Đọc lỗi model load; kiểm tra model/tokenizer thật và đường dẫn local/cache |
+| Thiếu voice / TTS lỗi | Tải đủ ONNX và `.onnx.json` cho cả hai ngôn ngữ; chạy `test_new_tts.py` |
+| Không thu được mic | Quyền microphone Windows, đúng input device, đúng chiều ngôn ngữ, mức âm lượng |
+| Không nghe output | Chọn đúng Loa, Test Loa, kiểm tra native output/underflow trong log |
+| `overload` hoặc drop tăng | Máy không theo kịp workload; giảm tải, đọc queue/drop counters trước khi trích latency |
+| Dịch sai từ/số/phủ định | Lưu input, prediction và reference; kiểm tra song ngữ, không sửa đáp án vào model output |
+| Raw tensor chỉ vài trăm byte | Chạy `git lfs pull` để lấy payload thay cho LFS pointer |
+| File legacy model không tồn tại | Các stub/tokenizer giả đã được bỏ; tải model thật theo `models/README.md` |
+
+## 10. Bằng chứng và giới hạn
+
+Đợt đầy đủ 31/10: 360 đầu vào, 387 đoạn, waveform mean **3.985,27 ms**, playback
+mean **4.605,46 ms**, sampled process-tree peak RSS **5,144 GiB**. WER/CER và
+P95 được trình bày đầy đủ tại [benchmark](benchmarks/README.md).
+
+`passed` nghĩa pipeline không ghi nhận lỗi runtime trong scope của phép thử.
+Không có nghĩa toàn bộ bản dịch đúng, AEC đã xử lý double-talk hoặc Snapdragon
+đã chạy trọn pipeline. Voice cloning chưa được triển khai. Các module compatibility
+còn trong source có thể báo rõ “not implemented” khi gọi API chưa có backend thật.
+
+Repo nhóm không chứa wheelhouse/model bundle của bài nộp. Thư mục submission local
+được ignore và không được đưa vào lần push repo này. [Mục lục tài liệu](docs/README.md).

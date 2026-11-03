@@ -1,0 +1,2724 @@
+{
+  "created_utc": "2026-10-31T13:18:46.522386+00:00",
+  "scope": "post-run integrity checks, not new inference or acoustic evaluation",
+  "generated_waveform_count": 387,
+  "all_generated_pcm_finite_nonzero": true,
+  "generated_audio": [
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\001.wav",
+      "samples": 22292,
+      "rate": 24000,
+      "sha256": "7a0f67bf2f15e762c56ff4ea0bb7803e0625225c28b466caf76d30580ea8d564",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\002.wav",
+      "samples": 89722,
+      "rate": 24000,
+      "sha256": "96d0b19e8d76c2761c769575348581f2cc1e78188c8ad9eb7ebdb6dc531f1cef",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\003.wav",
+      "samples": 51549,
+      "rate": 24000,
+      "sha256": "fea3885bbb9ff6523dd10e078fe415b665a4774e85213238d2c8046674caf402",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\004.wav",
+      "samples": 33159,
+      "rate": 24000,
+      "sha256": "8e08326bd1f595db9369b6d72ecd3d341c44e6b3e0d05a28fec18493c0a44b19",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\005.wav",
+      "samples": 154924,
+      "rate": 24000,
+      "sha256": "4244bb3a5f82c5f0607892b44fe3024836224c12f34bacbc73b57e8f0179baf6",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\006.wav",
+      "samples": 31765,
+      "rate": 24000,
+      "sha256": "c4acba62506345832cd80cbfe8ef2ee67bd5f36e167595cff5af771ebe084520",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\007.wav",
+      "samples": 67710,
+      "rate": 24000,
+      "sha256": "ac073ec141e7b7d530d1a146dcbffef0a220c0ad8265aaaf0f222ef7d2dfd3bc",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\008.wav",
+      "samples": 52106,
+      "rate": 24000,
+      "sha256": "cc902526fe5db95706deb3a696625054d2d4201478149952d9afc71f605ae8ae",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\009.wav",
+      "samples": 73283,
+      "rate": 24000,
+      "sha256": "a67cef3b1275e3ecd348e49c3789d1a0fb623b849a0fe4fb5905a68261ebafe8",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\010.wav",
+      "samples": 39846,
+      "rate": 24000,
+      "sha256": "7b7fdcd7ca0489a8857ba61ce3210ac99beb3640de957c67cecf3496e70d6f16",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\011.wav",
+      "samples": 78855,
+      "rate": 24000,
+      "sha256": "71056c6a6bdfa844d1e50fd5c2553c1e780d6a75c4159beace0116b8ced7ffec",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\012.wav",
+      "samples": 51827,
+      "rate": 24000,
+      "sha256": "4f3a291f9a452d613e171a3db6950cad693cccf2a6c466dc5a5eed8f4340a429",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\013.wav",
+      "samples": 29536,
+      "rate": 24000,
+      "sha256": "cea8fb0c2f8ceb0348b8179a255cd44c0b0712e7a27462460c2bac22e2f6cbfd",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\014.wav",
+      "samples": 44583,
+      "rate": 24000,
+      "sha256": "d5b4f0f6d00661ff855332f976d0fb2afa2e47f314d1e77c943562acf2f74616",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\015.wav",
+      "samples": 49877,
+      "rate": 24000,
+      "sha256": "1efe4ae055b3890b32b7699e08e19a4f6b4928346b30e2ca60fc3f7ab8a8de93",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\016.wav",
+      "samples": 100868,
+      "rate": 24000,
+      "sha256": "2c02eee6e5dbd2cc78e9bc7ee3d74b7812125a4c2d8d74bdac791f445c24b630",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\017.wav",
+      "samples": 55450,
+      "rate": 24000,
+      "sha256": "7d925c92e102a3275c2f6f26fe8c4c0b48a1ac39f7d4e5f6718c7fdb9602752d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\018.wav",
+      "samples": 53221,
+      "rate": 24000,
+      "sha256": "dae2e6f5e6a5e9c200b9de07242a3f0023d281b9d5d44129dd5486a059652bd4",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\019.wav",
+      "samples": 51270,
+      "rate": 24000,
+      "sha256": "3cc22574d56e3a9fab9055ca93002227df08b05a13aaa2dfe17759db2221a8bf",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\020.wav",
+      "samples": 45976,
+      "rate": 24000,
+      "sha256": "8372cb1abf2786b4c128b65b11565d09e96c411865293d41394d5d58df6c7ab5",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\021.wav",
+      "samples": 47926,
+      "rate": 24000,
+      "sha256": "65823796ff19b063f30ca44b576f1464755fa51a093f6c9fb772c893b532d894",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\022.wav",
+      "samples": 79970,
+      "rate": 24000,
+      "sha256": "30bc07e6987ce167a191d4adf2fbdf874f5f755dd7fdd98d3309742ac603a6fe",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\023.wav",
+      "samples": 55728,
+      "rate": 24000,
+      "sha256": "0d3617be05a980afb964b612b65bf385ef3a622e3d9755d77af47956eb8383cd",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\024.wav",
+      "samples": 75233,
+      "rate": 24000,
+      "sha256": "537ff88fbc43725b783a9ba127224f511b1981d09301b84c84e15ba5cdf2abc2",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\025.wav",
+      "samples": 67431,
+      "rate": 24000,
+      "sha256": "378509d3d5f41d885a0d071a36f9abfa8b9ca44e16093bf2b43d4f297a8b7226",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\026.wav",
+      "samples": 85264,
+      "rate": 24000,
+      "sha256": "d4cba6713fd332d4b39b1eeec842ae0432f514bfd49a40a4c620d9874e67e13e",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\027.wav",
+      "samples": 38174,
+      "rate": 24000,
+      "sha256": "7411ea017cf4a6b8a0a4b1930e9673369cf22230a45eea3c4da9ab4c299f27be",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\028.wav",
+      "samples": 39846,
+      "rate": 24000,
+      "sha256": "f0d509984edf71076b757a53ef866ac253386cbe92965f516c49202c90ff6757",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\029.wav",
+      "samples": 106441,
+      "rate": 24000,
+      "sha256": "e76acb97cfa4b9a18212285c5ca3d03fdb61ca3b96d7c99785bdbbfa20ddcaf8",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\030.wav",
+      "samples": 165512,
+      "rate": 24000,
+      "sha256": "7fdf707f7976de4dff57a2f9b6b4cdb3d7f4461b8481af4fa29100040e9fac36",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\031.wav",
+      "samples": 44583,
+      "rate": 24000,
+      "sha256": "09a9f8a57f27bd7818e89a131dd0a17ecb8dedea11fc7363a132ad4a6e844bbd",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\032.wav",
+      "samples": 107834,
+      "rate": 24000,
+      "sha256": "65a82a43b0c3effb55aa3cbba0599ba52023547d1003456d876fffd0dfd59eba",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\033.wav",
+      "samples": 48484,
+      "rate": 24000,
+      "sha256": "a36b1a4ad02a5a07d37dfd2712f32bf1750b8bb80069c705f867de91fbf9312c",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\034.wav",
+      "samples": 66595,
+      "rate": 24000,
+      "sha256": "692a16632412168f40561e08264c3b3166af3edf6273e2cef737052bad496cbf",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\035.wav",
+      "samples": 53499,
+      "rate": 24000,
+      "sha256": "eb776a9c36a3dfe480722925999af9d5f088a35327ff6a144ff4964fe84182a9",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\036.wav",
+      "samples": 63252,
+      "rate": 24000,
+      "sha256": "bd155efe88225bbcd7ab50c289a5a2d4ac9d45ac59d87b459361088ead7685b4",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\037.wav",
+      "samples": 78855,
+      "rate": 24000,
+      "sha256": "68a875f208461a31941e5ac334a85545fb8a0b7fd1479738c2c594397e545b57",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\038.wav",
+      "samples": 54892,
+      "rate": 24000,
+      "sha256": "48490cf47646f195c79778103526f634dc54ed0d425880e7c6d1e1a9825c081f",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\039.wav",
+      "samples": 39567,
+      "rate": 24000,
+      "sha256": "ef08050eda6380adffed72fe32c924b3d32527a6b0ac94fc0244d1d56a6cf3a1",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\040.wav",
+      "samples": 101704,
+      "rate": 24000,
+      "sha256": "f6868b9db9d3ccf165c2cd70cd058fd38f13311269ff042ca538ee35a1f3e194",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\041.wav",
+      "samples": 38731,
+      "rate": 24000,
+      "sha256": "4949a79c59c4c62b9e0e590572c6235ee8696224b64a6d799635da0021d497c8",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\042.wav",
+      "samples": 30094,
+      "rate": 24000,
+      "sha256": "f3699ace034c9c567f3aea325f46482fe24ec4a8bb9ee409bd54ba6523607ce6",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\043.wav",
+      "samples": 86936,
+      "rate": 24000,
+      "sha256": "70790d3307a830966b629b50b12ccd02e4c97857446d4ab7fbad93c204eb28ad",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\044.wav",
+      "samples": 54057,
+      "rate": 24000,
+      "sha256": "9746124345a0148d2f95cb19f2778e2c715857395ac78272d08d74608784dde1",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\045.wav",
+      "samples": 45419,
+      "rate": 24000,
+      "sha256": "e090ab9180109a795e9e98338a6bd6696357ad34897944473946e895af5dd1d7",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\046.wav",
+      "samples": 71054,
+      "rate": 24000,
+      "sha256": "44de1e05d651e47e5e11de67c33b51af805e2efc556d29323b045e521cd39da8",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\047.wav",
+      "samples": 41796,
+      "rate": 24000,
+      "sha256": "398a3f20b1711265202c1d536e19f89049ae830a3486e64ba7bcc8e8fc65287c",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\048.wav",
+      "samples": 71054,
+      "rate": 24000,
+      "sha256": "633e29aafdf59efc2f484cef3b2828db67ed177d58532a844198c2c3d68c80e7",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\049.wav",
+      "samples": 44583,
+      "rate": 24000,
+      "sha256": "ab0886ace8e956168a3cad00be65c1c5f5e20b3beba1324aae383f840c16f384",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\050.wav",
+      "samples": 85821,
+      "rate": 24000,
+      "sha256": "2a0a64e136192b421c972fc82b0e0e3d4977cfe70a220ad8d51bcd480cbc443b",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\051.wav",
+      "samples": 69103,
+      "rate": 24000,
+      "sha256": "29a31c5f915027b13bd4be79d1865f4c547782e41e3da40db8ff2fead3c53d68",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\052.wav",
+      "samples": 32880,
+      "rate": 24000,
+      "sha256": "1d7a28488cf047bfa915bf3423c67965e07b0b785612c0ec1f7445c95d03279d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\053.wav",
+      "samples": 31487,
+      "rate": 24000,
+      "sha256": "0d9f415e0d0ec4d1e60810b1e34ce99bdd48d72ee9399bbe30fcd1a36dbafb7d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\054.wav",
+      "samples": 76626,
+      "rate": 24000,
+      "sha256": "9ebd51e541ac7efc2b60ebbec147c130eaaf9bac9aca711613a4dc5f05fa4a11",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\055.wav",
+      "samples": 54335,
+      "rate": 24000,
+      "sha256": "3acfd63e69d7d57e24cc0f851c34ac25661db2553d022c549c354b562f969888",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\056.wav",
+      "samples": 48205,
+      "rate": 24000,
+      "sha256": "1a066ef154496bc96702c81c0c1b2d66463e492291ac32ae41e53ee26e304165",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\057.wav",
+      "samples": 80806,
+      "rate": 24000,
+      "sha256": "760a4a7d5e39ebb296d050c69b95dd387acb5e5b4e6a21c8a91ddeb5e6b8bd85",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\058.wav",
+      "samples": 46255,
+      "rate": 24000,
+      "sha256": "a29821a48e68e58f2ccae6e06aeb7f28de8c0e54c5a7001e8b9126419e4f3689",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\059.wav",
+      "samples": 85821,
+      "rate": 24000,
+      "sha256": "5c8bac68536fb4226013bb66ab90d3a5856feef02abe0afc5d5b3b7785856e59",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\060.wav",
+      "samples": 35945,
+      "rate": 24000,
+      "sha256": "cbab0d88e32781904c4177b0f97bbd59749309189577468d60af1d615638e7b9",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\061.wav",
+      "samples": 24799,
+      "rate": 24000,
+      "sha256": "81971d61969b69cbb717d528291fde3f7cb49ab84579aee2fda07665d42cd5a9",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\062.wav",
+      "samples": 40960,
+      "rate": 24000,
+      "sha256": "1f2b037935d272bb721366b3caee9f1e65be4931c452a486565b0eee0d663ab4",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\063.wav",
+      "samples": 50434,
+      "rate": 24000,
+      "sha256": "b4bf020bf8559bb7e491d94bf6feb9a9ae9952c42becceb15a30c02337f6a9a7",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\064.wav",
+      "samples": 41239,
+      "rate": 24000,
+      "sha256": "805d1d81476bde6fd594ac8c8253b20e2de5d2c25f22d39ceb6fc00df4b4e976",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\065.wav",
+      "samples": 58793,
+      "rate": 24000,
+      "sha256": "28179909d85fc964037a7bb6d4e6579d14cf581e1ed753188c15653cfe0c4b48",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\066.wav",
+      "samples": 49041,
+      "rate": 24000,
+      "sha256": "18888238bc96f0ec43ccfaa9093270c76beb44f17208c8af0b1fa0d55bb138b3",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\067.wav",
+      "samples": 47091,
+      "rate": 24000,
+      "sha256": "6c8a2d63a2034e1ac9a746df04ade27d1a6a0f7543cde34bae254a145ca24f0d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\068.wav",
+      "samples": 34552,
+      "rate": 24000,
+      "sha256": "9e9ff13d43f865eb86b364eefca7f33bed10296531962faa3f29d8e4b1dea979",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\069.wav",
+      "samples": 80806,
+      "rate": 24000,
+      "sha256": "6f7078c7ddedd16a95fbd0166ef3de7085e084b5f0db0aa4b6f1a8f9edb0dc57",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\070.wav",
+      "samples": 60187,
+      "rate": 24000,
+      "sha256": "52ca209fcc6623e82bf19f2e738609bf35a5cef4efeafacdc27c7aceb6482abd",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\071.wav",
+      "samples": 49598,
+      "rate": 24000,
+      "sha256": "40ed5b3401830e675f76164899acc60897e1e5bee7ca2eb4292f5b34fcffcd5e",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\072.wav",
+      "samples": 75790,
+      "rate": 24000,
+      "sha256": "d6648ad005637e02c3fe164e5d826e491fdbf1480913db7ec2dc43f9aaf47849",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\073.wav",
+      "samples": 55728,
+      "rate": 24000,
+      "sha256": "111f47ec439d125a42546e188744acffadb008e0d13f7556c01463995e4ca8c5",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\074.wav",
+      "samples": 79970,
+      "rate": 24000,
+      "sha256": "c98614e5737035592b5cb7f8757aaaf9bc112a9f4ae6622209f45f3ece968055",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\075.wav",
+      "samples": 100311,
+      "rate": 24000,
+      "sha256": "57f155db69b43ec2c52dcd6aacdfc8e0f5f1a47895ea5ec2c39c66c0f361e6e2",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\076.wav",
+      "samples": 52663,
+      "rate": 24000,
+      "sha256": "1d2224f16720efb43ef2460d52d0424301e9827c2adc618707062d236c97f727",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\077.wav",
+      "samples": 28700,
+      "rate": 24000,
+      "sha256": "3a16590257c3d530ad7346c5ae07958cea4dbdaff4029ce3648ff3cfd251b983",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\078.wav",
+      "samples": 48484,
+      "rate": 24000,
+      "sha256": "02177017f25ea19ff22665240b7e7802c2a44de23df1ad319b4d091c14ec32c7",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\079.wav",
+      "samples": 78577,
+      "rate": 24000,
+      "sha256": "12ca5db24ff62e20c02445c8dda8996ab093d5267275ce9bb56b0feb0d753993",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\080.wav",
+      "samples": 47091,
+      "rate": 24000,
+      "sha256": "ec7353e5baede74ea280ff168d2e1bbb128e705d4d4df293499803df40ab16a4",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\081.wav",
+      "samples": 46533,
+      "rate": 24000,
+      "sha256": "45c8ec8b8bad2772ed09cbe615d2d93b0b09728bfd72d73e0048155ffde99122",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\082.wav",
+      "samples": 33716,
+      "rate": 24000,
+      "sha256": "3d948f3a3cca836aed46e80303201a9017d17c3a7eca5c6450cf76571089db8b",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\083.wav",
+      "samples": 48484,
+      "rate": 24000,
+      "sha256": "9c53b5fd211b8c73478fc726da6450425f0f35d9b01148b0398aaafadb57108c",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\084.wav",
+      "samples": 33995,
+      "rate": 24000,
+      "sha256": "a7f13cefc8fed276cfff8fd1de00b3680e29b299cf90fc7612b5485e0a047eaf",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\085.wav",
+      "samples": 43468,
+      "rate": 24000,
+      "sha256": "60456cb9c92f8db4b19edfa9ec8af3a6d63af6239f68ff0872fe90eb41695c0d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\086.wav",
+      "samples": 72168,
+      "rate": 24000,
+      "sha256": "3a25f8aefb4d4845b141bc4d77ac50489ca2d1d19d71c9663ef98e531eca9c0b",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\087.wav",
+      "samples": 93345,
+      "rate": 24000,
+      "sha256": "d96b8d82322882a612844433814fa28f5b9f2e4795f7b813d948b891b6d524ce",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\088.wav",
+      "samples": 74119,
+      "rate": 24000,
+      "sha256": "358d8f54335b0c6f0fa1714858080079aa596e2cf6e80d3ee0b6a5463ceda0a3",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\089.wav",
+      "samples": 61301,
+      "rate": 24000,
+      "sha256": "56c236065ee45a61189f1e64ccdc1a86a981b76cfb88bc0ba7c25485cfe33df3",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\090.wav",
+      "samples": 68546,
+      "rate": 24000,
+      "sha256": "63a5a96ec895b5c127dc64ea9fcb3117d494cedda58011e374ce7c60f75096ac",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\091.wav",
+      "samples": 64645,
+      "rate": 24000,
+      "sha256": "5d7d7896882abff860d34ea6b91f21598c0ad07000c009f1e71cdb987a220c05",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\092.wav",
+      "samples": 49877,
+      "rate": 24000,
+      "sha256": "eefc075026a2f51e17ce057809ca047316e072619a75afff254e2a44f144b164",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\093.wav",
+      "samples": 91394,
+      "rate": 24000,
+      "sha256": "110e8271816674d9e681fe2bedd69c257c7469e79122a7c7a710983ff7e82ed7",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\094.wav",
+      "samples": 93623,
+      "rate": 24000,
+      "sha256": "319cc6c84dd2d431b2246bdd8a4f2a3355f698ff55a8d244f9becc9a27980298",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\095.wav",
+      "samples": 57958,
+      "rate": 24000,
+      "sha256": "46292a2e039c47526e72a647ee1b2e373f85aa2abd69fa660483bfa0e8c9ae72",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\096.wav",
+      "samples": 55171,
+      "rate": 24000,
+      "sha256": "1d147d8013833b3eb7c78c6f9fabd5237ec111436ed1ed3b2bed854bf543b01e",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\097.wav",
+      "samples": 87493,
+      "rate": 24000,
+      "sha256": "d0477946b407399acb49f9c3711145d2ccf9a27a08ae44b0131ce2bedb490375",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\098.wav",
+      "samples": 51549,
+      "rate": 24000,
+      "sha256": "bae66f252a69b12045485c4781726800c9f257375b99d23289194a6cba3e706c",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\099.wav",
+      "samples": 36502,
+      "rate": 24000,
+      "sha256": "853f8b42df659785bbacf2934e4b26c935a10dac1739e088304feed142ebf7de",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\100.wav",
+      "samples": 93623,
+      "rate": 24000,
+      "sha256": "5ccc57426a4939eef0e8f27751f7caa3efa9cc14cac473582bb40893c26e38ed",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\101.wav",
+      "samples": 49877,
+      "rate": 24000,
+      "sha256": "8b00bb0b88fceb4d793f4f9bb1b14f9ce7cae26ee3d4842f3c4777d147c74846",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\102.wav",
+      "samples": 71332,
+      "rate": 24000,
+      "sha256": "417ee4a12a7d3d3435ab1f30665d2792b4a6b236de594e58b49dc77d334695ca",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\103.wav",
+      "samples": 64366,
+      "rate": 24000,
+      "sha256": "6718ea7af4cd516c65efd941e9f786c1c84afe9430e865efabd278ce9cc125c7",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\104.wav",
+      "samples": 37617,
+      "rate": 24000,
+      "sha256": "d3e92342055f1597587499759a2c4b6c27b928d8d0ecdb6500109fc35ea269f5",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\105.wav",
+      "samples": 45697,
+      "rate": 24000,
+      "sha256": "29a9e3afa258b12e50cb00da687080296923f99cf1cb99303027523136a60b65",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\106.wav",
+      "samples": 43190,
+      "rate": 24000,
+      "sha256": "9edef8f095e103a70ff8bbc6d7fbc7e47badee0a7f5912f4c140ff7c4f689cbb",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\107.wav",
+      "samples": 61858,
+      "rate": 24000,
+      "sha256": "c8ff474d55cf1247826b18f5a7a90e24c973c331d63cbc8fba2e8bf32447971d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\108.wav",
+      "samples": 40125,
+      "rate": 24000,
+      "sha256": "219b9355f81e7c41d44604cf2ec24c37960f469ba6eee62d8b69b53c071d7a27",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\109.wav",
+      "samples": 81642,
+      "rate": 24000,
+      "sha256": "7563a893a4bc7be5577bfd85866fa280538817a752eec4c71876b5e512455773",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\110.wav",
+      "samples": 36224,
+      "rate": 24000,
+      "sha256": "d5b7017ce9967584c483c0ce84e73eff33fe102c1df24cc9cb25c2a4df5a1fa1",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\111.wav",
+      "samples": 65759,
+      "rate": 24000,
+      "sha256": "d3bedcfbcc2a149f6159d0bfe53fcfad4b5229b735aa2eb8a052c62891795219",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\112.wav",
+      "samples": 98918,
+      "rate": 24000,
+      "sha256": "5c144638efe8e4324ac87495d1953c277c5af6b7a9bbea40a6b465eaa5f9820f",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\113.wav",
+      "samples": 49877,
+      "rate": 24000,
+      "sha256": "bc42c536b9eaa903976c5e9f487523bbe00dd7ccbb2b73d2391a0011d76429c6",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\114.wav",
+      "samples": 43190,
+      "rate": 24000,
+      "sha256": "ce479ee5a5326c2b93f998886fe5ba10bca86e8d072215e7da39f6c65577e619",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\115.wav",
+      "samples": 62416,
+      "rate": 24000,
+      "sha256": "166ebd146d1ef16e6379cd37541affadddec3a7cd2d9a1a46dcbc0515b6d8367",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\116.wav",
+      "samples": 63530,
+      "rate": 24000,
+      "sha256": "5b86d5c6c38910ee3c25de7c4cc109ee09aafbb1b9dbbd4fd078c3160ff77da9",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\117.wav",
+      "samples": 88886,
+      "rate": 24000,
+      "sha256": "b25fec888ece6d8196d1db089b3f70f25257345b0061af400bc814050d131c50",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\118.wav",
+      "samples": 52106,
+      "rate": 24000,
+      "sha256": "1faf36db151ad86f3bbe9b37df93015a0d586b689d6af112d498abfae17fdb39",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\119.wav",
+      "samples": 61301,
+      "rate": 24000,
+      "sha256": "2cc548427bbc3cc2c5782389711fc9a1c0e498d48d35d1436d1bbb7badcefcce",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\120.wav",
+      "samples": 41518,
+      "rate": 24000,
+      "sha256": "0bca5f921e23f419622a08edea00defe4aecbe8ad0971758e17a8cc212614906",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\121.wav",
+      "samples": 52663,
+      "rate": 24000,
+      "sha256": "e952731e940cb3062c078c296ac81533db2736d194dba7a1088b220b2210978a",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\122.wav",
+      "samples": 50156,
+      "rate": 24000,
+      "sha256": "774e91b63969b79da826843c6b3e69e9a9a273d365a35444036d6844a0dbf50b",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\123.wav",
+      "samples": 44304,
+      "rate": 24000,
+      "sha256": "7ffc05d892b675985714110d3bf3a12c4d22aff7d38ab61ec43bae126397792d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\124.wav",
+      "samples": 43468,
+      "rate": 24000,
+      "sha256": "2ef20efb2fc62be1a5f3aecff1a694e489152a9e2b02a7fd8961994adfa5947b",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\125.wav",
+      "samples": 104769,
+      "rate": 24000,
+      "sha256": "e283e0eb171da8761325fe8dd6114acba11466d6dbfceb3a196e4e9fa65de49e",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\126.wav",
+      "samples": 27586,
+      "rate": 24000,
+      "sha256": "5fff26d1b773ab65d1eb9e46e152ad9eff6d20b7d6517f4b0906cda53c32d78c",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\127.wav",
+      "samples": 122323,
+      "rate": 24000,
+      "sha256": "bc7f5278d323a4f356f3142cfccc8be8a8696d26c3c5c5d370dd0e300948acdb",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\128.wav",
+      "samples": 45419,
+      "rate": 24000,
+      "sha256": "a1f55017bb0577192cb554cfab50023ef27ff7531a8ff6307fd100056b6e8168",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\129.wav",
+      "samples": 40125,
+      "rate": 24000,
+      "sha256": "48fec46a2f5d92912f05f3a391e96025884dcbd405690ab311bf0192b13a737a",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\130.wav",
+      "samples": 31487,
+      "rate": 24000,
+      "sha256": "0d354a6e42354f9d4920adc21dd4cd5c5233832a4418da46592e5f09846b34de",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\131.wav",
+      "samples": 53778,
+      "rate": 24000,
+      "sha256": "79b5c3d59e7bfdc38d6a4f5080d6c4fcc5c0eabb94ae5d1cf4574d6a02da719f",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\132.wav",
+      "samples": 62416,
+      "rate": 24000,
+      "sha256": "4f039e7f196cfc2600265f221fba48c7db83de043e7f13291a156530390b8b50",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\133.wav",
+      "samples": 29258,
+      "rate": 24000,
+      "sha256": "a456fdd8617458ddfdec8b0f1fcaf7fc80d1d83d0f2d0e0e2184ff2e7a5f3b77",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\134.wav",
+      "samples": 41796,
+      "rate": 24000,
+      "sha256": "7e1af9d67b587d4db37dcbc21cb6333baa2961a6f8526974574985046040e846",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\135.wav",
+      "samples": 50434,
+      "rate": 24000,
+      "sha256": "a3431b12ff8db9bf8dc92fbb5ec70bd83fdcc0cf1be444fe8d1352257f8fcd9e",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\136.wav",
+      "samples": 56007,
+      "rate": 24000,
+      "sha256": "fbc207f3e32f248b94bbea405ad20029a45dc0cef07bfda3e32aba27c1e0f3e6",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\137.wav",
+      "samples": 61301,
+      "rate": 24000,
+      "sha256": "e407be4ade187c59d1f0503f2541f9e71e24277d752936a117622e8992d6c5bf",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\138.wav",
+      "samples": 103097,
+      "rate": 24000,
+      "sha256": "defc3266657f4e2aeb105528ae759027cd41e513ace37d4d13c92da93b96849f",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\139.wav",
+      "samples": 43747,
+      "rate": 24000,
+      "sha256": "a5dabc9d8cbfee66a9850842e7c111a1951ebf1e1b0f80f52c6bad6f5c6c3616",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\140.wav",
+      "samples": 42911,
+      "rate": 24000,
+      "sha256": "463edd8f8f9baf170eac01e46f802250485201df7f9e096c076832975e922ebb",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\141.wav",
+      "samples": 43747,
+      "rate": 24000,
+      "sha256": "87703ed94cf0e554850dcee6fd856c995612c3b3b21036b140fc740cbef3b321",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\142.wav",
+      "samples": 55171,
+      "rate": 24000,
+      "sha256": "6e90a1f606c594b18ca67b3b0914312da26d21631dcf7e195197a4c8e51dcaf1",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\143.wav",
+      "samples": 43747,
+      "rate": 24000,
+      "sha256": "df2757fe1912dfbd5a68f9d9a86af30fef3a568f9f7200c8027e052d8653492c",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\144.wav",
+      "samples": 99196,
+      "rate": 24000,
+      "sha256": "e42e104513567efd607e63c40f276a337f895c5192542f791cdeb6dc03b82f17",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\145.wav",
+      "samples": 94738,
+      "rate": 24000,
+      "sha256": "9dd5198c20bc73ecab8386310308fd37e987fbb6aee163981dbc2fd5aaa74d15",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\146.wav",
+      "samples": 47648,
+      "rate": 24000,
+      "sha256": "371fefc54871292686fa86ea267cea5578716c21256eb733512d9a3245d69b8c",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\147.wav",
+      "samples": 33159,
+      "rate": 24000,
+      "sha256": "492b0ab40932ce4ba030ce7c460eed3bfe63d2fd193f4d973401efecd3043f02",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\148.wav",
+      "samples": 82478,
+      "rate": 24000,
+      "sha256": "0d89d995d9329409d82e6fdc905485f8f4f21a15f3d26fa5045b8f92207f453e",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\149.wav",
+      "samples": 33995,
+      "rate": 24000,
+      "sha256": "655fcd7ee21c3212a336646a7c43403edd39cf2eae5cf5fe16400ccc29a9046f",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\150.wav",
+      "samples": 68267,
+      "rate": 24000,
+      "sha256": "9228b4c73e979ad15e3fd71517b63fef004a208f76bfc7d004e24061c7d45968",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\151.wav",
+      "samples": 59908,
+      "rate": 24000,
+      "sha256": "1c973e2ec6b631e3a151542a0543a919bcd35727616bb00955466356d2648aab",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\152.wav",
+      "samples": 41796,
+      "rate": 24000,
+      "sha256": "075f42b2e1b3c907a426821f5954cf78837e448d3bb9a9cc1ccc20b920a1538f",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\153.wav",
+      "samples": 89165,
+      "rate": 24000,
+      "sha256": "2a6a5429414d1b3c53f9e27d1f151954743cc5d88faadf46dfda8c71fcafdb6e",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\154.wav",
+      "samples": 41796,
+      "rate": 24000,
+      "sha256": "5d2ccdd8946b487170689ebb92f3d1f80b67015619e3a578cf59876c99020db4",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\155.wav",
+      "samples": 35666,
+      "rate": 24000,
+      "sha256": "b765e2908b0f200c57081a9127330a773e0dfe4eb18af76728e3cc03ce2b7a23",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\156.wav",
+      "samples": 53221,
+      "rate": 24000,
+      "sha256": "81606aaa1c47bb2d6bbcaaf6e79fc7e61a3485683de7b8c43694c17e0a4eb5d6",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\157.wav",
+      "samples": 35109,
+      "rate": 24000,
+      "sha256": "14360b1bba0b33d9c23bcb9d68c60d255cc2fe80059fc20bce9096dbd6a0b62a",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\158.wav",
+      "samples": 35388,
+      "rate": 24000,
+      "sha256": "3d13c84548578ee5570d5e70fb4ac1166f22ddaf85929a081ea91d7ffefc66cd",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\159.wav",
+      "samples": 66874,
+      "rate": 24000,
+      "sha256": "cda87e80b2b266141468baca14f316b0df24af94985ee11df9882a1addf6734e",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\160.wav",
+      "samples": 76626,
+      "rate": 24000,
+      "sha256": "64cdab4127b6fdb54718b477f62d5e9d9c3e25a8f42338777ebebbca58042535",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\161.wav",
+      "samples": 67989,
+      "rate": 24000,
+      "sha256": "7f0f7ab4909365ef6293422ed6343c8184e0783dfd345fb3ac86e68422386334",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\162.wav",
+      "samples": 42075,
+      "rate": 24000,
+      "sha256": "c20c193332708e79624ad95d29fa683e74a1543d14a46ac3a23751cbb94e7069",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\163.wav",
+      "samples": 56286,
+      "rate": 24000,
+      "sha256": "d025f454771b0add2889131e51456c60e1a7a81a445a5bcda148c31cc3a9b472",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\164.wav",
+      "samples": 20341,
+      "rate": 24000,
+      "sha256": "c00b284a508355953dfd3ae4b45e9c07d5da98ebe2eeb8624184c6abd551ac86",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\165.wav",
+      "samples": 37338,
+      "rate": 24000,
+      "sha256": "f9c17940dbe5ce88166c787754e362d88cc2ef23b49b90f03e4b71eac2965fe3",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\166.wav",
+      "samples": 52385,
+      "rate": 24000,
+      "sha256": "d3500cfc05832101bb54f18db56281066c977a880c780a26e105064d3116c0f4",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\167.wav",
+      "samples": 57400,
+      "rate": 24000,
+      "sha256": "c7579a5f4c7967dd8873d4e90dfccedad5f622d5e0a9ce717c8c970d9f63317d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\168.wav",
+      "samples": 74676,
+      "rate": 24000,
+      "sha256": "1532816d554ec1ca3e6f2217a20f60af058a240ca7e679b09e609ec87d1f84f2",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\169.wav",
+      "samples": 145729,
+      "rate": 24000,
+      "sha256": "9353de05082316fe842aa91fb6690ed12a70fb2d344da625afa8906bcb89c05f",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\170.wav",
+      "samples": 28979,
+      "rate": 24000,
+      "sha256": "dc38b50f2399586a236868050ebdc7891f67339228eac7c377c7faae9e5c5568",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\171.wav",
+      "samples": 111178,
+      "rate": 24000,
+      "sha256": "b7cf7a19e7b005d2edea8d90e71b8f7f0b8d8d2d152276d6e7ce4c3ebbf45cc0",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\172.wav",
+      "samples": 29258,
+      "rate": 24000,
+      "sha256": "fe7fe494d87b5859a56930cdbb58c79cd1b16047b0a1b904d5d979e03eb42bd3",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\173.wav",
+      "samples": 39010,
+      "rate": 24000,
+      "sha256": "ca74ec2eb30524791c5f0642502012814db83ce3d0481932d4dac6bd065e3a83",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\174.wav",
+      "samples": 101983,
+      "rate": 24000,
+      "sha256": "cfbe70cf8e5624fcd97e4fd9012ed615ee6cd47953c8d147a1bb08d7f5958bd1",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\175.wav",
+      "samples": 56007,
+      "rate": 24000,
+      "sha256": "746161ed2843d75141803e7983a400f4cb6929e97ab3c17dbf4563c68e8587ac",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\176.wav",
+      "samples": 39010,
+      "rate": 24000,
+      "sha256": "d9a50eaef0d64a930720c78666215f78d72b15614036035911e695285f6e0329",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\177.wav",
+      "samples": 89444,
+      "rate": 24000,
+      "sha256": "f201c9150b42590c7bcdf683b500fd1caa81e26b76b9b193db038ef6d803a5a6",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\178.wav",
+      "samples": 57122,
+      "rate": 24000,
+      "sha256": "5d6988d0b110a588ec2c04be8a0107b6ded3e8716ec15084605cb1ccfa26e564",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\179.wav",
+      "samples": 62973,
+      "rate": 24000,
+      "sha256": "37185272071a2d5fef443ec3f2bdc0b33dbf07588b1cedd368682e7ff6254ec6",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\180.wav",
+      "samples": 54057,
+      "rate": 24000,
+      "sha256": "e31d5658d38f7d81795def3372d77143b4334e5603344fc8885808d68e56f69a",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\181.wav",
+      "samples": 49320,
+      "rate": 24000,
+      "sha256": "c90f019ea831b066a4463231e083b54f71a8586d7fc1a4100a585d2f67316308",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\182.wav",
+      "samples": 29258,
+      "rate": 24000,
+      "sha256": "fdc9daab57f76e03719dd6d8d65f5b12d84b152e6601694ff93bcb7489ad371a",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\183.wav",
+      "samples": 33995,
+      "rate": 24000,
+      "sha256": "207c8aadb0afbb3dc1e4ceccb78e71acb1a97b9d0b612d4ab3578bbebf56fb1c",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\184.wav",
+      "samples": 45697,
+      "rate": 24000,
+      "sha256": "d6a90bb9524c3d8b42edd52a84443493fd13ef0e16ef979c1c99652cc8355563",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\185.wav",
+      "samples": 20341,
+      "rate": 24000,
+      "sha256": "295f07baefd8fde2395926821ec2fe99fa19d233c0d6c34b5ba0f5145b407cfd",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\186.wav",
+      "samples": 62137,
+      "rate": 24000,
+      "sha256": "7ee1a0153be60e1b2223b1a3e27a5af574df3aaa6813fce3b6344cfff8d28188",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\187.wav",
+      "samples": 35388,
+      "rate": 24000,
+      "sha256": "9bb36a2e256a84908bbff47f0ccaf2e53215651b07af81bfe4e259ab5cc62be1",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\188.wav",
+      "samples": 70496,
+      "rate": 24000,
+      "sha256": "0d751a3e8c25772f268f0acb351c09e1341489bfdd6866c852e313ebf7b20e60",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\189.wav",
+      "samples": 71889,
+      "rate": 24000,
+      "sha256": "88929981cdbfeb9a89ddfb1d6cd770c473f9435c86732b0c79885cf50e641528",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\190.wav",
+      "samples": 24521,
+      "rate": 24000,
+      "sha256": "46659a58a2968d61e7aeb6650b3d1e20669de18b4259e07c8ab49e38752a2fa4",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\191.wav",
+      "samples": 118144,
+      "rate": 24000,
+      "sha256": "85dea3dbd8f55fdc5b6475652df4949d1905a1e038703349ba780137b5ceaaf3",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\192.wav",
+      "samples": 41796,
+      "rate": 24000,
+      "sha256": "9b151674beb7553a56ef62240bb57f6af8015c407e49d321f052ec707b44a97f",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\193.wav",
+      "samples": 32601,
+      "rate": 24000,
+      "sha256": "078c5b2108f80bf0d7b49a3e17d3561d54d99dfae7130d12f484056522f367c6",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\194.wav",
+      "samples": 68824,
+      "rate": 24000,
+      "sha256": "cef218d22562e9e397dc5398391a2fb1ed0793487c61fd513209dc9f570968c1",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\195.wav",
+      "samples": 98082,
+      "rate": 24000,
+      "sha256": "fedf04135402fb3ca62bfe11c4c632a8d22feae3b9b1013e47f2e97ef7f87afa",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\196.wav",
+      "samples": 20341,
+      "rate": 24000,
+      "sha256": "fef11aaac9137c7c0449cf937a568ed47a7bdcaa0f957efec13931f3f0368fc9",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\197.wav",
+      "samples": 42354,
+      "rate": 24000,
+      "sha256": "a89bb00303a21a6cc90a16c2f97a79de0b43164765a21326afebb91334558fcc",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\198.wav",
+      "samples": 45976,
+      "rate": 24000,
+      "sha256": "436441e7ac2a272674a1141b59e2001174290cba3b3f87a8fd03466630d86cdb",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\199.wav",
+      "samples": 90558,
+      "rate": 24000,
+      "sha256": "c0e555535a8f55c0dec35e6f464cc4c714e6bff5af7ea6e11209125d47fe5bfc",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\200.wav",
+      "samples": 24521,
+      "rate": 24000,
+      "sha256": "35363c6acca53c9aa6cc0d5258e89fb173882e3edc0e01c72cbf5346903e9271",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\201.wav",
+      "samples": 70496,
+      "rate": 24000,
+      "sha256": "589b2dc3a11fb0eb6df35b15f81dd7c82d5f493a163b4b8ab5bff2468946deb6",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\202.wav",
+      "samples": 35945,
+      "rate": 24000,
+      "sha256": "4e792ef11fc0e473bb48d7b505b23e518c92240d604e0c3b282a8110c097ea93",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\203.wav",
+      "samples": 39289,
+      "rate": 24000,
+      "sha256": "f116962f2cf51aa80e533f78427407fb9599e860b98b0496ff3200af0d27aee5",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\204.wav",
+      "samples": 44861,
+      "rate": 24000,
+      "sha256": "75d268b566bdffec5f5f69bd39e3a509664e2614d846b9a9c1786fe637893d5f",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\205.wav",
+      "samples": 35945,
+      "rate": 24000,
+      "sha256": "2848ad84ba42f2ee88804bb15b028cefd749b0bfb62e2bf87f5084376f600bf3",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\206.wav",
+      "samples": 110063,
+      "rate": 24000,
+      "sha256": "b402a5e26c98325589528a23c6c4deddf121199102a8b08cec046d98cb6339ee",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\207.wav",
+      "samples": 40960,
+      "rate": 24000,
+      "sha256": "3d0fb42f3d40933aa8157b808f3ec750f61d6cac80ed826499d2da6f29183ba0",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\208.wav",
+      "samples": 79413,
+      "rate": 24000,
+      "sha256": "84e02334cd28ecfefe135717748585b2566de7041c3a6f3f66425e5c4ce6c5da",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\209.wav",
+      "samples": 47091,
+      "rate": 24000,
+      "sha256": "10b6eed44a7638575c2eb464e440bf8f3ce8585c45065472e30bdbdab91a819f",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\210.wav",
+      "samples": 23406,
+      "rate": 24000,
+      "sha256": "25e784b6be04288befd9dee063f9c39ed50905f0405f62aadbb1316efe7f45d3",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\211.wav",
+      "samples": 28979,
+      "rate": 24000,
+      "sha256": "432d1f38a8d8b0da06a062e06eb703b9f536b2f95a9753cec1b59941443207a5",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\212.wav",
+      "samples": 66317,
+      "rate": 24000,
+      "sha256": "3589d4d0a7285b31d903f456b3a6728f8bdc6e9c4c2fe4870fedb96e66d01d56",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\213.wav",
+      "samples": 66038,
+      "rate": 24000,
+      "sha256": "fb2f8f4c6ba5f578b8e604bcf259841c399bdb7a07a828e7f0862776c4341c52",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\214.wav",
+      "samples": 48205,
+      "rate": 24000,
+      "sha256": "61a9b37de1e1b415df2b26622fdc003ae4cf3ae4d3cf758ccf6ee72e23126795",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\215.wav",
+      "samples": 55450,
+      "rate": 24000,
+      "sha256": "615d52731cd5ed18f3b899bd2f23a60444d9e508acd68e12fd03dbce954e2c6a",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\216.wav",
+      "samples": 36224,
+      "rate": 24000,
+      "sha256": "edc110ad2a825476793b40261cd10cdfe433dbab66c6233da2d34b202a720701",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\217.wav",
+      "samples": 30929,
+      "rate": 24000,
+      "sha256": "b5e338696e3402e0ad1b26f7833e9196a9d7642f7ffb06c81c07c5fbd4d20775",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\218.wav",
+      "samples": 32601,
+      "rate": 24000,
+      "sha256": "2779d0350add48643d1e083d1f98156abd5c1faf47708f4068d12ebf9c784ab3",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\219.wav",
+      "samples": 33437,
+      "rate": 24000,
+      "sha256": "4661f7204f0454dbc443dd640c4c6ff664a664c3bd3a5295b771c7b3c2963cf7",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\220.wav",
+      "samples": 89165,
+      "rate": 24000,
+      "sha256": "8052321a6676bf110b1354a33eb850ec25cf50164672a6b83e269d267c5430b4",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\221.wav",
+      "samples": 134862,
+      "rate": 24000,
+      "sha256": "116c8a5caa412cc20a82b087b09ebdc3966a2155b2bb415303514c32a83c2e93",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\222.wav",
+      "samples": 39846,
+      "rate": 24000,
+      "sha256": "f1117034155c88a197181018eec0fce5349ba9e9c944a54e37d633361ff168f6",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\223.wav",
+      "samples": 101983,
+      "rate": 24000,
+      "sha256": "ebe9e3def0e7802f832288df04e5ab575f52c6d49435ef490ceee85fa6246540",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\224.wav",
+      "samples": 62694,
+      "rate": 24000,
+      "sha256": "5895a4161d3e523ad19ec1d87765a0a603802cd0942d1ce871f5dfcc38a96754",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\225.wav",
+      "samples": 33716,
+      "rate": 24000,
+      "sha256": "7ede4eaf7d64c0d8a9531904a25667c8caa545126d9c82dc23a7c7d2c646b5ca",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\226.wav",
+      "samples": 52942,
+      "rate": 24000,
+      "sha256": "215b5366982019341fea70c3e1686301d9ceb8dde4835ccc3cdced87db363edb",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\227.wav",
+      "samples": 38453,
+      "rate": 24000,
+      "sha256": "2656674277be1970b067957700d90f099e216082db874e32127c074fb341d7fc",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\228.wav",
+      "samples": 40125,
+      "rate": 24000,
+      "sha256": "b29ed6390d77055504190156736e88f7feea926f740193eaf32037529e9b7947",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\229.wav",
+      "samples": 48484,
+      "rate": 24000,
+      "sha256": "b31662cf6d1b434ac7169750eb5c00064f40df5d1e2730bf3b3dac450516084b",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\230.wav",
+      "samples": 31765,
+      "rate": 24000,
+      "sha256": "0da65f7f677a127d9e00b376d17c9d43b55adb8e01587df2188914b412847179",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\231.wav",
+      "samples": 33995,
+      "rate": 24000,
+      "sha256": "a6243eb7ecde16fa31f2fd1a7359f0d29e320192ccbdde1828e0264a1eea57a9",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\232.wav",
+      "samples": 31487,
+      "rate": 24000,
+      "sha256": "426a57526d744dc989b4691c37f31e1600070929f7b721675a94c2dafa0ba15a",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\233.wav",
+      "samples": 33716,
+      "rate": 24000,
+      "sha256": "5883f94b8cb34fedc08f6101f8c81f661e202d88864d12c205c98f3a6a181c3d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\234.wav",
+      "samples": 30651,
+      "rate": 24000,
+      "sha256": "f9c5abbc01d606662b4884ca84a2a18fb2d5be2a0e4e0e72764f5e1e31db0538",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\235.wav",
+      "samples": 68546,
+      "rate": 24000,
+      "sha256": "c6d770e3c1575815454332b03f052c5db487bcc3f18aff80cc8cf3066b44855d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\236.wav",
+      "samples": 38731,
+      "rate": 24000,
+      "sha256": "17bdbfb11dd45fa436f2426387a660c38ce8a4c48816b71b38bd58959f2a8207",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\237.wav",
+      "samples": 48762,
+      "rate": 24000,
+      "sha256": "1d8ca296da5fdf553cb3023869210e10521c6414509597c7e39b94a2a092f93d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\238.wav",
+      "samples": 53499,
+      "rate": 24000,
+      "sha256": "f72e2cce593ac360e9c9f8c19e34bf91bb8b3872107e6e1ad640386258e1282d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\239.wav",
+      "samples": 34552,
+      "rate": 24000,
+      "sha256": "50baa054ae339c9d5cf601093098f0723497303398396353534cf53cf8c35f8a",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\240.wav",
+      "samples": 67431,
+      "rate": 24000,
+      "sha256": "505fee4951ac88e00a37f975b0ecabd9c8f785bcaa342631c3dee0b3db17f395",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\241.wav",
+      "samples": 32323,
+      "rate": 24000,
+      "sha256": "708bb592151cbfbd90c75f33b39efca6e7faa1830bf089024750bfb27656f2a5",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\242.wav",
+      "samples": 48205,
+      "rate": 24000,
+      "sha256": "c816496007e4301279d2193cd8fe3082f6dc4d8f1fe61a684f459295a9ed6c21",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\243.wav",
+      "samples": 30929,
+      "rate": 24000,
+      "sha256": "3efabba15d4e6098957390e00caeaa66e01098ba400f124603a793142acf9306",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\244.wav",
+      "samples": 56564,
+      "rate": 24000,
+      "sha256": "2afe91b50ddda5ddd81f77e14cfb3927cbe9c7b636c255395f0436d5d1035b1e",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\245.wav",
+      "samples": 13097,
+      "rate": 24000,
+      "sha256": "7c6218d062f27c52e486d854892c784f75c45c39910bccd530214fef99b17559",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\246.wav",
+      "samples": 29536,
+      "rate": 24000,
+      "sha256": "8c557227b8eeb14ae61ee177fedd89aadb198f9333ba55d1434fdbc468b23779",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\247.wav",
+      "samples": 58793,
+      "rate": 24000,
+      "sha256": "3c40122773c2a9a8e2ca5bf7b284da87063d091b7e73c5cc637880bb219d9971",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\248.wav",
+      "samples": 28979,
+      "rate": 24000,
+      "sha256": "d030f41bea6574012c61db6bb6be742e3eb929b6c1d3b58113ed2cc36a993081",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\249.wav",
+      "samples": 13932,
+      "rate": 24000,
+      "sha256": "5abcb2586fa1f8e10f9b46ca0ad6d777596cd5476b2f15fe9b39090f8156cb68",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\250.wav",
+      "samples": 44583,
+      "rate": 24000,
+      "sha256": "789aa9d5b15dd5d20e9b9b67cc5e29b0db3e688cbb7e2db3f291c9af5713c3ca",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\251.wav",
+      "samples": 42354,
+      "rate": 24000,
+      "sha256": "226be56d6f95e3463d03bfadff5d4f3cdc9b4a7b957fc8c2f77306f44a735d81",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\252.wav",
+      "samples": 49041,
+      "rate": 24000,
+      "sha256": "68fd761a3d3faff30593730aff3b526c7081ce374b6f26fb4efd58423c1f6830",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\253.wav",
+      "samples": 40125,
+      "rate": 24000,
+      "sha256": "cbae477500b51d8997270012b8a06d441aadcdb96699fdfb16c7c4a798b5643e",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\254.wav",
+      "samples": 18948,
+      "rate": 24000,
+      "sha256": "a71558dabe752904c58204d1331fbc99debac8bd4e8ab5b3723bbaacdcfa8eeb",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\255.wav",
+      "samples": 53778,
+      "rate": 24000,
+      "sha256": "ad9652231314ab5f123ca5d607b8021bb1b055799cf4027dfa76698bd4e73c0c",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\256.wav",
+      "samples": 36781,
+      "rate": 24000,
+      "sha256": "2f1c149e5b0bbf5f904a64ca8c737b93691e63cc77e2dc8a0d9cf9c0a1de8e98",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\257.wav",
+      "samples": 43468,
+      "rate": 24000,
+      "sha256": "2332e3f12f837a64b3372f1d3f0379b08467d9080821c8867efc49eb1a8bb6fc",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\258.wav",
+      "samples": 49320,
+      "rate": 24000,
+      "sha256": "f5503742f6597693184bb7e97926a813db0633fde9309482210164bfed1feba5",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\259.wav",
+      "samples": 38731,
+      "rate": 24000,
+      "sha256": "46391b8ffc6c51ec4eded16218f2dec0a5f3c26625bb7d9a9db0fcbec995703d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\260.wav",
+      "samples": 45697,
+      "rate": 24000,
+      "sha256": "321d4df4f0153e8f29e6b3fe6273a0705a4917db456e214a91d18cb266052a41",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\261.wav",
+      "samples": 43747,
+      "rate": 24000,
+      "sha256": "89c0aa09fbba27f350aa8ec1d9ef0afde69da4a6835774f96d06fed378110171",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\262.wav",
+      "samples": 62973,
+      "rate": 24000,
+      "sha256": "2b509eac530fe2aaa5f2b44716ad0e6017a0c58046ceaf0ab183dd843d21b995",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\263.wav",
+      "samples": 49041,
+      "rate": 24000,
+      "sha256": "cabcb28a0645e592bf784d2bc7606ec6c4aa1b6b675be81c7a4ba9872fa91c1a",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\264.wav",
+      "samples": 21456,
+      "rate": 24000,
+      "sha256": "fb57a2f0746bb17fcd308ef0afa454b5213b52f34b0331f219a631772c8899d9",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\265.wav",
+      "samples": 68824,
+      "rate": 24000,
+      "sha256": "f16cbbf3f3b82d88f2b414ed638b6fee3855724ac6e7b8e8f09b6f0481d69c19",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\266.wav",
+      "samples": 36781,
+      "rate": 24000,
+      "sha256": "bbe748aba6bf77b26b6db44a6e857a8ded789fa819a142c5f3fd0918d4d2023e",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\267.wav",
+      "samples": 52942,
+      "rate": 24000,
+      "sha256": "fbc761740467ff33cf711da2fa48ff08c2d2c7d49a6418768992a2d5bbe999cc",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\268.wav",
+      "samples": 37060,
+      "rate": 24000,
+      "sha256": "a1e8050dc290af45332f452fba601983732a9426420de0e552ffa8b3c8ecc8d3",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\269.wav",
+      "samples": 32601,
+      "rate": 24000,
+      "sha256": "a49e8548063093a90825ece712a55a65a20a1908f0547c993728f607db503d20",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\270.wav",
+      "samples": 37338,
+      "rate": 24000,
+      "sha256": "ab8a4b7279b48722c87d9962c90e7f11f64405966445c8f470c0e4d8c401c1c7",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\271.wav",
+      "samples": 66874,
+      "rate": 24000,
+      "sha256": "17fda62f46d7d1fa138a5d7df1e60900b210d1b078436fff0053dd79d29f38d1",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\272.wav",
+      "samples": 62416,
+      "rate": 24000,
+      "sha256": "1e55a547b18b5f494cacdf66865f680ae4bf3ad8615d9964d621bbbb43ee1c3a",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\273.wav",
+      "samples": 30372,
+      "rate": 24000,
+      "sha256": "54896fdfbc7e76fa40538c6839fd7c8e16ec9434d2d6639dd9b0716633809e1a",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\274.wav",
+      "samples": 47926,
+      "rate": 24000,
+      "sha256": "f4709bd523b819fd29bb845a2cb61502ecea7f32a91a206bf717ab51d9e9f7be",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\275.wav",
+      "samples": 28700,
+      "rate": 24000,
+      "sha256": "cee594a7bab9869c4fd6e9c91d83727205a320a925d459a7a8c31e4a917dc4c5",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\276.wav",
+      "samples": 32880,
+      "rate": 24000,
+      "sha256": "11dd23cbe608c04ae65b66036f8962cf597deb7ea9ee099ad947ddfb50fd3ca8",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\277.wav",
+      "samples": 50992,
+      "rate": 24000,
+      "sha256": "b5d34d836bbd3bbe33aa943250fba843647e3048d3cba5b27315a53f3edd369e",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\278.wav",
+      "samples": 23128,
+      "rate": 24000,
+      "sha256": "e50f7b059206446673a447c0deabd87615f2cd0fbbc4b0563a035341e9c79e00",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\279.wav",
+      "samples": 66038,
+      "rate": 24000,
+      "sha256": "99e4c9e820fa2ffe4c5f204f57881a4c951cdd6b915de05236f4359e78164744",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\280.wav",
+      "samples": 42075,
+      "rate": 24000,
+      "sha256": "bf8cddfdd1e0a12c2ed5d37586b1849a5f812fd490f79ba6f6ec512a71ce67f7",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\281.wav",
+      "samples": 44583,
+      "rate": 24000,
+      "sha256": "50c30ebb15a0bdb0f67b99249a233f52f1f4f217e7fc274cb17c588094e00997",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\282.wav",
+      "samples": 69382,
+      "rate": 24000,
+      "sha256": "99503bcae0130cbc92ee8864c7d66fc8c63d40a2db1527a40b455fba8c6f6574",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\283.wav",
+      "samples": 48484,
+      "rate": 24000,
+      "sha256": "452dc21a0746857756e28aae3ee7d93fde71b4f076458228d98b88c486c279c5",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\284.wav",
+      "samples": 76626,
+      "rate": 24000,
+      "sha256": "f48bb8f52f1e8f5bb2fe61a078de98a8d14ffa71a1414032c09eca203c198335",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\285.wav",
+      "samples": 68267,
+      "rate": 24000,
+      "sha256": "c3a58698cf88ea54202c97cfb9c24c3b8048165f1a764742a6e3e6125baecb68",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\286.wav",
+      "samples": 31765,
+      "rate": 24000,
+      "sha256": "8f8d1a889dbf6aa918925aed4eae7325b1d0d55a89528f913f5e29209d24a18c",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\287.wav",
+      "samples": 78577,
+      "rate": 24000,
+      "sha256": "3060750fb87daa964df0ec3db978cb472d13db022df820cb47d36392e479a98c",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\288.wav",
+      "samples": 60465,
+      "rate": 24000,
+      "sha256": "204c4ddda52695847c6769c31dcb9ba5a64584152ea9b40cecec275806e7c8a0",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\289.wav",
+      "samples": 32323,
+      "rate": 24000,
+      "sha256": "3e45b4c4c7b796e79ab846030cae63a2dc0e9bd0f3f21aa060270ada953cfd7b",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\290.wav",
+      "samples": 22849,
+      "rate": 24000,
+      "sha256": "148c328f1083c883a9a92351ff4ce3fd2861f341c813fed73958502f02d5a732",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\291.wav",
+      "samples": 44304,
+      "rate": 24000,
+      "sha256": "7935bcccd180b74c712c6aea18298d0f27d52114a82d39b21ca4842cfdfc9658",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\292.wav",
+      "samples": 50992,
+      "rate": 24000,
+      "sha256": "e534c014f1665c39101b9382b8cffe1a44e25332d1a66d993857772d9a9e3b20",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\293.wav",
+      "samples": 62973,
+      "rate": 24000,
+      "sha256": "9c588b5d858e1cc8ad8ea9300c2bbe2b73f0cd5876e5adbc6dfb3f04517ddb55",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\294.wav",
+      "samples": 97524,
+      "rate": 24000,
+      "sha256": "808098e24fcc5e179b104d57760e39e1b876fe45f4abd51583ae3b5f64d0b6c4",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\295.wav",
+      "samples": 17276,
+      "rate": 24000,
+      "sha256": "23c082e8871bfb88935952d32b868697b19d8c80ad0eb196f3049038f42cec5e",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\296.wav",
+      "samples": 79134,
+      "rate": 24000,
+      "sha256": "33c8d13adf5e08c0ce24ab3ae202c97b69fa11600ce04d8992a12f730a6c1417",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\297.wav",
+      "samples": 47926,
+      "rate": 24000,
+      "sha256": "a2bdae0b48119d98447f4773ed65f3da21a1704a860d3e802576fac9de607ddb",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\298.wav",
+      "samples": 64088,
+      "rate": 24000,
+      "sha256": "5d3b97ed776f546acbd3a53f8f54d32561c085f3669753a6edfde194a897c77d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\299.wav",
+      "samples": 44304,
+      "rate": 24000,
+      "sha256": "d2d214aed6f15f0a17986a16aa584ea4cd6d01c7aa0298ef49a63d50358ec379",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\300.wav",
+      "samples": 44026,
+      "rate": 24000,
+      "sha256": "93b84cf01a23d440e9bbf0e00e236bd949746c9c9c7335e66e58d40db53f585e",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\301.wav",
+      "samples": 32044,
+      "rate": 24000,
+      "sha256": "305dc97ff648b40459d83b7b1f2a773bca088dff449d617ed1428e2908a50ccb",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\302.wav",
+      "samples": 33159,
+      "rate": 24000,
+      "sha256": "fe1434eb2ea7369d12023c843e0bc7ee8fae07303cc18a1c7f1ea111fb309e14",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\303.wav",
+      "samples": 47648,
+      "rate": 24000,
+      "sha256": "8c3ea63b336ffa4a0df307ac7543e616ad9b3e9f14f8249eb97f2f9b98ed2e67",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\304.wav",
+      "samples": 23128,
+      "rate": 24000,
+      "sha256": "0152f814a66adc0b071041f5dc0a4d3f3b881bed55cb92dc48171db8c69edacf",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\305.wav",
+      "samples": 84986,
+      "rate": 24000,
+      "sha256": "6bc9cdf346ce079873bf3010f0576bb7131507bcd99a4901ad5d8bead146ef67",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\306.wav",
+      "samples": 42075,
+      "rate": 24000,
+      "sha256": "178e69b1ca401f14f6b1aa587dabf102bd902360c9fc1fe586fbbd1f06dac2dc",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\307.wav",
+      "samples": 31208,
+      "rate": 24000,
+      "sha256": "fe71f9e8f57ddb161efd67a256e8b1f322f0c0f5c46f3c97f59fbd48fc8209db",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\308.wav",
+      "samples": 119815,
+      "rate": 24000,
+      "sha256": "9782132825891479028b0e257e1ac670ca5de23bb0646fc2f634043b14a58d2b",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\309.wav",
+      "samples": 30651,
+      "rate": 24000,
+      "sha256": "0186b0d0940a63842eadd660443c4f4e919bf2c6c1385e60539636e4dcebfcdc",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\310.wav",
+      "samples": 29258,
+      "rate": 24000,
+      "sha256": "d8894a38c99a183846376a32c29edca49e5a787f2621a2a1d58eac2641e706af",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\311.wav",
+      "samples": 61301,
+      "rate": 24000,
+      "sha256": "cb3a8303e6242e10406b7200a9af90a83761b7da005f29d313487ec20fcb1137",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\312.wav",
+      "samples": 45140,
+      "rate": 24000,
+      "sha256": "1c7e34fd776b4938bb20bc608fdca2d9410b5bef8e59d97f20d4e6a335bbdc82",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\313.wav",
+      "samples": 69660,
+      "rate": 24000,
+      "sha256": "493f98930aa0e1a5b667f3108cfed57718a68033b71959168a5e257a62256575",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\314.wav",
+      "samples": 28143,
+      "rate": 24000,
+      "sha256": "cf6438c5c79dd82027226a8abe2366428b493052a6e60e1129b7cb826b043511",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\315.wav",
+      "samples": 51549,
+      "rate": 24000,
+      "sha256": "4f0405685c3f97af8b4c09b3f927ddb5d9b6840bf844fbfd0ece89f0dc1fc563",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\316.wav",
+      "samples": 36781,
+      "rate": 24000,
+      "sha256": "4ca47c60f0ae233eb4ee337a64df78d2253377a4a992380011b776d228243149",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\317.wav",
+      "samples": 53499,
+      "rate": 24000,
+      "sha256": "ad11f38b5769880371fc4142cd20ee3d1ca4f03f20b78a64d21381275e53bafb",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\318.wav",
+      "samples": 30929,
+      "rate": 24000,
+      "sha256": "de77006b0726c25157959e7686ef7ec79262ec489dae44fc022e154b2baeb76b",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\319.wav",
+      "samples": 40682,
+      "rate": 24000,
+      "sha256": "c3d80ae0aa59b1b1c7838ebff87c257ca4aafffab198d305781e1ab431252c9d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\320.wav",
+      "samples": 42911,
+      "rate": 24000,
+      "sha256": "45f4ff55b07188d5be785216f1c1b6292e36446ffb551e7d67fa342c73dc6a04",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\321.wav",
+      "samples": 75790,
+      "rate": 24000,
+      "sha256": "321868a734208b84182717e116084cf25a024281af19b0b9ebe677c1bfdfbdf1",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\322.wav",
+      "samples": 25914,
+      "rate": 24000,
+      "sha256": "ceeba1f3c9f5f8a590506cff2148213622d617d1b61d26c973d33d79717bbf19",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\323.wav",
+      "samples": 16719,
+      "rate": 24000,
+      "sha256": "3838f99ba96708729218aa211f13affbe8e6d2240d3d4b5432333eb6cc5d68df",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\324.wav",
+      "samples": 34552,
+      "rate": 24000,
+      "sha256": "28a5a2a564927f8640ebbe422dbc7ca8f7c37274dc5c3dee871ce9ee6da4cbc6",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\325.wav",
+      "samples": 29815,
+      "rate": 24000,
+      "sha256": "1da485a1de749e0190718f2525fcd85e47bf4832a3eb7405ef845846b4d4e6f0",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\326.wav",
+      "samples": 27586,
+      "rate": 24000,
+      "sha256": "ba2a5a6e2331377ab97e7a8b8c6fbe2aaac90c4cbe8d74e3c904cf8c6aac1288",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\327.wav",
+      "samples": 20620,
+      "rate": 24000,
+      "sha256": "1fbf3632d1686516acb8e09a7c78141d5e2abef7726f400e525a1a1734761256",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\328.wav",
+      "samples": 75790,
+      "rate": 24000,
+      "sha256": "4cef309889db453af95d555be38665de656e84e89b2b92fe3f20662ef0c866f0",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\329.wav",
+      "samples": 23685,
+      "rate": 24000,
+      "sha256": "ff7b3d3c2176cd255be3ea86d5f1340f25c6a44b01552873a7dee4c2bee714ba",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\330.wav",
+      "samples": 21177,
+      "rate": 24000,
+      "sha256": "af99943830b547121ff2dd59df8e36c2fd21278e4662fc9518ca61df9fa2a473",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\331.wav",
+      "samples": 25914,
+      "rate": 24000,
+      "sha256": "6e4b62247e944a9da0531d19c85deebcc834122c5ab0752e2f2842b32deb9037",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\332.wav",
+      "samples": 74676,
+      "rate": 24000,
+      "sha256": "b5a9acf126923015525127eb488dbe07eeb95af07e9c893bd9b2f88558155c83",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\333.wav",
+      "samples": 73840,
+      "rate": 24000,
+      "sha256": "4e9652903eef5615145724ec56b286d06ee72e6fe828b422f153b35a083e2e41",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\334.wav",
+      "samples": 62973,
+      "rate": 24000,
+      "sha256": "c6273dd52ddae7443c40a57ccaa72c56390a1b78b817b14a85b386fd20add50c",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\335.wav",
+      "samples": 66874,
+      "rate": 24000,
+      "sha256": "859db718bb01e975a713152dc9a1723d80979328e5fb3a1da7ed813da945170c",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\336.wav",
+      "samples": 32044,
+      "rate": 24000,
+      "sha256": "87045cc7511e07d49ed74f565241c76aba807d076f85582f96d2e3bb76374898",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\337.wav",
+      "samples": 32044,
+      "rate": 24000,
+      "sha256": "137e9e5f69032cf6a1d95e4a8010fa6b85dd24165f224231a5ba5589fef04e1d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\338.wav",
+      "samples": 44583,
+      "rate": 24000,
+      "sha256": "0a03f96e6f6eb3c75db5f118f922537ab3cc4c0a8e960ee63dc860c024add224",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\339.wav",
+      "samples": 40682,
+      "rate": 24000,
+      "sha256": "ef6346b7c7169cb76620bddadf31979cb0a51af55da65e20c411d983bef840d9",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\340.wav",
+      "samples": 52663,
+      "rate": 24000,
+      "sha256": "af343a26ed5612f5523a82ba516f0729b941d5642b6c003925af7cafa16d65da",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\341.wav",
+      "samples": 66317,
+      "rate": 24000,
+      "sha256": "96f377b5c2ba17dd6cc1ba3037f589531c1ca002cbee08e0b2c105fb41a5b583",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\342.wav",
+      "samples": 32601,
+      "rate": 24000,
+      "sha256": "b8cda706548781ce36cd704477df7238bce8affc1cd86d555581029f07ee9f94",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\343.wav",
+      "samples": 49877,
+      "rate": 24000,
+      "sha256": "da856ad7af4f6b4010e50529ee2028aa8dfc4735d341f6b8e5cdf5c0ee225b0d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\344.wav",
+      "samples": 19227,
+      "rate": 24000,
+      "sha256": "64b27bddba4f9e3720bea719c083b2740ae9348c67db6ab6e660e2e38c3fc32c",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\345.wav",
+      "samples": 93345,
+      "rate": 24000,
+      "sha256": "b1fc2a21041f87a6b81eb861b9a9817c9be25c4b86104699af33e32fb13e3007",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\346.wav",
+      "samples": 85543,
+      "rate": 24000,
+      "sha256": "d6c53a38841d9af2814720fd4ad7f9739220d8ba3ee5e89bb7d67144fa98f9b1",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\347.wav",
+      "samples": 16719,
+      "rate": 24000,
+      "sha256": "e8383463ab52ad89c37aa5f8405a9be083a85f07674af9baef080353d98c553c",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\348.wav",
+      "samples": 52106,
+      "rate": 24000,
+      "sha256": "b42d8d75ce7ef1d46f4d7986f6d89e6c7b4904a60551c3e8227b1bc80db5f902",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\349.wav",
+      "samples": 47926,
+      "rate": 24000,
+      "sha256": "de130eef0163a7fe123e2d6b54af0d58b1cc1ef6001262b90676a1cb00496131",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\350.wav",
+      "samples": 52942,
+      "rate": 24000,
+      "sha256": "06aff1e533ba96d7525265f14c7fa5dd1a1805e8d1cfe6ca8c5ea758d40f519f",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\351.wav",
+      "samples": 64923,
+      "rate": 24000,
+      "sha256": "735277a22d2795e50d5ea9deb12f6c5d7a7f9687c6f59c5e88f8e3dd918bed20",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\352.wav",
+      "samples": 39567,
+      "rate": 24000,
+      "sha256": "2221c77fad0a3e972d2b9417072d9e1143fce899089f8c7799bdc4c3df7ebeab",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\353.wav",
+      "samples": 33995,
+      "rate": 24000,
+      "sha256": "29956bf0d171833385e74ad289dcfb64ca21599291f90f88f64586f8e5f26cf4",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\354.wav",
+      "samples": 32601,
+      "rate": 24000,
+      "sha256": "a8b585c2b87f1893d7a6570e21c582930a611f426a750d84f2925fb3c1e4887b",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\355.wav",
+      "samples": 42075,
+      "rate": 24000,
+      "sha256": "e7007db918ccccd8e96728b3699e0674c72a60b1c9b5b3ff0a434d11250cc3ac",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\356.wav",
+      "samples": 27029,
+      "rate": 24000,
+      "sha256": "115fc53acd8f20b9c88d09c94f7d3ee33b6e1f645ac73da50962788b0ca8f61b",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\357.wav",
+      "samples": 32601,
+      "rate": 24000,
+      "sha256": "81068cf55ae45ef583baccff723f3d8748669d82089eb6722b98b5d0e4793546",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\358.wav",
+      "samples": 61023,
+      "rate": 24000,
+      "sha256": "ab5723e3bd37c6031e1edc419d18d1704940bbdc6106a485fd61cd08272e1f60",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\359.wav",
+      "samples": 62416,
+      "rate": 24000,
+      "sha256": "aed364de17a350c75090ca667828a2eb42a43893efa53fbfd20ee3c3e4ad711d",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\360.wav",
+      "samples": 32601,
+      "rate": 24000,
+      "sha256": "56b8230984a80613be41a474c3a720c57f8790a6d5cbbcfa7643ba72218b8321",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\361.wav",
+      "samples": 29536,
+      "rate": 24000,
+      "sha256": "5e0fbbea4fffcb809d1c205687edba4874bcca6c6726a07113889af6c8f87367",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\362.wav",
+      "samples": 32044,
+      "rate": 24000,
+      "sha256": "426b325669a6e6857e509325d7edbdd6af3d86b323984166a9fffd51e39f3cf7",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\363.wav",
+      "samples": 25357,
+      "rate": 24000,
+      "sha256": "e6d0745b6cec8928429a54e5b7c98d640b0124a2bfd204d98f1b15637d085bd7",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\364.wav",
+      "samples": 60744,
+      "rate": 24000,
+      "sha256": "d2f69749848d08d46a284e7814d2e0a9e8bfb5897e00a3a4d16a29353b7e4ef1",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\365.wav",
+      "samples": 32880,
+      "rate": 24000,
+      "sha256": "eb0066f5000a19698579e9fff409b354b52c0680d8b8d560efc35bf960c26c7c",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\366.wav",
+      "samples": 46812,
+      "rate": 24000,
+      "sha256": "ab006b4420c14837b0637cf0d6eed0d17347425cd6f1d524e8e7839010b8c0eb",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\367.wav",
+      "samples": 70218,
+      "rate": 24000,
+      "sha256": "c8171b7e14b6196653b73afc1bfbe4f5f6c19d2814b21ba32b18ce84407044ce",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\368.wav",
+      "samples": 78298,
+      "rate": 24000,
+      "sha256": "4cd1f6a1035b74ab333032e82d2909ae1c5816a64d33718426142bb20fab5395",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\369.wav",
+      "samples": 59908,
+      "rate": 24000,
+      "sha256": "63f4d3855b914a795a523c863b3905419de6d3fbefb7df739eae871d253fe5df",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\370.wav",
+      "samples": 20620,
+      "rate": 24000,
+      "sha256": "fc00eb2004a692b7a0a1edc417fa2610de2947c399161df429260a19e4721cb5",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\371.wav",
+      "samples": 93345,
+      "rate": 24000,
+      "sha256": "86f4957eb67d376bb450354e8d14b454f6db6c499738de99f02f34a9f3a5e1dc",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\372.wav",
+      "samples": 37338,
+      "rate": 24000,
+      "sha256": "8320ed183102ec8f5029cab756ad9b20571086f51e007f72cb1a18b2e1b5c93e",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\373.wav",
+      "samples": 104490,
+      "rate": 24000,
+      "sha256": "8d6471a630f7e029eb6c9332b5fa53f21f3b8fdf6e9c51fd8cc50fd8b9a6c7eb",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\374.wav",
+      "samples": 49598,
+      "rate": 24000,
+      "sha256": "bdd4530ddb8794a9546e69929f00dd84fd2c612997e8d51346e7342ad2a63bd3",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\375.wav",
+      "samples": 30651,
+      "rate": 24000,
+      "sha256": "313603f320064425878a78ac12939bd2f604d413ba32c719bacee40a85bf0285",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\376.wav",
+      "samples": 83871,
+      "rate": 24000,
+      "sha256": "dee39f3a7470b094458badecffe0460932cd8247c16b3d4efc4f26c184f64995",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\377.wav",
+      "samples": 54614,
+      "rate": 24000,
+      "sha256": "4e4ae46cfa5ef60b33ba54097c49abde46fe55f127e53b0b3fa46e30125b85f5",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\378.wav",
+      "samples": 54335,
+      "rate": 24000,
+      "sha256": "8ae25763245a698e06f4d6aca312f974acc270f8c659c6e48276cce23bd79ad0",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\379.wav",
+      "samples": 41518,
+      "rate": 24000,
+      "sha256": "6db0e0a380c73a8711128c032df4bf7c43274e67f1af4a6de139ab675b951d80",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\380.wav",
+      "samples": 38174,
+      "rate": 24000,
+      "sha256": "e64a6fd85f725089b65f042dffc02deda9046f2b85d53976371752854adce5ad",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\381.wav",
+      "samples": 10310,
+      "rate": 24000,
+      "sha256": "81eddda172ab9fe5731bd8748dd5f633bd3d0d2968170593e08eac25009c8635",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\382.wav",
+      "samples": 30372,
+      "rate": 24000,
+      "sha256": "b88b318368f428b3cb0ccb2a08a596d495c2471ec74ed957d91212a1812e6764",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\383.wav",
+      "samples": 40403,
+      "rate": 24000,
+      "sha256": "a09c28721f2a849f97ae16512a4d8123a2929f2f295196118e6c8e73b0d3a0ca",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\384.wav",
+      "samples": 60187,
+      "rate": 24000,
+      "sha256": "feb05c5e422b0fe7bb63c739d56737387df5e31447a467b1d8fd8af53a804416",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\385.wav",
+      "samples": 38453,
+      "rate": 24000,
+      "sha256": "340f2e51065d1d04ff659ca3f8395fbbb735856080d0f99279205f962447e34a",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\386.wav",
+      "samples": 58515,
+      "rate": 24000,
+      "sha256": "aa786c7cf607dfd3fc812bb73eb917d791aac414b3908c0b882848b2734b7011",
+      "valid_nonzero_finite": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\pc_full_replay_audio\\387.wav",
+      "samples": 33995,
+      "rate": 24000,
+      "sha256": "ef1723c8c06256cddccacec201cdce03c7eaf849dc7a824995cc5b510c27fc85",
+      "valid_nonzero_finite": true
+    }
+  ],
+  "issues": [],
+  "unique_source_audio_hashes_checked": 360,
+  "source_audio_changed_since_inventory": [],
+  "real_backend_counts": {
+    "piper_zh_offline": 189,
+    "piper_vi_offline": 198
+  }
+}

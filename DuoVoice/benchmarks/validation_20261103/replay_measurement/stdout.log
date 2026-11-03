@@ -1,0 +1,18 @@
+initializing: vi ASR model
+[WhisperASR] [OK] Loaded CTranslate2 model from D:\IBINU\Contest\OneVoice\DuoVoice\models\ct2\phowhisper-small-int8.
+initializing: zh ASR model
+[WhisperASR] Loading openai/whisper-small (language=zh) on cpu …
+[WhisperASR] ✓ INT8 dynamic quantization applied for fast CPU execution.
+[WhisperASR] [OK] Loaded in 4.8s (torch.float32).
+initializing: NLLB translation model
+[NLLB] Loading facebook/nllb-200-distilled-600M …
+[NLLB] ✓ Loaded on CPU.
+[NLLB] vie_Latn→zho_Hans in 1933ms: 热量要求模型
+[NLLB] zho_Hans→vie_Latn in 743ms: Mô hình yêu cầu nóng trước
+ready
+[NLLB] vie_Latn→zho_Hans in 529ms: 你看过吗?
+vi-zh/VM-0223: 1 real translated speech segment(s)
+[ASR] buf=13440 samp (0.84s), rms=0.22138, floor=0.00050, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 506ms: Anh có hộ chiếu không?
+zh-vi/VM-0223: 1 real translated speech segment(s)
+Saved benchmarks\validation_20261103\replay.json; passed=True

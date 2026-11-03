@@ -1,0 +1,30 @@
+{
+  "run_name": "20261031_rerun_nmt_body_int8",
+  "component": "nmt_encoder_body",
+  "inference_stage_status": "SUCCESS",
+  "parity_gate_passed": false,
+  "parity_gate_unchanged": true,
+  "manifest_sha256": "270cce0c43c2e500f77cf1e754b85b9febacef30adee8ab534a29079fd2248c9",
+  "started_at_utc": "2026-10-31T13:21:36.804293+00:00",
+  "output_dir": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\host_decoder_measurements\\20261031_rerun_nmt_body_int8",
+  "staged_manifest_sha256": "270cce0c43c2e500f77cf1e754b85b9febacef30adee8ab534a29079fd2248c9",
+  "device_outputs_sha256": "f3a92a416ca4eabab78e9025d495ecb7b597625863316a9779e46807021fbdca",
+  "command": [
+    "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\myenv\\Scripts\\python.exe",
+    "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\runtime\\evaluate_aihub_encoder.py",
+    "--run-dir",
+    "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\host_decoder_measurements\\20261031_rerun_nmt_body_int8\\staged_run",
+    "--data",
+    "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\.system_generated\\phase3_20261031_data\\nmt_encoder_body"
+  ],
+  "decoder_scope": "CPU decoder with cloud-produced encoder tensors; not mobile/full-device E2E.",
+  "exit_code": 0,
+  "diagnostic": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\host_decoder_measurements\\20261031_rerun_nmt_body_int8\\staged_run\\host_decoder_diagnostic.json",
+  "text_comparison": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\host_decoder_measurements\\20261031_rerun_nmt_body_int8\\decoder_text_comparison.json",
+  "identical_token_sequences": 0,
+  "sample_count": 20,
+  "all_generations_ended_with_eos": true,
+  "status": "SUCCEEDED",
+  "source_manifest_unchanged": true,
+  "finished_at_utc": "2026-10-31T13:22:26.386120+00:00"
+}

@@ -25,15 +25,7 @@ class LC3Packetizer:
         self.bitrate_kbps = 64  # Standard LC3 high-quality speech bitrate
 
     def packetize(self, pcm_data: np.ndarray) -> list:
-        """Splits continuous PCM audio into 10ms LC3 frames."""
-        frames = []
-        for i in range(0, len(pcm_data), self.frame_samples):
-            chunk = pcm_data[i:i + self.frame_samples]
-            if len(chunk) < self.frame_samples:
-                # Zero-pad trailing frame
-                chunk = np.pad(chunk, (0, self.frame_samples - len(chunk)))
-            frames.append(chunk)
-        return frames
+        raise NotImplementedError("PCM framing is not LC3 encoding; integrate an actual LC3 codec")
 
 
 class BoneConductionOutputManager:
@@ -45,12 +37,12 @@ class BoneConductionOutputManager:
     def __init__(self, sample_rate: int = 24000):
         self.sample_rate = sample_rate
         self.packetizer = LC3Packetizer(sample_rate=sample_rate)
-        
+
         # State tracking
-        self.is_connected = True
+        self.is_connected = False  # No physical BLE transport is integrated.
         self.magnetic_breakaway_latched = True  # True: connected; False: broken away
         self.breakaway_release_force_kgf = 1.8  # Nominal release force (1.5 - 2.0 kgf)
-        
+
         # Callbacks
         self.on_breakaway_disconnect: Optional[Callable] = None
         self.on_breakaway_reconnect: Optional[Callable] = None
@@ -68,17 +60,13 @@ class BoneConductionOutputManager:
             print("[BLE Audio] ⚠ Transmission failed: Headset disconnected.")
             return False
 
-        # Packetize into 10ms LC3 frames
-        frames = self.packetizer.packetize(pcm_audio)
-        total_ms = len(frames) * 10.0
-        # Emulate zero-drop low-latency BLE Audio transmission
-        return True
+        raise NotImplementedError("No LC3 encoder or physical BLE transport is integrated")
 
     def trigger_breakaway_event(self, latched: bool):
         """Simulates mechanical magnetic breakaway detachment or re-attachment."""
         self.magnetic_breakaway_latched = latched
         if not latched:
-            print("\n[SAFETY ALERT] Magnetic breakaway connector detached! Audio instantly routed to chest speaker.\n")
+            print("\n[SAFETY ALERT] Magnetic breakaway connector detached! No hardware rerouting is integrated.\n")
             if self.on_breakaway_disconnect:
                 self.on_breakaway_disconnect()
         else:

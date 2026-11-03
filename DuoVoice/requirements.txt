@@ -1,37 +1,17 @@
-# ==============================================================================
-# DuoVoice — On-Device Industrial Speech Translation Pipeline (Phase 3)
-# Qualcomm Snapdragon Edge AI (NPU Hexagon) + CPU Fallback
-# ==============================================================================
-
-# ── Core Deep Learning & Tensor Computation ────────────────────────────────────
-torch>=2.1.0
-torchaudio>=2.1.0
-transformers>=4.45.0
-accelerate>=0.30.0
-
-# ── Qualcomm AI Hub SDK (Cloud Benchmark, NPU Compile & Profiling) ─────────────
-qai-hub>=0.44.0
-qai-hub-models>=0.45.0
-
-# ── Audio Hardware I/O & Signal DSP ───────────────────────────────────────────
-numpy>=1.24.0
-scipy>=1.10.0
-soundfile>=0.12.0
-sounddevice>=0.4.7
-
-# ── Neural Speech Synthesis (TTS) ─────────────────────────────────────────────
-# Edge-TTS (Studio-grade Vietnamese vi-VN-HoaiMyNeural & Chinese zh-CN-XiaoxiaoNeural)
-edge-tts>=6.1.0
-# Offline SAPI5 / On-Device Windows Voice Fallback (Zero-network)
-pyttsx3>=2.90.0
-
-# ── Neural Machine Translation (NMT) & Multilingual Tokenizers ─────────────────
-sentencepiece>=0.2.0
-
-# ── ONNX Runtime & Edge Hardware Deployment ───────────────────────────────────
-onnx>=1.16.0
-onnxruntime>=1.18.0
-
-# ── Hardware Diagnostics, Profiling & Dataset Utilities ───────────────────────
-psutil>=5.9.0
-openpyxl>=3.1.0
+# Tested Windows CPU runtime. Qualcomm SDK is optional; see requirements-qualcomm.txt.
+torch==2.11.0
+torchaudio==2.11.0
+transformers==5.15.0
+accelerate==1.14.0
+faster-whisper==1.2.1
+numpy==2.4.4
+scipy==1.17.1
+soundfile==0.14.0
+sounddevice==0.5.5
+edge-tts==7.3.1
+pyttsx3==2.99
+piper-tts==1.8.0
+sentencepiece==0.2.2
+onnx==1.18.0
+onnxruntime==1.22.1
+psutil==7.2.2

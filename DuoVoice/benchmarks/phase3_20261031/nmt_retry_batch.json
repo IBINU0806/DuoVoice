@@ -1,0 +1,38 @@
+{
+  "started_utc": "2026-10-31T12:28:56.776914+00:00",
+  "prior_preparation_failure_retained": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\cloud_logs\\prepare_nmt_encoder.stderr.log",
+  "jobs": {
+    "nmt_body_fp32": {
+      "exit_code": 0,
+      "started_utc": "2026-10-31T12:31:00.728182+00:00",
+      "finished_utc": "2026-10-31T12:42:29.504825+00:00",
+      "stdout": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\cloud_logs\\nmt_body_fp32.stdout.log",
+      "stderr": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\cloud_logs\\nmt_body_fp32.stderr.log",
+      "run_dir": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\aihub_runs\\20261031_rerun_nmt_body_fp32"
+    },
+    "nmt_body_int8": {
+      "exit_code": 1,
+      "started_utc": "2026-10-31T12:42:29.512275+00:00",
+      "finished_utc": "2026-10-31T12:59:47.902346+00:00",
+      "stdout": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\cloud_logs\\nmt_body_int8.stdout.log",
+      "stderr": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\cloud_logs\\nmt_body_int8.stderr.log",
+      "run_dir": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\aihub_runs\\20261031_rerun_nmt_body_int8"
+    },
+    "nmt_body_w8a16": {
+      "exit_code": 1,
+      "started_utc": "2026-10-31T12:59:47.908343+00:00",
+      "finished_utc": "2026-10-31T13:17:12.907864+00:00",
+      "stdout": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\cloud_logs\\nmt_body_w8a16.stdout.log",
+      "stderr": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\cloud_logs\\nmt_body_w8a16.stderr.log",
+      "run_dir": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\aihub_runs\\20261031_rerun_nmt_body_w8a16"
+    }
+  },
+  "body_preparation": {
+    "exit_code": 0,
+    "started_utc": "2026-10-31T12:28:56.777914+00:00",
+    "finished_utc": "2026-10-31T12:31:00.723513+00:00",
+    "stdout": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\cloud_logs\\prepare_nmt_body_retry.stdout.log",
+    "stderr": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\cloud_logs\\prepare_nmt_body_retry.stderr.log"
+  },
+  "finished_utc": "2026-10-31T13:17:12.913353+00:00"
+}

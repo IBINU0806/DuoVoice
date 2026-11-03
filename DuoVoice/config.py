@@ -1,4 +1,5 @@
 # config.py
+import os
 import sys
 if hasattr(sys.stdout, 'reconfigure'):
     try:
@@ -26,6 +27,13 @@ CACHE_DIR.mkdir(parents=True, exist_ok=True)
 ASR_ENGINE = "whisper"
 HF_ASR_MODEL_ID = "vinai/PhoWhisper-small"  # Vietnamese Whisper-small (VinAI, 244M params, ~970MB fp32)
 HF_NMT_MODEL_ID = "facebook/nllb-200-distilled-600M"
+HF_LOCAL_FILES_ONLY = True       # Models are preloaded; never wait for Hub retries during inference.
+ASR_BACKEND = "faster-whisper"  # More stable P95 than Transformers in the 10-WAV A/B test.
+ASR_CT2_MODEL_PATH = MODELS_DIR / "ct2" / "phowhisper-small-int8"
+HF_WHISPER_SMALL_LOCAL_PATH = MODELS_DIR / "hf" / "whisper-small"
+HF_NLLB_LOCAL_PATH = MODELS_DIR / "hf" / "nllb-200-distilled-600M"
+PIPER_MODELS_DIR = MODELS_DIR / "tts"
+ASR_USE_DOMAIN_PROMPT = False
 
 # ── Audio Config ─────────────────────────────────────────────────────────────
 SAMPLE_RATE = 16000
@@ -33,19 +41,36 @@ CHUNK_DURATION_MS = 30           # 30ms chunks (480 samples at 16kHz)
 VAD_AGGRESSIVENESS = 2
 
 # ── Buffer Overflow Protection ───────────────────────────────────────────────
-MAX_AUDIO_QUEUE_SIZE = 1024       # Max pending audio chunks in pipeline queue (~30s at 30ms)
+MAX_AUDIO_QUEUE_SIZE = 100        # Bound stale capture backlog to ~3s at 30ms
 MAX_ASR_BUFFER_SECONDS = 30.0     # Max ASR buffer before trimming (30s = Whisper's native window)
 MAX_ASR_BUFFER_SAMPLES = int(SAMPLE_RATE * MAX_ASR_BUFFER_SECONDS)  # 480000 samples
 
-# ── End-of-utterance (endpoint) detection ────────────────────────────────────
-# PhoWhisper-small runs at ~1x real-time on CPU, so it can't be re-run on a
-# fixed interval without cutting the speaker off mid-sentence. Instead we detect
-# speech vs silence per short frame, then transcribe the WHOLE utterance once it
-# is followed by a silence gap. This yields cleaner Vietnamese + no interruption.
-ASR_VAD_RMS_THRESHOLD = 0.0005   # Lowered threshold: sensitive to normal speaking voices
+# ── End-of-utterance (endpoint) detection & Adaptive VAD ─────────────────────
+ASR_VAD_ADAPTIVE = True          # Enable continuous dynamic noise-floor calibration
+ASR_VAD_BASE_RMS_THRESHOLD = 0.0030  # Sensitive enough for ordinary laptop/headset microphones
+ASR_VAD_HYSTERESIS_RATIO = 0.60  # Ratio for speech continuation threshold (prevents cutting soft endings)
 ASR_SPEECH_FRAME_MS = 120       # RMS window length for per-frame voice activity
-ASR_ENDPOINT_SILENCE_MS = 800   # trailing silence that marks end of utterance (800ms prevents cutting off speech)
-ASR_MIN_SPEECH_SECONDS = 0.35   # drop utterances shorter than this (clicks/noise)
+ASR_ENDPOINT_SILENCE_MS = 450   # Lower perceived latency while retaining a natural phrase boundary
+ASR_ENDPOINT_PADDING_MS = 120   # Keep a short tail so final consonants are not clipped
+ASR_MIN_SPEECH_SECONDS = 0.35   # Reject clicks while accepting short factory commands
+ASR_PREROLL_MS = 360            # Preserve initial consonants without excessive leading silence
+ASR_ENABLE_INTERIM = False      # CPU interim decoding competes with final decoding
+ASR_INTERIM_INTERVAL_SEC = 1.50
+ASR_MIN_INTERIM_SPEECH_SEC = 0.65 # Minimum speech before first interim translation pass
+
+# Utterance energy threshold gates (rejects noise floor before Whisper decoding)
+ASR_MIN_UTTERANCE_RMS = 0.0025
+ASR_MIN_UTTERANCE_PEAK = 0.015
+
+# ── Domain Prompts for Context Conditioning (Biases ASR against homophone confusion) ──
+ASR_INITIAL_PROMPT_VI = (
+    "Tôi, bạn, chúng tôi, tiếng Việt, tiếng Trung, làm việc, công xưởng, nhà máy, "
+    "máy móc, thiết bị, dây chuyền, sản xuất, vận hành, kiểm tra, bảo trì, an toàn, "
+    "dừng khẩn cấp, hộ chiếu, chung cư, máy hàn, máy dập, áp suất dầu, hôm nay."
+)
+ASR_INITIAL_PROMPT_ZH = (
+    "我，你，我们，中文，越南语，工作，车间，工厂，机器，设备，生产线，运行，维护，检查，安全，紧急停止，三年，三天，今天。"
+)
 
 # ── Anti-Hallucination Filter ────────────────────────────────────────────────
 AH_MIN_TEXT_LENGTH = 2            # Minimum characters for valid ASR output (supports Chinese 2-char words: 你好, 谢谢)
@@ -57,7 +82,7 @@ AH_MAX_WORD_REPETITION_RATIO = 0.4  # Reject if one word is >40% of tokens (catc
 AH_MIN_WORDS_FOR_REP_CHECK = 5      # Only run word-repetition check when >= this many words
 
 # ── Common hallucinated phrases from silence ────────────────────────────────
-# Small on-device ASR models on CPU often emit short words from silence.
+# Small on-device ASR models on CPU often emit fabricated phrases from silence/ambient hiss.
 # Blacklist them so they never reach the NMT stage.
 AH_BLACKLIST = frozenset({
     "you", "You", "YOU",
@@ -69,6 +94,35 @@ AH_BLACKLIST = frozenset({
     "um", "Um", "UM",
     "uh", "Uh", "UH",
     "no", "No", "NO",
+    "điểm tại tò mò điện thoại.",
+    "điểm tại tò mò điện thoại",
+    "tò mò điện thoại.",
+    "tò mò điện thoại",
+    "cảm ơn các bạn đã theo dõi.",
+    "cảm ơn các bạn đã theo dõi",
+    "cảm ơn bạn đã theo dõi.",
+    "cảm ơn bạn đã theo dõi",
+    "cảm ơn các bạn đã xem video.",
+    "cảm ơn các bạn đã xem video",
+    "cảm ơn các bạn đã lắng nghe.",
+    "cảm ơn các bạn đã lắng nghe",
+    "hãy like và đăng ký.",
+    "hãy like và đăng ký",
+    "hãy like và subscribe.",
+    "hãy like và subscribe",
+    "hãy đăng ký kênh.",
+    "hãy đăng ký kênh",
+    "chúc các bạn một ngày tốt lành.",
+    "chúc các bạn một ngày tốt lành",
+    "hẹn gặp lại các bạn.",
+    "hẹn gặp lại các bạn",
+    "xin chào và hẹn gặp lại.",
+    "xin chào và hẹn gặp lại",
+    "duovoice", "duovoice:", "duovoice.",
+    "谢谢大家收看", "谢谢大家收看。",
+    "请订阅我的频道", "请订阅我的频道。",
+    "欢迎下次收看", "欢迎下次收看。",
+    "点赞关注", "点赞关注。",
 })
 
 # ── Performance Targets ──────────────────────────────────────────────────────
@@ -87,7 +141,7 @@ TORCH_DEVICE = "auto"
 ASR_NUM_BEAMS = 1              # greedy search for fast CPU / Edge execution (< 1s)
 ASR_MAX_NEW_TOKENS = 64        # 64 tokens = ~40 words (ample for factory commands), prevents slow CPU decode
 TORCH_NUM_THREADS = 8          # multi-threaded CPU acceleration (optimized for modern multi-core CPUs)
- 
+
 # Streaming segmentation (consumed by StreamingASR in asr/phowhisper.py).
 # Endpoint detection (see above) replaces the old fixed-interval trigger: the
 # stream buffers audio until the speaker finishes (trailing silence), then
@@ -97,6 +151,12 @@ TORCH_NUM_THREADS = 8          # multi-threaded CPU acceleration (optimized for 
 # NLLB (NMT) generation (consumed by nmt/nllb.py).
 NMT_MAX_NEW_TOKENS = 64        # fast token generation on CPU
 NMT_NUM_BEAMS = 1              # greedy — translation is not the accuracy bottleneck
+NMT_DYNAMIC_INT8 = False       # PyTorch dynamic INT8 has a high startup cost on desktop CPUs
+NMT_CPU_THREADS = min(16, os.cpu_count() or 1)
+
+# Windows has no built-in Vietnamese voice on this machine, so use Edge TTS when needed.
+TTS_ALLOW_ONLINE_FALLBACK = os.environ.get("DUOVOICE_ALLOW_ONLINE_TTS", "0") == "1"
+TTS_ONLINE_TIMEOUT_SECONDS = 12
 
 # ── Model Paths (for model_manager.py ONNX/QNN edge runtime) ────────────────
 # NOTE: these are the *ONNX quantization* targets for mobile/edge deployment.
@@ -161,8 +221,12 @@ class PipelineConfig:
     mic_device: int | None = None          # None=system default; set to device index to override
     enable_vad: bool = False             # OFF by default: Silero ONNX model needed (energy fallback unreliable)
     enable_deepfilternet: bool = False   # OFF by default: DeepFilterNet2 ONNX model needed
-    cache_enabled: bool = True
     target_platform: str = "PC Demo (Windows)"
+    max_pending_utterances: int = 16
+    enable_aec: bool = True
+    enable_beamforming: bool = False  # Requires independently captured/calibrated MEMS channels.
+    aec_delay_ms: float = 0.0  # Calibrate the actual speaker-to-microphone delay.
+    enable_barge_in: bool = False  # Enable only after acoustic echo/barge-in validation.
 
     audio: AudioConfig = field(default_factory=AudioConfig)
     fallback: FallbackConfig = field(default_factory=FallbackConfig)

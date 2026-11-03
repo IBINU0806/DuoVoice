@@ -25,7 +25,7 @@ def _read_xlsx_cells(xlsx_path: Path) -> List[List[str]]:
     """Parse an .xlsx file using standard library zipfile + xml. Zero dependency."""
     if not xlsx_path.exists():
         return []
-    
+
     with zipfile.ZipFile(xlsx_path) as z:
         # Load shared strings if present
         strings = []
@@ -34,20 +34,27 @@ def _read_xlsx_cells(xlsx_path: Path) -> List[List[str]]:
             for si in s_tree:
                 text = ''.join(t.text for t in si.iter() if t.text)
                 strings.append(text)
-        
+
         # Load sheet1
         if 'xl/worksheets/sheet1.xml' not in z.namelist():
             return []
-            
+
         sheet_tree = ET.fromstring(z.read('xl/worksheets/sheet1.xml'))
         rows = []
         for row in sheet_tree.iter('{http://schemas.openxmlformats.org/spreadsheetml/2006/main}row'):
             cells = []
             for c in row.iter('{http://schemas.openxmlformats.org/spreadsheetml/2006/main}c'):
+                address = re.match(r"([A-Z]+)", c.attrib.get("r", ""))
+                if address:
+                    column = 0
+                    for character in address.group(1):
+                        column = column * 26 + ord(character) - ord("A") + 1
+                    while len(cells) < column - 1:
+                        cells.append("")
                 t = c.attrib.get('t')
                 v = c.find('{http://schemas.openxmlformats.org/spreadsheetml/2006/main}v')
                 is_node = c.find('{http://schemas.openxmlformats.org/spreadsheetml/2006/main}is')
-                
+
                 val = ""
                 if v is not None and v.text is not None:
                     raw_val = v.text
@@ -68,6 +75,7 @@ class BTCDatasetLoader:
 
     def __init__(self, data_dir: Path = DATA_DIR):
         self.data_dir = data_dir
+        self._samples_cache: Dict[str, List[Dict[str, str]]] = {}
 
     def load_samples(self, pair: str = "vi-zh") -> List[Dict[str, str]]:
         """
@@ -87,28 +95,33 @@ class BTCDatasetLoader:
           }
         """
         pair_clean = pair.lower().replace("_", "-")
-        
+        if pair_clean in self._samples_cache:
+            return self._samples_cache[pair_clean]
+
         if pair_clean in ("vi-zh", "zh-vi", "vi-man", "man-vi"):
-            return self._load_man(is_reverse=(pair_clean in ("zh-vi", "man-vi")))
+            samples = self._load_man(is_reverse=(pair_clean in ("zh-vi", "man-vi")))
         elif pair_clean in ("vi-en", "en-vi"):
-            return self._load_eng(is_reverse=(pair_clean == "en-vi"))
+            samples = self._load_eng(is_reverse=(pair_clean == "en-vi"))
         elif pair_clean in ("vi-ko", "ko-vi", "vi-kor", "kor-vi"):
-            return self._load_kor(is_reverse=(pair_clean in ("ko-vi", "kor-vi")))
+            samples = self._load_kor(is_reverse=(pair_clean in ("ko-vi", "kor-vi")))
         else:
-            return self._load_man(is_reverse=False)
+            raise ValueError(f"Unsupported dataset pair: {pair}")
+
+        self._samples_cache[pair_clean] = samples
+        return samples
 
     def _load_man(self, is_reverse: bool = False) -> List[Dict[str, str]]:
         man_dir = self.data_dir / "Vie-Man dataset"
         if not man_dir.exists():
             return []
-        
+
         xlsx_file = man_dir / "OneVoice_V_to_M_samples_180.xlsx"
         rows = _read_xlsx_cells(xlsx_file)
-        
+
         samples = []
         # Header is row 0: ['id', 'vie_text', 'man_text', 'vie_voice_path', 'man_voice_path']
         start_idx = 1 if rows and "id" in rows[0][0].lower() else 0
-        
+
         for r in rows[start_idx:]:
             if len(r) >= 3:
                 s_id = r[0]
@@ -116,7 +129,7 @@ class BTCDatasetLoader:
                 man_text = r[2]
                 vi_audio = man_dir / "Vie_voice" / f"{s_id}.wav"
                 man_audio = man_dir / "Man_voice" / f"{s_id}.wav"
-                
+
                 # Check fallback to text files if cell text was truncated
                 if not vi_text:
                     txt_p = man_dir / "Vie_text" / f"{s_id}.txt"
@@ -158,7 +171,7 @@ class BTCDatasetLoader:
 
         xlsx_file = sub_dir / "OneVoice_V_to_E_samples_100.xlsx"
         rows = _read_xlsx_cells(xlsx_file)
-        
+
         samples = []
         # Header: ['ID', 'Tiếng Việt', 'Tiếng Anh - Final']
         start_idx = 1 if rows and "id" in rows[0][0].lower() else 0
@@ -170,7 +183,7 @@ class BTCDatasetLoader:
                 vi_text = r[1]
                 en_text = r[2]
                 audio_p = wav_dir / f"{s_id}.wav"
-                
+
                 if is_reverse:
                     samples.append({
                         "id": s_id,

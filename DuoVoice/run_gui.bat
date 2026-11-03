@@ -8,7 +8,7 @@ cd /d "%~dp0"
 
 echo ================================================================
 echo   DUOVOICE - REAL-TIME SPEECH TRANSLATION SYSTEM
-echo   Phase 3 Prototype Submission - 100%% Offline Mode
+echo   Phase 3 Prototype Submission - Local PC Runtime
 echo ================================================================
 
 :: Check and activate project virtual environment if available
@@ -27,9 +27,11 @@ echo Launching DuoVoice Minimal GUI...
 echo.
 
 "!PY_BIN!" ui\app_gui.py
+set "APP_EXIT_CODE=%ERRORLEVEL%"
 
-if %ERRORLEVEL% NEQ 0 (
+if %APP_EXIT_CODE% NEQ 0 (
     echo.
-    echo [ERROR] Application exited with error code %ERRORLEVEL%.
+    echo [ERROR] Application exited with error code %APP_EXIT_CODE%.
     pause
 )
+exit /b %APP_EXIT_CODE%

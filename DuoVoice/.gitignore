@@ -16,14 +16,39 @@ __pycache__/
 *.pth
 *.tflite
 *.dlc
+*.onnx.zip
+*.data
+*.npy
+benchmarks/aihub_runs/**/device_outputs.npz
+models/ct2/
 !models/nmt/spm.*.model
 
 # Database & Cache
+cache/
 cache/phrase_cache.db
 cache/*.db
+cache/tts_cache/*.wav
 
 # Temporary test audio & logs
 test_export.onnx
 *.tmp
 *.log
 .system_generated/
+*.pem
+*.key
+cache/speech_v2/
+*.download
+
+# Local development tools and generated downloads
+.vscode/
+*.exe
+*.dll
+*.safetensors
+models/hf/
+models/deployment/
+benchmarks/aihub_runs/**/*.zip
+benchmarks/aihub_runs/**/*.npz
+# Preserve raw evidence from the current complete evaluation.
+!benchmarks/aihub_runs/20261031*/device_outputs.npz
+!benchmarks/phase3_20261031/**/*.log
+!benchmarks/validation_20261103/**/*.log

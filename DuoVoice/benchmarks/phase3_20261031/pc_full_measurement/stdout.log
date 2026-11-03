@@ -1,0 +1,1220 @@
+initializing: vi ASR model
+[WhisperASR] [OK] Loaded CTranslate2 model from D:\IBINU\Contest\OneVoice\DuoVoice\models\ct2\phowhisper-small-int8.
+initializing: zh ASR model
+[WhisperASR] Loading openai/whisper-small (language=zh) on cpu …
+[WhisperASR] ✓ INT8 dynamic quantization applied for fast CPU execution.
+[WhisperASR] [OK] Loaded in 5.1s (torch.float32).
+initializing: NLLB translation model
+[NLLB] Loading facebook/nllb-200-distilled-600M …
+[NLLB] ✓ Loaded on CPU.
+[NLLB] vie_Latn→zho_Hans in 1980ms: 热量要求模型
+[NLLB] zho_Hans→vie_Latn in 727ms: Mô hình yêu cầu nóng trước
+ready
+[NLLB] vie_Latn→zho_Hans in 518ms: 你看过吗?
+vi-zh/VM-0223: 1 real translated speech segment(s)
+[ASR] buf=15979 samp (1.00s), rms=0.02142, floor=0.00054, speech=True, sil=0/7200
+[ASR] buf=54379 samp (3.40s), rms=0.03146, floor=0.00054, speech=True, sil=0/7200
+[ASR] buf=92779 samp (5.80s), rms=0.04017, floor=0.00054, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1115ms: 我可以让你们认识我,我这个教授,我这个校长.
+vi-zh/VM-0237: 1 real translated speech segment(s)
+[ASR] buf=36000 samp (2.25s), rms=0.02841, floor=0.00035, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 785ms: 你看过这些公寓的房子.
+vi-zh/VM-0244: 1 real translated speech segment(s)
+[ASR] buf=16800 samp (1.05s), rms=0.04988, floor=0.00023, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 647ms: 我游了一个小时.
+vi-zh/VM-0370: 1 real translated speech segment(s)
+[ASR] buf=15318 samp (0.96s), rms=0.13132, floor=0.00026, speech=True, sil=0/7200
+[ASR] buf=53718 samp (3.36s), rms=0.01165, floor=0.00026, speech=True, sil=0/7200
+[ASR] buf=92118 samp (5.76s), rms=0.12589, floor=0.00026, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 2220ms: 这一次她参加了考试,这次考试非常艰难,但她在得分最高的时候表现得很好.
+vi-zh/VM-0383: 1 real translated speech segment(s)
+[ASR] buf=20320 samp (1.27s), rms=0.00685, floor=0.00012, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 756ms: 你还想要什么?
+vi-zh/VM-0430: 1 real translated speech segment(s)
+[ASR] buf=28800 samp (1.80s), rms=0.06467, floor=0.00051, speech=True, sil=0/7200
+[ASR] buf=67200 samp (4.20s), rms=0.00000, floor=0.00051, speech=True, sil=5280/7200
+[NLLB] vie_Latn→zho_Hans in 883ms: 每天我都坚持练习一个小时.
+vi-zh/VM-0475: 1 real translated speech segment(s)
+[ASR] buf=41910 samp (2.62s), rms=0.14084, floor=0.00034, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 706ms: 现在,我们可以做100元.
+vi-zh/VM-0484: 1 real translated speech segment(s)
+[ASR] buf=33377 samp (2.09s), rms=0.30844, floor=0.00025, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 857ms: 我也经常上网看国产电影和电影.
+vi-zh/VM-0527: 1 real translated speech segment(s)
+[ASR] buf=12640 samp (0.79s), rms=0.19097, floor=0.00028, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 728ms: 你的子是不是很重?
+vi-zh/VM-0538: 1 real translated speech segment(s)
+[ASR] buf=24650 samp (1.54s), rms=0.00035, floor=0.00012, speech=True, sil=3840/7200
+[ASR] buf=63050 samp (3.94s), rms=0.09044, floor=0.00012, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1049ms: 我在工作的时候,她在家里和朋友一起聊.
+vi-zh/VM-0571: 1 real translated speech segment(s)
+[ASR] buf=33120 samp (2.07s), rms=0.00818, floor=0.00052, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 698ms: 我没有看到你的摩托车.
+vi-zh/VM-0621: 1 real translated speech segment(s)
+[ASR] buf=15360 samp (0.96s), rms=0.01578, floor=0.00026, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 657ms: 飞机即将毁.
+vi-zh/VM-0643: 1 real translated speech segment(s)
+[ASR] buf=12480 samp (0.78s), rms=0.15884, floor=0.00011, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 885ms: 你的商店有没有水.
+vi-zh/VM-0697: 1 real translated speech segment(s)
+[ASR] buf=15840 samp (0.99s), rms=0.01591, floor=0.00018, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 749ms: 原因是她学得如此好.
+vi-zh/VM-0708: 1 real translated speech segment(s)
+[ASR] buf=26880 samp (1.68s), rms=0.02709, floor=0.00081, speech=True, sil=0/7200
+[ASR] buf=65280 samp (4.08s), rms=0.08204, floor=0.00081, speech=True, sil=0/7200
+[ASR] buf=103680 samp (6.48s), rms=0.08938, floor=0.00081, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1307ms: 我回家后晚上,她常常告诉我学校有趣的事情.
+vi-zh/VM-0751: 1 real translated speech segment(s)
+[ASR] buf=21120 samp (1.32s), rms=0.00398, floor=0.00051, speech=True, sil=0/7200
+[ASR] buf=12480 samp (0.78s), rms=0.00024, floor=0.00054, speech=True, sil=1920/7200
+[NLLB] vie_Latn→zho_Hans in 788ms: 我吃完饭,我经常走路.
+[NLLB] vie_Latn→zho_Hans in 794ms: 有时我会和朋友一起吃.
+vi-zh/VM-0815: 2 real translated speech segment(s)
+[ASR] buf=12960 samp (0.81s), rms=0.00426, floor=0.00064, speech=True, sil=0/7200
+[ASR] buf=51360 samp (3.21s), rms=0.00021, floor=0.00064, speech=True, sil=480/7200
+[NLLB] vie_Latn→zho_Hans in 849ms: 我昨晚上睡了12点.
+vi-zh/VM-0925: 1 real translated speech segment(s)
+[NLLB] vie_Latn→zho_Hans in 957ms: 你的车是什么颜色的?
+vi-zh/VM-1028: 1 real translated speech segment(s)
+[ASR] buf=12960 samp (0.81s), rms=0.00711, floor=0.00084, speech=True, sil=0/7200
+[ASR] buf=51360 samp (3.21s), rms=0.00000, floor=0.00084, speech=True, sil=4800/7200
+[NLLB] vie_Latn→zho_Hans in 730ms: 你去学校的摩托车吗?
+vi-zh/VM-1034: 1 real translated speech segment(s)
+[ASR] buf=41728 samp (2.61s), rms=0.18507, floor=0.00046, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1286ms: 简单的说,你坐出租车五分钟就到达了.
+vi-zh/VM-1043: 1 real translated speech segment(s)
+[ASR] buf=27941 samp (1.75s), rms=0.12619, floor=0.00021, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 894ms: 我经常在网上查看中文文.
+vi-zh/VM-1076: 1 real translated speech segment(s)
+[ASR] buf=22080 samp (1.38s), rms=0.00267, floor=0.00027, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 996ms: 现在,我们需要一个新的数字摄像头.
+vi-zh/VM-1149: 1 real translated speech segment(s)
+[ASR] buf=11520 samp (0.72s), rms=0.01833, floor=0.00056, speech=True, sil=0/7200
+[ASR] buf=49920 samp (3.12s), rms=0.00273, floor=0.00056, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1128ms: 我在大学毕业后,我会去美国留学.
+vi-zh/VM-1173: 1 real translated speech segment(s)
+[ASR] buf=31862 samp (1.99s), rms=0.16192, floor=0.00033, speech=True, sil=0/7200
+[ASR] buf=70262 samp (4.39s), rms=0.00000, floor=0.00033, speech=True, sil=1440/7200
+[NLLB] vie_Latn→zho_Hans in 1335ms: 我以前是这家公司的员工,现在是中文教师.
+vi-zh/VM-1241: 1 real translated speech segment(s)
+[NLLB] vie_Latn→zho_Hans in 642ms: 我正在北极大学.
+vi-zh/VM-1245: 1 real translated speech segment(s)
+[ASR] buf=7508 samp (0.47s), rms=0.00259, floor=0.00034, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 610ms: 你在接送晚上的.
+vi-zh/VM-1328: 1 real translated speech segment(s)
+[ASR] buf=7200 samp (0.45s), rms=0.00331, floor=0.00069, speech=True, sil=0/7200
+[ASR] buf=31680 samp (1.98s), rms=0.09367, floor=0.00090, speech=True, sil=0/7200
+[ASR] buf=70080 samp (4.38s), rms=0.00152, floor=0.00090, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1817ms: 我离开超市后,我去看一个朋友,她打算去购物中心.
+vi-zh/VM-1455: 1 real translated speech segment(s)
+[ASR] buf=24160 samp (1.51s), rms=0.03317, floor=0.00058, speech=True, sil=0/7200
+[ASR] buf=62560 samp (3.91s), rms=0.05647, floor=0.00058, speech=True, sil=0/7200
+[ASR] buf=100960 samp (6.31s), rms=0.04175, floor=0.00058, speech=True, sil=0/7200
+[ASR] buf=139360 samp (8.71s), rms=0.00162, floor=0.00058, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 2214ms: 每天早上比我早起7个小时,所以经常没有早餐,喝一杯牛奶,就像去上学一样.
+vi-zh/VM-1475: 1 real translated speech segment(s)
+[ASR] buf=34560 samp (2.16s), rms=0.08124, floor=0.00056, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 514ms: 你知道这里的生活.
+vi-zh/VM-1482: 1 real translated speech segment(s)
+[ASR] buf=22080 samp (1.38s), rms=0.04558, floor=0.00089, speech=True, sil=0/7200
+[ASR] buf=60480 samp (3.78s), rms=0.02081, floor=0.00089, speech=True, sil=0/7200
+[ASR] buf=98880 samp (6.18s), rms=0.00021, floor=0.00089, speech=True, sil=5760/7200
+[ASR] buf=42720 samp (2.67s), rms=0.00032, floor=0.00054, speech=True, sil=480/7200
+[NLLB] vie_Latn→zho_Hans in 1500ms: 在学校里,有一张邮箱,你可以去那里,发送一封信.
+[NLLB] vie_Latn→zho_Hans in 790ms: 您可以寄存您的物品.
+vi-zh/VM-1506: 2 real translated speech segment(s)
+[ASR] buf=32534 samp (2.03s), rms=0.26573, floor=0.00026, speech=True, sil=0/7200
+[ASR] buf=70934 samp (4.43s), rms=0.00000, floor=0.00026, speech=True, sil=3360/7200
+[NLLB] vie_Latn→zho_Hans in 1222ms: 今晚我去书店买了两本烂的字典.
+vi-zh/VM-1639: 1 real translated speech segment(s)
+[ASR] buf=40160 samp (2.51s), rms=0.00000, floor=0.00020, speech=True, sil=5280/7200
+[NLLB] vie_Latn→zho_Hans in 944ms: 你的学校在南维也纳,不是吗?
+vi-zh/VM-1698: 1 real translated speech segment(s)
+[ASR] buf=41958 samp (2.62s), rms=0.02475, floor=0.00008, speech=True, sil=0/7200
+[ASR] buf=26880 samp (1.68s), rms=0.00049, floor=0.00008, speech=True, sil=960/7200
+[NLLB] vie_Latn→zho_Hans in 950ms: 我有一位朋友明天到达旅游业.
+[NLLB] vie_Latn→zho_Hans in 1177ms: 我必须去接她,所以我不能跟你一起去.
+vi-zh/VM-1730: 2 real translated speech segment(s)
+[ASR] buf=6720 samp (0.42s), rms=0.00570, floor=0.00027, speech=True, sil=0/7200
+[ASR] buf=45120 samp (2.82s), rms=0.01832, floor=0.00027, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 900ms: 她给你的朋友看过的通用书.
+vi-zh/VM-1966: 1 real translated speech segment(s)
+[ASR] buf=9120 samp (0.57s), rms=0.00103, floor=0.00106, speech=True, sil=480/7200
+[ASR] buf=47520 samp (2.97s), rms=0.00203, floor=0.00106, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 546ms: 今天有人来找你.
+vi-zh/VM-1985: 1 real translated speech segment(s)
+[ASR] buf=34560 samp (2.16s), rms=0.06492, floor=0.00067, speech=True, sil=0/7200
+[ASR] buf=72960 samp (4.56s), rms=0.00109, floor=0.00067, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1422ms: 今晚学校有舞蹈派对,我们去跳舞,玩一些.
+vi-zh/VM-1989: 1 real translated speech segment(s)
+[ASR] buf=24000 samp (1.50s), rms=0.29620, floor=0.00052, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1404ms: 她写不好字母.
+vi-zh/VM-2046: 1 real translated speech segment(s)
+[ASR] buf=35040 samp (2.19s), rms=0.00000, floor=0.00031, speech=True, sil=3840/7200
+[NLLB] vie_Latn→zho_Hans in 736ms: 她睡了多久了?
+vi-zh/VM-2114: 1 real translated speech segment(s)
+[ASR] buf=40395 samp (2.52s), rms=0.00003, floor=0.00025, speech=True, sil=1920/7200
+[NLLB] vie_Latn→zho_Hans in 1200ms: 我通常在休息时喝一杯咖啡或吃一些东西.
+vi-zh/VM-2129: 1 real translated speech segment(s)
+[ASR] buf=18720 samp (1.17s), rms=0.11447, floor=0.00028, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 899ms: 你听过这段录音时间多久?
+vi-zh/VM-2461: 1 real translated speech segment(s)
+[ASR] buf=10560 samp (0.66s), rms=0.00879, floor=0.00035, speech=True, sil=0/7200
+[ASR] buf=48960 samp (3.06s), rms=0.00030, floor=0.00035, speech=True, sil=3840/7200
+[NLLB] vie_Latn→zho_Hans in 917ms: 你买门票后,我会知道.
+vi-zh/VM-2584: 1 real translated speech segment(s)
+[ASR] buf=30240 samp (1.89s), rms=0.15296, floor=0.00026, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 906ms: 我感到非常孤独,所以经常想念她.
+vi-zh/VM-2635: 1 real translated speech segment(s)
+[ASR] buf=18560 samp (1.16s), rms=0.03408, floor=0.00013, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 688ms: 你公司有多少员工?
+vi-zh/VM-2670: 1 real translated speech segment(s)
+[ASR] buf=20761 samp (1.30s), rms=0.05828, floor=0.00033, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1345ms: 她很感觉,所以今天下午不能上学.
+vi-zh/VM-2675: 1 real translated speech segment(s)
+[ASR] buf=11520 samp (0.72s), rms=0.00104, floor=0.00067, speech=True, sil=0/7200
+[ASR] buf=49920 samp (3.12s), rms=0.00000, floor=0.00067, speech=True, sil=5280/7200
+[NLLB] vie_Latn→zho_Hans in 1220ms: 昨晚,你做了什么?
+vi-zh/VM-2697: 1 real translated speech segment(s)
+[ASR] buf=41835 samp (2.61s), rms=0.00138, floor=0.00034, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1576ms: 邀请你来我办公室明晚,我有个话要说.
+vi-zh/VM-2711: 1 real translated speech segment(s)
+[ASR] buf=7200 samp (0.45s), rms=0.06513, floor=0.00065, speech=True, sil=0/7200
+[ASR] buf=45600 samp (2.85s), rms=0.00000, floor=0.00065, speech=True, sil=4320/7200
+[NLLB] vie_Latn→zho_Hans in 833ms: 我三年没有像以前一样见到妻子.
+vi-zh/VM-2738: 1 real translated speech segment(s)
+[NLLB] vie_Latn→zho_Hans in 658ms: 他们都很健康.
+vi-zh/VM-2759: 1 real translated speech segment(s)
+[ASR] buf=20393 samp (1.27s), rms=0.17773, floor=0.00022, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 448ms: 她是个国家.
+vi-zh/VM-2987: 1 real translated speech segment(s)
+[ASR] buf=34080 samp (2.13s), rms=0.00448, floor=0.00041, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 986ms: 我问老师是否每天下午都去上学.
+vi-zh/VM-3007: 1 real translated speech segment(s)
+[ASR] buf=21920 samp (1.37s), rms=0.01720, floor=0.00034, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 781ms: 你已经做了你的练习了吗?
+vi-zh/VM-3185: 1 real translated speech segment(s)
+[ASR] buf=36160 samp (2.26s), rms=0.00001, floor=0.00014, speech=True, sil=1920/7200
+[NLLB] vie_Latn→zho_Hans in 833ms: 她听到这话,就很高兴了.
+vi-zh/VM-3528: 1 real translated speech segment(s)
+[ASR] buf=38880 samp (2.43s), rms=0.03065, floor=0.00085, speech=True, sil=0/7200
+[ASR] buf=77280 samp (4.83s), rms=0.00396, floor=0.00085, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 962ms: 今晚我邀请你去一个酒店吃晚饭.
+vi-zh/VM-3595: 1 real translated speech segment(s)
+[ASR] buf=35520 samp (2.22s), rms=0.03044, floor=0.00057, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 828ms: 她吃了一些鱼和牛肉.
+vi-zh/VM-3628: 1 real translated speech segment(s)
+[ASR] buf=36480 samp (2.28s), rms=0.02535, floor=0.00027, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1520ms: 在南维他尼米尔的路上,你有没有感觉?
+vi-zh/VM-3695: 1 real translated speech segment(s)
+[ASR] buf=12960 samp (0.81s), rms=0.11000, floor=0.00036, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 766ms: 在我面前,是我的.
+vi-zh/VM-3775: 1 real translated speech segment(s)
+[ASR] buf=17280 samp (1.08s), rms=0.00126, floor=0.00056, speech=True, sil=480/7200
+[NLLB] vie_Latn→zho_Hans in 478ms: 这很好.
+vi-zh/VM-3899: 1 real translated speech segment(s)
+[ASR] buf=33323 samp (2.08s), rms=0.11019, floor=0.00024, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 734ms: 你想喝几碗蛋.
+vi-zh/VM-3937: 1 real translated speech segment(s)
+[ASR] buf=33287 samp (2.08s), rms=0.14074, floor=0.00011, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 910ms: 什么是这些白色的东西?
+vi-zh/VM-3984: 1 real translated speech segment(s)
+[ASR] buf=24480 samp (1.53s), rms=0.06518, floor=0.00034, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 628ms: 你已经做了几年了.
+vi-zh/VM-4040: 1 real translated speech segment(s)
+[ASR] buf=25696 samp (1.61s), rms=0.00187, floor=0.00035, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 828ms: 我昨天早上有急忙的东西.
+vi-zh/VM-4079: 1 real translated speech segment(s)
+[ASR] buf=25920 samp (1.62s), rms=0.00964, floor=0.00048, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 764ms: 飞机抵达后一个小时.
+vi-zh/VM-4094: 1 real translated speech segment(s)
+[ASR] buf=21120 samp (1.32s), rms=0.17574, floor=0.00044, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 734ms: 今晚我们有中文课.
+vi-zh/VM-4114: 1 real translated speech segment(s)
+[ASR] buf=26560 samp (1.66s), rms=0.01726, floor=0.00030, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 583ms: 他是我的医生.
+vi-zh/VM-4238: 1 real translated speech segment(s)
+[ASR] buf=26880 samp (1.68s), rms=0.00407, floor=0.00049, speech=True, sil=0/7200
+[ASR] buf=65280 samp (4.08s), rms=0.00000, floor=0.00049, speech=True, sil=4320/7200
+[NLLB] vie_Latn→zho_Hans in 1047ms: 她需要去医院,所以请我让她休息.
+vi-zh/VM-4265: 1 real translated speech segment(s)
+[ASR] buf=40960 samp (2.56s), rms=0.00000, floor=0.00024, speech=True, sil=3840/7200
+[NLLB] vie_Latn→zho_Hans in 1127ms: 你的哥哥从哪里买了这个手机?
+vi-zh/VM-4442: 1 real translated speech segment(s)
+[ASR] buf=40800 samp (2.55s), rms=0.00089, floor=0.00041, speech=True, sil=480/7200
+[NLLB] vie_Latn→zho_Hans in 1198ms: 你昨天吃了什么东西.
+vi-zh/VM-4450: 1 real translated speech segment(s)
+[ASR] buf=36480 samp (2.28s), rms=0.08956, floor=0.00079, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1276ms: 今天我去了别酒店,只带着一个车.
+vi-zh/VM-4565: 1 real translated speech segment(s)
+[ASR] buf=9600 samp (0.60s), rms=0.00632, floor=0.00062, speech=True, sil=0/7200
+[ASR] buf=48000 samp (3.00s), rms=0.00438, floor=0.00062, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 656ms: 我还没有穿过这些衣服.
+vi-zh/VM-4602: 1 real translated speech segment(s)
+[ASR] buf=32907 samp (2.06s), rms=0.18606, floor=0.00065, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1082ms: 我先去南极,然后从南极到北极.
+vi-zh/VM-4630: 1 real translated speech segment(s)
+[ASR] buf=16480 samp (1.03s), rms=0.00024, floor=0.00057, speech=True, sil=5280/7200
+[ASR] buf=36960 samp (2.31s), rms=0.00114, floor=0.00065, speech=True, sil=1440/7200
+[NLLB] vie_Latn→zho_Hans in 1261ms: 如果有人感到悲伤,我不能接受自己,我不知道为什么.
+[NLLB] vie_Latn→zho_Hans in 986ms: 今天早上她还没有出去.
+vi-zh/VM-4635: 2 real translated speech segment(s)
+[ASR] buf=31200 samp (1.95s), rms=0.00017, floor=0.00080, speech=True, sil=1440/7200
+[NLLB] vie_Latn→zho_Hans in 560ms: 如何去购物.
+vi-zh/VM-4658: 1 real translated speech segment(s)
+[ASR] buf=28320 samp (1.77s), rms=0.16094, floor=0.00037, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 798ms: 我很想和你一起跳舞.
+vi-zh/VM-4761: 1 real translated speech segment(s)
+[ASR] buf=30720 samp (1.92s), rms=0.16116, floor=0.00017, speech=True, sil=0/7200
+[ASR] buf=69120 samp (4.32s), rms=0.20251, floor=0.00017, speech=True, sil=0/7200
+[ASR] buf=107520 samp (6.72s), rms=0.00200, floor=0.00017, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 939ms: 明天是星期日,我们一定会有很多人.
+vi-zh/VM-4870: 1 real translated speech segment(s)
+[NLLB] vie_Latn→zho_Hans in 746ms: 你为什么要跑得这么快?
+vi-zh/VM-4874: 1 real translated speech segment(s)
+[ASR] buf=8640 samp (0.54s), rms=0.23233, floor=0.00012, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 719ms: 我们是国际商业公司.
+vi-zh/VM-4984: 1 real translated speech segment(s)
+[ASR] buf=7680 samp (0.48s), rms=0.07126, floor=0.00009, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 612ms: 你给她打电话.
+vi-zh/VM-4999: 1 real translated speech segment(s)
+[ASR] buf=17920 samp (1.12s), rms=0.23483, floor=0.00006, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 735ms: 你想喝一杯咖啡吗?
+vi-zh/VM-5021: 1 real translated speech segment(s)
+[ASR] buf=23520 samp (1.47s), rms=0.02088, floor=0.00035, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 801ms: 现在你早起了.
+vi-zh/VM-5073: 1 real translated speech segment(s)
+[ASR] buf=11318 samp (0.71s), rms=0.10744, floor=0.00017, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 898ms: 你的妹妹做什么工作.
+vi-zh/VM-5074: 1 real translated speech segment(s)
+[ASR] buf=18720 samp (1.17s), rms=0.09262, floor=0.00046, speech=True, sil=0/7200
+[ASR] buf=57120 samp (3.57s), rms=0.04322, floor=0.00046, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 959ms: 我们现在学到的步骤比手术更重要.
+vi-zh/VM-5101: 1 real translated speech segment(s)
+[ASR] buf=21600 samp (1.35s), rms=0.06052, floor=0.00051, speech=True, sil=0/7200
+[ASR] buf=60000 samp (3.75s), rms=0.00084, floor=0.00051, speech=True, sil=1920/7200
+[ASR] buf=98400 samp (6.15s), rms=0.00395, floor=0.00051, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1766ms: 我了牛奶,我发汗了,她说,我可能会不再发烧.
+vi-zh/VM-5201: 1 real translated speech segment(s)
+[ASR] buf=27723 samp (1.73s), rms=0.23438, floor=0.00040, speech=True, sil=0/7200
+[ASR] buf=66123 samp (4.13s), rms=0.00000, floor=0.00040, speech=True, sil=1920/7200
+[NLLB] vie_Latn→zho_Hans in 735ms: 每年都有很多学生进入普通中学.
+vi-zh/VM-5224: 1 real translated speech segment(s)
+[ASR] buf=38880 samp (2.43s), rms=0.03241, floor=0.00049, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 981ms: 我在北极大学学习了两年.
+vi-zh/VM-5274: 1 real translated speech segment(s)
+[ASR] buf=23371 samp (1.46s), rms=0.02341, floor=0.00067, speech=True, sil=0/7200
+[ASR] buf=61771 samp (3.86s), rms=0.00000, floor=0.00067, speech=True, sil=3360/7200
+[NLLB] vie_Latn→zho_Hans in 1058ms: 我不去超市,我必须去机场接她.
+vi-zh/VM-5294: 1 real translated speech segment(s)
+[ASR] buf=40320 samp (2.52s), rms=0.05490, floor=0.00064, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 744ms: 我向她介绍了我们国家的文化.
+vi-zh/VM-5308: 1 real translated speech segment(s)
+[ASR] buf=12960 samp (0.81s), rms=0.16605, floor=0.00079, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 739ms: 星期天,你早起吗?
+vi-zh/VM-5351: 1 real translated speech segment(s)
+[ASR] buf=21600 samp (1.35s), rms=0.03760, floor=0.00069, speech=True, sil=0/7200
+[ASR] buf=60000 samp (3.75s), rms=0.00062, floor=0.00069, speech=True, sil=480/7200
+[NLLB] vie_Latn→zho_Hans in 1275ms: 午餐结束后,我经常上电台看书或听音乐.
+vi-zh/VM-5382: 1 real translated speech segment(s)
+[ASR] buf=18720 samp (1.17s), rms=0.04771, floor=0.00024, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1642ms: 学习中文语言是相对困难的,但令人兴奋的.
+vi-zh/VM-5408: 1 real translated speech segment(s)
+[ASR] buf=13440 samp (0.84s), rms=0.06925, floor=0.00009, speech=True, sil=0/7200
+[ASR] buf=51840 samp (3.24s), rms=0.00000, floor=0.00009, speech=True, sil=4800/7200
+[NLLB] vie_Latn→zho_Hans in 921ms: 他是我父亲的朋友.他是医生.
+vi-zh/VM-5432: 1 real translated speech segment(s)
+[ASR] buf=41289 samp (2.58s), rms=0.00020, floor=0.00025, speech=True, sil=2880/7200
+[ASR] buf=79689 samp (4.98s), rms=0.04079, floor=0.00025, speech=True, sil=0/7200
+[ASR] buf=118089 samp (7.38s), rms=0.00000, floor=0.00025, speech=True, sil=2400/7200
+[NLLB] vie_Latn→zho_Hans in 927ms: 没有人知道,因为他不是南方人.
+vi-zh/VM-5471: 1 real translated speech segment(s)
+[ASR] buf=39147 samp (2.45s), rms=0.00010, floor=0.00016, speech=True, sil=960/7200
+[NLLB] vie_Latn→zho_Hans in 1211ms: 在我的自由时间,我经常看电视或玩电脑.
+vi-zh/VM-5573: 1 real translated speech segment(s)
+[ASR] buf=24960 samp (1.56s), rms=0.00055, floor=0.00080, speech=True, sil=480/7200
+[NLLB] vie_Latn→zho_Hans in 663ms: 我会再问你什么问题.
+vi-zh/VM-5652: 1 real translated speech segment(s)
+[ASR] buf=17835 samp (1.11s), rms=0.18628, floor=0.00041, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 545ms: 我已经注册了.
+vi-zh/VM-5699: 1 real translated speech segment(s)
+[ASR] buf=34560 samp (2.16s), rms=0.02493, floor=0.00028, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1696ms: 今天,在课堂上,老师离开我们,谈论自己的爱好.
+vi-zh/VM-5719: 1 real translated speech segment(s)
+[ASR] buf=6720 samp (0.42s), rms=0.04364, floor=0.00036, speech=True, sil=0/7200
+[ASR] buf=45120 samp (2.82s), rms=0.00069, floor=0.00036, speech=True, sil=4800/7200
+[NLLB] vie_Latn→zho_Hans in 888ms: 你见过我的同学教师吗?
+vi-zh/VM-5912: 1 real translated speech segment(s)
+[ASR] buf=41760 samp (2.61s), rms=0.03553, floor=0.00056, speech=True, sil=0/7200
+[ASR] buf=80160 samp (5.01s), rms=0.00145, floor=0.00056, speech=True, sil=480/7200
+[NLLB] vie_Latn→zho_Hans in 1320ms: 你学得很好英语,我想你可以看看.
+vi-zh/VM-5919: 1 real translated speech segment(s)
+[ASR] buf=35499 samp (2.22s), rms=0.00040, floor=0.00024, speech=True, sil=480/7200
+[NLLB] vie_Latn→zho_Hans in 1004ms: 每天下午,我都去健身场.
+vi-zh/VM-5942: 1 real translated speech segment(s)
+[ASR] buf=23040 samp (1.44s), rms=0.05406, floor=0.00029, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 689ms: 我在北方住了两年.
+vi-zh/VM-5982: 1 real translated speech segment(s)
+[ASR] buf=10912 samp (0.68s), rms=0.19672, floor=0.00017, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 691ms: 我想要买四个果.
+vi-zh/VM-5987: 1 real translated speech segment(s)
+[ASR] buf=19756 samp (1.23s), rms=0.05448, floor=0.00008, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 923ms: 你在哪里学习中文?
+vi-zh/VM-6021: 1 real translated speech segment(s)
+[ASR] buf=30240 samp (1.89s), rms=0.18214, floor=0.00058, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1055ms: 我在回家的时候,我很想念她.
+vi-zh/VM-6064: 1 real translated speech segment(s)
+[ASR] buf=24160 samp (1.51s), rms=0.00154, floor=0.00045, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 869ms: 你在哪里学习?
+vi-zh/VM-6100: 1 real translated speech segment(s)
+[ASR] buf=7680 samp (0.48s), rms=0.00129, floor=0.00049, speech=True, sil=0/7200
+[ASR] buf=46080 samp (2.88s), rms=0.00015, floor=0.00049, speech=True, sil=4800/7200
+[ASR] buf=84480 samp (5.28s), rms=0.00192, floor=0.00049, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1150ms: 明晚我们有个圣诞茶,我们也会参加.
+vi-zh/VM-6143: 1 real translated speech segment(s)
+[ASR] buf=14400 samp (0.90s), rms=0.00434, floor=0.00042, speech=True, sil=0/7200
+[ASR] buf=52800 samp (3.30s), rms=0.00000, floor=0.00042, speech=True, sil=5280/7200
+[NLLB] vie_Latn→zho_Hans in 940ms: 你在北长久了吗?
+vi-zh/VM-6147: 1 real translated speech segment(s)
+[ASR] buf=41910 samp (2.62s), rms=0.00000, floor=0.00032, speech=True, sil=7200/7200
+[NLLB] vie_Latn→zho_Hans in 1117ms: 在休息时,你通常会做什么.
+vi-zh/VM-6179: 1 real translated speech segment(s)
+[ASR] buf=44160 samp (2.76s), rms=0.05287, floor=0.00036, speech=True, sil=0/7200
+[ASR] buf=82560 samp (5.16s), rms=0.03436, floor=0.00036, speech=True, sil=0/7200
+[ASR] buf=120960 samp (7.56s), rms=0.00217, floor=0.00036, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1877ms: 星期七,她邀请我去玩,然后她自己做的一顿饭.
+vi-zh/VM-6250: 1 real translated speech segment(s)
+[ASR] buf=21600 samp (1.35s), rms=0.00702, floor=0.00041, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 969ms: 我在学完完,我会跳舞.
+vi-zh/VM-6262: 1 real translated speech segment(s)
+[ASR] buf=17664 samp (1.10s), rms=0.01009, floor=0.00024, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 697ms: 你看过这个电影吗?
+vi-zh/VM-6376: 1 real translated speech segment(s)
+[ASR] buf=33120 samp (2.07s), rms=0.05372, floor=0.00085, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1122ms: 我很难过,所以我可以赶快回家.
+vi-zh/VM-6385: 1 real translated speech segment(s)
+[ASR] buf=11520 samp (0.72s), rms=0.04375, floor=0.00035, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1201ms: 这条车线到北极大学是流水的.
+vi-zh/VM-6526: 1 real translated speech segment(s)
+[ASR] buf=13440 samp (0.84s), rms=0.00359, floor=0.00045, speech=True, sil=0/7200
+[ASR] buf=51840 samp (3.24s), rms=0.06261, floor=0.00045, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1269ms: 我去银行换钱,然后开车到达达达达达.
+vi-zh/VM-6546: 1 real translated speech segment(s)
+[ASR] buf=25042 samp (1.57s), rms=0.22618, floor=0.00024, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 811ms: 现在,我们在中部的安全.
+vi-zh/VM-6579: 1 real translated speech segment(s)
+[ASR] buf=35890 samp (2.24s), rms=0.02045, floor=0.00010, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 895ms: 明天吃完饭,我会去找她.
+vi-zh/VM-6593: 1 real translated speech segment(s)
+[ASR] buf=15840 samp (0.99s), rms=0.03166, floor=0.00031, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 636ms: 你已经开了几年了.
+vi-zh/VM-6653: 1 real translated speech segment(s)
+[ASR] buf=15734 samp (0.98s), rms=0.02602, floor=0.00016, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 818ms: 我明天不会去银行提现.
+vi-zh/VM-6721: 1 real translated speech segment(s)
+[ASR] buf=16301 samp (1.02s), rms=0.21440, floor=0.00022, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 550ms: 他们都是美国留学生.
+vi-zh/VM-6816: 1 real translated speech segment(s)
+[ASR] buf=17280 samp (1.08s), rms=0.24221, floor=0.00024, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 603ms: 你最近进展非常快.
+vi-zh/VM-6957: 1 real translated speech segment(s)
+[ASR] buf=27840 samp (1.74s), rms=0.07088, floor=0.00067, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 541ms: 没有任何测试结果.
+vi-zh/VM-6997: 1 real translated speech segment(s)
+[ASR] buf=25440 samp (1.59s), rms=0.04007, floor=0.00047, speech=True, sil=0/7200
+[ASR] buf=63840 samp (3.99s), rms=0.00726, floor=0.00047, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1147ms: 我完成了我的练习,我还没有掌握了我的关键.
+vi-zh/VM-7082: 1 real translated speech segment(s)
+[ASR] buf=23520 samp (1.47s), rms=0.01170, floor=0.00023, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 661ms: 她到达了十点.
+vi-zh/VM-7149: 1 real translated speech segment(s)
+[ASR] buf=15840 samp (0.99s), rms=0.04743, floor=0.00039, speech=True, sil=0/7200
+[ASR] buf=54240 samp (3.39s), rms=0.00949, floor=0.00039, speech=True, sil=0/7200
+[ASR] buf=92640 samp (5.79s), rms=0.04276, floor=0.00039, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1592ms: 我觉得很难听到. 你学会一次听到,我听到两到三次听到.
+vi-zh/VM-7194: 1 real translated speech segment(s)
+[ASR] buf=30155 samp (1.88s), rms=0.00000, floor=0.00022, speech=True, sil=6720/7200
+[NLLB] vie_Latn→zho_Hans in 823ms: 你会回来,你会回来.
+vi-zh/VM-7195: 1 real translated speech segment(s)
+[ASR] buf=5280 samp (0.33s), rms=0.11433, floor=0.00048, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 559ms: 这就是南方博物馆.
+[NLLB] vie_Latn→zho_Hans in 579ms: 这鱼的重量.
+vi-zh/VM-7215: 2 real translated speech segment(s)
+[ASR] buf=18240 samp (1.14s), rms=0.04965, floor=0.00041, speech=True, sil=0/7200
+[ASR] buf=56640 samp (3.54s), rms=0.00100, floor=0.00041, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 928ms: 今晚,我和她去酒店跳舞.
+vi-zh/VM-7221: 1 real translated speech segment(s)
+[NLLB] vie_Latn→zho_Hans in 684ms: 你是否有任何治疗方法?
+vi-zh/VM-7327: 1 real translated speech segment(s)
+[ASR] buf=11520 samp (0.72s), rms=0.09665, floor=0.00027, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 699ms: 她已经到来了.
+vi-zh/VM-7396: 1 real translated speech segment(s)
+[ASR] buf=27200 samp (1.70s), rms=0.00000, floor=0.00022, speech=True, sil=2400/7200
+[NLLB] vie_Latn→zho_Hans in 819ms: 她说,我们可以共享.
+vi-zh/VM-7427: 1 real translated speech segment(s)
+[ASR] buf=39360 samp (2.46s), rms=0.00507, floor=0.00018, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1102ms: 听说是越南的著名菜.
+vi-zh/VM-7507: 1 real translated speech segment(s)
+[ASR] buf=24288 samp (1.52s), rms=0.23155, floor=0.00013, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 760ms: 星期天我们去看看衣服.
+vi-zh/VM-7523: 1 real translated speech segment(s)
+[ASR] buf=20000 samp (1.25s), rms=0.25071, floor=0.00007, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 769ms: 我不知道我的老师的手机号码.
+vi-zh/VM-7636: 1 real translated speech segment(s)
+[ASR] buf=12474 samp (0.78s), rms=0.18382, floor=0.00005, speech=True, sil=0/7200
+[ASR] buf=50874 samp (3.18s), rms=0.00583, floor=0.00005, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1424ms: 每天有六个假说三十个,你醒来七个小时.
+vi-zh/VM-7657: 1 real translated speech segment(s)
+[ASR] buf=36960 samp (2.31s), rms=0.04392, floor=0.00039, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 641ms: 这条河水很清洁.
+vi-zh/VM-7703: 1 real translated speech segment(s)
+[ASR] buf=29760 samp (1.86s), rms=0.20250, floor=0.00034, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 797ms: 我去过那个店吃.
+vi-zh/VM-7747: 1 real translated speech segment(s)
+[ASR] buf=33120 samp (2.07s), rms=0.00746, floor=0.00049, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 636ms: 你做错了这个工作.
+vi-zh/VM-7787: 1 real translated speech segment(s)
+[ASR] buf=28320 samp (1.77s), rms=0.07473, floor=0.00054, speech=True, sil=0/7200
+[ASR] buf=66720 samp (4.17s), rms=0.00000, floor=0.00054, speech=True, sil=3360/7200
+[NLLB] vie_Latn→zho_Hans in 753ms: 今晚吃完饭,我看电视.
+vi-zh/VM-7843: 1 real translated speech segment(s)
+[ASR] buf=40320 samp (2.52s), rms=0.00101, floor=0.00088, speech=True, sil=1920/7200
+[NLLB] vie_Latn→zho_Hans in 946ms: 我买了两只新拍摄,
+vi-zh/VM-7854: 1 real translated speech segment(s)
+[ASR] buf=8331 samp (0.52s), rms=0.08368, floor=0.00046, speech=True, sil=0/7200
+[ASR] buf=46731 samp (2.92s), rms=0.00079, floor=0.00046, speech=True, sil=2880/7200
+[NLLB] vie_Latn→zho_Hans in 1285ms: 我家有两个孩子,一个是女儿,一个是男孩.
+vi-zh/VM-7870: 1 real translated speech segment(s)
+[ASR] buf=16231 samp (1.01s), rms=0.29082, floor=0.00023, speech=True, sil=0/7200
+[ASR] buf=54631 samp (3.41s), rms=0.28039, floor=0.00023, speech=True, sil=0/7200
+[ASR] buf=93031 samp (5.81s), rms=0.24422, floor=0.00023, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1468ms: 她告诉我,我说我非常喜欢中文,她感到惊.
+vi-zh/VM-7998: 1 real translated speech segment(s)
+[ASR] buf=34560 samp (2.16s), rms=0.00039, floor=0.00054, speech=True, sil=4320/7200
+[ASR] buf=36480 samp (2.28s), rms=0.00101, floor=0.00065, speech=True, sil=960/7200
+[NLLB] vie_Latn→zho_Hans in 776ms: 极地图是非常有趣的.
+[NLLB] vie_Latn→zho_Hans in 629ms: 我还想去看看.
+vi-zh/VM-8036: 2 real translated speech segment(s)
+[ASR] buf=32512 samp (2.03s), rms=0.00004, floor=0.00035, speech=True, sil=3360/7200
+[NLLB] vie_Latn→zho_Hans in 1218ms: 我妹妹在医院工作,我妹妹在银行工作.
+vi-zh/VM-8069: 1 real translated speech segment(s)
+[ASR] buf=10560 samp (0.66s), rms=0.12400, floor=0.00025, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 630ms: 我有点想念你.
+vi-zh/VM-8088: 1 real translated speech segment(s)
+[ASR] buf=23520 samp (1.47s), rms=0.10196, floor=0.00018, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 998ms: 你看看她写的字母是什么意思.
+vi-zh/VM-8116: 1 real translated speech segment(s)
+[ASR] buf=27680 samp (1.73s), rms=0.12395, floor=0.00013, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 890ms: 你喜欢吃越南菜或中餐.
+vi-zh/VM-8131: 1 real translated speech segment(s)
+[ASR] buf=27520 samp (1.72s), rms=0.14349, floor=0.00015, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 865ms: 昨天,我妹妹去教师.
+vi-zh/VM-8316: 1 real translated speech segment(s)
+[ASR] buf=28800 samp (1.80s), rms=0.02433, floor=0.00033, speech=True, sil=0/7200
+[ASR] buf=67200 samp (4.20s), rms=0.00730, floor=0.00033, speech=True, sil=0/7200
+[ASR] buf=105600 samp (6.60s), rms=0.00621, floor=0.00033, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1444ms: 后来她回来的时候,她感到不满,我跟她去医院.
+vi-zh/VM-8325: 1 real translated speech segment(s)
+[ASR] buf=29280 samp (1.83s), rms=0.00025, floor=0.00022, speech=True, sil=2400/7200
+[NLLB] vie_Latn→zho_Hans in 625ms: 你已经游过多久了?
+vi-zh/VM-8351: 1 real translated speech segment(s)
+[NLLB] vie_Latn→zho_Hans in 574ms: 今天我们都很累.
+vi-zh/VM-8379: 1 real translated speech segment(s)
+[ASR] buf=10450 samp (0.65s), rms=0.00123, floor=0.00035, speech=True, sil=480/7200
+[ASR] buf=48850 samp (3.05s), rms=0.00069, floor=0.00035, speech=True, sil=1440/7200
+[NLLB] vie_Latn→zho_Hans in 777ms: 我觉得北极气候非常干燥.
+vi-zh/VM-8392: 1 real translated speech segment(s)
+[ASR] buf=38400 samp (2.40s), rms=0.04007, floor=0.00057, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 521ms: 你等待她之前.
+vi-zh/VM-8473: 1 real translated speech segment(s)
+[ASR] buf=31680 samp (1.98s), rms=0.00000, floor=0.00036, speech=True, sil=6240/7200
+[NLLB] vie_Latn→zho_Hans in 526ms: 我可以说中语.
+vi-zh/VM-8541: 1 real translated speech segment(s)
+[ASR] buf=43200 samp (2.70s), rms=0.00000, floor=0.00019, speech=True, sil=2400/7200
+[NLLB] vie_Latn→zho_Hans in 865ms: 我们公司约有150名员工.
+vi-zh/VM-8608: 1 real translated speech segment(s)
+[ASR] buf=39360 samp (2.46s), rms=0.06423, floor=0.00024, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1876ms: 八年时间太短了,我希望再加上两年.
+vi-zh/VM-8630: 1 real translated speech segment(s)
+[ASR] buf=19680 samp (1.23s), rms=0.09088, floor=0.00051, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 994ms: 现在,从我家到你家,这是错误的.
+vi-zh/VM-8655: 1 real translated speech segment(s)
+[ASR] buf=17280 samp (1.08s), rms=0.03843, floor=0.00053, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 733ms: 周围的环境非常好.
+vi-zh/VM-8677: 1 real translated speech segment(s)
+[ASR] buf=13547 samp (0.85s), rms=0.07842, floor=0.00036, speech=True, sil=0/7200
+[ASR] buf=51947 samp (3.25s), rms=0.00000, floor=0.00036, speech=True, sil=1920/7200
+[NLLB] vie_Latn→zho_Hans in 911ms: 我是她的老师,我找了她工作.
+vi-zh/VM-8725: 1 real translated speech segment(s)
+[ASR] buf=4320 samp (0.27s), rms=0.01012, floor=0.00032, speech=True, sil=0/7200
+[ASR] buf=42720 samp (2.67s), rms=0.00044, floor=0.00032, speech=True, sil=2880/7200
+[NLLB] vie_Latn→zho_Hans in 460ms: 远离我
+[NLLB] vie_Latn→zho_Hans in 688ms: 我只会再去接待你.
+vi-zh/VM-8830: 2 real translated speech segment(s)
+[ASR] buf=39840 samp (2.49s), rms=0.00025, floor=0.00055, speech=True, sil=480/7200
+[NLLB] vie_Latn→zho_Hans in 787ms: 我很抱歉,我很长时间.
+vi-zh/VM-8882: 1 real translated speech segment(s)
+[ASR] buf=36000 samp (2.25s), rms=0.02081, floor=0.00040, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 747ms: 我哥哥知道她的朋友住在哪里.
+vi-zh/VM-8924: 1 real translated speech segment(s)
+[ASR] buf=30240 samp (1.89s), rms=0.00103, floor=0.00019, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 882ms: 我认为这项计划不错,我们一直在做.
+vi-zh/VM-8989: 1 real translated speech segment(s)
+[ASR] buf=13419 samp (0.84s), rms=0.05432, floor=0.00020, speech=True, sil=0/7200
+[ASR] buf=51819 samp (3.24s), rms=0.14281, floor=0.00020, speech=True, sil=0/7200
+[ASR] buf=90219 samp (5.64s), rms=0.00149, floor=0.00020, speech=True, sil=0/7200
+[ASR] buf=128619 samp (8.04s), rms=0.00092, floor=0.00020, speech=True, sil=480/7200
+[NLLB] vie_Latn→zho_Hans in 1812ms: 每天下午四点,我经常去健身运动场,跑步,打球,六点时间去洗衣室.
+vi-zh/VM-9007: 1 real translated speech segment(s)
+[ASR] buf=24000 samp (1.50s), rms=0.00090, floor=0.00054, speech=True, sil=3840/7200
+[NLLB] vie_Latn→zho_Hans in 561ms: 转到书面角.
+vi-zh/VM-9169: 1 real translated speech segment(s)
+[ASR] buf=40694 samp (2.54s), rms=0.00009, floor=0.00034, speech=True, sil=480/7200
+[ASR] buf=79094 samp (4.94s), rms=0.00249, floor=0.00034, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1303ms: 明天有一支代表团到达旅游省,所以你可以帮我翻译.
+vi-zh/VM-9318: 1 real translated speech segment(s)
+[ASR] buf=23040 samp (1.44s), rms=0.00016, floor=0.00027, speech=True, sil=7200/7200
+[NLLB] vie_Latn→zho_Hans in 492ms: 我们学会了.
+[NLLB] vie_Latn→zho_Hans in 790ms: 现在是第十六课.
+vi-zh/VM-9374: 2 real translated speech segment(s)
+[ASR] buf=13920 samp (0.87s), rms=0.22798, floor=0.00058, speech=True, sil=0/7200
+[ASR] buf=52320 samp (3.27s), rms=0.07330, floor=0.00058, speech=True, sil=0/7200
+[ASR] buf=90720 samp (5.67s), rms=0.00078, floor=0.00058, speech=True, sil=480/7200
+[NLLB] vie_Latn→zho_Hans in 1942ms: 检查结束后,医生说我不是肠炎,只是消化不良.
+vi-zh/VM-9510: 1 real translated speech segment(s)
+[ASR] buf=33349 samp (2.08s), rms=0.00004, floor=0.00068, speech=True, sil=1440/7200
+[NLLB] vie_Latn→zho_Hans in 854ms: 我从家到公园,她回公司.
+vi-zh/VM-9536: 1 real translated speech segment(s)
+[ASR] buf=20160 samp (1.26s), rms=0.05101, floor=0.00040, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 718ms: 我跳了两个小时.
+vi-zh/VM-9540: 1 real translated speech segment(s)
+[ASR] buf=26880 samp (1.68s), rms=0.24423, floor=0.00062, speech=True, sil=0/7200
+[ASR] buf=65280 samp (4.08s), rms=0.23126, floor=0.00062, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1210ms: 今天,在课堂上,老师问大家毕业后要做什么.
+vi-zh/VM-9568: 1 real translated speech segment(s)
+[ASR] 🔇 Rejection: Below vocal energy floor (peak=0.0158, rms=0.00238) — no speech detected.
+[ASR] buf=8640 samp (0.54s), rms=0.00218, floor=0.00083, speech=True, sil=0/7200
+[ASR] buf=47040 samp (2.94s), rms=0.04180, floor=0.00083, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 649ms: 他和她一样,像普通人一样.
+vi-zh/VM-9577: 1 real translated speech segment(s)
+[ASR] buf=24832 samp (1.55s), rms=0.14093, floor=0.00067, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1181ms: 我刚刚学到中文,我不能说中文.
+vi-zh/VM-9612: 1 real translated speech segment(s)
+[ASR] buf=12960 samp (0.81s), rms=0.00426, floor=0.00061, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1014ms: 你正确地把这些句子消灭了.
+vi-zh/VM-9686: 1 real translated speech segment(s)
+[ASR] buf=15840 samp (0.99s), rms=0.00547, floor=0.00046, speech=True, sil=0/7200
+[ASR] buf=54240 samp (3.39s), rms=0.00000, floor=0.00046, speech=True, sil=3360/7200
+[NLLB] vie_Latn→zho_Hans in 814ms: 你已经学习中文了几年了.
+vi-zh/VM-9698: 1 real translated speech segment(s)
+[NLLB] vie_Latn→zho_Hans in 546ms: 现在还没有.
+vi-zh/VM-9705: 1 real translated speech segment(s)
+[ASR] buf=19680 samp (1.23s), rms=0.07384, floor=0.00042, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 594ms: 长时间看电视.
+vi-zh/VM-9783: 1 real translated speech segment(s)
+[ASR] buf=9611 samp (0.60s), rms=0.38613, floor=0.00023, speech=True, sil=0/7200
+[ASR] buf=48011 samp (3.00s), rms=0.00000, floor=0.00023, speech=True, sil=3360/7200
+[NLLB] vie_Latn→zho_Hans in 893ms: 舞蹈师教我们听和说.
+vi-zh/VM-9841: 1 real translated speech segment(s)
+[ASR] buf=22080 samp (1.38s), rms=0.02911, floor=0.00018, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 514ms: 问问问.
+[NLLB] vie_Latn→zho_Hans in 1005ms: 你知道南维也纳博物馆在哪里吗?
+vi-zh/VM-9853: 2 real translated speech segment(s)
+[ASR] buf=23040 samp (1.44s), rms=0.00164, floor=0.00029, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 872ms: 没有拍到那个车.
+vi-zh/VM-9891: 1 real translated speech segment(s)
+[ASR] buf=35040 samp (2.19s), rms=0.00265, floor=0.00034, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1092ms: 打开电脑,看看,然后你就可以买了.
+vi-zh/VM-9894: 1 real translated speech segment(s)
+[ASR] buf=6102 samp (0.38s), rms=0.06945, floor=0.00022, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1044ms: 你对昨晚的电影感觉有什么不同?
+vi-zh/VM-9953: 1 real translated speech segment(s)
+[ASR] buf=12480 samp (0.78s), rms=0.33178, floor=0.00010, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 643ms: Anh có hộ chiếu không?
+zh-vi/VM-0223: 1 real translated speech segment(s)
+[ASR] buf=30016 samp (1.88s), rms=0.00576, floor=0.00003, speech=True, sil=0/7200
+[ASR] buf=68416 samp (4.28s), rms=0.00038, floor=0.00003, speech=True, sil=480/7200
+[ASR] buf=106816 samp (6.68s), rms=0.00000, floor=0.00003, speech=True, sil=5760/7200
+[NLLB] zho_Hans→vie_Latn in 1939ms: Tôi muốn giới thiệu với bạn rằng, đây là giáo sư của chúng tôi, và đây là giám đốc của chúng tôi.
+zh-vi/VM-0237: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 908ms: Lần trước, bạn đã xem vài căn hộ.
+zh-vi/VM-0244: 1 real translated speech segment(s)
+[ASR] buf=7360 samp (0.46s), rms=0.13751, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 639ms: Tôi đã đi bộ một giờ rồi.
+zh-vi/VM-0370: 1 real translated speech segment(s)
+[ASR] buf=17344 samp (1.08s), rms=0.08560, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=7680 samp (0.48s), rms=0.12396, floor=0.00002, speech=True, sil=0/7200
+[ASR] buf=46080 samp (2.88s), rms=0.02951, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1153ms: Trong khi đó, ông đã tham gia vào kỳ thi đại học nước ngoài.
+[NLLB] zho_Hans→vie_Latn in 1513ms: Thử nghiệm này rất khó khăn, nhưng anh ấy đã vượt qua rất tốt và đã đạt được điểm tốt.
+zh-vi/VM-0383: 2 real translated speech segment(s)
+[ASR] buf=16576 samp (1.04s), rms=0.01517, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 489ms: Anh muốn gì khác?
+zh-vi/VM-0430: 1 real translated speech segment(s)
+[ASR] buf=31456 samp (1.97s), rms=0.01773, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 767ms: Tôi cố gắng tập luyện một giờ mỗi ngày.
+zh-vi/VM-0475: 1 real translated speech segment(s)
+[ASR] buf=28480 samp (1.78s), rms=0.00012, floor=0.00001, speech=True, sil=1920/7200
+[NLLB] zho_Hans→vie_Latn in 795ms: Đó là 101 đô la, phải không?
+zh-vi/VM-0484: 1 real translated speech segment(s)
+[ASR] buf=27520 samp (1.72s), rms=0.16020, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=65920 samp (4.12s), rms=0.00000, floor=0.00001, speech=True, sil=7200/7200
+[NLLB] zho_Hans→vie_Latn in 1395ms: Tôi cũng thường xuyên truy cập vào Internet để xem phim và truyền hình Trung Quốc cao cấp.
+zh-vi/VM-0527: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 636ms: Trong hành lý của anh?
+zh-vi/VM-0538: 1 real translated speech segment(s)
+[ASR] buf=17248 samp (1.08s), rms=0.10293, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=55648 samp (3.48s), rms=0.10242, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1275ms: Khi tôi đi làm, anh ấy đang lên mạng và trò chuyện với bạn bè.
+zh-vi/VM-0571: 1 real translated speech segment(s)
+[ASR] buf=30016 samp (1.88s), rms=0.10448, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 833ms: Tôi không thấy chiếc xe máy của anh.
+zh-vi/VM-0621: 1 real translated speech segment(s)
+[ASR] buf=35968 samp (2.25s), rms=0.00002, floor=0.00003, speech=True, sil=960/7200
+[NLLB] zho_Hans→vie_Latn in 689ms: Chuyến bay đến Việt Nam sắp khởi hành
+zh-vi/VM-0643: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 755ms: Các bạn có thuốc uống ở cửa hàng không?
+zh-vi/VM-0697: 1 real translated speech segment(s)
+[ASR] buf=7360 samp (0.46s), rms=0.10350, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 740ms: Tại sao anh ấy học tốt như vậy?
+zh-vi/VM-0708: 1 real translated speech segment(s)
+[ASR] buf=15808 samp (0.99s), rms=0.12047, floor=0.00002, speech=True, sil=0/7200
+[ASR] buf=54208 samp (3.39s), rms=0.17589, floor=0.00002, speech=True, sil=0/7200
+[ASR] buf=29280 samp (1.83s), rms=0.09164, floor=0.00005, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1616ms: Sau khi tôi về nhà vào buổi tối, anh ấy thường nói với tôi về những điều thú vị trong trường.
+[NLLB] zho_Hans→vie_Latn in 683ms: Ông cũng rất muốn biết tình hình Việt Nam
+zh-vi/VM-0751: 2 real translated speech segment(s)
+[ASR] buf=31264 samp (1.95s), rms=0.19149, floor=0.00002, speech=True, sil=0/7200
+[ASR] buf=69664 samp (4.35s), rms=0.00000, floor=0.00002, speech=True, sil=3840/7200
+[NLLB] zho_Hans→vie_Latn in 1365ms: Sau bữa ăn, tôi thường đi bộ và thỉnh thoảng trò chuyện với bạn bè.
+zh-vi/VM-0815: 1 real translated speech segment(s)
+[ASR] buf=40672 samp (2.54s), rms=0.00000, floor=0.00002, speech=True, sil=4320/7200
+[NLLB] zho_Hans→vie_Latn in 743ms: Tôi ngủ vào lúc 12 giờ tối hôm qua.
+zh-vi/VM-0925: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 518ms: Xe của bạn màu gì?
+zh-vi/VM-1028: 1 real translated speech segment(s)
+[ASR] buf=10144 samp (0.63s), rms=0.11542, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 590ms: Anh đi học bằng xe máy.
+zh-vi/VM-1034: 1 real translated speech segment(s)
+[ASR] buf=16384 samp (1.02s), rms=0.00051, floor=0.00003, speech=True, sil=960/7200
+[ASR] buf=54784 samp (3.42s), rms=0.01187, floor=0.00003, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 942ms: Thật đơn giản, bạn có thể đi taxi trong khoảng 5 phút.
+zh-vi/VM-1043: 1 real translated speech segment(s)
+[ASR] buf=28768 samp (1.80s), rms=0.07671, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1302ms: Tôi thường truy cập vào Internet để tìm hiểu về tiếng Trung
+zh-vi/VM-1076: 1 real translated speech segment(s)
+[ASR] buf=19552 samp (1.22s), rms=0.15211, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1011ms: Đây là chiếc máy ảnh kỹ thuật số mới nhất.
+zh-vi/VM-1149: 1 real translated speech segment(s)
+[ASR] buf=20320 samp (1.27s), rms=0.00541, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 959ms: Sau khi tốt nghiệp đại học, tôi sẽ đến Mỹ để học.
+zh-vi/VM-1173: 1 real translated speech segment(s)
+[ASR] buf=12256 samp (0.77s), rms=0.17927, floor=0.00002, speech=True, sil=0/7200
+[ASR] buf=9120 samp (0.57s), rms=0.16629, floor=0.00006, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 706ms: Tôi từng làm việc trong công ty này.
+[NLLB] zho_Hans→vie_Latn in 692ms: Tôi là giáo viên tiếng Trung Quốc.
+zh-vi/VM-1241: 2 real translated speech segment(s)
+[ASR] buf=17728 samp (1.11s), rms=0.15043, floor=0.00003, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 625ms: Tôi học tại Đại học Bắc Kinh.
+zh-vi/VM-1245: 1 real translated speech segment(s)
+[ASR] buf=22912 samp (1.43s), rms=0.05260, floor=0.00004, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 693ms: Cảm ơn anh đã đến đón tôi.
+zh-vi/VM-1328: 1 real translated speech segment(s)
+[ASR] buf=36352 samp (2.27s), rms=0.13925, floor=0.00002, speech=True, sil=0/7200
+[ASR] buf=74752 samp (4.67s), rms=0.00000, floor=0.00002, speech=True, sil=4800/7200
+[NLLB] zho_Hans→vie_Latn in 1226ms: Ngoài cửa hàng, tôi đã đi thăm một người bạn và anh ấy đã đến trung tâm mua sắm.
+zh-vi/VM-1455: 1 real translated speech segment(s)
+[ASR] buf=41536 samp (2.60s), rms=0.14622, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=79936 samp (5.00s), rms=0.00153, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=118336 samp (7.40s), rms=0.00000, floor=0.00001, speech=True, sil=3360/7200
+[NLLB] zho_Hans→vie_Latn in 1633ms: Mỗi ngày tôi thức dậy lúc 7 giờ sáng, vì vậy tôi thường không có thời gian ăn sáng, uống sữa và đi học.
+zh-vi/VM-1475: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 778ms: Bạn có quen với cuộc sống này không?
+zh-vi/VM-1482: 1 real translated speech segment(s)
+[ASR] buf=10912 samp (0.68s), rms=0.20694, floor=0.00002, speech=True, sil=0/7200
+[ASR] buf=49312 samp (3.08s), rms=0.10887, floor=0.00002, speech=True, sil=0/7200
+[ASR] buf=87712 samp (5.48s), rms=0.00000, floor=0.00002, speech=True, sil=4320/7200
+[NLLB] zho_Hans→vie_Latn in 1541ms: Có một bưu điện ở trường học, bạn có thể gửi thư đến đó để mua và gửi những thứ.
+zh-vi/VM-1506: 1 real translated speech segment(s)
+[ASR] buf=41152 samp (2.57s), rms=0.12509, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1057ms: Tối nay, tôi đi mua 2 chữ Việt tại một cửa hàng sách.
+zh-vi/VM-1639: 1 real translated speech segment(s)
+[ASR] buf=26368 samp (1.65s), rms=0.14685, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 589ms: Trường học của bạn ở Việt Nam.
+zh-vi/VM-1698: 1 real translated speech segment(s)
+[ASR] buf=33664 samp (2.10s), rms=0.04886, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=22560 samp (1.41s), rms=0.09270, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 943ms: Ngày mai, một người bạn của tôi đến thăm Việt Nam.
+[ASR] buf=31680 samp (1.98s), rms=0.08452, floor=0.00008, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 698ms: Tôi phải đến sân bay đón anh ấy.
+[NLLB] zho_Hans→vie_Latn in 835ms: Vì vậy, tôi không thể đi cùng bạn.
+zh-vi/VM-1730: 3 real translated speech segment(s)
+[ASR] buf=36448 samp (2.28s), rms=0.15016, floor=0.00003, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1003ms: Ông ấy cho bạn mượn một cuốn sách Trung Quốc.
+zh-vi/VM-1966: 1 real translated speech segment(s)
+[ASR] buf=29344 samp (1.83s), rms=0.00000, floor=0.00002, speech=True, sil=3840/7200
+[NLLB] zho_Hans→vie_Latn in 704ms: Hôm nay có người đến gặp anh.
+zh-vi/VM-1985: 1 real translated speech segment(s)
+[ASR] buf=9120 samp (0.57s), rms=0.00561, floor=0.00003, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 826ms: Đêm nay có buổi tiệc ở trường
+[ASR] buf=47520 samp (2.97s), rms=0.14392, floor=0.00003, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 622ms: Hãy cùng nhau nhảy và chơi.
+zh-vi/VM-1989: 2 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 672ms: Ông viết tiếng Hà Nội không tốt.
+zh-vi/VM-2046: 1 real translated speech segment(s)
+[ASR] buf=7360 samp (0.46s), rms=0.07855, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 599ms: Anh ấy ngủ bao lâu rồi?
+zh-vi/VM-2114: 1 real translated speech segment(s)
+[ASR] buf=16096 samp (1.01s), rms=0.01829, floor=0.00004, speech=True, sil=0/7200
+[ASR] buf=54496 samp (3.41s), rms=0.13629, floor=0.00004, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1220ms: Tôi thường uống cà phê hoặc ăn một thứ gì đó khi nghỉ ngơi.
+zh-vi/VM-2129: 1 real translated speech segment(s)
+[ASR] buf=27136 samp (1.70s), rms=0.15636, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 685ms: Anh nghe được đoạn băng bao lâu rồi?
+zh-vi/VM-2461: 1 real translated speech segment(s)
+[ASR] buf=29344 samp (1.83s), rms=0.13634, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1073ms: Khi bạn mua vé, hãy nói với tôi một tiếng.
+zh-vi/VM-2584: 1 real translated speech segment(s)
+[ASR] buf=29248 samp (1.83s), rms=0.12332, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 881ms: Tôi cảm thấy cô đơn và thường nghĩ đến anh ấy.
+zh-vi/VM-2635: 1 real translated speech segment(s)
+[ASR] buf=22240 samp (1.39s), rms=0.16826, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 894ms: Các bạn có bao nhiêu nhân viên?
+zh-vi/VM-2670: 1 real translated speech segment(s)
+[ASR] buf=27904 samp (1.74s), rms=0.02058, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1183ms: Anh ta bị cảm lạnh và không thể đến lớp vào buổi chiều này.
+zh-vi/VM-2675: 1 real translated speech segment(s)
+[ASR] buf=16096 samp (1.01s), rms=0.01708, floor=0.00003, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 620ms: Anh đã làm việc tối qua chưa?
+zh-vi/VM-2697: 1 real translated speech segment(s)
+[ASR] buf=26368 samp (1.65s), rms=0.03212, floor=0.00004, speech=True, sil=0/7200
+[ASR] buf=18720 samp (1.17s), rms=0.06051, floor=0.00004, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 805ms: Xin anh đến văn phòng của tôi vào tối mai.
+[NLLB] zho_Hans→vie_Latn in 665ms: Tôi muốn nói với anh một điều.
+zh-vi/VM-2711: 2 real translated speech segment(s)
+[ASR] buf=31648 samp (1.98s), rms=0.09803, floor=0.00014, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 938ms: Ba năm rồi anh không thấy anh, anh vẫn trông già.
+zh-vi/VM-2738: 1 real translated speech segment(s)
+[ASR] buf=25312 samp (1.58s), rms=0.03081, floor=0.00005, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 415ms: Họ khỏe mạnh.
+zh-vi/VM-2759: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 535ms: Ông ấy là người nước ngoài.
+zh-vi/VM-2987: 1 real translated speech segment(s)
+[ASR] buf=13696 samp (0.86s), rms=0.08177, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=52096 samp (3.26s), rms=0.00581, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 921ms: Tôi hỏi giáo viên liệu cô có học mỗi buổi chiều không.
+zh-vi/VM-3007: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 527ms: Bạn đã làm bài tập chưa?
+zh-vi/VM-3185: 1 real translated speech segment(s)
+[ASR] buf=13408 samp (0.84s), rms=0.18266, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 447ms: Tôi rất tiếc.
+zh-vi/VM-3528: 1 real translated speech segment(s)
+[ASR] buf=26272 samp (1.64s), rms=0.00326, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 836ms: Tôi chỉ đến khách sạn ở Hà Nội tối nay.
+zh-vi/VM-3595: 1 real translated speech segment(s)
+[ASR] buf=29440 samp (1.84s), rms=0.04780, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 868ms: Ông ta ăn một số thịt cá và thịt bò.
+zh-vi/VM-3628: 1 real translated speech segment(s)
+[ASR] buf=34048 samp (2.13s), rms=0.14192, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 877ms: Bạn đang đi đến Việt Nam, bạn mệt không?
+zh-vi/VM-3695: 1 real translated speech segment(s)
+[ASR] buf=34720 samp (2.17s), rms=0.00000, floor=0.00001, speech=True, sil=6720/7200
+[NLLB] zho_Hans→vie_Latn in 731ms: Tôi đứng trước mặt giáo viên của tôi.
+zh-vi/VM-3775: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 618ms: - Chào, ăn ngon.
+zh-vi/VM-3899: 1 real translated speech segment(s)
+[ASR] buf=24736 samp (1.55s), rms=0.10979, floor=0.00009, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 890ms: Bạn có muốn uống một ít cà phê súp trứng không?
+zh-vi/VM-3937: 1 real translated speech segment(s)
+[ASR] buf=30016 samp (1.88s), rms=0.14358, floor=0.00007, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 713ms: Ông, những thứ trắng này là gì?
+zh-vi/VM-3984: 1 real translated speech segment(s)
+[ASR] buf=21952 samp (1.37s), rms=0.00551, floor=0.00013, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 836ms: Bạn đã luyện tập khánh thành trong nhiều năm.
+zh-vi/VM-4040: 1 real translated speech segment(s)
+[ASR] buf=30496 samp (1.91s), rms=0.10679, floor=0.00005, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 816ms: Tôi đã có một việc khẩn cấp vào sáng hôm qua.
+zh-vi/VM-4079: 1 real translated speech segment(s)
+[ASR] buf=33760 samp (2.11s), rms=0.01800, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 641ms: Một giờ sau, máy bay đã đến.
+zh-vi/VM-4094: 1 real translated speech segment(s)
+[ASR] buf=33952 samp (2.12s), rms=0.02049, floor=0.00003, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 817ms: Đưa nay, chúng tôi có lớp học tiếng Trung.
+zh-vi/VM-4114: 1 real translated speech segment(s)
+[ASR] buf=33376 samp (2.09s), rms=0.00000, floor=0.00002, speech=True, sil=3360/7200
+[NLLB] zho_Hans→vie_Latn in 795ms: Phải, anh ấy là bác sĩ của tôi.
+zh-vi/VM-4238: 1 real translated speech segment(s)
+[ASR] buf=40000 samp (2.50s), rms=0.02223, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1039ms: Ông ấy phải đi bệnh viện, nên tôi đã cho ông ấy nghỉ phép.
+zh-vi/VM-4265: 1 real translated speech segment(s)
+[ASR] buf=24928 samp (1.56s), rms=0.01561, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 778ms: Anh trai anh mua số điện thoại này từ đâu?
+zh-vi/VM-4442: 1 real translated speech segment(s)
+[ASR] buf=21184 samp (1.32s), rms=0.16914, floor=0.00003, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 511ms: Hôm qua anh ăn gì?
+zh-vi/VM-4450: 1 real translated speech segment(s)
+[ASR] buf=34240 samp (2.14s), rms=0.09768, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 970ms: Hôm nay tôi đến khách sạn và ngay khi dừng xe tôi đã đến.
+zh-vi/VM-4565: 1 real translated speech segment(s)
+[ASR] buf=23488 samp (1.47s), rms=0.07993, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 594ms: Tôi chưa rửa hết quần áo này.
+zh-vi/VM-4602: 1 real translated speech segment(s)
+[ASR] buf=22816 samp (1.43s), rms=0.00110, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 851ms: Tôi đi Việt Nam trước, sau đó đến Bắc Kinh.
+zh-vi/VM-4630: 1 real translated speech segment(s)
+[ASR] buf=9760 samp (0.61s), rms=0.06547, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 662ms: Ông ấy đã ra ngoài sáng nay không?
+zh-vi/VM-4635: 1 real translated speech segment(s)
+[ASR] buf=17056 samp (1.07s), rms=0.02703, floor=0.00004, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 618ms: Bạn có thể đi mua sắm không?
+zh-vi/VM-4658: 1 real translated speech segment(s)
+[ASR] buf=26848 samp (1.68s), rms=0.08470, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 694ms: Tất nhiên, tôi muốn nhảy với anh.
+zh-vi/VM-4761: 1 real translated speech segment(s)
+[ASR] buf=32032 samp (2.00s), rms=0.25000, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=11520 samp (0.72s), rms=0.05494, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1078ms: Ngày mai là Chủ nhật, chắc chắn sẽ có nhiều người đi xe.
+[NLLB] zho_Hans→vie_Latn in 884ms: Chúng ta đi sớm hơn, 7h30 thì sao?
+zh-vi/VM-4870: 2 real translated speech segment(s)
+[ASR] buf=8320 samp (0.52s), rms=0.05223, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 594ms: Sao anh lại chạy nhanh thế?
+zh-vi/VM-4874: 1 real translated speech segment(s)
+[ASR] buf=16384 samp (1.02s), rms=0.00831, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 805ms: Chúng tôi là một công ty thương mại quốc tế.
+zh-vi/VM-4984: 1 real translated speech segment(s)
+[ASR] buf=14752 samp (0.92s), rms=0.05569, floor=0.00000, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 654ms: Anh gọi điện thoại của tôi.
+zh-vi/VM-4999: 1 real translated speech segment(s)
+[ASR] buf=27136 samp (1.70s), rms=0.00005, floor=0.00000, speech=True, sil=960/7200
+[NLLB] zho_Hans→vie_Latn in 725ms: Anh có muốn uống cà phê không?
+zh-vi/VM-5021: 1 real translated speech segment(s)
+[ASR] buf=37696 samp (2.36s), rms=0.00000, floor=0.00000, speech=True, sil=5760/7200
+[NLLB] zho_Hans→vie_Latn in 809ms: Bạn có thức dậy sớm như vậy mỗi ngày không?
+zh-vi/VM-5073: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 510ms: Em gái anh làm gì?
+zh-vi/VM-5074: 1 real translated speech segment(s)
+[ASR] buf=13408 samp (0.84s), rms=0.14693, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=51808 samp (3.24s), rms=0.00043, floor=0.00001, speech=True, sil=480/7200
+[NLLB] zho_Hans→vie_Latn in 943ms: Có khoảng 6.000 từ ngữ mà chúng ta đã học được.
+zh-vi/VM-5101: 1 real translated speech segment(s)
+[ASR] buf=37024 samp (2.31s), rms=0.08190, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=31680 samp (1.98s), rms=0.05571, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1097ms: Tôi đã ăn thịt bò và tôi đổ mồ hôi.
+[NLLB] zho_Hans→vie_Latn in 1113ms: Ông nói rằng có thể mồ hôi không bị cháy.
+zh-vi/VM-5201: 2 real translated speech segment(s)
+[ASR] buf=30592 samp (1.91s), rms=0.13409, floor=0.00004, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1020ms: Mỗi năm có rất nhiều sinh viên nước ngoài đến Trung Quốc học tiếng Trung
+zh-vi/VM-5224: 1 real translated speech segment(s)
+[ASR] buf=14080 samp (0.88s), rms=0.12159, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 813ms: Tôi đã học tại Đại học Bắc Kinh trong hai năm.
+zh-vi/VM-5274: 1 real translated speech segment(s)
+[ASR] buf=14272 samp (0.89s), rms=0.00186, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=52672 samp (3.29s), rms=0.07916, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1058ms: Ngày mai tôi không đi mua sắm, tôi phải đến sân bay đón anh ấy.
+zh-vi/VM-5294: 1 real translated speech segment(s)
+[ASR] buf=35680 samp (2.23s), rms=0.09206, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1078ms: Tôi đã giới thiệu với ông về văn hóa của đất nước chúng tôi.
+zh-vi/VM-5308: 1 real translated speech segment(s)
+[ASR] buf=30880 samp (1.93s), rms=0.03361, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 588ms: Chủ nhật, anh dậy sớm không?
+zh-vi/VM-5351: 1 real translated speech segment(s)
+[ASR] buf=36256 samp (2.27s), rms=0.08452, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=74656 samp (4.67s), rms=0.00000, floor=0.00001, speech=True, sil=3360/7200
+[NLLB] zho_Hans→vie_Latn in 1287ms: Sau bữa trưa, tôi thường trở về phòng ngủ để đọc sách hoặc nghe nhạc.
+zh-vi/VM-5382: 1 real translated speech segment(s)
+[ASR] buf=40192 samp (2.51s), rms=0.00835, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 962ms: Học tiếng Trung Quốc là một vấn đề khó khăn nhưng thú vị.
+zh-vi/VM-5408: 1 real translated speech segment(s)
+[ASR] buf=33280 samp (2.08s), rms=0.00000, floor=0.00001, speech=True, sil=6240/7200
+[NLLB] zho_Hans→vie_Latn in 616ms: Ông ấy là bạn của cha tôi.
+[NLLB] zho_Hans→vie_Latn in 529ms: Ông ấy là bác sĩ.
+zh-vi/VM-5432: 2 real translated speech segment(s)
+[ASR] buf=23392 samp (1.46s), rms=0.16134, floor=0.00002, speech=True, sil=0/7200
+[ASR] buf=28320 samp (1.77s), rms=0.00998, floor=0.00003, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 674ms: Làm thế nào để đến Đại học Hà Nội
+[NLLB] zho_Hans→vie_Latn in 802ms: Người đàn ông không biết vì không phải là người Việt Nam.
+zh-vi/VM-5471: 2 real translated speech segment(s)
+[ASR] buf=21760 samp (1.36s), rms=0.06404, floor=0.00002, speech=True, sil=0/7200
+[ASR] buf=60160 samp (3.76s), rms=0.00000, floor=0.00002, speech=True, sil=7200/7200
+[NLLB] zho_Hans→vie_Latn in 892ms: Tôi thường xem TV hoặc chơi máy tính trong thời gian rảnh.
+zh-vi/VM-5573: 1 real translated speech segment(s)
+[ASR] buf=43840 samp (2.74s), rms=0.00639, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1358ms: Tôi hỏi ông ấy một lần nữa, tôi hỏi ông ấy một lần nữa, nhưng ông ấy không đi.
+zh-vi/VM-5652: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 405ms: Tôi đã đăng ký.
+zh-vi/VM-5699: 1 real translated speech segment(s)
+[ASR] buf=8512 samp (0.53s), rms=0.01867, floor=0.00003, speech=True, sil=0/7200
+[ASR] buf=46912 samp (2.93s), rms=0.04762, floor=0.00003, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1153ms: Hôm nay, trong lớp, giáo viên cho chúng tôi nói về sở thích của mình.
+zh-vi/VM-5719: 1 real translated speech segment(s)
+[ASR] buf=18784 samp (1.17s), rms=0.08248, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 775ms: Anh có gặp giáo viên tiếng Trung của tôi không?
+zh-vi/VM-5912: 1 real translated speech segment(s)
+[ASR] buf=23680 samp (1.48s), rms=0.00032, floor=0.00001, speech=True, sil=2880/7200
+[NLLB] zho_Hans→vie_Latn in 933ms: Anh nói tiếng Anh rất tốt, tôi nghĩ anh có thể hiểu được.
+zh-vi/VM-5919: 1 real translated speech segment(s)
+[ASR] buf=19552 samp (1.22s), rms=0.04589, floor=0.00013, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 735ms: Mỗi buổi chiều tôi đi chơi tập thể dục.
+zh-vi/VM-5942: 1 real translated speech segment(s)
+[ASR] buf=9664 samp (0.60s), rms=0.01079, floor=0.00004, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 769ms: Tôi đã sống ở Bắc Kinh 2 năm rồi.
+zh-vi/VM-5982: 1 real translated speech segment(s)
+[ASR] buf=15136 samp (0.95s), rms=0.04167, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 589ms: Tôi muốn mua 4 kg táo.
+zh-vi/VM-5987: 1 real translated speech segment(s)
+[ASR] buf=23584 samp (1.47s), rms=0.14112, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 602ms: Các bạn học tiếng Trung ở đâu?
+zh-vi/VM-6021: 1 real translated speech segment(s)
+[ASR] buf=34432 samp (2.15s), rms=0.15980, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 728ms: Tôi nhớ anh ấy rất nhiều trên đường về nhà.
+zh-vi/VM-6064: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 539ms: Các bạn học ở đâu?
+zh-vi/VM-6100: 1 real translated speech segment(s)
+[ASR] buf=6208 samp (0.39s), rms=0.20397, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=44608 samp (2.79s), rms=0.18345, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1248ms: Ngày mai, chúng tôi sẽ có buổi hội thảo về nhạc, bạn cũng nên tham dự.
+zh-vi/VM-6143: 1 real translated speech segment(s)
+[ASR] buf=16000 samp (1.00s), rms=0.11832, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 654ms: Ông đã sống ở Bắc Kinh bao lâu rồi?
+zh-vi/VM-6147: 1 real translated speech segment(s)
+[ASR] buf=15904 samp (0.99s), rms=0.04594, floor=0.00003, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 577ms: Bạn làm gì khi nghỉ ngơi?
+zh-vi/VM-6179: 1 real translated speech segment(s)
+[ASR] buf=15040 samp (0.94s), rms=0.05089, floor=0.00004, speech=True, sil=0/7200
+[ASR] buf=53440 samp (3.34s), rms=0.10426, floor=0.00004, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1602ms: Vào thứ Bảy, anh ấy mời tôi đến chơi ở nhà anh ấy và thưởng thức món ăn Việt Nam mà anh ấy tự làm.
+zh-vi/VM-6250: 1 real translated speech segment(s)
+[ASR] buf=12160 samp (0.76s), rms=0.14633, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 583ms: Tôi đi nhảy sau khi học xong.
+zh-vi/VM-6262: 1 real translated speech segment(s)
+[ASR] buf=20032 samp (1.25s), rms=0.09802, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 560ms: Bạn đã xem bộ phim chưa?
+zh-vi/VM-6376: 1 real translated speech segment(s)
+[ASR] buf=31072 samp (1.94s), rms=0.01064, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1036ms: Đã quá muộn rồi, chúng ta hãy về nhà ngay thôi.
+zh-vi/VM-6385: 1 real translated speech segment(s)
+[ASR] buf=27904 samp (1.74s), rms=0.02124, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 741ms: Xe này đi đến Đại học Bắc Kinh không?
+zh-vi/VM-6526: 1 real translated speech segment(s)
+[ASR] buf=30784 samp (1.92s), rms=0.07572, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1123ms: Tôi đi ngân hàng để đổi tiền, và tôi lái xe đến đón mẹ.
+zh-vi/VM-6546: 1 real translated speech segment(s)
+[ASR] buf=18880 samp (1.18s), rms=0.14140, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 559ms: Đài Đài Loan ở Trung Quốc
+zh-vi/VM-6579: 1 real translated speech segment(s)
+[ASR] buf=30016 samp (1.88s), rms=0.05206, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 789ms: Ngày mai, tôi sẽ đến gặp ông ấy sau khi ăn.
+zh-vi/VM-6593: 1 real translated speech segment(s)
+[ASR] buf=31744 samp (1.98s), rms=0.00000, floor=0.00000, speech=True, sil=5280/7200
+[NLLB] zho_Hans→vie_Latn in 670ms: Anh lái xe bao nhiêu năm rồi?
+zh-vi/VM-6653: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 874ms: Ngày mai tôi sẽ không đi ngân hàng để lấy tiền.
+zh-vi/VM-6721: 1 real translated speech segment(s)
+[ASR] buf=7936 samp (0.50s), rms=0.12072, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=46336 samp (2.90s), rms=0.00000, floor=0.00001, speech=True, sil=7200/7200
+[NLLB] zho_Hans→vie_Latn in 576ms: Cả hai đều là sinh viên Mỹ.
+zh-vi/VM-6816: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 658ms: Bạn đã tiến triển rất nhanh gần đây.
+zh-vi/VM-6957: 1 real translated speech segment(s)
+[ASR] buf=9664 samp (0.60s), rms=0.09578, floor=0.00010, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 894ms: Kết quả thử nghiệm đã được đưa ra chưa?
+zh-vi/VM-6997: 1 real translated speech segment(s)
+[ASR] buf=20800 samp (1.30s), rms=0.14728, floor=0.00003, speech=True, sil=0/7200
+[ASR] buf=59200 samp (3.70s), rms=0.00000, floor=0.00003, speech=True, sil=3360/7200
+[NLLB] zho_Hans→vie_Latn in 1605ms: Tôi đã làm xong bài tập của mình, và chưa đọc sách về tiếng Cổ.
+zh-vi/VM-7082: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 688ms: Ông ấy đến lúc 10 giờ.
+zh-vi/VM-7149: 1 real translated speech segment(s)
+[ASR] buf=15904 samp (0.99s), rms=0.11320, floor=0.00002, speech=True, sil=0/7200
+[ASR] buf=24960 samp (1.56s), rms=0.11377, floor=0.00003, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 549ms: Tôi thấy khó nghe.
+[ASR] buf=32640 samp (2.04s), rms=0.00000, floor=0.00004, speech=True, sil=5280/7200
+[NLLB] zho_Hans→vie_Latn in 671ms: Các bạn học nghe nó và hiểu.
+[NLLB] zho_Hans→vie_Latn in 538ms: Tôi nghe hai hoặc ba lần.
+zh-vi/VM-7194: 3 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 590ms: Khi nào anh sẽ trở lại?
+zh-vi/VM-7195: 1 real translated speech segment(s)
+[ASR] buf=16096 samp (1.01s), rms=0.14644, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 496ms: Thùng xe bao nhiêu?
+zh-vi/VM-7215: 1 real translated speech segment(s)
+[ASR] buf=23968 samp (1.50s), rms=0.03620, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1111ms: Tôi đã đi nhảy cùng anh ấy vào tuần trước tại một khách sạn ở Hà Nội.
+zh-vi/VM-7221: 1 real translated speech segment(s)
+[ASR] buf=13696 samp (0.86s), rms=0.01368, floor=0.00000, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 484ms: Anh có chị gái không?
+zh-vi/VM-7327: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 460ms: Ông ấy đã đến chưa?
+zh-vi/VM-7396: 1 real translated speech segment(s)
+[ASR] buf=12736 samp (0.80s), rms=0.21652, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 492ms: Anh ấy nói tiếng Trung.
+zh-vi/VM-7427: 1 real translated speech segment(s)
+[ASR] buf=20608 samp (1.29s), rms=0.09013, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1156ms: Người ta nói rằng, nấm mốc là món ăn nổi tiếng của Việt Nam.
+zh-vi/VM-7507: 1 real translated speech segment(s)
+[ASR] buf=16768 samp (1.05s), rms=0.00198, floor=0.00003, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 984ms: Ngày Chủ nhật, chúng ta sẽ đi xem quần áo của họ thế nào.
+zh-vi/VM-7523: 1 real translated speech segment(s)
+[ASR] buf=7264 samp (0.45s), rms=0.00255, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=45664 samp (2.85s), rms=0.08002, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 878ms: Tôi không biết số điện thoại của giáo viên tôi là bao nhiêu.
+zh-vi/VM-7636: 1 real translated speech segment(s)
+[ASR] buf=32512 samp (2.03s), rms=0.06557, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 981ms: Bạn thức dậy lúc 6h30 hoặc 7h mỗi ngày.
+zh-vi/VM-7657: 1 real translated speech segment(s)
+[ASR] buf=24928 samp (1.56s), rms=0.11527, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 560ms: Nước sông này rất sạch sẽ.
+zh-vi/VM-7703: 1 real translated speech segment(s)
+[ASR] buf=31936 samp (2.00s), rms=0.00272, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 628ms: Tôi đã ăn ở khách sạn đó.
+zh-vi/VM-7747: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 691ms: Tôi nghĩ rằng bạn đã làm sai điều đó.
+zh-vi/VM-7787: 1 real translated speech segment(s)
+[ASR] buf=8800 samp (0.55s), rms=0.15257, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 655ms: Tối nay tôi ăn xong và xem TV.
+zh-vi/VM-7843: 1 real translated speech segment(s)
+[ASR] buf=7744 samp (0.48s), rms=0.13334, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=46144 samp (2.88s), rms=0.06946, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 878ms: Tôi đã mua hai vé phim, hãy xem phim nhé.
+zh-vi/VM-7854: 1 real translated speech segment(s)
+[ASR] buf=35104 samp (2.19s), rms=0.06444, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 991ms: Tôi có hai người, một là con gái, một là con trai.
+zh-vi/VM-7870: 1 real translated speech segment(s)
+[ASR] buf=12928 samp (0.81s), rms=0.10847, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=23520 samp (1.47s), rms=0.04239, floor=0.00006, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 750ms: Giáo viên cho tôi nói trước.
+[ASR] buf=22080 samp (1.38s), rms=0.13898, floor=0.00006, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1010ms: Tôi nói rằng tôi rất thích văn hóa Trung Quốc.
+[NLLB] zho_Hans→vie_Latn in 674ms: Giáo viên ngạc nhiên.
+zh-vi/VM-7998: 3 real translated speech segment(s)
+[ASR] buf=33664 samp (2.10s), rms=0.00648, floor=0.00004, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1513ms: Những trò chơi vô danh trên nước Việt Nam rất thú vị, và tôi muốn xem sau đó.
+zh-vi/VM-8036: 1 real translated speech segment(s)
+[ASR] buf=8416 samp (0.53s), rms=0.18256, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=46816 samp (2.93s), rms=0.17331, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1430ms: Em gái của anh làm việc tại bệnh viện, em gái của anh làm việc tại ngân hàng.
+zh-vi/VM-8069: 1 real translated speech segment(s)
+[ASR] buf=25504 samp (1.59s), rms=0.00002, floor=0.00001, speech=True, sil=5760/7200
+[NLLB] zho_Hans→vie_Latn in 529ms: Tôi nghĩ về anh.
+zh-vi/VM-8088: 1 real translated speech segment(s)
+[ASR] buf=42496 samp (2.66s), rms=0.00000, floor=0.00007, speech=True, sil=7200/7200
+[NLLB] zho_Hans→vie_Latn in 1123ms: Bạn có thể thấy chữ của ông ta như thế nào không?
+zh-vi/VM-8116: 1 real translated speech segment(s)
+[ASR] buf=43840 samp (2.74s), rms=0.00185, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 952ms: Bạn thích ăn món Việt Nam hay món Trung Quốc?
+zh-vi/VM-8131: 1 real translated speech segment(s)
+[ASR] buf=36640 samp (2.29s), rms=0.00000, floor=0.00003, speech=True, sil=2880/7200
+[NLLB] zho_Hans→vie_Latn in 882ms: Hôm qua, chị gái tôi đã đến nhà giáo viên.
+zh-vi/VM-8316: 1 real translated speech segment(s)
+[ASR] buf=39424 samp (2.46s), rms=0.09076, floor=0.00014, speech=True, sil=0/7200
+[ASR] buf=20640 samp (1.29s), rms=0.04070, floor=0.00017, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1426ms: Khi trở về phòng ngủ, anh ấy cảm thấy không thoải mái.
+[NLLB] zho_Hans→vie_Latn in 738ms: Tôi đi cùng anh ấy đến bệnh viện.
+zh-vi/VM-8325: 2 real translated speech segment(s)
+[ASR] buf=22048 samp (1.38s), rms=0.16418, floor=0.00005, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 616ms: Anh đã chơi bóng bao lâu rồi?
+zh-vi/VM-8351: 1 real translated speech segment(s)
+[ASR] buf=26656 samp (1.67s), rms=0.00004, floor=0.00003, speech=True, sil=1440/7200
+[NLLB] zho_Hans→vie_Latn in 961ms: Chúng ta đều mệt mỏi hôm nay.
+zh-vi/VM-8379: 1 real translated speech segment(s)
+[ASR] buf=38368 samp (2.40s), rms=0.14396, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 832ms: Tôi nghĩ Bắc Kinh có khí hậu rất khô.
+zh-vi/VM-8392: 1 real translated speech segment(s)
+[ASR] buf=35008 samp (2.19s), rms=0.00012, floor=0.00001, speech=True, sil=960/7200
+[NLLB] zho_Hans→vie_Latn in 665ms: Chờ chút, hắn sẽ đến.
+zh-vi/VM-8473: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 739ms: Tôi sẽ nói một chút tiếng Trung.
+zh-vi/VM-8541: 1 real translated speech segment(s)
+[ASR] buf=10336 samp (0.65s), rms=0.10999, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=48736 samp (3.05s), rms=0.00000, floor=0.00001, speech=True, sil=4800/7200
+[NLLB] zho_Hans→vie_Latn in 813ms: Công ty của chúng tôi có khoảng 150 nhân viên.
+zh-vi/VM-8608: 1 real translated speech segment(s)
+[ASR] buf=41344 samp (2.58s), rms=0.16000, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1163ms: 8 năm là quá ngắn, tôi muốn thêm 2 năm nữa.
+zh-vi/VM-8630: 1 real translated speech segment(s)
+[ASR] buf=23200 samp (1.45s), rms=0.15789, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 883ms: Tôi không muốn nói gì với ông.
+zh-vi/VM-8655: 1 real translated speech segment(s)
+[ASR] buf=30400 samp (1.90s), rms=0.00020, floor=0.00001, speech=True, sil=960/7200
+[NLLB] zho_Hans→vie_Latn in 761ms: Vị trí xung quanh rất tốt.
+zh-vi/VM-8677: 1 real translated speech segment(s)
+[ASR] buf=10560 samp (0.66s), rms=0.10345, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 729ms: Tôi là giáo viên của ông ấy.
+[NLLB] zho_Hans→vie_Latn in 570ms: Tôi tìm kiếm anh ấy.
+zh-vi/VM-8725: 2 real translated speech segment(s)
+[ASR] buf=25696 samp (1.61s), rms=0.15029, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1094ms: Hãy lên xe đi, tôi sẽ đón bạn lúc 3 giờ chiều.
+zh-vi/VM-8830: 1 real translated speech segment(s)
+[ASR] buf=16384 samp (1.02s), rms=0.12550, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 709ms: Xin lỗi, tôi đã chờ lâu.
+zh-vi/VM-8882: 1 real translated speech segment(s)
+[ASR] buf=23776 samp (1.49s), rms=0.11069, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 877ms: Anh tôi biết bạn của anh ấy sống ở đâu.
+zh-vi/VM-8924: 1 real translated speech segment(s)
+[ASR] buf=21376 samp (1.34s), rms=0.16584, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1278ms: Tôi nghĩ kế hoạch này là tốt, chúng ta hãy làm như vậy.
+zh-vi/VM-8989: 1 real translated speech segment(s)
+[ASR] buf=6112 samp (0.38s), rms=0.21930, floor=0.00006, speech=True, sil=0/7200
+[ASR] buf=44512 samp (2.78s), rms=0.02217, floor=0.00006, speech=True, sil=0/7200
+[ASR] buf=82912 samp (5.18s), rms=0.00003, floor=0.00006, speech=True, sil=1920/7200
+[ASR] buf=36480 samp (2.28s), rms=0.02229, floor=0.00010, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1450ms: Mỗi ngày lúc bốn giờ chiều, tôi thường đi chơi, chạy, chơi bóng.
+[NLLB] zho_Hans→vie_Latn in 1294ms: 6. Đi về phòng ngủ, tắm rửa, rửa quần áo.
+zh-vi/VM-9007: 2 real translated speech segment(s)
+[ASR] buf=27328 samp (1.71s), rms=0.00000, floor=0.00003, speech=True, sil=5760/7200
+[NLLB] zho_Hans→vie_Latn in 528ms: Hãy đính kèm sách.
+zh-vi/VM-9169: 1 real translated speech segment(s)
+[ASR] buf=42592 samp (2.66s), rms=0.08416, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=80992 samp (5.06s), rms=0.04609, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1649ms: Ngày mai có một phái đoàn đi du lịch Việt Nam, nên ngày mai hãy giúp tôi dịch cho họ.
+zh-vi/VM-9318: 1 real translated speech segment(s)
+[ASR] buf=27520 samp (1.72s), rms=0.14507, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 842ms: Chúng ta đã học được thứ 16.
+zh-vi/VM-9374: 1 real translated speech segment(s)
+[ASR] buf=29632 samp (1.85s), rms=0.06472, floor=0.00003, speech=True, sil=0/7200
+[ASR] buf=68032 samp (4.25s), rms=0.12172, floor=0.00003, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1588ms: Sau khi kiểm tra, bác sĩ nói rằng tôi không phải bị trục trặc, chỉ bị tiêu hóa kém.
+zh-vi/VM-9510: 1 real translated speech segment(s)
+[ASR] buf=25888 samp (1.62s), rms=0.00015, floor=0.00002, speech=True, sil=2400/7200
+[NLLB] zho_Hans→vie_Latn in 1057ms: Tôi rời nhà đi công viên, ông đi công ty.
+zh-vi/VM-9536: 1 real translated speech segment(s)
+[ASR] buf=23872 samp (1.49s), rms=0.10002, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 718ms: Tôi nhảy trong hai giờ rồi.
+zh-vi/VM-9540: 1 real translated speech segment(s)
+[ASR] buf=32896 samp (2.06s), rms=0.08666, floor=0.00003, speech=True, sil=0/7200
+[ASR] buf=71296 samp (4.46s), rms=0.00002, floor=0.00003, speech=True, sil=1440/7200
+[NLLB] zho_Hans→vie_Latn in 1235ms: Hôm nay, trong lớp, giáo viên hỏi mọi người sẽ làm gì sau khi tốt nghiệp?
+zh-vi/VM-9568: 1 real translated speech segment(s)
+[ASR] buf=38176 samp (2.39s), rms=0.01036, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1196ms: Anh ấy nói tiếng Trung tốt, giống như người Trung Quốc.
+zh-vi/VM-9577: 1 real translated speech segment(s)
+[ASR] buf=26176 samp (1.64s), rms=0.02499, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1121ms: Tôi vừa học tiếng Trung Quốc, tôi không nói tiếng Trung.
+zh-vi/VM-9612: 1 real translated speech segment(s)
+[ASR] buf=21856 samp (1.37s), rms=0.03706, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 735ms: Những câu này, bạn đã dịch đúng.
+zh-vi/VM-9686: 1 real translated speech segment(s)
+[ASR] buf=25984 samp (1.62s), rms=0.13191, floor=0.00000, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 697ms: Bạn đã học tiếng Trung trong vài năm.
+zh-vi/VM-9698: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 364ms: Không đến.
+zh-vi/VM-9705: 1 real translated speech segment(s)
+[ASR] buf=14176 samp (0.89s), rms=0.16545, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 643ms: Anh xem TV bao lâu rồi?
+zh-vi/VM-9783: 1 real translated speech segment(s)
+[ASR] buf=15712 samp (0.98s), rms=0.00492, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 888ms: Giáo viên dạy chúng ta nghe và nói.
+zh-vi/VM-9841: 1 real translated speech segment(s)
+[ASR] buf=13792 samp (0.86s), rms=0.00083, floor=0.00004, speech=True, sil=0/7200
+[ASR] buf=52192 samp (3.26s), rms=0.00000, floor=0.00004, speech=True, sil=5760/7200
+[NLLB] zho_Hans→vie_Latn in 931ms: Xin hỏi, bạn biết Bảo tàng Việt Nam ở đâu không?
+zh-vi/VM-9853: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 723ms: Có thể chụp được tòa nhà đó không?
+zh-vi/VM-9891: 1 real translated speech segment(s)
+[ASR] buf=13888 samp (0.87s), rms=0.15209, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=52288 samp (3.27s), rms=0.19579, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 918ms: Hãy bật máy tính và xem cái bóng bạn mua mới.
+zh-vi/VM-9894: 1 real translated speech segment(s)
+[ASR] buf=34336 samp (2.15s), rms=0.07389, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 739ms: Bạn nghĩ gì về phim nội bộ?
+zh-vi/VM-9953: 1 real translated speech segment(s)
+Saved benchmarks\phase3_20261031\pc_full_replay.json; passed=True

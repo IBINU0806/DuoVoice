@@ -5,7 +5,7 @@ cd /d "%~dp0"
 
 echo ================================================================
 echo   DUOVOICE - REAL-TIME SPEECH TRANSLATION SYSTEM
-echo   Phase 3 Prototype Submission - 100%% Offline Mode (CLI)
+echo   Phase 3 Prototype Submission - Local PC Runtime (CLI)
 echo ================================================================
 
 :: Check and activate project virtual environment if available
@@ -23,10 +23,12 @@ echo Using Python runtime: !PY_BIN!
 echo Launching DuoVoice Console Interface...
 echo.
 
-"!PY_BIN!" app.py
+"!PY_BIN!" app.py %*
+set "APP_EXIT_CODE=%ERRORLEVEL%"
 
-if %ERRORLEVEL% NEQ 0 (
+if %APP_EXIT_CODE% NEQ 0 (
     echo.
-    echo [ERROR] Application exited with error code %ERRORLEVEL%.
+    echo [ERROR] Application exited with error code %APP_EXIT_CODE%.
     pause
 )
+exit /b %APP_EXIT_CODE%

@@ -1,0 +1,995 @@
+{
+  "execution_summary": {
+    "estimated_inference_time": 18213,
+    "estimated_inference_peak_memory": 77586432,
+    "first_load_time": 1465687,
+    "first_load_peak_memory": 227913728,
+    "warm_load_time": 234053,
+    "warm_load_peak_memory": 132804608,
+    "compile_time": 0,
+    "compile_peak_memory": 0,
+    "compile_memory_increase_range": [
+      0,
+      0
+    ],
+    "compile_memory_peak_range": [
+      0,
+      0
+    ],
+    "first_load_memory_increase_range": [
+      71121752,
+      72695376
+    ],
+    "first_load_memory_peak_range": [
+      141025280,
+      142598904
+    ],
+    "warm_load_memory_increase_range": [
+      0,
+      14373400
+    ],
+    "warm_load_memory_peak_range": [
+      1175552,
+      74675800
+    ],
+    "inference_memory_increase_range": [
+      0,
+      147696
+    ],
+    "inference_memory_peak_range": [
+      176128,
+      2092880
+    ],
+    "all_compile_times": [],
+    "all_first_load_times": [
+      1465687
+    ],
+    "all_warm_load_times": [
+      234053
+    ],
+    "all_inference_times": [
+      18937,
+      18434,
+      18696,
+      18535,
+      18810,
+      19303,
+      19402,
+      18976,
+      18498,
+      18406,
+      18264,
+      18921,
+      18439,
+      18445,
+      18300,
+      18288,
+      18486,
+      18495,
+      18339,
+      18476,
+      18473,
+      18277,
+      18540,
+      18498,
+      18488,
+      18482,
+      18561,
+      18328,
+      18382,
+      18545,
+      18545,
+      18447,
+      18525,
+      18340,
+      18356,
+      18243,
+      18448,
+      18601,
+      18495,
+      18517,
+      18498,
+      18511,
+      18607,
+      18469,
+      18502,
+      18562,
+      18213,
+      18488,
+      18509,
+      18331,
+      18533,
+      18629,
+      18474,
+      18482,
+      18529,
+      18529,
+      18580,
+      18559,
+      18480,
+      18536,
+      18436,
+      18504,
+      18492,
+      18488,
+      18516,
+      18487,
+      18560,
+      18448,
+      18623,
+      18430,
+      18444,
+      18640,
+      18517,
+      18439,
+      18637,
+      18444,
+      18509,
+      18471,
+      18509,
+      18545,
+      18553,
+      18568,
+      18351,
+      18276,
+      18536,
+      18317,
+      18640,
+      18598,
+      18565,
+      18565,
+      18607,
+      18583,
+      18535,
+      18572,
+      18555,
+      18696,
+      18652,
+      18496,
+      18551,
+      18384
+    ]
+  },
+  "execution_detail": [
+    {
+      "name": "Input",
+      "type": "Input",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 4306
+    },
+    {
+      "name": "QNN_DATATYPE_FLOAT_32_converted_latent_QNN_DATATYPE_UFIXED_POINT_8",
+      "type": "QNN",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 27627
+    },
+    {
+      "name": "/dec/conv_pre/Conv_reshape_to_2d",
+      "type": "/dec/conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/conv_pre/Conv_reshape_to_2d_0231",
+      "type": "/dec/conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 27883
+    },
+    {
+      "name": "/dec/conv_pre/Conv_2d",
+      "type": "/dec/conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 10148
+    },
+    {
+      "name": "/dec/conv_pre/Conv_intermediate",
+      "type": "/dec/conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/LeakyRelu",
+      "type": "/dec/LeakyRelu",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 51802
+    },
+    {
+      "name": "/dec/ups.0/ConvTranspose_reshape_to_2d",
+      "type": "/dec/ups.0/ConvTranspose",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/ups.0/ConvTranspose_2d",
+      "type": "/dec/ups.0/ConvTranspose",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 196926
+    },
+    {
+      "name": "/dec/ups.0/ConvTranspose_intermediate",
+      "type": "/dec/ups.0/ConvTranspose",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.0/LeakyRelu",
+      "type": "/dec/resblocks.0/LeakyRelu",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 121897
+    },
+    {
+      "name": "/dec/resblocks.0/convs.0/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.0/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.0/convs.0/Conv_2d",
+      "type": "/dec/resblocks.0/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 38286
+    },
+    {
+      "name": "/dec/resblocks.0/convs.0/Conv_intermediate",
+      "type": "/dec/resblocks.0/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.0/Add",
+      "type": "/dec/resblocks.0/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 14064
+    },
+    {
+      "name": "/dec/resblocks.0/LeakyRelu_1",
+      "type": "/dec/resblocks.0/LeakyRelu",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 43015
+    },
+    {
+      "name": "/dec/resblocks.0/convs.1/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.0/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.0/convs.1/Conv_2d",
+      "type": "/dec/resblocks.0/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 102460
+    },
+    {
+      "name": "/dec/resblocks.0/convs.1/Conv_intermediate",
+      "type": "/dec/resblocks.0/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.0/Add_1",
+      "type": "/dec/resblocks.0/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 9582
+    },
+    {
+      "name": "/dec/resblocks.1/convs.0/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.1/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.1/convs.0/Conv_2d",
+      "type": "/dec/resblocks.1/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 183338
+    },
+    {
+      "name": "/dec/resblocks.1/convs.0/Conv_intermediate",
+      "type": "/dec/resblocks.1/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.1/Add",
+      "type": "/dec/resblocks.1/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 8915
+    },
+    {
+      "name": "/dec/resblocks.1/LeakyRelu",
+      "type": "/dec/resblocks.1/LeakyRelu",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 39463
+    },
+    {
+      "name": "/dec/resblocks.1/convs.1/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.1/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.1/convs.1/Conv_2d",
+      "type": "/dec/resblocks.1/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 148938
+    },
+    {
+      "name": "/dec/resblocks.1/convs.1/Conv_intermediate",
+      "type": "/dec/resblocks.1/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.1/Add_1",
+      "type": "/dec/resblocks.1/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 11034
+    },
+    {
+      "name": "/dec/Add",
+      "type": "/dec/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 10231
+    },
+    {
+      "name": "/dec/resblocks.2/convs.0/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.2/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.2/convs.0/Conv_2d",
+      "type": "/dec/resblocks.2/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 192903
+    },
+    {
+      "name": "/dec/resblocks.2/convs.0/Conv_intermediate",
+      "type": "/dec/resblocks.2/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.2/Add",
+      "type": "/dec/resblocks.2/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 7787
+    },
+    {
+      "name": "/dec/resblocks.2/LeakyRelu",
+      "type": "/dec/resblocks.2/LeakyRelu",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 38430
+    },
+    {
+      "name": "/dec/resblocks.2/convs.1/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.2/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.2/convs.1/Conv_2d",
+      "type": "/dec/resblocks.2/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 194828
+    },
+    {
+      "name": "/dec/resblocks.2/convs.1/Conv_intermediate",
+      "type": "/dec/resblocks.2/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.2/Add_1",
+      "type": "/dec/resblocks.2/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 9277
+    },
+    {
+      "name": "/dec/Add_1",
+      "type": "/dec/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 29541
+    },
+    {
+      "name": "/dec/Div",
+      "type": "/dec/Div",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/LeakyRelu_1",
+      "type": "/dec/LeakyRelu",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 27316
+    },
+    {
+      "name": "/dec/ups.1/ConvTranspose_reshape_to_2d",
+      "type": "/dec/ups.1/ConvTranspose",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/ups.1/ConvTranspose_2d",
+      "type": "/dec/ups.1/ConvTranspose",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 831524
+    },
+    {
+      "name": "/dec/ups.1/ConvTranspose_intermediate",
+      "type": "/dec/ups.1/ConvTranspose",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.3/LeakyRelu",
+      "type": "/dec/resblocks.3/LeakyRelu",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 464275
+    },
+    {
+      "name": "/dec/resblocks.3/convs.0/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.3/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.3/convs.0/Conv_2d",
+      "type": "/dec/resblocks.3/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 664369
+    },
+    {
+      "name": "/dec/resblocks.3/convs.0/Conv_intermediate",
+      "type": "/dec/resblocks.3/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.3/Add",
+      "type": "/dec/resblocks.3/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 115206
+    },
+    {
+      "name": "/dec/resblocks.3/LeakyRelu_1",
+      "type": "/dec/resblocks.3/LeakyRelu",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 137205
+    },
+    {
+      "name": "/dec/resblocks.3/convs.1/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.3/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.3/convs.1/Conv_2d",
+      "type": "/dec/resblocks.3/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 883267
+    },
+    {
+      "name": "/dec/resblocks.3/convs.1/Conv_intermediate",
+      "type": "/dec/resblocks.3/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.3/Add_1",
+      "type": "/dec/resblocks.3/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 34960
+    },
+    {
+      "name": "/dec/resblocks.4/convs.0/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.4/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.4/convs.0/Conv_2d",
+      "type": "/dec/resblocks.4/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 594093
+    },
+    {
+      "name": "/dec/resblocks.4/convs.0/Conv_intermediate",
+      "type": "/dec/resblocks.4/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.4/Add",
+      "type": "/dec/resblocks.4/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 65635
+    },
+    {
+      "name": "/dec/resblocks.4/LeakyRelu",
+      "type": "/dec/resblocks.4/LeakyRelu",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 158191
+    },
+    {
+      "name": "/dec/resblocks.4/convs.1/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.4/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.4/convs.1/Conv_2d",
+      "type": "/dec/resblocks.4/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 1178074
+    },
+    {
+      "name": "/dec/resblocks.4/convs.1/Conv_intermediate",
+      "type": "/dec/resblocks.4/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.4/Add_1",
+      "type": "/dec/resblocks.4/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 35988
+    },
+    {
+      "name": "/dec/Add_2",
+      "type": "/dec/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 36846
+    },
+    {
+      "name": "/dec/resblocks.5/convs.0/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.5/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.5/convs.0/Conv_2d",
+      "type": "/dec/resblocks.5/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 876106
+    },
+    {
+      "name": "/dec/resblocks.5/convs.0/Conv_intermediate",
+      "type": "/dec/resblocks.5/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.5/Add",
+      "type": "/dec/resblocks.5/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 59205
+    },
+    {
+      "name": "/dec/resblocks.5/LeakyRelu",
+      "type": "/dec/resblocks.5/LeakyRelu",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 134142
+    },
+    {
+      "name": "/dec/resblocks.5/convs.1/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.5/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.5/convs.1/Conv_2d",
+      "type": "/dec/resblocks.5/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 1107901
+    },
+    {
+      "name": "/dec/resblocks.5/convs.1/Conv_intermediate",
+      "type": "/dec/resblocks.5/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.5/Add_1",
+      "type": "/dec/resblocks.5/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 34803
+    },
+    {
+      "name": "/dec/Add_3",
+      "type": "/dec/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 94188
+    },
+    {
+      "name": "/dec/Div_1",
+      "type": "/dec/Div",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/LeakyRelu_2",
+      "type": "/dec/LeakyRelu",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 112089
+    },
+    {
+      "name": "/dec/ups.2/ConvTranspose_reshape_to_2d",
+      "type": "/dec/ups.2/ConvTranspose",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/ups.2/ConvTranspose_2d",
+      "type": "/dec/ups.2/ConvTranspose",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 1811221
+    },
+    {
+      "name": "/dec/ups.2/ConvTranspose_intermediate",
+      "type": "/dec/ups.2/ConvTranspose",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.6/LeakyRelu",
+      "type": "/dec/resblocks.6/LeakyRelu",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 405164
+    },
+    {
+      "name": "/dec/resblocks.6/convs.0/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.6/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.6/convs.0/Conv_2d",
+      "type": "/dec/resblocks.6/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 292290
+    },
+    {
+      "name": "/dec/resblocks.6/convs.0/Conv_intermediate",
+      "type": "/dec/resblocks.6/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.6/Add",
+      "type": "/dec/resblocks.6/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 381169
+    },
+    {
+      "name": "/dec/resblocks.6/LeakyRelu_1",
+      "type": "/dec/resblocks.6/LeakyRelu",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 2002479
+    },
+    {
+      "name": "/dec/resblocks.6/convs.1/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.6/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.6/convs.1/Conv_2d",
+      "type": "/dec/resblocks.6/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 6998283
+    },
+    {
+      "name": "/dec/resblocks.6/convs.1/Conv_intermediate",
+      "type": "/dec/resblocks.6/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.6/Add_1",
+      "type": "/dec/resblocks.6/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 295017
+    },
+    {
+      "name": "/dec/resblocks.7/convs.0/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.7/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.7/convs.0/Conv_2d",
+      "type": "/dec/resblocks.7/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 429672
+    },
+    {
+      "name": "/dec/resblocks.7/convs.0/Conv_intermediate",
+      "type": "/dec/resblocks.7/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.7/Add",
+      "type": "/dec/resblocks.7/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 301597
+    },
+    {
+      "name": "/dec/resblocks.7/LeakyRelu",
+      "type": "/dec/resblocks.7/LeakyRelu",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 2062580
+    },
+    {
+      "name": "/dec/resblocks.7/convs.1/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.7/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.7/convs.1/Conv_2d",
+      "type": "/dec/resblocks.7/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 6877927
+    },
+    {
+      "name": "/dec/resblocks.7/convs.1/Conv_intermediate",
+      "type": "/dec/resblocks.7/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.7/Add_1",
+      "type": "/dec/resblocks.7/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 366535
+    },
+    {
+      "name": "/dec/Add_4",
+      "type": "/dec/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 185394
+    },
+    {
+      "name": "/dec/resblocks.8/convs.0/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.8/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.8/convs.0/Conv_2d",
+      "type": "/dec/resblocks.8/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 551508
+    },
+    {
+      "name": "/dec/resblocks.8/convs.0/Conv_intermediate",
+      "type": "/dec/resblocks.8/convs.0/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.8/Add",
+      "type": "/dec/resblocks.8/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 354397
+    },
+    {
+      "name": "/dec/resblocks.8/LeakyRelu",
+      "type": "/dec/resblocks.8/LeakyRelu",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 2189103
+    },
+    {
+      "name": "/dec/resblocks.8/convs.1/Conv_reshape_to_2d",
+      "type": "/dec/resblocks.8/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.8/convs.1/Conv_2d",
+      "type": "/dec/resblocks.8/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 6923553
+    },
+    {
+      "name": "/dec/resblocks.8/convs.1/Conv_intermediate",
+      "type": "/dec/resblocks.8/convs.1/Conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/resblocks.8/Add_1",
+      "type": "/dec/resblocks.8/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 730643
+    },
+    {
+      "name": "/dec/Add_5",
+      "type": "/dec/Add",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 114965
+    },
+    {
+      "name": "/dec/Div_2",
+      "type": "/dec/Div",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 214199
+    },
+    {
+      "name": "/dec/LeakyRelu_3",
+      "type": "/dec/LeakyRelu",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 264084
+    },
+    {
+      "name": "/dec/conv_post/Conv_reshape_to_2d",
+      "type": "/dec/conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/conv_post/Conv_2d",
+      "type": "/dec/conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 186936
+    },
+    {
+      "name": "/dec/conv_post/Conv_intermediate",
+      "type": "/dec/conv",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "/dec/Tanh",
+      "type": "/dec/Tanh",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 139455
+    },
+    {
+      "name": "/Unsqueeze_11",
+      "type": "/Unsqueeze",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "output_0_0231",
+      "type": "output",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 0
+    },
+    {
+      "name": "QNN_DATATYPE_UFIXED_POINT_8_converted_output_0_QNN_DATATYPE_FLOAT_32",
+      "type": "QNN",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 54638
+    },
+    {
+      "name": "Output",
+      "type": "Output",
+      "compute_unit": "NPU",
+      "execution_time": 0,
+      "execution_cycles": 14781
+    }
+  ]
+}

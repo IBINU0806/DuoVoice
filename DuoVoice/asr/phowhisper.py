@@ -11,7 +11,8 @@ from collections import deque
 
 # Suppress BPE cleanup warning (irrelevant for Whisper-family models)
 warnings.filterwarnings("ignore", message=".*clean_up_tokenization.*")
-from typing import Optional, List
+from typing import Optional, List, Callable
+import threading
 
 import numpy as np
 
@@ -26,10 +27,17 @@ from config import (
     AH_BLACKLIST,
     AH_MAX_WORD_REPETITION_RATIO,
     AH_MIN_WORDS_FOR_REP_CHECK,
-    ASR_VAD_RMS_THRESHOLD,
     ASR_SPEECH_FRAME_MS,
     ASR_ENDPOINT_SILENCE_MS,
+    ASR_ENDPOINT_PADDING_MS,
     ASR_MIN_SPEECH_SECONDS,
+    ASR_VAD_ADAPTIVE,
+    ASR_VAD_BASE_RMS_THRESHOLD,
+    ASR_VAD_HYSTERESIS_RATIO,
+    ASR_PREROLL_MS,
+    ASR_INTERIM_INTERVAL_SEC,
+    ASR_MIN_INTERIM_SPEECH_SEC,
+    ASR_ENABLE_INTERIM,
 )
 
 from asr.whisper import WhisperASR
@@ -173,19 +181,18 @@ class AntiHallucinationFilter:
 # ──────────────────────────────────────────────────────────────────────────────
 
 class StreamingASR:
-    """Streaming wrapper: accumulates 30ms chunks and transcribes a WHOLE
-    utterance once the speaker has finished (endpoint detection).
+    """Streaming wrapper with Adaptive VAD, Speculative Interim Transcription,
+    and Automatic End-of-Utterance (Endpoint) Detection.
 
-    Instead of transcribing on a fixed interval — which cuts the speaker off
-    mid-sentence — this buffers audio, tracks speech vs silence per short frame,
-    and only runs ASR after speech is followed by a silence gap (or when the
-    10s hard cap is reached). The full utterance is transcribed in one pass,
-    giving cleaner Vietnamese and no interruption.
-
-    Features:
-      - Endpoint detection: transcribe only after the speaker pauses
-      - Buffer overflow protection: caps buffer to MAX_ASR_BUFFER_SAMPLES
-      - Anti-hallucination filter: validates ASR output before returning
+    Key Features:
+      - Continuous Adaptive Noise Floor tracking (adapts to room fans, PC hum, low/high mic gains).
+      - Dual-threshold hysteresis VAD (clean activation, no clipping of soft trailing syllables).
+      - Circular Pre-roll buffer (300ms) ensuring the very first consonant is preserved without leading silence.
+      - Parallel / Streaming Interim Transcription: runs non-blocking ASR while the speaker is talking,
+        emitting live partial text for simultaneous translation.
+      - Automatic Endpoint Detection: detects natural sentence pauses (700ms), trims trailing silence,
+        and finalizes the sentence for instant translation.
+      - Audio level metering callback for GUI visual feedback (VU-meter).
     """
 
     def __init__(self, session=None, model_path=None, asr_engine=None):
@@ -193,16 +200,41 @@ class StreamingASR:
         self.buffer: np.ndarray = np.zeros(0, dtype=np.float32)
         self.last_call_time = time.time()
 
-        # ── End-of-utterance (endpoint) detection tuning ──
-        self.vad_rms_threshold = ASR_VAD_RMS_THRESHOLD  # speech vs silence RMS
-        self._speech_frame = int(ASR_SPEECH_FRAME_MS * SAMPLE_RATE / 1000)           # 120ms
-        self._endpoint_silence_samples = int(ASR_ENDPOINT_SILENCE_MS * SAMPLE_RATE / 1000)  # 600ms
-        self._min_speech_samples = int(ASR_MIN_SPEECH_SECONDS * SAMPLE_RATE)          # 0.35s
+        # ── Adaptive VAD & Endpoint Parameters ──
+        self.adaptive_vad = ASR_VAD_ADAPTIVE
+        self.base_rms_threshold = ASR_VAD_BASE_RMS_THRESHOLD
+        self.hysteresis_ratio = ASR_VAD_HYSTERESIS_RATIO
+        self.noise_floor = self.base_rms_threshold * 0.7  # Initial estimate
 
-        # Per-utterance state (reset by reset_buffer())
+        self._speech_frame = int(ASR_SPEECH_FRAME_MS * SAMPLE_RATE / 1000)
+        self._endpoint_silence_samples = int(ASR_ENDPOINT_SILENCE_MS * SAMPLE_RATE / 1000)
+        self._endpoint_padding_samples = int(ASR_ENDPOINT_PADDING_MS * SAMPLE_RATE / 1000)
+        self._min_speech_samples = int(ASR_MIN_SPEECH_SECONDS * SAMPLE_RATE)
+        self._min_interim_samples = int(ASR_MIN_INTERIM_SPEECH_SEC * SAMPLE_RATE)
+        self._interim_interval_sec = ASR_INTERIM_INTERVAL_SEC
+        self._interim_enabled = ASR_ENABLE_INTERIM
+
+        # Pre-roll ring buffer (preserves leading phonemes without accumulating dead silence)
+        preroll_chunks_count = max(4, int(ASR_PREROLL_MS / 30))
+        self._preroll = deque(maxlen=preroll_chunks_count)
+
+        # Per-utterance state
         self._speech_seen = False
         self._speech_samples = 0
         self._trailing_silence_samples = 0
+        self._speech_onset_frames = 0
+        self._last_interim_time = 0.0
+        self._last_interim_text = ""
+        self.last_interim_text = ""
+        self._interim_lock = threading.Lock()
+        self._interim_busy = False
+
+        # Callbacks
+        self.on_interim: Optional[Callable[[str], None]] = None
+        self.on_audio_level: Optional[Callable[[float, float, bool, str], None]] = None
+        self.on_state_change: Optional[Callable[[str], None]] = None
+        # Live capture queues audio here instead of waiting for model inference.
+        self.on_utterance = None
 
         # Anti-hallucination filter
         self.hallucination_filter = AntiHallucinationFilter()
@@ -214,76 +246,216 @@ class StreamingASR:
         self._transcribe_count = 0
         self._endpoint_triggers = 0
         self._max_utterance_triggers = 0
+        self._interim_count = 0
 
     def process_stream(self, chunk: np.ndarray) -> Optional[str]:
-        """Process an incoming audio chunk.
+        """Process an incoming audio chunk (10ms - 30ms float32 mono).
 
-        Endpoint detection: buffers audio and only returns a transcription once
-        speech has been followed by a silence gap (end of utterance), or when
-        the buffer hits the hard cap (10s) mid-speech. Returns None otherwise.
+        Returns final transcription string when sentence endpoint is detected,
+        or None while listening/speaking. Emits interim results via on_interim callback.
         """
         now = time.time()
         self.last_call_time = now
 
-        # ── Hard cap: buffer full while speaking → flush BEFORE dropping ──
-        if self._speech_seen and (len(self.buffer) + len(chunk) > MAX_ASR_BUFFER_SAMPLES):
-            text = self._transcribe("max-utterance")
-            if text:
-                return text
-            # else fall through: nothing transcribable, start fresh below
+        if chunk.ndim > 1:
+            chunk = chunk.reshape(-1)
+        if len(chunk) == 0:
+            return None
 
-        # ── Buffer overflow protection: cap size ──
-        if len(self.buffer) + len(chunk) > MAX_ASR_BUFFER_SAMPLES:
-            # Trim oldest samples to make room (sliding window)
-            overflow = len(self.buffer) + len(chunk) - MAX_ASR_BUFFER_SAMPLES
-            self.buffer = self.buffer[overflow:]
-            self._overflow_drops += 1
+        # Frame energy metrics
+        chunk_rms = float(np.sqrt(np.mean(chunk ** 2)))
+        chunk_peak = float(np.max(np.abs(chunk)))
 
-        self.buffer = np.concatenate([self.buffer, chunk])
+        # Continuous Noise Floor Calibration (EMA during silence)
+        if self.adaptive_vad and not self._speech_seen:
+            noise_ceiling = max(self.base_rms_threshold * 1.5, self.noise_floor * 2.0)
+            if chunk_rms <= noise_ceiling:
+                self.noise_floor = 0.97 * self.noise_floor + 0.03 * chunk_rms
+
+        # Dynamic Thresholds with Hysteresis
+        start_threshold = max(self.base_rms_threshold, self.noise_floor * 2.5)
+        continue_threshold = max(self.base_rms_threshold * self.hysteresis_ratio, self.noise_floor * 1.35)
+
+        # Voice Activity Decision
+        if not self._speech_seen:
+            # Stricter start criteria: must exceed RMS threshold AND have distinct peak
+            is_speech = (chunk_rms >= start_threshold) and (chunk_peak >= start_threshold * 1.8)
+        else:
+            # Hysteresis continuation: lower threshold to avoid cutting soft trailing syllables
+            is_speech = (chunk_rms >= continue_threshold) or (chunk_peak >= continue_threshold * 1.6)
+
+        # Notify audio level for GUI VU-Meter & status (30-50 FPS)
+        if self.on_audio_level:
+            status_text = "Speaking" if self._speech_seen else ("Voice Detected" if is_speech else "Listening")
+            try:
+                self.on_audio_level(chunk_rms, chunk_peak, is_speech, status_text)
+            except Exception:
+                pass
+
+        # ── State Machine: Idle (Silence) vs Active Speech ──
+        if not self._speech_seen:
+            if is_speech:
+                self._speech_onset_frames += 1
+                if self._speech_onset_frames >= 2:
+                    # ── Speech Started (Confirmed by 2 consecutive frames)! ──
+                    self._speech_seen = True
+                    self._speech_samples = len(chunk) * self._speech_onset_frames
+                    self._trailing_silence_samples = 0
+                    self._last_interim_time = now
+                    self._last_interim_text = ""
+                    self.last_interim_text = ""
+
+                    # Attach pre-roll buffer to preserve initial syllables
+                    preroll_list = list(self._preroll)
+                    if preroll_list:
+                        self.buffer = np.concatenate(preroll_list + [chunk])
+                    else:
+                        self.buffer = chunk.copy()
+                    self._preroll.clear()
+
+                    if self.on_state_change:
+                        try:
+                            self.on_state_change("speech_start")
+                        except Exception:
+                            pass
+                else:
+                    # Potential onset frame: keep sliding pre-roll
+                    self._preroll.append(chunk.copy())
+                    return None
+            else:
+                self._speech_onset_frames = 0
+                # Idle silence: keep sliding pre-roll, DO NOT accumulate in buffer
+                self._preroll.append(chunk.copy())
+                return None
+        else:
+            # ── Speech in Progress ──
+            self.buffer = np.concatenate([self.buffer, chunk])
+            if is_speech:
+                self._speech_samples += len(chunk)
+                self._trailing_silence_samples = 0
+            else:
+                self._trailing_silence_samples += len(chunk)
+
         self._total_chunks += 1
 
-        # ── Per-frame voice-activity detection ──
-        frame = self.buffer[-self._speech_frame:]
-        frame_rms = float(np.sqrt(np.mean(frame ** 2))) if len(frame) > 0 else 0.0
-        frame_peak = float(np.max(np.abs(frame))) if len(frame) > 0 else 0.0
-        is_speech = (frame_rms >= self.vad_rms_threshold) or (frame_peak >= self.vad_rms_threshold * 2.5)
+        # Diagnostic output every ~2.5s (80 chunks at 30ms)
+        if self._total_chunks % 80 == 0:
+            print(f"[ASR] buf={len(self.buffer)} samp ({len(self.buffer)/SAMPLE_RATE:.2f}s), "
+                  f"rms={chunk_rms:.5f}, floor={self.noise_floor:.5f}, speech={self._speech_seen}, "
+                  f"sil={self._trailing_silence_samples}/{self._endpoint_silence_samples}")
 
-        if is_speech:
-            self._speech_seen = True
-            self._speech_samples += len(chunk)
-            self._trailing_silence_samples = 0
-        elif self._speech_seen:
-            self._trailing_silence_samples += len(chunk)
+        # ── Hard cap: Mid-speech buffer overflow protection (10s) ──
+        if self._speech_seen and len(self.buffer) > MAX_ASR_BUFFER_SAMPLES:
+            return self._transcribe("max-utterance")
 
-        # Diagnostic every ~2s (50 chunks at 30ms)
-        if self._total_chunks % 50 == 0:
-            print(f"[ASR] buffer={len(self.buffer)} samp ({len(self.buffer)/SAMPLE_RATE:.2f}s), "
-                  f"rms={frame_rms:.5f}, peak={frame_peak:.4f}, speech={self._speech_seen}, "
-                  f"sil={self._trailing_silence_samples}/{self._endpoint_silence_samples}, "
-                  f"trans={self._transcribe_count}")
+        # ── Parallel / Streaming Interim Transcription ──
+        # As the user speaks, transcribe snapshots in background thread so UI & NMT update live!
+        if (self.on_utterance is None and self._interim_enabled
+                and self._speech_seen
+                and self._speech_samples >= self._min_interim_samples
+                and (now - self._last_interim_time >= self._interim_interval_sec)
+                and not self._interim_busy):
+            self._trigger_interim_transcription()
 
-        # ── Endpoint: speech ended + trailing silence gap → transcribe once ──
+        # ── Automatic Endpoint Detection: Speaker paused/stopped -> Finalize utterance ──
         if (self._speech_seen
-                and self._trailing_silence_samples >= self._endpoint_silence_samples
-                and self._speech_samples >= self._min_speech_samples):
-            return self._transcribe("endpoint")
+                and self._trailing_silence_samples >= self._endpoint_silence_samples):
+            if self._speech_samples < self._min_speech_samples:
+                self.reset_buffer()
+                return None
+            # Endpoint triggered: Speaker finished speaking!
+            # Trim trailing silence so model does not decode trailing noise
+            valid_len = max(
+                self._min_speech_samples,
+                len(self.buffer) - self._trailing_silence_samples + self._endpoint_padding_samples,
+            )
+            valid_len = min(valid_len, len(self.buffer))
+            clean_audio = self.buffer[:valid_len]
+
+            if self.on_state_change:
+                try:
+                    self.on_state_change("endpoint")
+                except Exception:
+                    pass
+
+            final_text = self._transcribe("endpoint", audio_override=clean_audio)
+            return final_text
 
         return None
 
-    def _transcribe(self, reason: str) -> Optional[str]:
-        """Run ASR on the buffered utterance, apply the anti-hallucination filter,
-        then reset the buffer + speech state. Returns cleaned text or None."""
-        if len(self.buffer) < self._min_speech_samples:
+    def _trigger_interim_transcription(self):
+        """Asynchronously transcribe the current utterance snapshot for parallel translation."""
+        with self._interim_lock:
+            if self._interim_busy:
+                return
+            self._interim_busy = True
+            self._last_interim_time = time.time()
+
+        audio_snapshot = self.buffer.copy()
+
+        def _interim_worker():
+            try:
+                if len(audio_snapshot) < self._min_interim_samples:
+                    return
+
+                # Energy gate: reject silence/ambient noise before running interim model
+                snap_peak = float(np.max(np.abs(audio_snapshot))) if len(audio_snapshot) > 0 else 0.0
+                snap_rms = float(np.sqrt(np.mean(audio_snapshot ** 2))) if len(audio_snapshot) > 0 else 0.0
+                from config import ASR_MIN_UTTERANCE_PEAK, ASR_MIN_UTTERANCE_RMS
+                if snap_peak < ASR_MIN_UTTERANCE_PEAK or snap_rms < ASR_MIN_UTTERANCE_RMS:
+                    return
+
+                active_lang = getattr(self.asr, "language", None)
+                raw = self.asr.transcribe(audio_snapshot, language=active_lang)
+                if raw:
+                    filtered = self.hallucination_filter.validate(raw)
+                    if filtered and filtered != self._last_interim_text:
+                        self._last_interim_text = filtered
+                        self.last_interim_text = filtered
+                        self._interim_count += 1
+                        if self.on_interim:
+                            try:
+                                self.on_interim(filtered)
+                            except Exception:
+                                pass
+            except Exception:
+                pass
+            finally:
+                with self._interim_lock:
+                    self._interim_busy = False
+
+        threading.Thread(target=_interim_worker, daemon=True).start()
+
+    def _transcribe(self, reason: str, audio_override: Optional[np.ndarray] = None) -> Optional[str]:
+        """Run final ASR on the utterance, apply hallucination filtering, and reset state."""
+        audio = audio_override if audio_override is not None else self.buffer
+        if len(audio) < self._min_speech_samples:
+            self.reset_buffer()
+            return None
+
+        # Energy gate: check if audio contains human speech power
+        utt_peak = float(np.max(np.abs(audio))) if len(audio) > 0 else 0.0
+        utt_rms = float(np.sqrt(np.mean(audio ** 2))) if len(audio) > 0 else 0.0
+        from config import ASR_MIN_UTTERANCE_PEAK, ASR_MIN_UTTERANCE_RMS
+        if utt_peak < ASR_MIN_UTTERANCE_PEAK or utt_rms < ASR_MIN_UTTERANCE_RMS:
+            print(f"[ASR] 🔇 Rejection: Below vocal energy floor (peak={utt_peak:.4f}, rms={utt_rms:.5f}) — no speech detected.")
+            self.reset_buffer()
+            return None
+
+        if self.on_utterance is not None:
+            snapshot = audio.copy()
+            self.reset_buffer()
+            self.on_utterance(snapshot, reason)
             return None
 
         self._transcribe_count += 1
-        print(f"[ASR] ▶ Transcribing {len(self.buffer)} samples "
-              f"({len(self.buffer)/SAMPLE_RATE:.2f}s, trigger={reason})…")
+        print(f"[ASR] ▶ Finalizing sentence: {len(audio)} samples "
+              f"({len(audio)/SAMPLE_RATE:.2f}s, trigger={reason}, peak={utt_peak:.3f})…")
 
         active_lang = getattr(self.asr, "language", None)
-        raw_text = self.asr.transcribe(self.buffer, language=active_lang)
+        raw_text = self.asr.transcribe(audio, language=active_lang)
 
-        # Consume the utterance regardless of outcome (avoid re-processing it)
+        # Reset utterance state for next sentence
         self.reset_buffer()
 
         if not raw_text:
@@ -292,6 +464,7 @@ class StreamingASR:
         filtered = self.hallucination_filter.validate(raw_text)
         if filtered is None:
             self._hallucination_drops += 1
+            print(f"[ASR] [!] Hallucination rejected by filter: '{raw_text}'")
             return None
 
         if reason == "endpoint":
@@ -304,13 +477,17 @@ class StreamingASR:
         """Full reset: clear buffer, counters, and hallucination dedup."""
         self.reset_buffer()
         self.hallucination_filter.reset()
+        self._last_interim_text = ""
+        self.last_interim_text = ""
 
     def reset_buffer(self):
-        """Reset audio buffer and end-of-utterance (endpoint) state."""
+        """Reset audio buffer and utterance state for the next sentence."""
         self.buffer = np.zeros(0, dtype=np.float32)
         self._speech_seen = False
         self._speech_samples = 0
         self._trailing_silence_samples = 0
+        self._speech_onset_frames = 0
+        self._preroll.clear()
 
     def get_stats(self) -> dict:
         """Return diagnostic counters."""
@@ -321,6 +498,7 @@ class StreamingASR:
             "transcribe_count": self._transcribe_count,
             "endpoint_triggers": self._endpoint_triggers,
             "max_utterance_triggers": self._max_utterance_triggers,
+            "interim_count": self._interim_count,
             "buffer_samples": len(self.buffer),
             "buffer_duration_sec": len(self.buffer) / SAMPLE_RATE,
         }

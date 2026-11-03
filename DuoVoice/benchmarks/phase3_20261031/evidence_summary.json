@@ -1,0 +1,732 @@
+{
+  "created_utc": "2026-10-31T13:46:33.612662+00:00",
+  "team_recorded_not_official_judging": true,
+  "pc": {
+    "inputs": 360,
+    "segments": 387,
+    "native_started": 387,
+    "duration_s": 2550.266,
+    "sampled_process_tree_rss_bytes": 5522812928,
+    "sampling_configured_ms": 100,
+    "source_unchanged": true,
+    "network_disconnected_verified": false,
+    "passed": true,
+    "failures": [],
+    "frames_dropped": 0,
+    "utterances_rejected": 0,
+    "latency_ms_per_segment": {
+      "asr_ms": {
+        "mean": 2281.7550025855066,
+        "median": 2349.906200019177,
+        "min": 1336.9146000477485,
+        "max": 3702.4387000128627,
+        "p95_nearest_rank": 3089.0241999877617
+      },
+      "nmt_ms": {
+        "mean": 896.0612240311802,
+        "median": 823.3626000001095,
+        "min": 364.0418000286445,
+        "max": 2220.6390000064857,
+        "p95_nearest_rank": 1541.0318999784067
+      },
+      "tts_ms": {
+        "mean": 298.1448764831564,
+        "median": 275.73349996237084,
+        "min": 86.8676999816671,
+        "max": 1602.5701999897137,
+        "p95_nearest_rank": 496.27820000750944
+      },
+      "queue_wait_ms": {
+        "mean": 57.85271317850875,
+        "median": 0.0,
+        "min": 0.0,
+        "max": 1858.9999999967404,
+        "p95_nearest_rank": 516.0000000032596
+      },
+      "speech_end_to_waveform_ms": {
+        "mean": 3985.2713178295776,
+        "median": 3936.9999999762513,
+        "min": 2328.0000000377186,
+        "max": 6561.999999976251,
+        "p95_nearest_rank": 5438.000000023749
+      },
+      "speech_end_to_playback_ms": {
+        "mean": 4605.456995211502,
+        "median": 4524.317460309248,
+        "min": 2867.317460302729,
+        "max": 8258.317460305989,
+        "p95_nearest_rank": 6259.317460353486
+      }
+    },
+    "lexical_metrics_not_semantic_quality": {
+      "vi-zh": {
+        "sample_count": 180,
+        "source_error_metric": "WER",
+        "corpus_source_error_rate": 0.18678459937565037,
+        "mean_source_error_rate": 0.35544407831495034,
+        "median_source_error_rate": 0.0,
+        "mean_target_char_similarity": 0.4181597727240694,
+        "translation_exact_rate": 0.011111111111111112
+      },
+      "zh-vi": {
+        "sample_count": 180,
+        "source_error_metric": "CER",
+        "corpus_source_error_rate": 0.18648773715872283,
+        "mean_source_error_rate": 0.1819439181575857,
+        "median_source_error_rate": 0.14835164835164835,
+        "mean_target_char_similarity": 0.47051373753657794,
+        "translation_exact_rate": 0.016666666666666666
+      }
+    }
+  },
+  "cloud_primary": {
+    "n": 10,
+    "passed": 5,
+    "failed_numeric_gate": 5
+  },
+  "extra_asr_cpu_control": {
+    "passed": true,
+    "token_agreement": "10/10",
+    "not_full_device_asr": true
+  },
+  "cloud": [
+    {
+      "run": "20261031_rerun_asr_cpu_fp32",
+      "source_manifest": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\aihub_runs\\20261031_rerun_asr_cpu_fp32\\manifest.json",
+      "sha256": "81ed653f558d6c890f563d8ecbea81ddd95488a0d4845f3f0860c795a64b358d",
+      "configuration": {
+        "component": "asr_encoder",
+        "artifact_sha256": "720fd22c5be5dfe8c0825e7561990e3365082dd84b6ce4123ab9c4fddda6d942",
+        "precision": "fp32",
+        "target": "onnx_cpu",
+        "device": "Samsung Galaxy S23",
+        "device_os": "13",
+        "device_attributes": [
+          "os:android",
+          "framework:tflite",
+          "framework:onnx",
+          "abi:aarch64-android",
+          "vendor:samsung",
+          "format:phone",
+          "chipset:qualcomm-snapdragon-8gen2",
+          "chipset:sm8550",
+          "hexagon:v73",
+          "soc-model:43",
+          "htp-supports-fp16:true",
+          "htp-supports-weight-sharing:true",
+          "framework:qnn"
+        ],
+        "sdk_version": "0.50.0",
+        "relative_rmse_limit": 0.01,
+        "stage_options": {
+          "prepare_onnx": "--target_runtime onnx",
+          "compile": "--target_runtime onnx --compute_unit cpu",
+          "execution": "--compute_unit cpu",
+          "weights_dtype": null,
+          "activations_dtype": null
+        }
+      },
+      "passed": true,
+      "max_relative_l2": 4.6895947300281945e-06,
+      "l2_limit": 0.01,
+      "n": 100,
+      "min_ms": 2518.673,
+      "mean_ms": 2852.93575,
+      "p95_ms": 2974.234,
+      "peak_memory_bytes": 632049664,
+      "first_load_ms": 491.889,
+      "jobs": {
+        "compile": "https://workbench.aihub.qualcomm.com/jobs/j5mk86j7p/",
+        "inference": "https://workbench.aihub.qualcomm.com/jobs/jgl8l2n2p/",
+        "profile": "https://workbench.aihub.qualcomm.com/jobs/jp2de9865/"
+      }
+    },
+    {
+      "run": "20261031_rerun_asr_fp32",
+      "source_manifest": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\aihub_runs\\20261031_rerun_asr_fp32\\manifest.json",
+      "sha256": "75d95055130b2a199362262ae9706a0da9fb5ff01ca200aab8178e0ddc0a7369",
+      "configuration": {
+        "component": "asr_encoder",
+        "artifact_sha256": "720fd22c5be5dfe8c0825e7561990e3365082dd84b6ce4123ab9c4fddda6d942",
+        "precision": "fp32",
+        "target": "qnn_dlc",
+        "device": "Samsung Galaxy S23",
+        "device_os": "13",
+        "device_attributes": [
+          "os:android",
+          "framework:tflite",
+          "framework:onnx",
+          "abi:aarch64-android",
+          "vendor:samsung",
+          "format:phone",
+          "chipset:qualcomm-snapdragon-8gen2",
+          "chipset:sm8550",
+          "hexagon:v73",
+          "soc-model:43",
+          "htp-supports-fp16:true",
+          "htp-supports-weight-sharing:true",
+          "framework:qnn"
+        ],
+        "sdk_version": "0.50.0",
+        "relative_rmse_limit": 0.01,
+        "stage_options": {
+          "prepare_onnx": "--target_runtime onnx",
+          "compile": "--target_runtime qnn_dlc --truncate_64bit_io",
+          "execution": "",
+          "weights_dtype": null,
+          "activations_dtype": null
+        }
+      },
+      "passed": false,
+      "max_relative_l2": 0.016738825935437275,
+      "l2_limit": 0.01,
+      "n": 100,
+      "min_ms": 138.287,
+      "mean_ms": 139.35653,
+      "p95_ms": 140.208,
+      "peak_memory_bytes": 90464256,
+      "first_load_ms": 16116.198,
+      "jobs": {
+        "compile": "https://workbench.aihub.qualcomm.com/jobs/jgl8l218p/",
+        "inference": "https://workbench.aihub.qualcomm.com/jobs/jgjyq2wxg/",
+        "profile": "https://workbench.aihub.qualcomm.com/jobs/jg92dydwp/"
+      }
+    },
+    {
+      "run": "20261031_rerun_asr_int8",
+      "source_manifest": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\aihub_runs\\20261031_rerun_asr_int8\\manifest.json",
+      "sha256": "9bd142332ffd468ea9a569c71d2c882ba6e01dd76457839521607cdc297912d2",
+      "configuration": {
+        "component": "asr_encoder",
+        "artifact_sha256": "720fd22c5be5dfe8c0825e7561990e3365082dd84b6ce4123ab9c4fddda6d942",
+        "precision": "int8",
+        "target": "qnn_dlc",
+        "device": "Samsung Galaxy S23",
+        "device_os": "13",
+        "device_attributes": [
+          "os:android",
+          "framework:tflite",
+          "framework:onnx",
+          "abi:aarch64-android",
+          "vendor:samsung",
+          "format:phone",
+          "chipset:qualcomm-snapdragon-8gen2",
+          "chipset:sm8550",
+          "hexagon:v73",
+          "soc-model:43",
+          "htp-supports-fp16:true",
+          "htp-supports-weight-sharing:true",
+          "framework:qnn"
+        ],
+        "sdk_version": "0.50.0",
+        "relative_rmse_limit": 0.25,
+        "stage_options": {
+          "prepare_onnx": "--target_runtime onnx",
+          "compile": "--target_runtime qnn_dlc --truncate_64bit_io",
+          "execution": "",
+          "weights_dtype": "int8",
+          "activations_dtype": "int8"
+        }
+      },
+      "passed": false,
+      "max_relative_l2": 0.8634460265767226,
+      "l2_limit": 0.25,
+      "n": 100,
+      "min_ms": 41.132,
+      "mean_ms": 41.788650000000004,
+      "p95_ms": 42.245,
+      "peak_memory_bytes": 86687744,
+      "first_load_ms": 11506.408,
+      "jobs": {
+        "prepare_onnx": "https://workbench.aihub.qualcomm.com/jobs/j5q1vrm4g/",
+        "quantize": "https://workbench.aihub.qualcomm.com/jobs/jgow8n4xp/",
+        "compile": "https://workbench.aihub.qualcomm.com/jobs/j5wz43465/",
+        "inference": "https://workbench.aihub.qualcomm.com/jobs/jp443d38p/",
+        "profile": "https://workbench.aihub.qualcomm.com/jobs/jp8r1m1kg/"
+      }
+    },
+    {
+      "run": "20261031_rerun_asr_w8a16",
+      "source_manifest": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\aihub_runs\\20261031_rerun_asr_w8a16\\manifest.json",
+      "sha256": "61c4edd152822c692e307883981d8a0ce48ac917bbd92745238dac00ad614749",
+      "configuration": {
+        "component": "asr_encoder",
+        "artifact_sha256": "720fd22c5be5dfe8c0825e7561990e3365082dd84b6ce4123ab9c4fddda6d942",
+        "precision": "int16",
+        "target": "qnn_dlc",
+        "device": "Samsung Galaxy S23",
+        "device_os": "13",
+        "device_attributes": [
+          "os:android",
+          "framework:tflite",
+          "framework:onnx",
+          "abi:aarch64-android",
+          "vendor:samsung",
+          "format:phone",
+          "chipset:qualcomm-snapdragon-8gen2",
+          "chipset:sm8550",
+          "hexagon:v73",
+          "soc-model:43",
+          "htp-supports-fp16:true",
+          "htp-supports-weight-sharing:true",
+          "framework:qnn"
+        ],
+        "sdk_version": "0.50.0",
+        "relative_rmse_limit": 0.25,
+        "stage_options": {
+          "prepare_onnx": "--target_runtime onnx",
+          "compile": "--target_runtime qnn_dlc --truncate_64bit_io",
+          "execution": "",
+          "weights_dtype": "int8",
+          "activations_dtype": "int16"
+        }
+      },
+      "passed": true,
+      "max_relative_l2": 0.03544182790109778,
+      "l2_limit": 0.25,
+      "n": 100,
+      "min_ms": 80.327,
+      "mean_ms": 81.6246,
+      "p95_ms": 82.44,
+      "peak_memory_bytes": 91115520,
+      "first_load_ms": 17186.617,
+      "jobs": {
+        "prepare_onnx": "https://workbench.aihub.qualcomm.com/jobs/j5q1vrvng/",
+        "quantize": "https://workbench.aihub.qualcomm.com/jobs/jgjyq27vg/",
+        "compile": "https://workbench.aihub.qualcomm.com/jobs/jp443d18p/",
+        "inference": "https://workbench.aihub.qualcomm.com/jobs/jg92dyzwp/",
+        "profile": "https://workbench.aihub.qualcomm.com/jobs/jgk08q2w5/"
+      }
+    },
+    {
+      "run": "20261031_rerun_nmt_body_fp32",
+      "source_manifest": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\aihub_runs\\20261031_rerun_nmt_body_fp32\\manifest.json",
+      "sha256": "24d0b90d1a274c7de4a3c090db7b878af3d9f39553ea53b723b5d4b07baa04c0",
+      "configuration": {
+        "component": "nmt_encoder_body",
+        "artifact_sha256": "0a4c51261321c11f338ec3cd9085acb378f54f9a62674c3459421e99f38a376b",
+        "precision": "fp32",
+        "target": "qnn_dlc",
+        "device": "Samsung Galaxy S23",
+        "device_os": "13",
+        "device_attributes": [
+          "os:android",
+          "framework:tflite",
+          "framework:onnx",
+          "abi:aarch64-android",
+          "vendor:samsung",
+          "format:phone",
+          "chipset:qualcomm-snapdragon-8gen2",
+          "chipset:sm8550",
+          "hexagon:v73",
+          "soc-model:43",
+          "htp-supports-fp16:true",
+          "htp-supports-weight-sharing:true",
+          "framework:qnn"
+        ],
+        "sdk_version": "0.50.0",
+        "relative_rmse_limit": 0.01,
+        "stage_options": {
+          "prepare_onnx": "--target_runtime onnx",
+          "compile": "--target_runtime qnn_dlc --truncate_64bit_io",
+          "execution": "",
+          "weights_dtype": null,
+          "activations_dtype": null
+        }
+      },
+      "passed": true,
+      "max_relative_l2": 0.004448910510160288,
+      "l2_limit": 0.01,
+      "n": 100,
+      "min_ms": 6.681,
+      "mean_ms": 6.82214,
+      "p95_ms": 7.136,
+      "peak_memory_bytes": 79114240,
+      "first_load_ms": 5626.861,
+      "jobs": {
+        "compile": "https://workbench.aihub.qualcomm.com/jobs/jpxrx6x3p/",
+        "inference": "https://workbench.aihub.qualcomm.com/jobs/jp2de9er5/",
+        "profile": "https://workbench.aihub.qualcomm.com/jobs/jgzynjmop/"
+      }
+    },
+    {
+      "run": "20261031_rerun_nmt_body_int8",
+      "source_manifest": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\aihub_runs\\20261031_rerun_nmt_body_int8\\manifest.json",
+      "sha256": "270cce0c43c2e500f77cf1e754b85b9febacef30adee8ab534a29079fd2248c9",
+      "configuration": {
+        "component": "nmt_encoder_body",
+        "artifact_sha256": "0a4c51261321c11f338ec3cd9085acb378f54f9a62674c3459421e99f38a376b",
+        "precision": "int8",
+        "target": "qnn_dlc",
+        "device": "Samsung Galaxy S23",
+        "device_os": "13",
+        "device_attributes": [
+          "os:android",
+          "framework:tflite",
+          "framework:onnx",
+          "abi:aarch64-android",
+          "vendor:samsung",
+          "format:phone",
+          "chipset:qualcomm-snapdragon-8gen2",
+          "chipset:sm8550",
+          "hexagon:v73",
+          "soc-model:43",
+          "htp-supports-fp16:true",
+          "htp-supports-weight-sharing:true",
+          "framework:qnn"
+        ],
+        "sdk_version": "0.50.0",
+        "relative_rmse_limit": 0.25,
+        "stage_options": {
+          "prepare_onnx": "--target_runtime onnx",
+          "compile": "--target_runtime qnn_dlc --truncate_64bit_io",
+          "execution": "",
+          "weights_dtype": "int8",
+          "activations_dtype": "int8"
+        }
+      },
+      "passed": false,
+      "max_relative_l2": 1.0428853940014293,
+      "l2_limit": 0.25,
+      "n": 100,
+      "min_ms": 5.66,
+      "mean_ms": 5.73136,
+      "p95_ms": 5.787,
+      "peak_memory_bytes": 77750272,
+      "first_load_ms": 3639.752,
+      "jobs": {
+        "prepare_onnx": "https://workbench.aihub.qualcomm.com/jobs/jgzynjlop/",
+        "quantize": "https://workbench.aihub.qualcomm.com/jobs/j5mk860dp/",
+        "compile": "https://workbench.aihub.qualcomm.com/jobs/jg92dyowp/",
+        "inference": "https://workbench.aihub.qualcomm.com/jobs/jp8r1mjkg/",
+        "profile": "https://workbench.aihub.qualcomm.com/jobs/jp116w18p/"
+      }
+    },
+    {
+      "run": "20261031_rerun_nmt_body_w8a16",
+      "source_manifest": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\aihub_runs\\20261031_rerun_nmt_body_w8a16\\manifest.json",
+      "sha256": "26c52116dec7a61c1d3c6b68f83f42bcb1ae24490d04d4a83f8c78b89fcfed41",
+      "configuration": {
+        "component": "nmt_encoder_body",
+        "artifact_sha256": "0a4c51261321c11f338ec3cd9085acb378f54f9a62674c3459421e99f38a376b",
+        "precision": "int16",
+        "target": "qnn_dlc",
+        "device": "Samsung Galaxy S23",
+        "device_os": "13",
+        "device_attributes": [
+          "os:android",
+          "framework:tflite",
+          "framework:onnx",
+          "abi:aarch64-android",
+          "vendor:samsung",
+          "format:phone",
+          "chipset:qualcomm-snapdragon-8gen2",
+          "chipset:sm8550",
+          "hexagon:v73",
+          "soc-model:43",
+          "htp-supports-fp16:true",
+          "htp-supports-weight-sharing:true",
+          "framework:qnn"
+        ],
+        "sdk_version": "0.50.0",
+        "relative_rmse_limit": 0.25,
+        "stage_options": {
+          "prepare_onnx": "--target_runtime onnx",
+          "compile": "--target_runtime qnn_dlc --truncate_64bit_io",
+          "execution": "",
+          "weights_dtype": "int8",
+          "activations_dtype": "int16"
+        }
+      },
+      "passed": false,
+      "max_relative_l2": 1.56972987595762,
+      "l2_limit": 0.25,
+      "n": 100,
+      "min_ms": 162.771,
+      "mean_ms": 163.12314999999998,
+      "p95_ms": 163.367,
+      "peak_memory_bytes": 294473728,
+      "first_load_ms": 4072.178,
+      "jobs": {
+        "prepare_onnx": "https://workbench.aihub.qualcomm.com/jobs/jp8r1mrog/",
+        "quantize": "https://workbench.aihub.qualcomm.com/jobs/jgow8n9kp/",
+        "compile": "https://workbench.aihub.qualcomm.com/jobs/jgd42qmzg/",
+        "inference": "https://workbench.aihub.qualcomm.com/jobs/jpy2mjylg/",
+        "profile": "https://workbench.aihub.qualcomm.com/jobs/jp3761lng/"
+      }
+    },
+    {
+      "run": "20261031_rerun_piper_vi_cpu",
+      "source_manifest": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\aihub_runs\\20261031_rerun_piper_vi_cpu\\manifest.json",
+      "sha256": "731a1a9feaa74fe949a3fbe83621176c4164cadd1a08e085ce8e258fddb55e47",
+      "configuration": {
+        "component": "piper_vi",
+        "artifact_sha256": "30f4221cdbc20e5a3878fac4d66fe4dec79df76c86bba2b6a31960d77927fa49",
+        "precision": "fp32",
+        "target": "onnx_cpu",
+        "device": "Samsung Galaxy S23",
+        "device_os": "13",
+        "device_attributes": [
+          "os:android",
+          "framework:tflite",
+          "framework:onnx",
+          "abi:aarch64-android",
+          "vendor:samsung",
+          "format:phone",
+          "chipset:qualcomm-snapdragon-8gen2",
+          "chipset:sm8550",
+          "hexagon:v73",
+          "soc-model:43",
+          "htp-supports-fp16:true",
+          "htp-supports-weight-sharing:true",
+          "framework:qnn"
+        ],
+        "sdk_version": "0.50.0",
+        "relative_rmse_limit": 0.01,
+        "stage_options": {
+          "prepare_onnx": "--target_runtime onnx",
+          "compile": "--target_runtime onnx --compute_unit cpu",
+          "execution": "--compute_unit cpu",
+          "weights_dtype": null,
+          "activations_dtype": null
+        }
+      },
+      "passed": true,
+      "max_relative_l2": 1.056926588575016e-05,
+      "l2_limit": 0.01,
+      "n": 100,
+      "min_ms": 95.877,
+      "mean_ms": 107.73512,
+      "p95_ms": 111.854,
+      "peak_memory_bytes": 173748224,
+      "first_load_ms": 273.103,
+      "jobs": {
+        "compile": "https://workbench.aihub.qualcomm.com/jobs/jp116wj8p/",
+        "inference": "https://workbench.aihub.qualcomm.com/jobs/jgd42q3rg/",
+        "profile": "https://workbench.aihub.qualcomm.com/jobs/jpexyw7og/"
+      }
+    },
+    {
+      "run": "20261031_rerun_piper_zh_cpu",
+      "source_manifest": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\aihub_runs\\20261031_rerun_piper_zh_cpu\\manifest.json",
+      "sha256": "12fcab8f8c26053702340a473df957d5f17d24a47c5da5785a0d159e55ef1115",
+      "configuration": {
+        "component": "piper_zh",
+        "artifact_sha256": "52b77c50867e72ee8c0dd70100ffb582268ec1fff10997c9753995211f54dbd1",
+        "precision": "fp32",
+        "target": "onnx_cpu",
+        "device": "Samsung Galaxy S23",
+        "device_os": "13",
+        "device_attributes": [
+          "os:android",
+          "framework:tflite",
+          "framework:onnx",
+          "abi:aarch64-android",
+          "vendor:samsung",
+          "format:phone",
+          "chipset:qualcomm-snapdragon-8gen2",
+          "chipset:sm8550",
+          "hexagon:v73",
+          "soc-model:43",
+          "htp-supports-fp16:true",
+          "htp-supports-weight-sharing:true",
+          "framework:qnn"
+        ],
+        "sdk_version": "0.50.0",
+        "relative_rmse_limit": 0.01,
+        "stage_options": {
+          "prepare_onnx": "--target_runtime onnx",
+          "compile": "--target_runtime onnx --compute_unit cpu",
+          "execution": "--compute_unit cpu",
+          "weights_dtype": null,
+          "activations_dtype": null
+        }
+      },
+      "passed": true,
+      "max_relative_l2": 1.9329415705970383e-05,
+      "l2_limit": 0.01,
+      "n": 100,
+      "min_ms": 96.832,
+      "mean_ms": 111.53353999999999,
+      "p95_ms": 130.599,
+      "peak_memory_bytes": 169115648,
+      "first_load_ms": 367.349,
+      "jobs": {
+        "compile": "https://workbench.aihub.qualcomm.com/jobs/j56mwzo6p/",
+        "inference": "https://workbench.aihub.qualcomm.com/jobs/jgjyq2yvg/",
+        "profile": "https://workbench.aihub.qualcomm.com/jobs/jprdw2d7g/"
+      }
+    },
+    {
+      "run": "20261031_rerun_vocoder_vi_fp32",
+      "source_manifest": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\aihub_runs\\20261031_rerun_vocoder_vi_fp32\\manifest.json",
+      "sha256": "90e5a1c89a44c2daeb1d7cfa40e0fff1ccd9db4053cf7fa195cf7dae5a8dee22",
+      "configuration": {
+        "component": "piper_vi_vocoder",
+        "artifact_sha256": "8db3f00b7bda0cd0d8129401ac8edddc04ca68e1af0062ad326f5dba84f8a4d6",
+        "precision": "fp32",
+        "target": "qnn_dlc",
+        "device": "Samsung Galaxy S23",
+        "device_os": "13",
+        "device_attributes": [
+          "os:android",
+          "framework:tflite",
+          "framework:onnx",
+          "abi:aarch64-android",
+          "vendor:samsung",
+          "format:phone",
+          "chipset:qualcomm-snapdragon-8gen2",
+          "chipset:sm8550",
+          "hexagon:v73",
+          "soc-model:43",
+          "htp-supports-fp16:true",
+          "htp-supports-weight-sharing:true",
+          "framework:qnn"
+        ],
+        "sdk_version": "0.50.0",
+        "relative_rmse_limit": 0.01,
+        "stage_options": {
+          "prepare_onnx": "--target_runtime onnx",
+          "compile": "--target_runtime qnn_dlc --truncate_64bit_io",
+          "execution": "",
+          "weights_dtype": null,
+          "activations_dtype": null
+        }
+      },
+      "passed": false,
+      "max_relative_l2": 0.022930800371260756,
+      "l2_limit": 0.01,
+      "n": 100,
+      "min_ms": 14.881,
+      "mean_ms": 15.12176,
+      "p95_ms": 15.599,
+      "peak_memory_bytes": 76410880,
+      "first_load_ms": 7018.56,
+      "jobs": {
+        "compile": "https://workbench.aihub.qualcomm.com/jobs/jp2de9rr5/",
+        "inference": "https://workbench.aihub.qualcomm.com/jobs/jpy2mjo8g/",
+        "profile": "https://workbench.aihub.qualcomm.com/jobs/j57n9lovp/"
+      }
+    },
+    {
+      "run": "20261031_rerun_vocoder_vi_int8",
+      "source_manifest": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\aihub_runs\\20261031_rerun_vocoder_vi_int8\\manifest.json",
+      "sha256": "e7929f1ea10f1a8d65f8011841ba64ddae85abe46c675b0278cb150c1cf7bd9b",
+      "configuration": {
+        "component": "piper_vi_vocoder",
+        "artifact_sha256": "8db3f00b7bda0cd0d8129401ac8edddc04ca68e1af0062ad326f5dba84f8a4d6",
+        "precision": "int8",
+        "target": "qnn_dlc",
+        "device": "Samsung Galaxy S23",
+        "device_os": "13",
+        "device_attributes": [
+          "os:android",
+          "framework:tflite",
+          "framework:onnx",
+          "abi:aarch64-android",
+          "vendor:samsung",
+          "format:phone",
+          "chipset:qualcomm-snapdragon-8gen2",
+          "chipset:sm8550",
+          "hexagon:v73",
+          "soc-model:43",
+          "htp-supports-fp16:true",
+          "htp-supports-weight-sharing:true",
+          "framework:qnn"
+        ],
+        "sdk_version": "0.50.0",
+        "relative_rmse_limit": 0.25,
+        "stage_options": {
+          "prepare_onnx": "--target_runtime onnx",
+          "compile": "--target_runtime qnn_dlc --truncate_64bit_io",
+          "execution": "",
+          "weights_dtype": "int8",
+          "activations_dtype": "int8"
+        }
+      },
+      "passed": true,
+      "max_relative_l2": 0.13249276612341654,
+      "l2_limit": 0.25,
+      "n": 100,
+      "min_ms": 18.213,
+      "mean_ms": 18.52301,
+      "p95_ms": 18.81,
+      "peak_memory_bytes": 77586432,
+      "first_load_ms": 1465.687,
+      "jobs": {
+        "prepare_onnx": "https://workbench.aihub.qualcomm.com/jobs/jgnqkm1kg/",
+        "quantize": "https://workbench.aihub.qualcomm.com/jobs/jp2de9or5/",
+        "compile": "https://workbench.aihub.qualcomm.com/jobs/jpy2mj88g/",
+        "inference": "https://workbench.aihub.qualcomm.com/jobs/jgl8l2wjp/",
+        "profile": "https://workbench.aihub.qualcomm.com/jobs/j5wz43zm5/"
+      }
+    }
+  ],
+  "decoder_diagnostics": [
+    {
+      "run": "20261031_rerun_asr_cpu_fp32",
+      "source": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\host_decoder_measurements\\20261031_rerun_asr_cpu_fp32\\decoder_text_comparison.json",
+      "identical_token_sequences": 10,
+      "n": 10,
+      "decoder_device": "local CPU",
+      "full_device_e2e": false
+    },
+    {
+      "run": "20261031_rerun_asr_fp32",
+      "source": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\host_decoder_measurements\\20261031_rerun_asr_fp32\\decoder_text_comparison.json",
+      "identical_token_sequences": 10,
+      "n": 10,
+      "decoder_device": "local CPU",
+      "full_device_e2e": false
+    },
+    {
+      "run": "20261031_rerun_asr_int8",
+      "source": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\host_decoder_measurements\\20261031_rerun_asr_int8\\decoder_text_comparison.json",
+      "identical_token_sequences": 0,
+      "n": 10,
+      "decoder_device": "local CPU",
+      "full_device_e2e": false
+    },
+    {
+      "run": "20261031_rerun_asr_w8a16",
+      "source": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\host_decoder_measurements\\20261031_rerun_asr_w8a16\\decoder_text_comparison.json",
+      "identical_token_sequences": 9,
+      "n": 10,
+      "decoder_device": "local CPU",
+      "full_device_e2e": false
+    },
+    {
+      "run": "20261031_rerun_nmt_body_fp32",
+      "source": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\host_decoder_measurements\\20261031_rerun_nmt_body_fp32\\decoder_text_comparison.json",
+      "identical_token_sequences": 20,
+      "n": 20,
+      "decoder_device": "local CPU",
+      "full_device_e2e": false
+    },
+    {
+      "run": "20261031_rerun_nmt_body_int8",
+      "source": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\host_decoder_measurements\\20261031_rerun_nmt_body_int8\\decoder_text_comparison.json",
+      "identical_token_sequences": 0,
+      "n": 20,
+      "decoder_device": "local CPU",
+      "full_device_e2e": false
+    },
+    {
+      "run": "20261031_rerun_nmt_body_w8a16",
+      "source": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\host_decoder_measurements\\20261031_rerun_nmt_body_w8a16\\decoder_text_comparison.json",
+      "identical_token_sequences": 0,
+      "n": 20,
+      "decoder_device": "local CPU",
+      "full_device_e2e": false
+    }
+  ],
+  "final_software_suite": {
+    "tests": 85,
+    "passed": 84,
+    "skipped": 1,
+    "exit_code": 0,
+    "raw": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\software_checks\\final_suite\\stderr.log"
+  },
+  "github": "deferred,noactions",
+  "live_human_video": "deferred by user"
+}

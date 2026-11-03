@@ -1,0 +1,5 @@
+compile: https://workbench.aihub.qualcomm.com/jobs/jp2de9rr5/
+Downloaded model to D:\IBINU\Contest\OneVoice\DuoVoice\benchmarks\aihub_runs\20261031_rerun_vocoder_vi_fp32\compile.dlc
+inference: https://workbench.aihub.qualcomm.com/jobs/jpy2mjo8g/
+profile: https://workbench.aihub.qualcomm.com/jobs/j57n9lovp/
+Finished D:\IBINU\Contest\OneVoice\DuoVoice\benchmarks\aihub_runs\20261031_rerun_vocoder_vi_fp32: passed=False

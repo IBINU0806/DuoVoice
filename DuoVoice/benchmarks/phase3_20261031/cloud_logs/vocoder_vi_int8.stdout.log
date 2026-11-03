@@ -1,0 +1,9 @@
+prepare_onnx: https://workbench.aihub.qualcomm.com/jobs/jgnqkm1kg/
+Downloaded model to D:\IBINU\Contest\OneVoice\DuoVoice\benchmarks\aihub_runs\20261031_rerun_vocoder_vi_int8\prepare_onnx.onnx.onnx.zip
+quantize: https://workbench.aihub.qualcomm.com/jobs/jp2de9or5/
+Downloaded model to D:\IBINU\Contest\OneVoice\DuoVoice\benchmarks\aihub_runs\20261031_rerun_vocoder_vi_int8\quantize.onnx.onnx.zip
+compile: https://workbench.aihub.qualcomm.com/jobs/jpy2mj88g/
+Downloaded model to D:\IBINU\Contest\OneVoice\DuoVoice\benchmarks\aihub_runs\20261031_rerun_vocoder_vi_int8\compile.dlc
+inference: https://workbench.aihub.qualcomm.com/jobs/jgl8l2wjp/
+profile: https://workbench.aihub.qualcomm.com/jobs/j5wz43zm5/
+Finished D:\IBINU\Contest\OneVoice\DuoVoice\benchmarks\aihub_runs\20261031_rerun_vocoder_vi_int8: passed=True
