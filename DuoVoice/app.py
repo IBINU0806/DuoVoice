@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
 OneVoice — Real-Time Speech Translation Demo
-PC Microphone → VAD → Noise Suppression → PhoWhisper ASR (Vietnamese)
-→ NLLB NMT (vi→zh) → Edge-TTS (Chinese) → Speaker Output
+PC Microphone → VAD → Noise Suppression → PhoWhisper/Whisper ASR (Vietnamese/Chinese)
+→ NLLB NMT (vi↔zh) → local Piper TTS → Speaker Output
 
 Usage:
     python app.py                     # Use system default microphone
     python app.py --mic-device 21     # Use specific device (e.g., #21 for Microphone Array 3 @ 16kHz)
     python app.py --list-devices      # List all audio devices and exit
+    python app.py --pair zh-vi         # Translate Chinese speech into Vietnamese
 
 Press Ctrl+C to exit.
 """
@@ -48,45 +49,43 @@ class OneVoiceApp:
         # Audio stream handle
         self._stream = None
 
-    def start(self):
-        """Start the pipeline and microphone capture."""
+    def start(self) -> int:
+        """Run microphone capture; return a failure status after cleanup on errors."""
         self.is_running = True
-        print("[OneVoice] Waiting for ASR/NMT warm-up before opening the microphone...")
-        self.pipeline.wait_until_ready()
-        self.pipeline.start_pipeline()
-
-        # List available audio devices
-        self._list_devices()
-
-        # Calculate chunk size
-        chunk_samples = int(SAMPLE_RATE * CHUNK_DURATION_MS / 1000.0)  # 480 samples @ 16kHz, 30ms
-
-        print(f"\n[Microphone] Opening stream: {SAMPLE_RATE} Hz, {CHUNK_DURATION_MS} ms chunks, mono")
-        print("[Microphone] Speak Vietnamese into your mic. Press Ctrl+C to exit.\n")
-
-        # Diagnostic: track callback health
-        self._cb_healthy = False
-        self._cb_start_time = time.time()
-
-        # Running mic-level average for the "too quiet" warning
-        self._level_sum = 0.0
-        self._level_count = 0
-        self._level_warned = False
-
-        if not HAS_SOUNDDEVICE or sd is None:
-            print("[Microphone] Error: sounddevice package is not installed.")
-            print("  Please launch using run_gui.bat or run_cli.bat to use the configured virtual environment.")
-            return
-
-        in_channels = 1
-        if self.mic_device is not None:
-            try:
-                info = sd.query_devices(self.mic_device)
-                in_channels = min(2, max(1, info.get("max_input_channels", 1)))
-            except Exception:
-                in_channels = 1
-
         try:
+            if not HAS_SOUNDDEVICE or sd is None:
+                raise RuntimeError("sounddevice is unavailable; use run_cli.bat with the configured environment")
+            print("[OneVoice] Waiting for ASR/NMT warm-up before opening the microphone...")
+            self.pipeline.wait_until_ready()
+            self.pipeline.start_pipeline()
+
+            # List available audio devices
+            self._list_devices()
+
+            # Calculate chunk size
+            chunk_samples = int(SAMPLE_RATE * CHUNK_DURATION_MS / 1000.0)  # 480 samples @ 16kHz, 30ms
+
+            print(f"\n[Microphone] Opening stream: {SAMPLE_RATE} Hz, {CHUNK_DURATION_MS} ms chunks, mono")
+            source_language = {"vi": "Vietnamese", "zh": "Chinese"}[cfg.src_lang]
+            print(f"[Microphone] Speak {source_language} into your mic. Press Ctrl+C to exit.\n")
+
+            # Diagnostic: track callback health
+            self._cb_healthy = False
+            self._cb_start_time = time.time()
+
+            # Running mic-level average for the "too quiet" warning
+            self._level_sum = 0.0
+            self._level_count = 0
+            self._level_warned = False
+
+            in_channels = 1
+            if self.mic_device is not None:
+                try:
+                    info = sd.query_devices(self.mic_device)
+                    in_channels = min(2, max(1, info.get("max_input_channels", 1)))
+                except Exception:
+                    in_channels = 1
+
             self._stream = sd.InputStream(
                 samplerate=SAMPLE_RATE,
                 channels=in_channels,
@@ -128,18 +127,23 @@ class OneVoiceApp:
             print(f"\n[OneVoice] Fatal error: {e}")
             import traceback
             traceback.print_exc()
+            return 1
         finally:
             self.stop()
+        return 0
 
     def stop(self):
         """Clean shutdown."""
         self.is_running = False
         if self._stream is not None:
             try:
-                self._stream.stop()
-                self._stream.close()
+                try:
+                    self._stream.stop()
+                finally:
+                    self._stream.close()
             except Exception:
                 pass
+            self._stream = None
         self.pipeline.close()
         print("[OneVoice] Stopped.")
 
@@ -201,9 +205,9 @@ class OneVoiceApp:
             print("[Microphone] Could not query devices.\n")
 
 
-if __name__ == "__main__":
+def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
-        description="OneVoice — Real-Time Speech Translation (VI → ZH)"
+        description="OneVoice — Real-Time Speech Translation (VI ↔ ZH)"
     )
     parser.add_argument(
         "--mic-device", type=int, default=None,
@@ -214,15 +218,24 @@ if __name__ == "__main__":
         "--list-devices", action="store_true",
         help="List all audio input devices and exit."
     )
+    parser.add_argument("--pair", choices=["vi-zh", "zh-vi"], default=None,
+                        help="Speech translation direction (default: configured pair).")
     parser.add_argument("--barge-in", action="store_true", help="Experimental cancel-on-speech; calibrate AEC first")
     parser.add_argument("--aec-delay-ms", type=float, default=0.0, help="Measured speaker-to-microphone reference delay")
     parser.add_argument("--dual-mic", action="store_true", help="Use calibrated independent microphone channels for beamforming")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.aec_delay_ms < 0:
         parser.error("--aec-delay-ms cannot be negative")
     cfg.enable_barge_in = args.barge_in
     cfg.aec_delay_ms = args.aec_delay_ms
     cfg.enable_beamforming = args.dual_mic
+    if args.pair is not None:
+        cfg.src_lang, cfg.tgt_lang = args.pair.split("-")
+        cfg.active_lang_pair = (cfg.src_lang, cfg.tgt_lang)
+
+    if not HAS_SOUNDDEVICE or sd is None:
+        print("[Microphone] Error: sounddevice is unavailable; use run_cli.bat with the configured environment.")
+        return 1
 
     if args.list_devices:
         devices = sd.query_devices()
@@ -233,7 +246,11 @@ if __name__ == "__main__":
                       f"default_sr: {int(dev['default_samplerate'])} Hz)")
         default_in = sd.query_devices(kind="input")
         print(f"\nSystem default input: [{sd.default.device[0]}] {default_in['name']}")
-        sys.exit(0)
+        return 0
 
     app = OneVoiceApp(mic_device=args.mic_device)
-    app.start()
+    return app.start()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

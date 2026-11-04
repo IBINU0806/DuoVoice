@@ -5,6 +5,9 @@
 | [Ứng dụng](../README.md) | Cài đặt, model, GUI/CLI, cấu hình và troubleshooting |
 | [Model](../models/README.md) | Weights thật, conversion và chạy offline |
 | [Benchmark](../benchmarks/README.md) | Số liệu hiện hành, raw evidence và cách đo lại |
+| [Tối ưu local 04/11](OPTIMIZATION_2026_11_04.md) | So sánh TTS/DSP trước–sau, replay nhỏ và phạm vi kiểm tra |
+| [Mic và câu dài 04/11](LONG_SPEECH_2026_11_04.md) | ASR beam/prompt, sửa tiền xử lý, giới hạn dịch và phát TTS từng cụm |
+| [Đối chiếu Phase 3 và kế hoạch](PHASE3_REVIEW_AND_PLAN_2026_11_04.md) | Yêu cầu Brief/template, tối ưu source đã thực hiện, bằng chứng và ba bước tiếp theo |
 | [Đánh giá pipeline](../PIPELINE_ASSESSMENT.md) | Kiến trúc và giới hạn duplex/voice cloning |
 | [Demo](DEMO_QUAY_VIDEO_VI.md) | Trình tự quay, phân biệt PC/cloud và điều đã đo |
 | [Lời dẫn](LOI_DAN_VIDEO_VI.txt) | Nội dung tham khảo khi trình bày; số liệu phải đối chiếu benchmark hiện hành |

@@ -54,20 +54,20 @@ class AudioPreprocessor:
         return ([b0 / a0, b1 / a0, b2 / a0], [a1 / a0, a2 / a0])
 
     def _filter_biquad(self, x: np.ndarray, b: list, a: list, state: np.ndarray) -> np.ndarray:
-        """Apply Direct Form II biquad filter in place."""
-        y = np.zeros_like(x)
+        """Run the same Direct Form II recurrence in native code, retaining w history."""
+        if not len(x):
+            return np.zeros_like(x)
+        from scipy.signal import lfilter
+
         b0, b1, b2 = b
         a1, a2 = a
         w1, w2 = state[0], state[1]
-
-        for i in range(len(x)):
-            w = x[i] - a1 * w1 - a2 * w2
-            y[i] = b0 * w + b1 * w1 + b2 * w2
-            w2 = w1
-            w1 = w
-
-        state[0], state[1] = w1, w2
-        return y
+        # Convert the existing w[n-1:n-2] state to lfilter's transposed all-pole state.
+        values, _ = lfilter([1.0], [1.0, a1, a2], x,
+                           zi=[-a1 * w1 - a2 * w2, -a2 * w1])
+        history = np.concatenate(([w2, w1], values))
+        state[0], state[1] = history[-1], history[-2]
+        return (b0 * history[2:] + b1 * history[1:-1] + b2 * history[:-2]).astype(x.dtype)
 
     def process(self, audio_chunk: np.ndarray) -> np.ndarray:
         """
@@ -124,10 +124,8 @@ class AudioPreprocessor:
         else:
             audio = audio_chunk.astype(np.float32).copy()
 
-        # Remove DC bias offset (common in inexpensive USB microphones)
-        if len(audio) > 1:
-            audio = audio - np.mean(audio)
-
+        # The stateful HPF removes DC continuously; per-frame mean subtraction
+        # creates artificial steps when callback boundaries move through speech.
         # 1. 4th-order High-Pass Filter (80 Hz) — remove sub-audible rumble & 50Hz/60Hz hum
         hp_out = self._filter_biquad(audio, self.b_coef, self.a_coef, self.hpf_state1)
         hp_out = self._filter_biquad(hp_out, self.b_coef, self.a_coef, self.hpf_state2)

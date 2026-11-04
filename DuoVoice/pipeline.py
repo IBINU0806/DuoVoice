@@ -4,6 +4,7 @@ Whisper is endpointed utterance ASR, not a native token-streaming model. Audio i
 captured continuously while earlier utterances are decoded/synthesized/played.
 """
 from dataclasses import dataclass
+from concurrent.futures import CancelledError
 import queue
 import threading
 import time
@@ -19,7 +20,7 @@ from audio.playback import PlaybackManager
 from asr.phowhisper import StreamingASR, AntiHallucinationFilter
 from asr.whisper import WhisperASR
 from nmt.nllb import StreamingNMT
-from tts.cosyvoice import StreamingTTS
+from tts.cosyvoice import StreamingTTS, speech_segments
 
 
 @dataclass(frozen=True)
@@ -98,6 +99,14 @@ class OneVoicePipeline:
             self._emit("on_status", "initializing: NLLB translation model")
             self.nmt.translate("model warmup request", "vi", "zh")
             self.nmt.translate("模型预热请求", "zh", "vi")
+            cache_enabled = self.tts.tts.cache_enabled
+            self.tts.tts.cache_enabled = False
+            try:
+                for lang, text in (("vi", "Kiểm tra giọng nói."), ("zh", "语音测试。")):
+                    self._emit("on_status", f"initializing: {lang} TTS voice")
+                    self.tts.synthesize_stream(text, lang=lang)
+            finally:
+                self.tts.tts.cache_enabled = cache_enabled
             self._ready_event.set()
             self._emit("on_status", "ready")
         except Exception as exc:
@@ -259,6 +268,10 @@ class OneVoicePipeline:
             self.playback.cancel()
         self._emit("on_status", "interrupted: Playback and previous response cancelled")
 
+    @property
+    def response_context(self):
+        return self._generation, self._conversation
+
     def _queue_segment(self, audio, reason):
         return self.submit_utterance(audio, self._capture_pair, self._last_speech_at,
                                      self._segment_conversation)
@@ -292,6 +305,8 @@ class OneVoicePipeline:
                     self._translate_utterance(job)
                 else:
                     self._cancelled += 1
+            except CancelledError:
+                self._cancelled += 1
             except Exception as exc:
                 self._emit("on_status", f"error: Inference failed: {exc}")
             finally:
@@ -319,40 +334,108 @@ class OneVoicePipeline:
         if not self._valid(job):
             return
         self._emit("on_translation", transcript, translated, nmt_ms)
-        stage = time.perf_counter()
-        audio = self.tts.synthesize_stream(translated, lang=tgt)
-        tts_ms = (time.perf_counter() - stage) * 1000
+        record = {"pair": f"{src}-{tgt}", "transcript": transcript, "translation": translated,
+                  "asr_ms": asr_ms, "nmt_ms": nmt_ms,
+                  "queue_wait_ms": (started - job.queued_at) * 1000,
+                  "asr_backend": (self.asr_vi if src == "vi" else self.asr_zh)._backend,
+                  "nmt_backend": self.nmt.last_backend, "tts_backend": self.tts.tts.last_backend,
+                  "physical_device_e2e": False, "playback_enabled": self.playback_enabled,
+                  "playback_started": False}
+        audio, speech = self.synthesize_speech(translated, tgt, record=record, job=job)
         if audio is None or not len(audio) or not np.isfinite(audio).all():
             raise RuntimeError("TTS did not produce a valid speech waveform")
         if not self._valid(job):
             return
         total_ms = (time.monotonic() - job.speech_ended_at) * 1000
-        record = {"pair": f"{src}-{tgt}", "transcript": transcript, "translation": translated,
-                  "asr_ms": asr_ms, "nmt_ms": nmt_ms, "tts_ms": tts_ms,
-                  "queue_wait_ms": (started - job.queued_at) * 1000,
-                  "speech_end_to_waveform_ms": total_ms,
-                  "asr_backend": (self.asr_vi if src == "vi" else self.asr_zh)._backend,
-                  "nmt_backend": self.nmt.last_backend, "tts_backend": self.tts.tts.last_backend,
-                  "physical_device_e2e": False, "playback_enabled": self.playback_enabled,
-                  "playback_started": False}
+        record.update(speech)
+        record["speech_end_to_waveform_ms"] = total_ms
         self.results.append(record)
         self._emit("on_result", record)
-        self._emit("on_latency", asr_ms, nmt_ms, tts_ms, total_ms)
-        self._play_audio(audio, record=record, job=job)
+        self._emit("on_latency", asr_ms, nmt_ms, speech["tts_ms"], total_ms)
+        if speech["playback_streamed"]:
+            self._emit("on_audio_output", audio)
+        else:
+            self._play_audio(audio, record=record, job=job)
+
+    def synthesize_speech(self, text, lang, record=None, job=None, expected_context=None):
+        """Play each phrase when ready; retain one complete WAV for export/replay."""
+        generation, conversation = expected_context if expected_context is not None else self.response_context
+
+        def check_cancelled():
+            if ((generation, conversation) != self.response_context
+                    or (job is not None and not self._valid(job))):
+                raise CancelledError("Speech response cancelled")
+
+        check_cancelled()
+        cache_enabled = self.tts.tts.cache_enabled
+        start = time.perf_counter()
+        if len(speech_segments(text, lang)) <= 1:
+            audio = self.tts.synthesize_stream(text, lang=lang)
+            check_cancelled()
+            elapsed = (time.perf_counter() - start) * 1000
+            return audio, {"tts_ms": elapsed, "tts_wall_ms": elapsed, "tts_first_chunk_ms": elapsed,
+                           "tts_chunk_count": 1, "playback_streamed": False,
+                           "tts_backend": self.tts.tts.last_backend,
+                           "tts_chunk_backends": [self.tts.tts.last_backend], "tts_cache_enabled": cache_enabled}
+        chunks, backends = [], []
+        compute_ms, first_ms = 0.0, None
+        previous = None
+        stream = iter(self.tts.iter_audio(text, lang=lang))
+
+        try:
+            while True:
+                check_cancelled()
+                stage = time.perf_counter()
+                try:
+                    chunk = next(stream)
+                except StopIteration:
+                    break
+                compute_ms += (time.perf_counter() - stage) * 1000
+                check_cancelled()
+                if first_ms is None:
+                    first_ms = (time.perf_counter() - start) * 1000
+                chunks.append(chunk)
+                backends.append(self.tts.tts.last_backend)
+                if self.playback_enabled:
+                    # Keep at most one future phrase queued; never overflow the playback queue.
+                    while previous is not None and not previous.started.wait(0.02):
+                        check_cancelled()
+                        if previous.done.is_set():
+                            if previous.error:
+                                raise RuntimeError(previous.error)
+                            raise CancelledError("Queued speech was cancelled")
+                    check_cancelled()
+                    previous = self._play_audio(chunk, record=record, job=job, emit_output=False,
+                                                expected_context=(generation, conversation))
+        except Exception:
+            if previous is not None:
+                with self._conversation_lock:
+                    # Late native synthesis must not revoke a newer response.
+                    if (generation, conversation) == (self._generation, self._conversation):
+                        self.playback.cancel()
+            raise
+        return np.concatenate(chunks), {"tts_ms": compute_ms,
+            "tts_wall_ms": (time.perf_counter() - start) * 1000, "tts_first_chunk_ms": first_ms,
+            "tts_chunk_count": len(chunks), "playback_streamed": self.playback_enabled,
+            "tts_chunk_backends": backends, "tts_backend": backends[0] if len(set(backends)) == 1 else "mixed",
+            "tts_cache_enabled": cache_enabled}
 
     def _playback_error(self, message):
         self._emit("on_status", f"error: Playback failed: {message}")
 
-    def _play_audio(self, audio, sample_rate=24000, record=None, job=None):
-        self._emit("on_audio_output", audio)
-        if not self.playback_enabled:
-            return None
+    def _play_audio(self, audio, sample_rate=24000, record=None, job=None, emit_output=True, expected_context=None):
         with self._conversation_lock:
+            if expected_context is not None and expected_context != (self._generation, self._conversation):
+                raise CancelledError("Speech response cancelled before playback")
             if job and not self._valid(job):
                 return None
             def started(at):
-                if record is not None:
+                if record is not None and not record["playback_started"]:
                     record["playback_started"] = True
                     record["playback_timing"] = "driver_clock_and_latency_estimate"
                     record["speech_end_to_playback_ms"] = (at - job.speech_ended_at) * 1000
-            return self.playback.play(audio, sample_rate, self.speaker_device, on_started=started)
+            ticket = (self.playback.play(audio, sample_rate, self.speaker_device, on_started=started)
+                      if self.playback_enabled else None)
+        if emit_output:
+            self._emit("on_audio_output", audio)
+        return ticket

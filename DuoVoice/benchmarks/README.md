@@ -5,6 +5,20 @@ Ngày cập nhật tài liệu: **03/11/2026**. Raw evidence giữ nguyên byte/
 gate không đạt, log lỗi và cảnh báo dataset. Số liệu này do nhóm ghi nhận, không
 phải kết quả chấm chính thức hay hidden test của ban tổ chức.
 
+Lượt tối ưu local **04/11/2026** có [báo cáo trước–sau](../docs/OPTIMIZATION_2026_11_04.md)
+và [raw artifact](optimization_20261104/). Đây là thử nhỏ TTS/DSP và 4 WAV replay,
+không thay thế đợt đánh giá đầy đủ 360 input bên dưới.
+
+Lượt [mic và câu dài 04/11](../docs/LONG_SPEECH_2026_11_04.md) giữ riêng
+[raw artifact](long_speech_20261104/): 5 WAV Việt thật, câu người dùng được tổng
+hợp để chẩn đoán, thử giới hạn dịch và replay hai chiều. Không có phép đo độ chính
+xác mic thật trong lượt này. Timing waveform của chế độ phát từng cụm có thể gồm
+backpressure playback; không gộp với benchmark trước khi thay đổi cách phát.
+
+Lượt [đối chiếu Brief/template và tối ưu source](../docs/PHASE3_REVIEW_AND_PLAN_2026_11_04.md)
+có [raw riêng](phase3_review_20261104/): capture trước/sau, CPU thread sweep,
+regression và model replay mới. Mốc 360 input bên dưới giữ nguyên build lịch sử.
+
 ## 1. Phân biệt các phép thử
 
 | Phép thử | Bắt đầu từ đâu? | Có thể kết luận gì? |

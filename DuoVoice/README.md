@@ -3,6 +3,14 @@
 DuoVoice thực hiện speech-to-speech Việt ↔ Trung trên PC. Tài liệu này mô tả
 source đang chạy; [README gốc](../README.md) tổng hợp hệ thống và số liệu.
 
+Cập nhật local 04/11: [tối ưu TTS/capture và số đo trước–sau](docs/OPTIMIZATION_2026_11_04.md).
+Lượt tiếp theo: [nhận dạng qua mic, giới hạn câu dài và phát từng cụm](docs/LONG_SPEECH_2026_11_04.md).
+Đợt rà soát theo đề thi: [đối chiếu Brief/template, kế hoạch và tối ưu đã làm](docs/PHASE3_REVIEW_AND_PLAN_2026_11_04.md).
+Source này là bản dùng để đồng bộ code vào gói submission ngày 04/11; gói nộp
+giữ bộ cài/model/wheelhouse riêng, không nằm trong repo nhóm. Runtime không cần
+dependency mới so với bộ đã kiểm thử. Thư mục gói nộp giữ tên ngày 02/11;
+phiên bản và ngày đồng bộ thực tế được ghi tại `docs/BUILD_INFO.json` trong gói.
+
 ## 1. Môi trường
 
 Môi trường đã thử: Windows 11 x64, CPython 3.12.8, Intel Core Ultra 7 155H, RAM 16 GB.
@@ -44,11 +52,20 @@ dependency hiện hành, dùng môi trường riêng để tránh thay môi trư
 Whisper/NLLB ưu tiên `models/hf/...` khi có, nếu không dùng cache Hugging Face
 đã chuẩn bị. PhoWhisper CT2 ở `models/ct2/phowhisper-small-int8`. Piper ở `models/tts`.
 Runtime load với `local_files_only=True`; thiếu tài nguyên phải chuẩn bị model,
-không đợi ứng dụng tự tải. Ready chỉ xuất hiện khi ASR/NMT warm-up thật thành công.
+không đợi ứng dụng tự tải. Ready chỉ xuất hiện khi ASR/NMT và cả hai voice TTS
+đã warm-up thành công. TTS warm-up không phát loa và không ghi cache; lần mở app
+có thể lâu hơn nhưng câu dịch đầu tiên không phải nạp voice tại chỗ.
 
 ## 3. Chạy offline và lựa chọn TTS
 
 Tải dependency/model lúc có mạng; sau đó có thể yêu cầu chế độ offline rõ ràng:
+
+```powershell
+.\run_offline.bat
+```
+
+Launcher này ép tắt online TTS kể cả khi môi trường trước đó bật nó. Có thể cấu
+hình thủ công cho CLI hoặc launcher phát triển:
 
 ```powershell
 $env:HF_HUB_OFFLINE = '1'
@@ -62,6 +79,17 @@ Edge TTS chỉ được phép khi đặt `DUOVOICE_ALLOW_ONLINE_TTS=1` trước 
 backend của kết quả cho biết đã dùng gì. Cache speech hiện hành ở `cache/speech_v2`
 và chỉ nhận file có metadata backend hợp lệ. Toàn bộ cache không nằm trong Git.
 Runner replay tự tắt TTS cache để đo việc sinh speech mới.
+GUI xuất cả `tts_backend`, `tts_cache_enabled` và backend từng cụm để phân biệt
+cache hit với inference; cùng một response có thể chứa cả hai loại cụm.
+
+Để tạo cache cho một câu cụ thể, dùng script tùy chọn `prewarm_tts_cache.py`:
+
+```powershell
+.\myenv\Scripts\python.exe prewarm_tts_cache.py --text "Dừng máy ngay." --lang vi
+```
+
+Script chỉ chạy TTS cho văn bản được truyền vào; không chạy ASR/NMT hay nạp toàn
+bộ dataset. Cache câu cố định này khác với bước nạp model TTS trước Ready.
 
 ## 4. Sử dụng GUI
 
@@ -81,8 +109,8 @@ Runner replay tự tắt TTS cache để đo việc sinh speech mới.
 6. Có thể copy bản dịch hoặc xuất log benchmark từ GUI. Ghi rõ chế độ đầu vào và
    backend khi trích số liệu; không so text/cache replay với audio E2E như cùng phép đo.
 
-Một số nhãn UI còn tên lịch sử “streaming”; cấu hình mặc định hiện xử lý ASR theo
-endpoint, interim decoding tắt. Không dùng nhãn đó làm bằng chứng dịch từng token.
+ASR live mặc định xử lý theo endpoint, interim decoding tắt. TTS chia cụm sau khi
+NMT đã dịch xong. Không dùng tên class/API “streaming” làm bằng chứng dịch từng token.
 
 ## 5. Sử dụng CLI
 
@@ -131,6 +159,29 @@ hai microphone MEMS được đồng bộ và hiệu chuẩn. Ctrl+C dừng CLI.
 **450 ms**, utterance buffer tối đa **30 s**, interim ASR mặc định tắt.
 Piper output được resample về **24 kHz**; playback resample theo output device.
 Native writer ghi từng block tối đa khoảng **100 ms** để hỗ trợ ngắt phát.
+Live buffer cấp sẵn khoảng 1,92 MB, chốt đúng cửa sổ 30 s và giữ frame dư cho đoạn
+tiếp theo. WAV trực tiếp dài hơn 30 s đi qua các cửa sổ Transformers liên tiếp;
+chưa có overlap, nên từ tại biên vẫn cần kiểm tra chất lượng riêng.
+
+Tiền xử lý mic giữ trạng thái high-pass giữa các frame, không trừ trung bình riêng
+từng frame 30 ms. ASR mặc định giữ beam 1, domain prompt tắt. Nhánh Transformers
+cho phép tối đa 444 token mới, giảm theo độ dài prompt nếu bật; vẫn có giới hạn
+decoder và cửa sổ audio. NLLB nhận tối đa 1024 token đầu vào và sinh tối đa 512
+token mới; báo lỗi khi vượt giới hạn thay vì trả bản dịch bị cắt như đã hoàn tất.
+
+Sau khi có toàn bộ bản dịch, live mic và phần thử trong GUI chia lời đọc theo dấu
+câu/mệnh đề, với giới hạn mềm 160 ký tự Việt hoặc 80 ký tự Trung. Số thập phân,
+giờ và chuỗi số không bị cắt giữa chừng. Cụm đầu được đưa tới playback ngay,
+không đợi sinh hết câu; thao tác ngắt hủy các cụm còn lại. WAV xuất vẫn chứa toàn
+bộ lời đọc một lần. Đây là phát TTS theo cụm, chưa phải ASR/NMT theo từng token.
+
+Trong record mới, `tts_ms` là tổng thời gian sinh các cụm; `tts_first_chunk_ms`
+là lúc cụm đầu sẵn sàng; `tts_wall_ms` gồm cả thời gian chờ hàng đợi phát. Vì vậy
+`speech_end_to_waveform_ms` có thể gồm chờ phát với câu nhiều cụm và không còn
+so sánh trực tiếp với chế độ sinh toàn bộ waveform trước phát của benchmark cũ.
+`speech_end_to_playback_ms` mới là mốc bắt đầu phát do driver ước lượng; đây vẫn
+không phải thời điểm âm thanh tới tai. Chia cụm có thể thêm khoảng nghỉ và tăng
+tổng chi phí sinh; mục tiêu là giảm chờ tới cụm đầu.
 
 Capture tiếp tục khi inference/playback chạy. Câu hoàn chỉnh mang cặp ngôn ngữ và
 cancellation generation vào hàng đợi; audio discontinuity/overload được ghi nhận.
@@ -140,7 +191,7 @@ AEC NLMS hiện là baseline tham chiếu, chưa có nghiệm thu âm học full
 ## 7. Kiểm thử và benchmark
 
 ```powershell
-# Regression suite; mốc source ngày 03/11: 88 test, OK, 1 skip
+# Regression suite; lượt rà soát Phase 3 local 04/11: 137 test, OK, 1 skip
 .\myenv\Scripts\python.exe test_system.py
 .\myenv\Scripts\python.exe -m pip check
 # Speech thật của cả hai voice, ghi WAV vào .system_generated/tts_checks

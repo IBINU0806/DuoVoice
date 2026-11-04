@@ -1,6 +1,7 @@
 """Validate and identify the complete ONNX artifact, including external weights."""
 import hashlib
 import json
+import math
 from pathlib import Path
 
 import onnx
@@ -64,9 +65,25 @@ def inspect_onnx(path):
                 raise ValueError(f"Missing external weights: {location}")
             offset = int(metadata.get("offset", "0"))
             length = int(metadata["length"]) if "length" in metadata else None
-            if offset < 0 or offset > external.stat().st_size or (length is not None and
-                    (length < 0 or offset + length > external.stat().st_size)):
+            file_size = external.stat().st_size
+            if offset < 0 or offset > file_size or (length is not None and
+                    (length < 0 or offset + length > file_size)):
                 raise ValueError(f"Invalid/truncated external weights: {location}")
+            dtype = onnx.TensorProto.DataType.Name(tensor.data_type)
+            if dtype == "STRING":
+                raise ValueError("External string tensors are not supported")
+            # These ONNX types expand to wider NumPy types when decoded.
+            if dtype in {"INT4", "UINT4", "FLOAT4E2M1"}:
+                bits = 4
+            elif dtype.startswith("FLOAT8"):
+                bits = 8
+            elif dtype == "BFLOAT16":
+                bits = 16
+            else:
+                bits = onnx.helper.tensor_dtype_to_np_dtype(tensor.data_type).itemsize * 8
+            expected_bytes = (math.prod(tensor.dims) * bits + 7) // 8
+            if (length or file_size - offset) != expected_bytes:
+                raise ValueError(f"External weights size differs from tensor {tensor.name}: {location}")
             files[location] = external
         node_types = [node.op_type for node in model.graph.node]
         total = path.stat().st_size + sum(file.stat().st_size for file in files.values())

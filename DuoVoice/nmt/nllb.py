@@ -14,6 +14,7 @@ from config import (
     HF_LOCAL_FILES_ONLY,
     FLORES_CODES,
     NMT_MAX_NEW_TOKENS,
+    NMT_INPUT_MAX_TOKENS,
     NMT_NUM_BEAMS,
     NMT_DYNAMIC_INT8,
     NMT_CPU_THREADS,
@@ -101,7 +102,9 @@ class NLLBTranslator:
         self._tokenizer.tgt_lang = tgt_flores
         forced_bos_token_id = self._tokenizer.convert_tokens_to_ids(tgt_flores)
 
-        inputs = self._tokenizer(text, return_tensors="pt", truncation=True, max_length=256)
+        inputs = self._tokenizer(text, return_tensors="pt", truncation=False)
+        if inputs["input_ids"].shape[1] > NMT_INPUT_MAX_TOKENS:
+            raise ValueError(f"Source exceeds {NMT_INPUT_MAX_TOKENS} tokens; split it into shorter paragraphs")
         inputs = {k: v.to(self._device) for k, v in inputs.items()}
 
         with torch.inference_mode():
@@ -113,6 +116,10 @@ class NLLBTranslator:
                 use_cache=True,
             )
 
+        eos = self._model.generation_config.eos_token_id
+        eos_ids = eos if isinstance(eos, (list, tuple)) else [eos]
+        if outputs.shape[1] >= NMT_MAX_NEW_TOKENS + 1 or (eos is not None and int(outputs[0, -1]) not in eos_ids):
+            raise RuntimeError("Translation reached its decoder limit; split the input instead of using partial output")
         translated = self._tokenizer.batch_decode(outputs, skip_special_tokens=True)[0]
         elapsed = (_time.time() - t0) * 1000
         print(f"[NLLB] {src_flores}→{tgt_flores} in {elapsed:.0f}ms: {translated}")

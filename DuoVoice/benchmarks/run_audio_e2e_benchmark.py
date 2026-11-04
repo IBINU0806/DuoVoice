@@ -84,10 +84,14 @@ def benchmark(pair: str, limit: int, include_tts: bool, warmup: bool) -> dict:
         stage_started = time.perf_counter()
         transcript = asr.transcribe(audio, sample_rate=sample_rate, language=src_lang)
         asr_ms = (time.perf_counter() - stage_started) * 1000.0
+        if not isinstance(transcript, str) or not transcript.strip():
+            raise RuntimeError(f"ASR returned no transcript for {sample.get('id')}")
 
         stage_started = time.perf_counter()
         translation = nmt.translate(transcript, src_lang=src_lang, tgt_lang=tgt_lang)
         nmt_ms = (time.perf_counter() - stage_started) * 1000.0
+        if not isinstance(translation, str) or not translation.strip():
+            raise RuntimeError(f"NMT returned no translation for {sample.get('id')}")
 
         tts_ms = 0.0
         tts_backend = "disabled"
@@ -96,8 +100,9 @@ def benchmark(pair: str, limit: int, include_tts: bool, warmup: bool) -> dict:
             stage_started = time.perf_counter()
             output_audio = tts.synthesize_stream(translation, lang=tgt_lang)
             tts_ms = (time.perf_counter() - stage_started) * 1000.0
+            output_audio = tts.tts._validate(output_audio)
             tts_backend = tts.tts.last_backend
-            audio_samples = len(output_audio) if output_audio is not None else 0
+            audio_samples = len(output_audio)
 
         total_ms = (time.perf_counter() - total_started) * 1000.0
         reference_words = normalize_words(reference_source)
@@ -197,10 +202,13 @@ def main() -> None:
     parser.add_argument("--no-warmup", action="store_true")
     parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "benchmarks" / "audio_e2e_results.json")
     args = parser.parse_args()
+    if args.output.exists():
+        raise SystemExit(f"Refusing to overwrite existing output: {args.output}")
 
     result = benchmark(args.pair, args.limit, not args.no_tts, not args.no_warmup)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    with args.output.open("x", encoding="utf-8") as output:
+        output.write(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
     print(json.dumps(result["metrics"], ensure_ascii=False, indent=2))
     print(f"Saved: {args.output}")
 

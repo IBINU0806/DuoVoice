@@ -1,0 +1,29 @@
+initializing: vi ASR model
+[WhisperASR] [OK] Loaded CTranslate2 model from D:\IBINU\Contest\OneVoice\DuoVoice\models\ct2\phowhisper-small-int8.
+initializing: zh ASR model
+[WhisperASR] Loading openai/whisper-small (language=zh) on cpu …
+[WhisperASR] ✓ INT8 dynamic quantization applied for fast CPU execution.
+[WhisperASR] [OK] Loaded in 4.6s (torch.float32).
+initializing: NLLB translation model
+[NLLB] Loading facebook/nllb-200-distilled-600M …
+[NLLB] ✓ Loaded on CPU.
+[NLLB] vie_Latn→zho_Hans in 1863ms: 热量要求模型
+[NLLB] zho_Hans→vie_Latn in 391ms: Mô hình yêu cầu nóng trước
+initializing: vi TTS voice
+initializing: zh TTS voice
+ready
+[NLLB] vie_Latn→zho_Hans in 680ms: 你看过吗?
+vi-zh/VM-0223: 1 real translated speech segment(s)
+[ASR] buf=15979 samp (1.00s), rms=0.02131, floor=0.00054, speech=True, sil=0/7200
+[ASR] buf=54379 samp (3.40s), rms=0.03146, floor=0.00054, speech=True, sil=0/7200
+[ASR] buf=92779 samp (5.80s), rms=0.04017, floor=0.00054, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 934ms: 我可以让你们认识我,我这个教授,我这个校长.
+vi-zh/VM-0237: 1 real translated speech segment(s)
+[NLLB] zho_Hans→vie_Latn in 545ms: Anh có hộ chiếu không?
+zh-vi/VM-0223: 1 real translated speech segment(s)
+[ASR] buf=12256 samp (0.77s), rms=0.04709, floor=0.00006, speech=True, sil=0/7200
+[ASR] buf=50656 samp (3.17s), rms=0.10327, floor=0.00006, speech=True, sil=0/7200
+[ASR] buf=89056 samp (5.57s), rms=0.01595, floor=0.00006, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 1393ms: Tôi muốn giới thiệu với bạn rằng, đây là giáo sư của chúng tôi, và đây là giám đốc của chúng tôi.
+zh-vi/VM-0237: 1 real translated speech segment(s)
+Saved .system_generated\long_speech_20261104\replay.json; passed=True

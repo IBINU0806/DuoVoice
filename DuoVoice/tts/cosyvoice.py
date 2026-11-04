@@ -27,6 +27,28 @@ PIPER_MODELS = {"vi": MODELS_DIR / "tts" / "vi_VN-vais1000-medium.onnx",
                 "zh": MODELS_DIR / "tts" / "zh_CN-huayan-medium.onnx"}
 
 
+def speech_segments(text, lang="zh"):
+    """Keep punctuation and decimals while bounding the work before the first audio."""
+    limit = 160 if lang == "vi" else 80
+    parts = []
+    for sentence in re.split(r"(?<=[。！？!?;；，：])\s*|(?<=[.,:])(?=\s|\D|$)\s*", text):
+        sentence = sentence.strip()
+        while len(sentence) > limit:
+            end = sentence.rfind(" ", 0, limit + 1)
+            if end < limit // 2:
+                end = limit
+            # Do not split a decimal/number at an arbitrary character boundary.
+            for number in re.finditer(r"\d+(?:[.,:]\d+)*", sentence):
+                if number.start() < end < number.end():
+                    end = number.start() or number.end()
+                    break
+            parts.append(sentence[:end].strip())
+            sentence = sentence[end:].strip()
+        if sentence:
+            parts.append(sentence)
+    return parts
+
+
 class SpeechTTS:
     sample_rate = 24000
     voice_cloning_supported = False
@@ -57,7 +79,7 @@ class SpeechTTS:
             from piper.config import PiperConfig
             import onnxruntime as ort
             options = ort.SessionOptions()
-            options.intra_op_num_threads = 2
+            options.intra_op_num_threads = 4
             options.inter_op_num_threads = 1
             options.add_session_config_entry("session.intra_op.allow_spinning", "0")
             options.add_session_config_entry("session.inter_op.allow_spinning", "0")
@@ -163,7 +185,7 @@ class SpeechTTS:
 
     def iter_audio(self, text, lang="zh"):
         """Sentence-chunked synthesis, not token-level or voice-cloning inference."""
-        parts = [part.strip() for part in re.split(r"(?<=[。！？.!?;；])\s*", text) if part.strip()]
+        parts = speech_segments(text, lang)
         if not parts:
             raise ValueError("Cannot synthesize empty text")
         for part in parts:
@@ -182,7 +204,8 @@ class StreamingTTS:
         self.tts = SpeechTTS(session, model_path)
 
     def synthesize_stream(self, text, lang="zh"):
-        return self.tts.synthesize(text, lang)
+        chunks = list(self.iter_audio(text, lang))
+        return chunks[0] if len(chunks) == 1 else np.concatenate(chunks)
 
     def iter_audio(self, text, lang="zh"):
         yield from self.tts.iter_audio(text, lang)

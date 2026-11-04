@@ -1,0 +1,176 @@
+{
+  "threads": 1,
+  "cache_enabled": false,
+  "sample_rate": 24000,
+  "rows": [
+    {
+      "lang": "vi",
+      "text": "Dừng máy ngay.",
+      "repeat": 0,
+      "ms": 88.58930005226284,
+      "samples": 15604,
+      "duration_s": 0.6501666666666667,
+      "backend": "piper_vi_offline"
+    },
+    {
+      "lang": "vi",
+      "text": "Kiểm tra áp suất dầu trước khi khởi động máy.",
+      "repeat": 0,
+      "ms": 263.9528000727296,
+      "samples": 47648,
+      "duration_s": 1.9853333333333334,
+      "backend": "piper_vi_offline"
+    },
+    {
+      "lang": "vi",
+      "text": "Tôi muốn giới thiệu với bạn rằng, đây là giáo sư của chúng tôi, và đây là giám đốc của chúng tôi.",
+      "repeat": 0,
+      "ms": 613.3701000362635,
+      "samples": 115357,
+      "duration_s": 4.806541666666667,
+      "backend": "piper_vi_offline"
+    },
+    {
+      "lang": "vi",
+      "text": "Dừng máy ngay.",
+      "repeat": 1,
+      "ms": 75.66480000969023,
+      "samples": 14768,
+      "duration_s": 0.6153333333333333,
+      "backend": "piper_vi_offline"
+    },
+    {
+      "lang": "vi",
+      "text": "Kiểm tra áp suất dầu trước khi khởi động máy.",
+      "repeat": 1,
+      "ms": 232.96459997072816,
+      "samples": 50156,
+      "duration_s": 2.0898333333333334,
+      "backend": "piper_vi_offline"
+    },
+    {
+      "lang": "vi",
+      "text": "Tôi muốn giới thiệu với bạn rằng, đây là giáo sư của chúng tôi, và đây là giám đốc của chúng tôi.",
+      "repeat": 1,
+      "ms": 565.385099966079,
+      "samples": 113964,
+      "duration_s": 4.7485,
+      "backend": "piper_vi_offline"
+    },
+    {
+      "lang": "vi",
+      "text": "Dừng máy ngay.",
+      "repeat": 2,
+      "ms": 83.17619992885739,
+      "samples": 14768,
+      "duration_s": 0.6153333333333333,
+      "backend": "piper_vi_offline"
+    },
+    {
+      "lang": "vi",
+      "text": "Kiểm tra áp suất dầu trước khi khởi động máy.",
+      "repeat": 2,
+      "ms": 245.2992000617087,
+      "samples": 49320,
+      "duration_s": 2.055,
+      "backend": "piper_vi_offline"
+    },
+    {
+      "lang": "vi",
+      "text": "Tôi muốn giới thiệu với bạn rằng, đây là giáo sư của chúng tôi, và đây là giám đốc của chúng tôi.",
+      "repeat": 2,
+      "ms": 565.1823999360204,
+      "samples": 117029,
+      "duration_s": 4.8762083333333335,
+      "backend": "piper_vi_offline"
+    },
+    {
+      "lang": "zh",
+      "text": "立即停机。",
+      "repeat": 0,
+      "ms": 147.27809990290552,
+      "samples": 27586,
+      "duration_s": 1.1494166666666668,
+      "backend": "piper_zh_offline"
+    },
+    {
+      "lang": "zh",
+      "text": "启动机器之前，请检查油压。",
+      "repeat": 0,
+      "ms": 278.86279998347163,
+      "samples": 57679,
+      "duration_s": 2.4032916666666666,
+      "backend": "piper_zh_offline"
+    },
+    {
+      "lang": "zh",
+      "text": "请先关闭电源，然后检查设备和生产线，确认安全之后再重新启动机器。",
+      "repeat": 0,
+      "ms": 811.1421000212431,
+      "samples": 156596,
+      "duration_s": 6.5248333333333335,
+      "backend": "piper_zh_offline"
+    },
+    {
+      "lang": "zh",
+      "text": "立即停机。",
+      "repeat": 1,
+      "ms": 141.75910002086312,
+      "samples": 29815,
+      "duration_s": 1.2422916666666666,
+      "backend": "piper_zh_offline"
+    },
+    {
+      "lang": "zh",
+      "text": "启动机器之前，请检查油压。",
+      "repeat": 1,
+      "ms": 290.5227999435738,
+      "samples": 58515,
+      "duration_s": 2.438125,
+      "backend": "piper_zh_offline"
+    },
+    {
+      "lang": "zh",
+      "text": "请先关闭电源，然后检查设备和生产线，确认安全之后再重新启动机器。",
+      "repeat": 1,
+      "ms": 843.4961000457406,
+      "samples": 149909,
+      "duration_s": 6.246208333333334,
+      "backend": "piper_zh_offline"
+    },
+    {
+      "lang": "zh",
+      "text": "立即停机。",
+      "repeat": 2,
+      "ms": 131.01909996476024,
+      "samples": 30094,
+      "duration_s": 1.2539166666666666,
+      "backend": "piper_zh_offline"
+    },
+    {
+      "lang": "zh",
+      "text": "启动机器之前，请检查油压。",
+      "repeat": 2,
+      "ms": 264.9354999884963,
+      "samples": 57122,
+      "duration_s": 2.3800833333333333,
+      "backend": "piper_zh_offline"
+    },
+    {
+      "lang": "zh",
+      "text": "请先关闭电源，然后检查设备和生产线，确认安全之后再重新启动机器。",
+      "repeat": 2,
+      "ms": 715.6298999907449,
+      "samples": 140435,
+      "duration_s": 5.851458333333333,
+      "backend": "piper_zh_offline"
+    }
+  ],
+  "dsp_30ms_frame_mean_ms": 0.6407864500069991,
+  "profile": "         9246 function calls in 6.358 seconds\n\n   Ordered by: cumulative time\n   List reduced from 150 to 20 due to restriction <20>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       18    0.001    0.000    6.356    0.353 D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\tts\\cosyvoice.py:51(_piper)\n       36    0.002    0.000    6.316    0.175 D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\myenv\\Lib\\site-packages\\piper\\voice.py:333(synthesize)\n       18    0.000    0.000    6.308    0.350 D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\myenv\\Lib\\site-packages\\piper\\voice.py:487(phoneme_ids_to_audio)\n       18    6.281    0.349    6.282    0.349 D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\myenv\\Lib\\site-packages\\onnxruntime\\capi\\onnxruntime_inference_collection.py:255(run)\n       18    0.000    0.000    0.037    0.002 D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\audio\\preprocess.py:184(resample)\n       18    0.001    0.000    0.035    0.002 D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\myenv\\Lib\\site-packages\\scipy\\signal\\_signaltools.py:3866(resample_poly)\n       18    0.000    0.000    0.024    0.001 D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\myenv\\Lib\\site-packages\\piper\\voice.py:202(phonemize)\n       18    0.000    0.000    0.023    0.001 D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\myenv\\Lib\\site-packages\\piper\\phonemize_espeak.py:22(phonemize)\n       18    0.000    0.000    0.020    0.001 D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\myenv\\Lib\\site-packages\\scipy\\signal\\_upfirdn.py:108(upfirdn)\n       18    0.018    0.001    0.019    0.001 D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\myenv\\Lib\\site-packages\\scipy\\signal\\_upfirdn.py:91(apply_filter)\n       18    0.018    0.001    0.018    0.001 {built-in method piper.espeakbridge.set_voice}\n       18    0.002    0.000    0.013    0.001 D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\myenv\\Lib\\site-packages\\scipy\\signal\\_fir_filter_design.py:253(firwin)\n       18    0.000    0.000    0.007    0.000 D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\myenv\\Lib\\site-packages\\scipy\\signal\\windows\\_windows.py:2387(get_window)\n       18    0.006    0.000    0.007    0.000 D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\myenv\\Lib\\site-packages\\scipy\\signal\\windows\\_windows.py:1202(kaiser)\n       18    0.004    0.000    0.004    0.000 {built-in method piper.espeakbridge.get_phonemes}\n       18    0.000    0.000    0.003    0.000 C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\pathlib.py:886(is_file)\n       18    0.000    0.000    0.003    0.000 C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\pathlib.py:835(stat)\n       18    0.003    0.000    0.003    0.000 {built-in method nt.stat}\n       36    0.000    0.000    0.002    0.000 D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\myenv\\Lib\\site-packages\\scipy\\_lib\\array_api_extra\\_delegation.py:687(sinc)\n       36    0.002    0.000    0.002    0.000 {method 'astype' of 'numpy.ndarray' objects}\n\n\n",
+  "source_sha256": {
+    "tts/cosyvoice.py": "87c3156384811e40fb2dc0fc1aac074e3e03afa5efa792bfb110f8c74a1ef4f8",
+    "audio/preprocess.py": "6db04c655beb724b75f449a95e42781414a24b2fee8fff048cb4bc096093fafa",
+    "pipeline.py": "caf4abed454ea8a2aaabd4b4b0ec95e6d0220bbc79db6e4a4bb27353ba1b7bc6"
+  }
+}

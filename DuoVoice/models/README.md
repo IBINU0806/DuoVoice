@@ -54,8 +54,9 @@ $env:DUOVOICE_ALLOW_ONLINE_TTS = '0'
 .\myenv\Scripts\python.exe benchmarks\run_pipeline_replay.py --pair both --limit 1 --output .system_generated\model_check.json
 ```
 
-Theo dõi backend trong log/output. Ready của pipeline kiểm tra ASR/NMT; thử TTS
-cả hai voice riêng để biết voice nào đang thiếu. Không đổi tên text placeholder
+Theo dõi backend trong log/output. Ready của pipeline kiểm tra ASR/NMT và thử
+cả hai voice TTS với cache tắt; thiếu backend speech sẽ báo lỗi khởi tạo.
+Không đổi tên text placeholder
 thành `.bin`, `.model` hay `.onnx` để vượt bước load.
 
 ## Workflow export tùy chọn

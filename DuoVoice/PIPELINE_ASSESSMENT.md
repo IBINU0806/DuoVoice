@@ -46,11 +46,16 @@ Việt ↔ Trung đồng thời cho hai người, cần định tuyến micropho
 luồng output riêng, hoặc speaker separation/diarization đã đánh giá. Bản hiện tại
 đổi chiều thủ công, không tự nhận diện hai người nói chồng nhau.
 
-ASR hiện dùng endpoint 450 ms rồi giải mã utterance. TTS live tạo speech cho cả
-utterance trước khi phát; API chia câu có sẵn nhưng chưa phải token-streaming.
+ASR hiện dùng endpoint 450 ms rồi giải mã utterance. Sau khi NMT dịch hoàn chỉnh,
+TTS live/GUI sinh và phát từng cụm, giữ một full WAV để xuất; chưa phải token-streaming.
 Vì vậy không thể gọi bản hiện tại là simultaneous interpretation dưới 500 ms.
 Muốn giảm mạnh độ trễ cần ASR streaming chuyên dụng, chính sách chốt prefix dịch,
 TTS phát chunk sớm và kiểm thử việc sửa/dừng bản dịch khi câu nguồn chưa hoàn tất.
+
+Lượt sửa local 04/11 đã bổ sung phát TTS từng cụm, buffer capture có giới hạn chính
+xác, hủy GUI request qua các stage và kiểm tra WAV dài; xem
+[đối chiếu Phase 3/kế hoạch](docs/PHASE3_REVIEW_AND_PLAN_2026_11_04.md). Đây là các
+thay đổi source mới, chưa biến mốc benchmark đầy đủ bên dưới thành số liệu build mới.
 
 ## TTS có voice cloning không?
 

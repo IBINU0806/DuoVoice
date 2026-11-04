@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-11-04T06:52:46.099000+00:00",
+  "runtime": {
+    "python": "3.12.8 (tags/v3.12.8:2dc476b, Dec  3 2024, 19:30:04) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "source_sha256": {
+      "pipeline.py": "745bcf81c0424403e004e2323a71860cdee6290614360e79872aa1f1465ae7c1",
+      "asr/phowhisper.py": "d155b7fb2d7eda945b08ed14febd58e964019eedc40aaedc2f39bc4cc06bfff0",
+      "asr/whisper.py": "2db453f1cc880f8b81754a472941c3c0d68265ce59ef68b1b8df9dc8fd52f449",
+      "nmt/nllb.py": "fbeee63b8a61f62ca2905358ee39d8afd41beded5d1e6a5c7c125744cfa44f2a",
+      "tts/cosyvoice.py": "c76a84aa8a71aeb262f416da76f15d3b84aaa1352ea65c32f6657f0d994492cb",
+      "audio/aec.py": "5c4795fe51187013c571d171a8e2853311980745967d427bd366f912d79ff893",
+      "audio/playback.py": "279ba6563a2f45ce65da3683fb85b6ab1c35c75c7b34dca68eb2fa5e203d5836",
+      "config.py": "588bddf0e9a8b354e27881a9d3349ff7121f1a19f365d988acae98703f447643"
+    },
+    "packages": {
+      "torch": "2.11.0",
+      "transformers": "5.15.0",
+      "faster-whisper": "1.2.1",
+      "piper-tts": "1.8.0",
+      "onnxruntime": "1.22.1"
+    }
+  },
+  "real_models": true,
+  "tts_cache_enabled": false,
+  "physical_playback_requested": true,
+  "physical_microphone": false,
+  "physical_qdc_device": false,
+  "acoustic_full_duplex_verified": false,
+  "realtime_input_pacing": true,
+  "warmup_ms": 21811.999999918044,
+  "input_frames_dropped": 0,
+  "utterances_rejected": 0,
+  "mean_speech_end_to_waveform_ms": 5078.50000000326,
+  "failures": [],
+  "passed": true,
+  "inputs": [
+    {
+      "id": "VM-0223",
+      "pair": "vi-zh",
+      "source_audio": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\data\\Vie-Man dataset\\Vie_voice\\VM-0223.wav",
+      "duration_s": 2.2186875,
+      "generated_segments": 1,
+      "reference_source": "Bạn đã mang hộ chiếu chưa?",
+      "reference_target": "你带护照了吗？"
+    },
+    {
+      "id": "VM-0237",
+      "pair": "vi-zh",
+      "source_audio": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\data\\Vie-Man dataset\\Vie_voice\\VM-0237.wav",
+      "duration_s": 5.897875,
+      "generated_segments": 1,
+      "reference_source": "Tôi xin được giới thiệu cho các bạn trước chút, vị này là giáo sư trường tôi, vị này là hiệu trưởng trường tôi.",
+      "reference_target": "我给大家介绍一下，这位是我们学校的教授，这位是我们学校的校长。"
+    },
+    {
+      "id": "VM-0223",
+      "pair": "zh-vi",
+      "source_audio": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\data\\Vie-Man dataset\\Man_voice\\VM-0223.wav",
+      "duration_s": 1.776,
+      "generated_segments": 1,
+      "reference_source": "你带护照了吗？",
+      "reference_target": "Bạn đã mang hộ chiếu chưa?"
+    },
+    {
+      "id": "VM-0237",
+      "pair": "zh-vi",
+      "source_audio": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\data\\Vie-Man dataset\\Man_voice\\VM-0237.wav",
+      "duration_s": 6.744,
+      "generated_segments": 1,
+      "reference_source": "我给大家介绍一下，这位是我们学校的教授，这位是我们学校的校长。",
+      "reference_target": "Tôi xin được giới thiệu cho các bạn trước chút, vị này là giáo sư trường tôi, vị này là hiệu trưởng trường tôi."
+    }
+  ],
+  "results": [
+    {
+      "pair": "vi-zh",
+      "transcript": "bạn xem hộ chiếu chưa.",
+      "translation": "你看过吗?",
+      "asr_ms": 2361.1648998921737,
+      "nmt_ms": 541.2903000833467,
+      "queue_wait_ms": 0.0,
+      "asr_backend": "faster-whisper",
+      "nmt_backend": "nllb_pytorch",
+      "tts_backend": "piper_zh_offline",
+      "physical_device_e2e": false,
+      "playback_enabled": true,
+      "playback_started": true,
+      "tts_ms": 90.82429995760322,
+      "tts_wall_ms": 90.82429995760322,
+      "tts_first_chunk_ms": 90.82429995760322,
+      "tts_chunk_count": 1,
+      "playback_streamed": false,
+      "tts_chunk_backends": [
+        "piper_zh_offline"
+      ],
+      "tts_cache_enabled": false,
+      "speech_end_to_waveform_ms": 3453.000000095926,
+      "output_wav": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\.system_generated\\phase3_review_20261104\\replay_final_audio\\001.wav",
+      "playback_timing": "driver_clock_and_latency_estimate",
+      "speech_end_to_playback_ms": 4274.317460367456
+    },
+    {
+      "pair": "vi-zh",
+      "transcript": "tôi xin được giới thiệu cho các bạn chút chút vị này là giáo sư trưởng tôi vị này là hiệu trưởng trưởng tôi.",
+      "translation": "我可以让你们认识我,我这个教授,我这个校长.",
+      "asr_ms": 2548.8738999702036,
+      "nmt_ms": 949.1147000808269,
+      "queue_wait_ms": 0.0,
+      "asr_backend": "faster-whisper",
+      "nmt_backend": "nllb_pytorch",
+      "tts_backend": "piper_zh_offline",
+      "physical_device_e2e": false,
+      "playback_enabled": true,
+      "playback_started": true,
+      "playback_timing": "driver_clock_and_latency_estimate",
+      "speech_end_to_playback_ms": 4727.317460346967,
+      "tts_ms": 341.0016999114305,
+      "tts_wall_ms": 3125.0933000119403,
+      "tts_first_chunk_ms": 123.04910004604608,
+      "tts_chunk_count": 3,
+      "playback_streamed": true,
+      "tts_chunk_backends": [
+        "piper_zh_offline",
+        "piper_zh_offline",
+        "piper_zh_offline"
+      ],
+      "tts_cache_enabled": false,
+      "speech_end_to_waveform_ms": 7062.999999965541,
+      "output_wav": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\.system_generated\\phase3_review_20261104\\replay_final_audio\\002.wav"
+    },
+    {
+      "pair": "zh-vi",
+      "transcript": "你戴護照了嗎?",
+      "translation": "Anh có hộ chiếu không?",
+      "asr_ms": 1599.4069000007585,
+      "nmt_ms": 579.3559999438003,
+      "queue_wait_ms": 0.0,
+      "asr_backend": "transformers",
+      "nmt_backend": "nllb_pytorch",
+      "tts_backend": "piper_vi_offline",
+      "physical_device_e2e": false,
+      "playback_enabled": true,
+      "playback_started": true,
+      "tts_ms": 94.57750001456589,
+      "tts_wall_ms": 94.57750001456589,
+      "tts_first_chunk_ms": 94.57750001456589,
+      "tts_chunk_count": 1,
+      "playback_streamed": false,
+      "tts_chunk_backends": [
+        "piper_vi_offline"
+      ],
+      "tts_cache_enabled": false,
+      "speech_end_to_waveform_ms": 2734.99999998603,
+      "output_wav": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\.system_generated\\phase3_review_20261104\\replay_final_audio\\003.wav",
+      "playback_timing": "driver_clock_and_latency_estimate",
+      "speech_end_to_playback_ms": 3321.317460387945
+    },
+    {
+      "pair": "zh-vi",
+      "transcript": "我给大家介绍一下, 这位是我们学校的教授,这位是我们学校的校长。",
+      "translation": "Tôi muốn giới thiệu với bạn rằng, đây là giáo sư của chúng tôi, và đây là giám đốc của chúng tôi.",
+      "asr_ms": 2253.989199991338,
+      "nmt_ms": 1430.2836999995634,
+      "queue_wait_ms": 0.0,
+      "asr_backend": "transformers",
+      "nmt_backend": "nllb_pytorch",
+      "tts_backend": "piper_vi_offline",
+      "physical_device_e2e": false,
+      "playback_enabled": true,
+      "playback_started": true,
+      "playback_timing": "driver_clock_and_latency_estimate",
+      "speech_end_to_playback_ms": 4946.317460387945,
+      "tts_ms": 313.8851000694558,
+      "tts_wall_ms": 2930.210000020452,
+      "tts_first_chunk_ms": 143.65290000569075,
+      "tts_chunk_count": 3,
+      "playback_streamed": true,
+      "tts_chunk_backends": [
+        "piper_vi_offline",
+        "piper_vi_offline",
+        "piper_vi_offline"
+      ],
+      "tts_cache_enabled": false,
+      "speech_end_to_waveform_ms": 7062.999999965541,
+      "output_wav": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\.system_generated\\phase3_review_20261104\\replay_final_audio\\004.wav"
+    }
+  ],
+  "measurement_note": "WAV replay through live software pipeline. Includes endpoint/queue waits only with realtime pacing; speaker DAC scheduling is not acoustic onset. No quality or Snapdragon E2E claim."
+}

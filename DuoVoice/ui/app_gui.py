@@ -10,6 +10,7 @@ Dataset presets are test inputs, not substitutes for model predictions.
 
 import sys
 import time
+from concurrent.futures import CancelledError
 import threading
 import queue
 import math
@@ -523,7 +524,7 @@ class DuoVoiceGUI:
         self.btn_run_custom.pack(side=tk.RIGHT)
 
         # ══════════════════════════════════════════════════════════════════
-        # 4.5. Real-Time Streaming Simultaneous Translation Box
+        # 4.5. Live capture status and optional interim results
         # ══════════════════════════════════════════════════════════════════
         interim_frame = tk.Frame(
             self.root, bg="#0b1329", padx=12, pady=7, highlightthickness=1, highlightbackground="#1d4ed8"
@@ -535,7 +536,7 @@ class DuoVoiceGUI:
 
         tk.Label(
             top_interim,
-            text="⚡ LIVE SIMULTANEOUS STREAMING (DỊCH SONG SONG KHI ĐANG NÓI)",
+            text="🎙 LIVE MIC — NHẬN DẠNG VÀ DỊCH SAU KHI NGẮT CÂU",
             font=("Segoe UI", 9, "bold"),
             fg="#38bdf8",
             bg="#0b1329"
@@ -554,7 +555,7 @@ class DuoVoiceGUI:
 
         self.lbl_interim_src = tk.Label(
             interim_frame,
-            text="🗣️ Đang nghe: (Bắt đầu nói để thấy nhận diện từng từ theo thời gian thực...)",
+            text="🗣️ Đang nghe: Nói vào mic, sau đó ngừng một nhịp để nhận dạng.",
             font=("Segoe UI", 10),
             fg="#93c5fd",
             bg="#0b1329",
@@ -564,7 +565,7 @@ class DuoVoiceGUI:
 
         self.lbl_interim_tgt = tk.Label(
             interim_frame,
-            text="⚡ Dịch song song: (Bản dịch tạm thời chạy song song, khi kết thúc câu dịch chốt siêu tốc)",
+            text="🔊 Lời dịch được phát từng cụm sau khi có bản dịch hoàn chỉnh.",
             font=("Segoe UI", 10, "bold"),
             fg="#fbcfe8",
             bg="#0b1329",
@@ -900,7 +901,7 @@ class DuoVoiceGUI:
     def _update_voice_state(self, state: str):
         try:
             if state == "speech_start":
-                self.lbl_mic_status.configure(text="🗣️ Đang nhận diện giọng nói & dịch song song...", fg="#38bdf8")
+                self.lbl_mic_status.configure(text="🗣️ Đang thu giọng nói; ngừng một nhịp để nhận dạng và dịch...", fg="#38bdf8")
                 self.lbl_interim_badge.configure(text="⚡ ĐANG NÓI", bg="#1d4ed8", fg="#ffffff")
             elif state == "endpoint":
                 self.lbl_mic_status.configure(text="⏸️ Người đọc dừng nói ➔ Đang chốt dịch câu hoàn chỉnh...", fg="#f59e0b")
@@ -911,7 +912,7 @@ class DuoVoiceGUI:
     def _clear_interim_display(self):
         try:
             self.lbl_interim_src.configure(text="🗣️ Đang nghe: (Sẵn sàng nhận diện câu tiếp theo...)")
-            self.lbl_interim_tgt.configure(text="⚡ Dịch song song: (Chờ câu nói mới...)")
+            self.lbl_interim_tgt.configure(text="🔊 Chờ câu nói mới để dịch và phát lời đọc.")
             self.lbl_interim_badge.configure(text=" CHỜ NÓI ", bg="#1e293b", fg="#94a3b8")
         except Exception:
             pass
@@ -1035,7 +1036,8 @@ class DuoVoiceGUI:
         if not text:
             messagebox.showwarning("Thông báo", "Vui lòng nhập câu bạn muốn dịch vào ô văn bản!")
             return
-        threading.Thread(target=self._execute_inference_thread, args=(text, "Custom Input", (self.current_src, self.current_tgt)), daemon=True).start()
+        threading.Thread(target=self._execute_inference_thread,
+                         args=(text, "Custom Input", (self.current_src, self.current_tgt), self.pipeline.response_context), daemon=True).start()
 
     def _run_selected_preset(self):
         val = self.combo_presets.get()
@@ -1048,14 +1050,18 @@ class DuoVoiceGUI:
             text = val.strip()
             desc = "Preset"
 
-        threading.Thread(target=self._execute_inference_thread, args=(text, desc, (self.current_src, self.current_tgt)), daemon=True).start()
+        threading.Thread(target=self._execute_inference_thread,
+                         args=(text, desc, (self.current_src, self.current_tgt), self.pipeline.response_context), daemon=True).start()
 
-    def _execute_inference_thread(self, text, source_desc="Preset", pair=None):
+    def _execute_inference_thread(self, text, source_desc="Preset", pair=None, expected_context=None):
         src_lang, tgt_lang = pair or (self.current_src, self.current_tgt)
+        context = self.pipeline.response_context if expected_context is None else expected_context
         self.root.after(0, self.btn_run_test.configure, {"state": tk.DISABLED})
         self.root.after(0, self.btn_run_audio.configure, {"state": tk.DISABLED})
 
         try:
+            if context != self.pipeline.response_context:
+                raise CancelledError("Speech request cancelled")
             t0 = time.perf_counter()
             self.root.after(0, self.lbl_mic_status.configure, {"text": f"Running preset test: '{text[:40]}...'", "fg": "#38bdf8"})
             self.root.after(0, self._append_log, f"{src_lang.upper()} (Source)", text)
@@ -1068,6 +1074,8 @@ class DuoVoiceGUI:
             t_nmt = time.perf_counter()
             translated = self.pipeline.nmt.translate(text, src_lang=src_lang, tgt_lang=tgt_lang)
             nmt_ms = (time.perf_counter() - t_nmt) * 1000.0
+            if context != self.pipeline.response_context:
+                raise CancelledError("Speech request cancelled")
 
             nmt_str = f"{nmt_ms:.1f} ms" if nmt_ms < 10 else f"{nmt_ms:.0f} ms"
             nmt_sub = "NLLB-200 neural inference"
@@ -1078,11 +1086,10 @@ class DuoVoiceGUI:
             self.root.after(0, self.card_nmt_sub.configure, {"text": nmt_sub})
 
             # 2. TTS speech synthesis
-            t_tts = time.perf_counter()
-            audio = self.pipeline.tts.synthesize_stream(translated, lang=tgt_lang)
-            tts_ms = (time.perf_counter() - t_tts) * 1000.0
+            audio, speech = self.pipeline.synthesize_speech(translated, tgt_lang, expected_context=context)
+            tts_ms = speech["tts_ms"]
             self._last_audio = audio
-            tts_backend = self.pipeline.tts.tts.last_backend
+            tts_backend = speech["tts_backend"]
 
             tts_str = format_tts_latency(tts_ms)
             self.root.after(0, self.card_tts.configure, {"text": tts_str})
@@ -1097,6 +1104,9 @@ class DuoVoiceGUI:
             self.root.after(0, self._append_log, "Timing Breakdown",
                             f"ASR: N/A (text preset) | NMT: {nmt_str} | TTS: {tts_str} | Total: {tot_ms:.0f}ms")
 
+            if audio is not None and len(audio) > 0 and not speech["playback_streamed"]:
+                self.pipeline._play_audio(audio, expected_context=context)
+
             # Record benchmark
             self._benchmark_records.append({
                 "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -1107,18 +1117,22 @@ class DuoVoiceGUI:
                 "asr_ms": None,
                 "nmt_ms": round(nmt_ms, 2),
                 "tts_ms": round(tts_ms, 2),
+                "tts_wall_ms": round(speech["tts_wall_ms"], 2),
+                "tts_first_chunk_ms": round(speech["tts_first_chunk_ms"], 2),
+                "tts_chunk_count": speech["tts_chunk_count"],
+                "tts_backend": speech["tts_backend"],
+                "tts_chunk_backends": speech["tts_chunk_backends"],
+                "tts_cache_enabled": speech["tts_cache_enabled"],
                 "total_e2e_ms": round(tot_ms, 2)
             })
-
-            # 5. Play audio output non-blocking
-            if audio is not None and len(audio) > 0:
-                self.pipeline._play_audio(audio)
 
             self.root.after(0, self.lbl_mic_status.configure, {
                 "text": "Preset test finished successfully. Ready for next query.",
                 "fg": "#34d399"
             })
 
+        except CancelledError:
+            self.root.after(0, self.lbl_mic_status.configure, {"text": "Đã hủy phát lời dịch.", "fg": "#94a3b8"})
         except Exception as e:
             self.root.after(0, self.lbl_mic_status.configure, {"text": f"Error: {e}", "fg": "#f43f5e"})
         finally:
@@ -1181,11 +1195,15 @@ class DuoVoiceGUI:
         self.btn_run_audio.configure(state=tk.DISABLED)
         selection = self._resolve_preset_audio(self.combo_presets.get())
         pair = (self.current_src, self.current_tgt)
-        threading.Thread(target=self._execute_audio_thread, args=(selection, pair), daemon=True).start()
+        threading.Thread(target=self._execute_audio_thread,
+                         args=(selection, pair, self.pipeline.response_context), daemon=True).start()
 
-    def _execute_audio_thread(self, selection, pair):
+    def _execute_audio_thread(self, selection, pair, expected_context=None):
         src_lang, tgt_lang = pair
+        context = self.pipeline.response_context if expected_context is None else expected_context
         try:
+            if context != self.pipeline.response_context:
+                raise CancelledError("Speech request cancelled")
             import soundfile as sf
             import numpy as np
 
@@ -1217,6 +1235,8 @@ class DuoVoiceGUI:
             t_asr = time.perf_counter()
             asr_text = self.pipeline.transcribe_audio(data, sample_rate=SAMPLE_RATE, pair=pair)
             asr_ms = (time.perf_counter() - t_asr) * 1000.0
+            if context != self.pipeline.response_context:
+                raise CancelledError("Speech request cancelled")
 
             # Audio testing must use the ASR result, never the dataset transcript.
             if not asr_text:
@@ -1230,6 +1250,8 @@ class DuoVoiceGUI:
             t_nmt = time.perf_counter()
             translated = self.pipeline.nmt.translate(asr_text, src_lang=src_lang, tgt_lang=tgt_lang)
             nmt_ms = (time.perf_counter() - t_nmt) * 1000.0
+            if context != self.pipeline.response_context:
+                raise CancelledError("Speech request cancelled")
 
             nmt_str = f"{nmt_ms:.1f} ms" if nmt_ms < 10 else f"{nmt_ms:.0f} ms"
             nmt_sub = "NLLB-200 neural inference"
@@ -1240,11 +1262,10 @@ class DuoVoiceGUI:
             self.root.after(0, self.card_nmt_sub.configure, {"text": nmt_sub})
 
             # 4. Neural TTS Synthesis
-            t_tts = time.perf_counter()
-            audio_out = self.pipeline.tts.synthesize_stream(translated, lang=tgt_lang)
-            tts_ms = (time.perf_counter() - t_tts) * 1000.0
+            audio_out, speech = self.pipeline.synthesize_speech(translated, tgt_lang, expected_context=context)
+            tts_ms = speech["tts_ms"]
             self._last_audio = audio_out
-            tts_backend = self.pipeline.tts.tts.last_backend
+            tts_backend = speech["tts_backend"]
 
             tts_str = format_tts_latency(tts_ms)
             self.root.after(0, self.card_tts.configure, {"text": tts_str})
@@ -1259,6 +1280,9 @@ class DuoVoiceGUI:
             self.root.after(0, self._append_log, "Timing Breakdown",
                             f"ASR: {asr_ms:.0f}ms | NMT: {nmt_str} | TTS: {tts_str} | Total: {tot_ms:.0f}ms")
 
+            if audio_out is not None and len(audio_out) > 0 and not speech["playback_streamed"]:
+                self.pipeline._play_audio(audio_out, sample_rate=24000, expected_context=context)
+
             self._benchmark_records.append({
                 "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
                 "source": asr_text,
@@ -1268,17 +1292,21 @@ class DuoVoiceGUI:
                 "asr_ms": round(asr_ms, 2),
                 "nmt_ms": round(nmt_ms, 2),
                 "tts_ms": round(tts_ms, 2),
+                "tts_wall_ms": round(speech["tts_wall_ms"], 2),
+                "tts_first_chunk_ms": round(speech["tts_first_chunk_ms"], 2),
+                "tts_chunk_count": speech["tts_chunk_count"],
+                "tts_backend": speech["tts_backend"],
+                "tts_chunk_backends": speech["tts_chunk_backends"],
+                "tts_cache_enabled": speech["tts_cache_enabled"],
                 "total_e2e_ms": round(tot_ms, 2),
             })
-
-            # 6. Play translated audio
-            if audio_out is not None and len(audio_out) > 0:
-                self.pipeline._play_audio(audio_out, sample_rate=24000)
 
             self.root.after(0, self.lbl_mic_status.configure, {
                 "text": f"Hoàn tất thử nghiệm audio [{sample_id}]! Đã phát âm bản dịch.",
                 "fg": "#34d399"
             })
+        except CancelledError:
+            self.root.after(0, self.lbl_mic_status.configure, {"text": "Đã hủy phát lời dịch.", "fg": "#94a3b8"})
         except Exception as e:
             self.root.after(0, self.lbl_mic_status.configure, {"text": f"Audio test error: {e}", "fg": "#f43f5e"})
         finally:

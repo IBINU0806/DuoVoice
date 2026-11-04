@@ -197,7 +197,8 @@ class StreamingASR:
 
     def __init__(self, session=None, model_path=None, asr_engine=None):
         self.asr = asr_engine if asr_engine is not None else WhisperASR()
-        self.buffer: np.ndarray = np.zeros(0, dtype=np.float32)
+        self._buffer_storage = np.empty(MAX_ASR_BUFFER_SAMPLES, dtype=np.float32)
+        self.buffer = self._buffer_storage[:0]
         self.last_call_time = time.time()
 
         # ── Adaptive VAD & Endpoint Parameters ──
@@ -262,6 +263,18 @@ class StreamingASR:
         if len(chunk) == 0:
             return None
 
+        # Keep each capture decision small even if a caller supplies a large block.
+        frame_size = SAMPLE_RATE * 30 // 1000
+        if len(chunk) > frame_size:
+            texts = [self.process_stream(chunk[i:i + frame_size]) for i in range(0, len(chunk), frame_size)]
+            return " ".join(text for text in texts if text) or None
+
+        if self._speech_seen and len(self.buffer) + len(chunk) > MAX_ASR_BUFFER_SAMPLES:
+            available = MAX_ASR_BUFFER_SAMPLES - len(self.buffer)
+            first = self.process_stream(chunk[:available])
+            second = self.process_stream(chunk[available:])
+            return " ".join(text for text in (first, second) if text) or None
+
         # Frame energy metrics
         chunk_rms = float(np.sqrt(np.mean(chunk ** 2)))
         chunk_peak = float(np.max(np.abs(chunk)))
@@ -307,10 +320,8 @@ class StreamingASR:
 
                     # Attach pre-roll buffer to preserve initial syllables
                     preroll_list = list(self._preroll)
-                    if preroll_list:
-                        self.buffer = np.concatenate(preroll_list + [chunk])
-                    else:
-                        self.buffer = chunk.copy()
+                    for frame in preroll_list + [chunk]:
+                        self._append_audio(frame)
                     self._preroll.clear()
 
                     if self.on_state_change:
@@ -329,7 +340,7 @@ class StreamingASR:
                 return None
         else:
             # ── Speech in Progress ──
-            self.buffer = np.concatenate([self.buffer, chunk])
+            self._append_audio(chunk)
             if is_speech:
                 self._speech_samples += len(chunk)
                 self._trailing_silence_samples = 0
@@ -344,8 +355,8 @@ class StreamingASR:
                   f"rms={chunk_rms:.5f}, floor={self.noise_floor:.5f}, speech={self._speech_seen}, "
                   f"sil={self._trailing_silence_samples}/{self._endpoint_silence_samples}")
 
-        # ── Hard cap: Mid-speech buffer overflow protection (10s) ──
-        if self._speech_seen and len(self.buffer) > MAX_ASR_BUFFER_SAMPLES:
+        # Flush exactly at Whisper's audio window and retain the next frame.
+        if self._speech_seen and len(self.buffer) >= MAX_ASR_BUFFER_SAMPLES:
             return self._transcribe("max-utterance")
 
         # ── Parallel / Streaming Interim Transcription ──
@@ -453,10 +464,11 @@ class StreamingASR:
               f"({len(audio)/SAMPLE_RATE:.2f}s, trigger={reason}, peak={utt_peak:.3f})…")
 
         active_lang = getattr(self.asr, "language", None)
-        raw_text = self.asr.transcribe(audio, language=active_lang)
-
-        # Reset utterance state for next sentence
-        self.reset_buffer()
+        try:
+            raw_text = self.asr.transcribe(audio, language=active_lang)
+        finally:
+            # A failed direct decode must not leave a full buffer for the next frame.
+            self.reset_buffer()
 
         if not raw_text:
             return None
@@ -482,12 +494,18 @@ class StreamingASR:
 
     def reset_buffer(self):
         """Reset audio buffer and utterance state for the next sentence."""
-        self.buffer = np.zeros(0, dtype=np.float32)
+        self.buffer = self._buffer_storage[:0]
         self._speech_seen = False
         self._speech_samples = 0
         self._trailing_silence_samples = 0
         self._speech_onset_frames = 0
         self._preroll.clear()
+
+    def _append_audio(self, chunk):
+        start = len(self.buffer)
+        end = start + len(chunk)
+        self._buffer_storage[start:end] = chunk
+        self.buffer = self._buffer_storage[:end]
 
     def get_stats(self) -> dict:
         """Return diagnostic counters."""

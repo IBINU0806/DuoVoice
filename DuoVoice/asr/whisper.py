@@ -4,14 +4,13 @@ PhoWhisper ASR — Vietnamese speech recognition via vinai/PhoWhisper-small.
 PhoWhisper (VinAI) is Whisper-small fine-tuned on Vietnamese. Same architecture
 as openai/whisper-small (~244M params) but far better Vietnamese WER.
 
-Accuracy-first generation (config-driven via ASR_NUM_BEAMS / ASR_MAX_NEW_TOKENS):
+Generation settings are controlled by ASR_NUM_BEAMS / ASR_MAX_NEW_TOKENS:
   - Loads processor + model once, reuses for every utterance (no `pipeline`
     wrapper overhead, no 30s chunk scaffolding).
-  - Beam search (num_beams>1) instead of greedy: better WER, fewer hallucinations,
-    at the cost of ~beam-width × latency (acceptable — CPU speed is no longer
-    the binding constraint).
+  - Greedy decoding by default. Wider beams and domain prompts need evidence
+    on the target microphone/workload before accepting their extra latency.
   - max_new_tokens=444 (Whisper's 448 max_target_positions minus 4 decoder prompt tokens):
-    long utterances are never truncated mid-sentence.
+    gives long utterances more room within the decoder's finite context.
   - language="vi", task="transcribe": skips the language-detection prologue
     Whisper normally runs, saving a forward pass and preventing mis-detection.
   - dtype: fp16 only on CUDA; fp32 on CPU (x86 CPU has no fp16 speedup).
@@ -130,7 +129,7 @@ class WhisperASR:
             self._model.to(device)
             self._model.eval()
 
-            # Dynamic INT8 Quantization for CPU speedup (~1.5x faster, < 1.3s latency)
+            # Dynamic INT8 Linear quantization where the CPU runtime supports it.
             if device == "cpu":
                 try:
                     import torch.ao.quantization
@@ -161,10 +160,8 @@ class WhisperASR:
 
         # Automatic resampling to 16kHz if audio has different sample rate (e.g. 48kHz from BTC)
         if sample_rate != 16000:
-            ratio = 16000 / sample_rate
-            new_len = int(len(audio) * ratio)
-            indices = np.linspace(0, len(audio) - 1, new_len)
-            audio = np.interp(indices, np.arange(len(audio)), audio).astype(np.float32)
+            from audio.preprocess import AudioPreprocessor
+            audio = AudioPreprocessor().resample(audio, sample_rate, 16000)
             sample_rate = 16000
 
         # Check energy levels — reject ambient noise / silence before running expensive inference
@@ -206,10 +203,7 @@ class WhisperASR:
 
         import torch
 
-        inputs = self._processor(audio, sampling_rate=16000, return_tensors="pt")
-        inputs = {k: v.to(self._device) for k, v in inputs.items()}
-
-        # Retrieve or pre-compile domain prompt IDs to eliminate homophone phonetic confusion
+        # Cache optional domain prompt IDs; prompts do not guarantee correct recognition.
         prompt_ids = None
         if ASR_USE_DOMAIN_PROMPT and not hasattr(self, "_prompt_cache"):
             self._prompt_cache = {}
@@ -233,9 +227,20 @@ class WhisperASR:
         }
         if prompt_ids is not None:
             gen_kwargs["prompt_ids"] = prompt_ids
+            gen_kwargs["max_new_tokens"] = min(
+                self.max_new_tokens,
+                max(1, self._model.config.max_target_positions - 4 - prompt_ids.numel()),
+            )
 
+        # The feature extractor otherwise silently truncates direct WAVs after 30s.
+        # shortcut: fixed windows can cross words; use timestamped overlap when long-form quality is validated.
+        texts = []
         with self._inference_lock, torch.inference_mode():
-            generated = self._model.generate(**inputs, **gen_kwargs)
-
-        text = self._processor.batch_decode(generated, skip_special_tokens=True)[0]
-        return text.strip()
+            for offset in range(0, len(audio), 30 * 16000):
+                inputs = self._processor(audio[offset:offset + 30 * 16000], sampling_rate=16000, return_tensors="pt")
+                inputs = {k: v.to(self._device) for k, v in inputs.items()}
+                generated = self._model.generate(**inputs, **gen_kwargs)
+                text = self._processor.batch_decode(generated, skip_special_tokens=True)[0].strip()
+                if text:
+                    texts.append(text)
+        return " ".join(texts)

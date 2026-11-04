@@ -113,6 +113,8 @@ def main() -> None:
         [args.check_existing, args.export_asr_encoder, args.export_nmt_encoder, args.submit]
     ):
         parser.error("Choose an export, validation, or submission action")
+    if not inspections or any(not inspection["valid"] for inspection in inspections):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

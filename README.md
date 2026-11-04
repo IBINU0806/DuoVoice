@@ -9,6 +9,17 @@ hiện có phép đo từng thành phần trên AI Hub; chưa có toàn ứng d�
 Snapdragon. Acoustic full-duplex, hội thoại hai người và chất lượng dịch ngữ nghĩa
 cần được đánh giá riêng.
 
+Source cập nhật **04/11/2026** đã tối ưu buffer mic/câu dài, resampling ASR,
+phát TTS từng cụm, hủy phản hồi và cấu hình CPU. Có launcher `run_offline.bat`,
+CLI chọn chiều `--pair vi-zh|zh-vi`, và log phân biệt TTS mới với cache.
+Regression hiện tại: **137 test, OK, 1 skip**; smoke model thật hai chiều:
+**4/4 kết quả đã bắt đầu phát**, không lỗi/drop. Xem
+[kế hoạch, số đo và phạm vi kiểm chứng](DuoVoice/docs/PHASE3_REVIEW_AND_PLAN_2026_11_04.md).
+
+Folder `OneVoice_Submission_2026_11_02/` được đồng bộ riêng để chuẩn bị bản nộp,
+giữ model/wheelhouse/installer offline; folder này bị ignore và không được push
+cùng repository làm việc của nhóm. Số đo đầy đủ 31/10 bên dưới thuộc build lịch sử.
+
 ## Đọc tài liệu theo nhu cầu
 
 | Nhu cầu | Tài liệu |
@@ -16,6 +27,7 @@ cần được đánh giá riêng.
 | Cài đặt, chạy GUI/CLI, cấu hình, xử lý lỗi | [Hướng dẫn ứng dụng](DuoVoice/README.md) |
 | Tải model thật và chuẩn bị chạy offline | [Model và tokenizer](DuoVoice/models/README.md) |
 | Số liệu đầy đủ và raw evidence | [Benchmark](DuoVoice/benchmarks/README.md) |
+| Đối chiếu yêu cầu Phase 3 và tối ưu local mới | [Kế hoạch và kết quả rà soát](DuoVoice/docs/PHASE3_REVIEW_AND_PLAN_2026_11_04.md) |
 | Kiến trúc, giới hạn duplex/voice cloning | [Đánh giá kỹ thuật](DuoVoice/PIPELINE_ASSESSMENT.md) |
 | Demo, báo cáo dọn source, tài liệu phát triển | [Mục lục tài liệu](DuoVoice/docs/README.md) |
 | Tài liệu gốc của cuộc thi và các giai đoạn | [Word](Word/README.md) |
@@ -39,13 +51,17 @@ flowchart LR
 - **Trung → Việt:** Whisper-small/PyTorch → NLLB → Piper Vais1000.
 - Capture, inference và playback dùng worker riêng. Cặp ngôn ngữ được giữ cùng
   utterance; đổi chiều không sửa ngôn ngữ của câu đang xử lý.
-- ASR chờ endpoint của câu; TTS tạo waveform theo utterance. Chưa phải dịch đồng
-  thời từng token. Hàng đợi đầy sẽ báo drop/overload thay vì hứa xử lý vô hạn.
+- ASR chờ endpoint, NMT dịch đoạn đã nhận dạng; TTS phát từng cụm khi sẵn sàng
+  và giữ một waveform đầy đủ để xuất. Chưa phải dịch đồng thời từng token.
+  Hàng đợi đầy sẽ báo drop/overload thay vì hứa xử lý vô hạn.
 - Kết quả đến từ model. Reference của dataset dùng để đối chiếu, không thay prediction.
 - TTS trực tuyến tắt mặc định. Sau khi cài dependency và tải model, runtime có thể
   dùng tài nguyên local; việc tải ban đầu và AI Hub cần mạng.
 
 ## Chạy nhanh trên Windows
+
+Cập nhật local 04/11: [xử lý mic và phát câu dài](DuoVoice/docs/LONG_SPEECH_2026_11_04.md).
+Phép thử mới có phạm vi nhỏ; bộ số liệu đầy đủ 31/10 bên dưới vẫn là mốc lịch sử.
 
 Chuẩn bị Python 3.12 x64, Git, microphone/loa và khoảng 16 GB RAM trên máy thử.
 Model weights không nằm trong repo làm việc; phải tải một lần theo hướng dẫn model.
@@ -66,9 +82,12 @@ Tiếp theo, [tải ASR/NMT/Piper](DuoVoice/models/README.md), rồi chạy:
 
 ```powershell
 .\run_gui.bat
+# GUI dùng chế độ offline rõ ràng
+.\run_offline.bat
 # Hoặc CLI
 .\run_cli.bat --list-devices
-.\run_cli.bat --mic-device 21
+.\run_cli.bat --mic-device 21 --pair vi-zh
+# Chiều ngược lại: --pair zh-vi
 ```
 
 `21` chỉ là ví dụ; chọn ID thiết bị thực trên máy bạn. Trong GUI, chọn Mic/Loa,

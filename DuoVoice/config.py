@@ -136,23 +136,23 @@ FALLBACK_SPEECH_RATE = 180
 TORCH_DEVICE = "auto"
 
 # PhoWhisper-small generation (consumed by asr/whisper.py).
-# Accuracy-first (no longer CPU-optimized): beam search + a high token ceiling so
-# long utterances are never truncated mid-sentence.
-ASR_NUM_BEAMS = 1              # greedy search for fast CPU / Edge execution (< 1s)
-ASR_MAX_NEW_TOKENS = 64        # 64 tokens = ~40 words (ample for factory commands), prevents slow CPU decode
+# Greedy decoding keeps CPU latency bounded; validate wider beams on real recordings.
+ASR_NUM_BEAMS = 1
+ASR_MAX_NEW_TOKENS = 444       # Whisper's 448 decoder positions minus its standard 4-token prefix.
 TORCH_NUM_THREADS = 8          # multi-threaded CPU acceleration (optimized for modern multi-core CPUs)
 
 # Streaming segmentation (consumed by StreamingASR in asr/phowhisper.py).
 # Endpoint detection (see above) replaces the old fixed-interval trigger: the
 # stream buffers audio until the speaker finishes (trailing silence), then
-# transcribes once. Hard cap = MAX_ASR_BUFFER_SECONDS (10s) — if someone talks
+# transcribes once. Hard cap = MAX_ASR_BUFFER_SECONDS (30s) — if someone talks
 # non-stop that long without pausing, the buffer flushes to bound latency.
 
 # NLLB (NMT) generation (consumed by nmt/nllb.py).
-NMT_MAX_NEW_TOKENS = 64        # fast token generation on CPU
-NMT_NUM_BEAMS = 1              # greedy — translation is not the accuracy bottleneck
+NMT_MAX_NEW_TOKENS = 512       # EOS stops short translations; long instructions must retain their final clauses.
+NMT_INPUT_MAX_TOKENS = 1024    # Reject oversized source input explicitly instead of dropping its tail.
+NMT_NUM_BEAMS = 1              # Greedy decoding; translation quality needs separate evaluation.
 NMT_DYNAMIC_INT8 = False       # PyTorch dynamic INT8 has a high startup cost on desktop CPUs
-NMT_CPU_THREADS = min(16, os.cpu_count() or 1)
+NMT_CPU_THREADS = min(8, os.cpu_count() or 1)  # Shared Torch pool, balanced with Chinese ASR/capture on the tested CPU.
 
 # Windows has no built-in Vietnamese voice on this machine, so use Edge TTS when needed.
 TTS_ALLOW_ONLINE_FALLBACK = os.environ.get("DUOVOICE_ALLOW_ONLINE_TTS", "0") == "1"

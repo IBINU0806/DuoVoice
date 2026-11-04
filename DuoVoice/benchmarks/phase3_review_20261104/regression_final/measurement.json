@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-04T06:50:06.580660+00:00",
+  "ended_at_utc": "2026-11-04T06:50:27.907348+00:00",
+  "duration_s": 21.328,
+  "command": [
+    "./myenv/Scripts/python.exe",
+    "test_system.py"
+  ],
+  "exit_code": 0,
+  "source_sha256_before": {
+    "command_script": {
+      "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\test_system.py": "ee671a9c6c500d75ec7c53129349617da2fbce44cfc31087a8e3b6fae29f30ce"
+    },
+    "runtime_modules": {
+      "pipeline.py": "745bcf81c0424403e004e2323a71860cdee6290614360e79872aa1f1465ae7c1",
+      "config.py": "588bddf0e9a8b354e27881a9d3349ff7121f1a19f365d988acae98703f447643",
+      "asr/whisper.py": "2db453f1cc880f8b81754a472941c3c0d68265ce59ef68b1b8df9dc8fd52f449",
+      "asr/phowhisper.py": "d155b7fb2d7eda945b08ed14febd58e964019eedc40aaedc2f39bc4cc06bfff0",
+      "nmt/nllb.py": "fbeee63b8a61f62ca2905358ee39d8afd41beded5d1e6a5c7c125744cfa44f2a",
+      "tts/cosyvoice.py": "c76a84aa8a71aeb262f416da76f15d3b84aaa1352ea65c32f6657f0d994492cb",
+      "audio/preprocess.py": "b8471837d703205307e25fa837343854bac7fd42967a1f7717309b37fb54cf43",
+      "audio/aec.py": "5c4795fe51187013c571d171a8e2853311980745967d427bd366f912d79ff893",
+      "audio/playback.py": "279ba6563a2f45ce65da3683fb85b6ab1c35c75c7b34dca68eb2fa5e203d5836"
+    }
+  },
+  "source_sha256_after": {
+    "command_script": {
+      "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\test_system.py": "ee671a9c6c500d75ec7c53129349617da2fbce44cfc31087a8e3b6fae29f30ce"
+    },
+    "runtime_modules": {
+      "pipeline.py": "745bcf81c0424403e004e2323a71860cdee6290614360e79872aa1f1465ae7c1",
+      "config.py": "588bddf0e9a8b354e27881a9d3349ff7121f1a19f365d988acae98703f447643",
+      "asr/whisper.py": "2db453f1cc880f8b81754a472941c3c0d68265ce59ef68b1b8df9dc8fd52f449",
+      "asr/phowhisper.py": "d155b7fb2d7eda945b08ed14febd58e964019eedc40aaedc2f39bc4cc06bfff0",
+      "nmt/nllb.py": "fbeee63b8a61f62ca2905358ee39d8afd41beded5d1e6a5c7c125744cfa44f2a",
+      "tts/cosyvoice.py": "c76a84aa8a71aeb262f416da76f15d3b84aaa1352ea65c32f6657f0d994492cb",
+      "audio/preprocess.py": "b8471837d703205307e25fa837343854bac7fd42967a1f7717309b37fb54cf43",
+      "audio/aec.py": "5c4795fe51187013c571d171a8e2853311980745967d427bd366f912d79ff893",
+      "audio/playback.py": "279ba6563a2f45ce65da3683fb85b6ab1c35c75c7b34dca68eb2fa5e203d5836"
+    }
+  },
+  "source_unchanged_during_run": true,
+  "process_tree_peak_rss_bytes": 692822016,
+  "sample_interval_ms": 100,
+  "rss_sample_count": 183,
+  "rss_measurement_caveat": "Sampled process and descendants RSS; brief peaks between samples may be missed.",
+  "minimum_system_available_ram_bytes": 5998256128,
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.8 (tags/v3.12.8:2dc476b, Dec  3 2024, 19:30:04) [MSC v.1942 64 bit (AMD64)]",
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "logical_cpu_count": 22,
+    "total_ram_bytes": 16866729984,
+    "gpu": "unknown (not queried)"
+  },
+  "offline_environment_requested": true,
+  "python_network_guard_enabled": false,
+  "network_disconnected_verified": false,
+  "credential_env_vars_removed": [],
+  "network_guard_scope": "Child Python socket connect/connect_ex/sendto, sendmsg where supported, and getaddrinfo/gethostbyname/gethostbyname_ex; native libraries and spawned processes may bypass it.",
+  "stdout_file": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\.system_generated\\phase3_review_20261104\\regression_final\\stdout.log",
+  "stderr_file": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\.system_generated\\phase3_review_20261104\\regression_final\\stderr.log"
+}
