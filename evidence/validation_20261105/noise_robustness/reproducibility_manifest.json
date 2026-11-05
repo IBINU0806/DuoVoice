@@ -1,0 +1,11 @@
+{
+  "baseline_derivation": "Current source with the one 1.7 noise continuation factor restored to 1.35 and its new explanatory comment removed; no other edits.",
+  "production_source_sha256": "764f0f71b3baabf597cfb71dba4f60025669f59068d694cdd58592687ae8046f",
+  "baseline_source_sha256": "db585829dc791310b2f802cde86fdd924f1c3ef40b28b8fcb9f0f30e1420e6f6",
+  "preserved_evidence_sha256": {
+    "real_asr_probe.json": "bdb475771f6373ccf96fe174a3aed29dbcb857f82e67756c50c5b477ddc54440",
+    "real_asr_probe.log": "2ba00c4157b610453c04375af6681cd7c86ceff348b001bfd6c21a030cd2a88a",
+    "segmentation_probe.json": "1e0696faf13fc909f1080842ec674c82be8cfad2edc8c13c09f8839e1cf03044",
+    "segmentation_summary.json": "354fc02fa264e57b00cdb5eba8c07b6fa15a43f400fbcd58fc3f79409756b2db"
+  }
+}

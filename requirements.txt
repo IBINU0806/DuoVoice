@@ -1,0 +1,27 @@
+# Tested: Windows x64, CPython 3.12 (including Tcl/Tk for the GUI).
+# Install CPU Torch first, then this file; see README.md, section 2.
+# Qualcomm SDK is optional and lives in requirements-qualcomm.txt.
+
+# ASR and translation
+torch==2.11.0
+torchaudio==2.11.0
+transformers==5.15.0
+accelerate==1.14.0
+faster-whisper==1.2.1
+sentencepiece==0.2.2
+
+# Audio processing and microphone/speaker I/O
+numpy==2.4.4
+scipy==1.17.1
+soundfile==0.14.0
+sounddevice==0.5.5
+
+# Speech synthesis: Piper offline, SAPI fallback; Edge requires explicit opt-in.
+piper-tts==1.8.0
+pyttsx3==2.99
+edge-tts==7.3.1
+
+# Model runtime/export and local diagnostics
+onnx==1.18.0
+onnxruntime==1.22.1
+psutil==7.2.2

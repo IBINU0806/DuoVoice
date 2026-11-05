@@ -1,0 +1,36 @@
+{
+  "rows": [
+    {
+      "source": "Chào buổi sáng. Hôm nay chúng ta kiểm tra thiết bị đóng gói ở dây chuyền A trước, rồi mới phân công sản xuất.",
+      "pair": "vi-zh",
+      "translation": "您好,今天我们先检查A线的包装设备,然后再分配生产.",
+      "nmt_ms": 2934.4459999119863,
+      "generation": {
+        "input_tokens": 31,
+        "max_new_tokens": 64,
+        "output_tokens": 25,
+        "ended_with_eos": true
+      }
+    },
+    {
+      "source": "早上好。今天我们先检查A生产线的包装设备，然后再安排生产任务。检查之前，请关闭电源，确认所有工作人员已经离开危险区域。操作人员必须检查油压、温度和紧急停止按钮，不要在机器运行时打开防护罩。如果发现异常声音或漏油，请立即停止机器并通知维修人员。检查完成以后，请记录检查时间、设备编号和负责人姓名，最后向班长报告。",
+      "pair": "zh-vi",
+      "translation": "Chào buổi sáng. Hôm nay chúng tôi kiểm tra thiết bị đóng gói của dòng sản xuất A trước khi sắp xếp nhiệm vụ sản xuất. Trước khi kiểm tra, hãy tắt nguồn điện và xác nhận tất cả nhân viên đã rời khỏi khu vực nguy hiểm. Người điều hành phải kiểm tra áp suất dầu,",
+      "nmt_ms": 3439.6995999850333,
+      "generation": {
+        "input_tokens": 122,
+        "max_new_tokens": 64,
+        "output_tokens": 65,
+        "ended_with_eos": false
+      }
+    }
+  ],
+  "tts_example": {
+    "text": "您好,今天我们先检查A线的包装设备,然后再分配生产.",
+    "full_ms": 289.88970001228154,
+    "first_sentence_ms": 280.3892999654636,
+    "full_audio_s": 4.516291666666667,
+    "first_audio_s": 4.574333333333334,
+    "cache": false
+  }
+}

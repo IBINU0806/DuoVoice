@@ -1,0 +1,12 @@
+# Manifest hashes require exact payload bytes across checkouts.
+* -text
+# Git LFS tracking for large binary files and model weights
+*.bat text eol=crlf
+*.safetensors filter=lfs diff=lfs merge=lfs -text
+*.bin filter=lfs diff=lfs merge=lfs -text
+*.onnx filter=lfs diff=lfs merge=lfs -text
+models/transport/nllb/pytorch_model.bin.part_* filter=lfs diff=lfs merge=lfs -text
+wheelhouse/*.whl filter=lfs diff=lfs merge=lfs -text
+*.dlc filter=lfs diff=lfs merge=lfs -text
+*.npz filter=lfs diff=lfs merge=lfs -text
+

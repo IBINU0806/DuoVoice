@@ -1,0 +1,31 @@
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_1
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_2
+profile: https://workbench.aihub.qualcomm.com/jobs/profile_3
+Finished C:\Users\Admin\AppData\Local\Temp\tmp0j04d96u\run: passed=True
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_1
+Finished C:\Users\Admin\AppData\Local\Temp\tmpckut03bf\run: passed=False
+prepare_onnx: https://workbench.aihub.qualcomm.com/jobs/compile_1
+quantize: https://workbench.aihub.qualcomm.com/jobs/quantize_2
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_3
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_4
+profile: https://workbench.aihub.qualcomm.com/jobs/profile_5
+Finished C:\Users\Admin\AppData\Local\Temp\tmpnm2ev7et\run: passed=True
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_1
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_2
+profile: https://workbench.aihub.qualcomm.com/jobs/profile_3
+Finished C:\Users\Admin\AppData\Local\Temp\tmp7ppcvh8i\run: passed=True
+Finished C:\Users\Admin\AppData\Local\Temp\tmp7ppcvh8i\run: passed=True
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_1
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_2
+profile: https://workbench.aihub.qualcomm.com/jobs/profile_3
+Finished C:\Users\Admin\AppData\Local\Temp\tmpgdnxvtyx\run: passed=True
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_1
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_2
+profile: https://workbench.aihub.qualcomm.com/jobs/profile_3
+Finished C:\Users\Admin\AppData\Local\Temp\tmp5_6t03si\run: passed=True
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_4
+Finished C:\Users\Admin\AppData\Local\Temp\tmp5_6t03si\run: passed=False
+[BLE Audio] ⚠ Transmission failed: Headset disconnected.
+[LanguageManager] Warning: assets missing for vi->zh, skipping.
+Exported encoder body: 1114594 bytes; host embedding [5000, 128]
+Exported trained vocoder: C:\Users\Admin\AppData\Local\Temp\tmppq9djk7i\vocoder.onnx, 1327808 bytes, input [1,192,128]

@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-11-04T07:19:10.023112+00:00",
+  "source_report": "D:\\IBINU\\Contest\\OneVoice\\OneVoice_Submission_2026_11_02\\.system_generated\\validation_20261104\\replay.json",
+  "source_report_sha256": "822fb5ef71d81e274ba337cdd9fa0f816724f1ee18c5bc7f9d2a13e7cec5ea8c",
+  "passed": true,
+  "failures": [],
+  "scope": {
+    "physical_microphone": false,
+    "physical_qdc_device": false,
+    "acoustic_full_duplex_verified": false,
+    "physical_playback_requested": true,
+    "realtime_input_pacing": true,
+    "real_models": true,
+    "tts_cache_enabled": false,
+    "measurement_note": "WAV replay through live software pipeline. Includes endpoint/queue waits only with realtime pacing; speaker DAC scheduling is not acoustic onset. No quality or Snapdragon E2E claim."
+  },
+  "input_count": 4,
+  "result_count": 4,
+  "pairs": {
+    "vi-zh": {
+      "sample_count": 2,
+      "source_error_metric": "WER",
+      "corpus_source_error_rate": 0.16666666666666666,
+      "mean_source_error_rate": 0.22916666666666666,
+      "median_source_error_rate": 0.22916666666666666,
+      "mean_target_char_similarity": 0.2916666666666667,
+      "translation_exact_rate": 0
+    },
+    "zh-vi": {
+      "sample_count": 2,
+      "source_error_metric": "CER",
+      "corpus_source_error_rate": 0.08823529411764706,
+      "mean_source_error_rate": 0.25,
+      "median_source_error_rate": 0.25,
+      "mean_target_char_similarity": 0.4235294117647059,
+      "translation_exact_rate": 0
+    }
+  },
+  "stage_latency_ms": {
+    "asr_ms": {
+      "mean": 3374.962525005685,
+      "median": 3301.592050003819,
+      "min": 2500.4425999941304,
+      "max": 4396.223400020972,
+      "p95_nearest_rank": 4396.223400020972
+    },
+    "nmt_ms": {
+      "mean": 1052.4257999786641,
+      "median": 900.0933999777772,
+      "min": 514.0474999789149,
+      "max": 1895.4688999801874,
+      "p95_nearest_rank": 1895.4688999801874
+    },
+    "tts_ms": {
+      "mean": 246.63705000421032,
+      "median": 240.31024996656924,
+      "min": 94.9421999976039,
+      "max": 410.9855000860989,
+      "p95_nearest_rank": 410.9855000860989
+    },
+    "queue_wait_ms": {
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p95_nearest_rank": 0.0
+    },
+    "speech_end_to_waveform_ms": {
+      "mean": 6523.250000027474,
+      "median": 6835.499999986496,
+      "min": 3641.0000000614673,
+      "max": 8781.000000075437,
+      "p95_nearest_rank": 8781.000000075437
+    },
+    "speech_end_to_playback_ms": {
+      "mean": 6063.067460316233,
+      "median": 6250.317460333463,
+      "min": 4102.317460346967,
+      "max": 7649.317460251041,
+      "p95_nearest_rank": 7649.317460251041
+    }
+  },
+  "inputs": [
+    {
+      "id": "VM-0223",
+      "pair": "vi-zh",
+      "result_indices": [
+        0
+      ],
+      "generated_segments": 1,
+      "transcript": "bạn xem hộ chiếu chưa.",
+      "translation": "你看过吗?",
+      "reference_source": "Bạn đã mang hộ chiếu chưa?",
+      "reference_target": "你带护照了吗？",
+      "source_error_metric": "WER",
+      "source_edit_count": 2,
+      "source_reference_token_count": 6,
+      "source_error_rate": 0.3333333333333333,
+      "source_reference_alignment_warning": false,
+      "alignment_warning_note": "Heuristic flag when error rate exceeds 1; this does not prove the reference text is wrong.",
+      "target_char_similarity": 0.33333333333333337,
+      "translation_exact": false,
+      "translation_diagnostics_note": "Lexical diagnostics only; they do not assess semantic translation quality.",
+      "stage_latency_ms": {
+        "asr_ms": {
+          "mean": 4396.223400020972,
+          "median": 4396.223400020972,
+          "min": 4396.223400020972,
+          "max": 4396.223400020972,
+          "p95_nearest_rank": 4396.223400020972
+        },
+        "nmt_ms": {
+          "mean": 514.0474999789149,
+          "median": 514.0474999789149,
+          "min": 514.0474999789149,
+          "max": 514.0474999789149,
+          "p95_nearest_rank": 514.0474999789149
+        },
+        "tts_ms": {
+          "mean": 122.38499999511987,
+          "median": 122.38499999511987,
+          "min": 122.38499999511987,
+          "max": 122.38499999511987,
+          "p95_nearest_rank": 122.38499999511987
+        },
+        "queue_wait_ms": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "p95_nearest_rank": 0.0
+        },
+        "speech_end_to_waveform_ms": {
+          "mean": 5483.999999938533,
+          "median": 5483.999999938533,
+          "min": 5483.999999938533,
+          "max": 5483.999999938533,
+          "p95_nearest_rank": 5483.999999938533
+        }
+      }
+    },
+    {
+      "id": "VM-0237",
+      "pair": "vi-zh",
+      "result_indices": [
+        1
+      ],
+      "generated_segments": 1,
+      "transcript": "tôi xin được giới thiệu cho các bạn chút chút vị này là giáo sư trưởng tôi vị này là hiệu trưởng trưởng tôi.",
+      "translation": "我可以让你们认识我,我这个教授,我这个校长.",
+      "reference_source": "Tôi xin được giới thiệu cho các bạn trước chút, vị này là giáo sư trường tôi, vị này là hiệu trưởng trường tôi.",
+      "reference_target": "我给大家介绍一下，这位是我们学校的教授，这位是我们学校的校长。",
+      "source_error_metric": "WER",
+      "source_edit_count": 3,
+      "source_reference_token_count": 24,
+      "source_error_rate": 0.125,
+      "source_reference_alignment_warning": false,
+      "alignment_warning_note": "Heuristic flag when error rate exceeds 1; this does not prove the reference text is wrong.",
+      "target_char_similarity": 0.25,
+      "translation_exact": false,
+      "translation_diagnostics_note": "Lexical diagnostics only; they do not assess semantic translation quality.",
+      "stage_latency_ms": {
+        "asr_ms": {
+          "mean": 3413.288200041279,
+          "median": 3413.288200041279,
+          "min": 3413.288200041279,
+          "max": 3413.288200041279,
+          "p95_nearest_rank": 3413.288200041279
+        },
+        "nmt_ms": {
+          "mean": 1210.9702000161633,
+          "median": 1210.9702000161633,
+          "min": 1210.9702000161633,
+          "max": 1210.9702000161633,
+          "p95_nearest_rank": 1210.9702000161633
+        },
+        "tts_ms": {
+          "mean": 358.2354999380186,
+          "median": 358.2354999380186,
+          "min": 358.2354999380186,
+          "max": 358.2354999380186,
+          "p95_nearest_rank": 358.2354999380186
+        },
+        "queue_wait_ms": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "p95_nearest_rank": 0.0
+        },
+        "speech_end_to_waveform_ms": {
+          "mean": 8187.000000034459,
+          "median": 8187.000000034459,
+          "min": 8187.000000034459,
+          "max": 8187.000000034459,
+          "p95_nearest_rank": 8187.000000034459
+        }
+      }
+    },
+    {
+      "id": "VM-0223",
+      "pair": "zh-vi",
+      "result_indices": [
+        2
+      ],
+      "generated_segments": 1,
+      "transcript": "你戴護照了嗎?",
+      "translation": "Anh có hộ chiếu không?",
+      "reference_source": "你带护照了吗？",
+      "reference_target": "Bạn đã mang hộ chiếu chưa?",
+      "source_error_metric": "CER",
+      "source_edit_count": 3,
+      "source_reference_token_count": 6,
+      "source_error_rate": 0.5,
+      "source_reference_alignment_warning": false,
+      "alignment_warning_note": "Heuristic flag when error rate exceeds 1; this does not prove the reference text is wrong.",
+      "target_char_similarity": 0.4,
+      "translation_exact": false,
+      "translation_diagnostics_note": "Lexical diagnostics only; they do not assess semantic translation quality.",
+      "stage_latency_ms": {
+        "asr_ms": {
+          "mean": 2500.4425999941304,
+          "median": 2500.4425999941304,
+          "min": 2500.4425999941304,
+          "max": 2500.4425999941304,
+          "p95_nearest_rank": 2500.4425999941304
+        },
+        "nmt_ms": {
+          "mean": 589.216599939391,
+          "median": 589.216599939391,
+          "min": 589.216599939391,
+          "max": 589.216599939391,
+          "p95_nearest_rank": 589.216599939391
+        },
+        "tts_ms": {
+          "mean": 94.9421999976039,
+          "median": 94.9421999976039,
+          "min": 94.9421999976039,
+          "max": 94.9421999976039,
+          "p95_nearest_rank": 94.9421999976039
+        },
+        "queue_wait_ms": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "p95_nearest_rank": 0.0
+        },
+        "speech_end_to_waveform_ms": {
+          "mean": 3641.0000000614673,
+          "median": 3641.0000000614673,
+          "min": 3641.0000000614673,
+          "max": 3641.0000000614673,
+          "p95_nearest_rank": 3641.0000000614673
+        }
+      }
+    },
+    {
+      "id": "VM-0237",
+      "pair": "zh-vi",
+      "result_indices": [
+        3
+      ],
+      "generated_segments": 1,
+      "transcript": "我给大家介绍一下, 这位是我们学校的教授,这位是我们学校的校长。",
+      "translation": "Tôi muốn giới thiệu với bạn rằng, đây là giáo sư của chúng tôi, và đây là giám đốc của chúng tôi.",
+      "reference_source": "我给大家介绍一下，这位是我们学校的教授，这位是我们学校的校长。",
+      "reference_target": "Tôi xin được giới thiệu cho các bạn trước chút, vị này là giáo sư trường tôi, vị này là hiệu trưởng trường tôi.",
+      "source_error_metric": "CER",
+      "source_edit_count": 0,
+      "source_reference_token_count": 28,
+      "source_error_rate": 0.0,
+      "source_reference_alignment_warning": false,
+      "alignment_warning_note": "Heuristic flag when error rate exceeds 1; this does not prove the reference text is wrong.",
+      "target_char_similarity": 0.44705882352941173,
+      "translation_exact": false,
+      "translation_diagnostics_note": "Lexical diagnostics only; they do not assess semantic translation quality.",
+      "stage_latency_ms": {
+        "asr_ms": {
+          "mean": 3189.895899966359,
+          "median": 3189.895899966359,
+          "min": 3189.895899966359,
+          "max": 3189.895899966359,
+          "p95_nearest_rank": 3189.895899966359
+        },
+        "nmt_ms": {
+          "mean": 1895.4688999801874,
+          "median": 1895.4688999801874,
+          "min": 1895.4688999801874,
+          "max": 1895.4688999801874,
+          "p95_nearest_rank": 1895.4688999801874
+        },
+        "tts_ms": {
+          "mean": 410.9855000860989,
+          "median": 410.9855000860989,
+          "min": 410.9855000860989,
+          "max": 410.9855000860989,
+          "p95_nearest_rank": 410.9855000860989
+        },
+        "queue_wait_ms": {
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "p95_nearest_rank": 0.0
+        },
+        "speech_end_to_waveform_ms": {
+          "mean": 8781.000000075437,
+          "median": 8781.000000075437,
+          "min": 8781.000000075437,
+          "max": 8781.000000075437,
+          "p95_nearest_rank": 8781.000000075437
+        }
+      }
+    }
+  ],
+  "metric_notes": {
+    "source_error": "Vi uses WER; zh uses CER. Corpus rate is edit-count/token-count weighted.",
+    "target_similarity": "Character similarity and normalized exact match are lexical diagnostics, not semantic quality.",
+    "p95": "Nearest-rank percentile: sorted[ceil(0.95*n)-1].",
+    "playback_latency": "Only includes numeric speech_end_to_playback_ms where playback_started is true."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source_report": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\native_interrupt\\native_interrupt.json",
+  "source_sha256": "5401815bd59c45d8af193a837e5a4fae22f959b551005dd4477ce90779831b9b",
+  "raw_report_preserved": true,
+  "field_interpretation": {
+    "played_duration_s": "Length of prepared/queued PCM waveform; not measured time actually played before cancellation.",
+    "played_sample_rate": "Source PCM sample rate, not the native output stream rate. PlaybackManager resamples to queried default output rate.",
+    "aec_reference_entries_after_reset": "Observed deque length after cancellation; pre-cancel populated count was not recorded, so it does not alone prove reference-feed execution or acoustic AEC quality."
+  },
+  "native_output_default_sample_rate_hz": 44100.0,
+  "acoustic_stop_measured": false,
+  "quality_score_measured": false
+}

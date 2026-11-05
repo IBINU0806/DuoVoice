@@ -1,0 +1,15 @@
+Available audio input devices:
+  [0] Microsoft Sound Mapper - Input (in: 2, default_sr: 44100 Hz)
+  [1] Microphone Array (Intel® Smart  (in: 6, default_sr: 44100 Hz)
+  [4] Primary Sound Capture Driver (in: 2, default_sr: 44100 Hz)
+  [5] Microphone Array (Intel® Smart Sound Technology for Digital Microphones) (in: 6, default_sr: 44100 Hz)
+  [9] Microphone Array (Intel® Smart Sound Technology for Digital Microphones) (in: 4, default_sr: 48000 Hz)
+  [10] Stereo Mix (Realtek HD Audio Stereo input) (in: 2, default_sr: 48000 Hz)
+  [11] Microphone (Realtek HD Audio Mic input) (in: 2, default_sr: 44100 Hz)
+  [14] PC Speaker (Realtek HD Audio output with SST) (in: 2, default_sr: 48000 Hz)
+  [18] PC Speaker (Realtek HD Audio 2nd output with SST) (in: 2, default_sr: 48000 Hz)
+  [19] Microphone Array 1 () (in: 4, default_sr: 48000 Hz)
+  [20] Microphone Array 2 () (in: 4, default_sr: 48000 Hz)
+  [21] Microphone Array 3 () (in: 6, default_sr: 16000 Hz)
+
+System default input: [1] Microphone Array (Intel® Smart 

@@ -1,0 +1,5 @@
+compile: https://workbench.aihub.qualcomm.com/jobs/jp116wj8p/
+Downloaded model to D:\IBINU\Contest\OneVoice\DuoVoice\benchmarks\aihub_runs\20261031_rerun_piper_vi_cpu\compile.onnx.onnx.zip
+inference: https://workbench.aihub.qualcomm.com/jobs/jgd42q3rg/
+profile: https://workbench.aihub.qualcomm.com/jobs/jpexyw7og/
+Finished D:\IBINU\Contest\OneVoice\DuoVoice\benchmarks\aihub_runs\20261031_rerun_piper_vi_cpu: passed=True

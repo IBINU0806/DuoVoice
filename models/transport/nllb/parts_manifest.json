@@ -1,0 +1,28 @@
+{
+  "model_name": "facebook/nllb-200-distilled-600M",
+  "target_file": "pytorch_model.bin",
+  "full_size_bytes": 2460457927,
+  "full_sha256": "c266c2cfd19758b6d09c1fc31ecdf1e485509035f6b51dfe84f1ada83eefcc42",
+  "part_count": 3,
+  "parts": [
+    {
+      "part_index": 0,
+      "filename": "pytorch_model.bin.part_00",
+      "size_bytes": 1073741824,
+      "sha256": "a505ae5db5dbdfca022358009c55ba2555150867acd337f2dbfa2ea357352621"
+    },
+    {
+      "part_index": 1,
+      "filename": "pytorch_model.bin.part_01",
+      "size_bytes": 1073741824,
+      "sha256": "cf12035a6097fee328341deb026387c42632b523d2e87ef6944ddf9ed0e6fb8c"
+    },
+    {
+      "part_index": 2,
+      "filename": "pytorch_model.bin.part_02",
+      "size_bytes": 312974279,
+      "sha256": "2ba0c5c2837e5aede9e4a5145ff16e336a2b1e116d0c514df33d2603025c1d7e"
+    }
+  ],
+  "instructions": "Run tools/prepare_models.py to reassemble parts into models/hf/nllb-200-distilled-600M/pytorch_model.bin."
+}

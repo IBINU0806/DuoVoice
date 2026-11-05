@@ -1,0 +1,14 @@
+{
+  "created_utc": "2026-10-31T13:21:35.465032+00:00",
+  "scope": "postrun source-reference integrity, not semantic alignment",
+  "replay_input_count": 360,
+  "reference_text_mismatches": [],
+  "xlsx_sources": [
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\data\\Vie-Man dataset\\OneVoice_V_to_M_samples_180.xlsx",
+      "sha256_before": "b0b9f1ba242ea07f413187645d060c9eed95cb79564a97e46e93328dd6569aa0",
+      "sha256_after": "b0b9f1ba242ea07f413187645d060c9eed95cb79564a97e46e93328dd6569aa0",
+      "unchanged": true
+    }
+  ]
+}

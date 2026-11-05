@@ -1,0 +1,45 @@
+{
+  "date_asia_saigon": "2026-11-04",
+  "baseline_git_commit": "3df20a954d870ce6d900c90402ea2b6edf1a553c",
+  "cache_enabled": false,
+  "tts_warm": {
+    "vi": {
+      "before_mean_ms": 198.07535554799767,
+      "after_mean_ms": 129.14301108361946,
+      "reduction_percent": 34.80107067013418
+    },
+    "zh": {
+      "before_mean_ms": 232.9031666740775,
+      "after_mean_ms": 166.01620002701463,
+      "reduction_percent": 28.718787984821116
+    }
+  },
+  "capture_frame_ms": {
+    "before": 0.6183885000064038,
+    "after": 0.057735899987164885
+  },
+  "replay": {
+    "inputs": 4,
+    "segments": 4,
+    "same_transcript_and_translation": true,
+    "before_warmup_ms": 28000.0,
+    "after_warmup_ms": 27562.99999996554,
+    "all_native_playback_started": true,
+    "after_passed": true,
+    "before_mean_speech_end_to_waveform_ms": 4156.250000029104,
+    "after_mean_speech_end_to_waveform_ms": 2972.5000000034925,
+    "before_mean_speech_end_to_playback_ms": 5117.567460343707,
+    "after_mean_speech_end_to_playback_ms": 3938.0674603162333
+  },
+  "tests": {
+    "ran": 92,
+    "skipped": 1,
+    "passed": true
+  },
+  "limitations": [
+    "Small local CPU test; not a replacement for the 360-input evaluation",
+    "First-voice initialization moved before Ready; warmup and first speech are separate phases",
+    "No acoustic full-duplex or Snapdragon measurement",
+    "No bilingual speech-quality assessment; model/precision/speech-rate unchanged"
+  ]
+}

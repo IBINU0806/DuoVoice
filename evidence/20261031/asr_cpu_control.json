@@ -1,0 +1,9 @@
+{
+  "started_utc": "2026-10-31T13:23:05.148061+00:00",
+  "scope": "Additional CPU control for ASR encoder numerical/device token parity; not full-device ASR",
+  "reason": "NPU FP32 failed fixed 1% tensor gate; W8A16 preserved9/10 host-decoded sequences despite passing PTQ tensor gate. Keep all gates unchanged.",
+  "exit_code": 0,
+  "finished_utc": "2026-10-31T13:42:42.383848+00:00",
+  "stdout": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\cloud_logs\\asr_cpu_control.stdout.log",
+  "stderr": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\cloud_logs\\asr_cpu_control.stderr.log"
+}

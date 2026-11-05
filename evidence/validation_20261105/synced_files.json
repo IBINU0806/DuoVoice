@@ -1,0 +1,497 @@
+[
+  {
+    "path": "app.py",
+    "source_sha256": "c7df0bd6022218a05fdd1b1e3506166e5066f86223df023a07e01bce4cc6044a",
+    "changed": true
+  },
+  {
+    "path": "asr/__init__.py",
+    "source_sha256": "ba98ae5ef04c089a04245b618006813cce5521bed0ec4094713092ee275f55ef",
+    "changed": false
+  },
+  {
+    "path": "asr/phowhisper.py",
+    "source_sha256": "764f0f71b3baabf597cfb71dba4f60025669f59068d694cdd58592687ae8046f",
+    "changed": true
+  },
+  {
+    "path": "asr/whisper.py",
+    "source_sha256": "a2e3f22e49f38ed0c411051ef051c757744302b3dfab52c0981625756303326b",
+    "changed": true
+  },
+  {
+    "path": "audio/__init__.py",
+    "source_sha256": "946fd01e4231b49fb6edd72df28dae9ecee330443fc6cf9e9c50604c8671d2e9",
+    "changed": false
+  },
+  {
+    "path": "audio/aec.py",
+    "source_sha256": "5c4795fe51187013c571d171a8e2853311980745967d427bd366f912d79ff893",
+    "changed": false
+  },
+  {
+    "path": "audio/deepfilternet.py",
+    "source_sha256": "6e8bd05543018dec52cd1f17b77828f3e46d448d75b0a347786162ebb5bd404e",
+    "changed": false
+  },
+  {
+    "path": "audio/dual_mic.py",
+    "source_sha256": "e7d1887edd419a0e46defccfef9d5f98a6b64d05f30708967adbbe58c8e5a090",
+    "changed": false
+  },
+  {
+    "path": "audio/playback.py",
+    "source_sha256": "279ba6563a2f45ce65da3683fb85b6ab1c35c75c7b34dca68eb2fa5e203d5836",
+    "changed": false
+  },
+  {
+    "path": "audio/preprocess.py",
+    "source_sha256": "b8471837d703205307e25fa837343854bac7fd42967a1f7717309b37fb54cf43",
+    "changed": false
+  },
+  {
+    "path": "audio/vad.py",
+    "source_sha256": "4b6f51e3354ea21554448fdf0ecaad90dfe3c77b0c3a035c36e889842f0ab711",
+    "changed": false
+  },
+  {
+    "path": "auto_prepare_device.py",
+    "source_sha256": "5cd7f75301d9e849ef25c9ab005299bcd5f8252def7fd02eb2ae6c1ca49bec63",
+    "changed": true
+  },
+  {
+    "path": "benchmarks/analyze_replay.py",
+    "source_sha256": "75ab44bcf890ebb73dda550a5c54b7e7fef8b3f85ce10e5b60f19f0b45652aac",
+    "changed": false
+  },
+  {
+    "path": "benchmarks/long_speech_20261104/baseline_translation.py",
+    "source_sha256": "34b3c05d5ee9a09dae323bf6c097c77af6d021b0eabb1be3582e3aaccaaeba13",
+    "changed": false
+  },
+  {
+    "path": "benchmarks/long_speech_20261104/diagnose.py",
+    "source_sha256": "149e1a52e0e4c65c37b4abea969a9bbfc8467d19d87185b1a4dcef6f22946169",
+    "changed": false
+  },
+  {
+    "path": "benchmarks/long_speech_20261104/evaluate_after.py",
+    "source_sha256": "c52967dae9cbcd8bbb6ef3fd05b381074293a21316a716fcce3281c523b00308",
+    "changed": false
+  },
+  {
+    "path": "benchmarks/measure_run.py",
+    "source_sha256": "5b58796c683c74a24ef066698f36f135136fff334a5f0019e29b0a3dfe73aaef",
+    "changed": true
+  },
+  {
+    "path": "benchmarks/optimization_20261104/measure_tts.py",
+    "source_sha256": "0f52611d297662216ad215e7bdb09e46b6abedaea3bae8af6867e3bd3d73a262",
+    "changed": false
+  },
+  {
+    "path": "benchmarks/phase3_review_20261104/measure_capture.py",
+    "source_sha256": "1a26ba5de3fb885a418a3cc59effe42689af55e1b7dd269a014b757c5dc16463",
+    "changed": false
+  },
+  {
+    "path": "benchmarks/phase3_review_20261104/measure_threads.py",
+    "source_sha256": "3033abb5af27eeac0cc62fef3855269416297f6a990ebe6ca3dfbfb185d3664d",
+    "changed": false
+  },
+  {
+    "path": "benchmarks/run_audio_e2e_benchmark.py",
+    "source_sha256": "39d81bcf91d15070fd03ca7fa703dccb1368170247e7c9cd420cb9ee7ffd507c",
+    "changed": false
+  },
+  {
+    "path": "benchmarks/run_pipeline_replay.py",
+    "source_sha256": "1f73c44ef60ae6216b7a182949f75df26684156e360fa14e548d8feea8deff4d",
+    "changed": true
+  },
+  {
+    "path": "check_qualcomm_connection.py",
+    "source_sha256": "1cf46efa8e77a26091b752a46e6d36322d420b3c518e40d227d8b9e9bca5f193",
+    "changed": true
+  },
+  {
+    "path": "config.py",
+    "source_sha256": "55b53b40ada5a09c9c81425e5a9fb84c2255af16a57ba524e0d19f9870ec5d2d",
+    "changed": true
+  },
+  {
+    "path": "dataset_loader.py",
+    "source_sha256": "8dd26a033910a45e26466b89a27c77e2c0debc3bdc2fa77b21a8763e834a423e",
+    "changed": true
+  },
+  {
+    "path": "docs/CONVERSATION_UPGRADE_2026_11_05.md",
+    "source_sha256": "934afb56e9ca9914a1407c4b015f2c81d867efa2506aadbb51916549d4e2b120",
+    "changed": true
+  },
+  {
+    "path": "docs/FREEZE_NOISE_2026_11_05.md",
+    "source_sha256": "e30917e928b549d90ff015991874de81012a73f076f5da5c591aa5940c60496c",
+    "changed": true
+  },
+  {
+    "path": "language_manager.py",
+    "source_sha256": "10fb1ed2d2b9160ba2446b05ceaafbf49b6b428d6e82a68003256d3f7b1d008b",
+    "changed": false
+  },
+  {
+    "path": "nmt/__init__.py",
+    "source_sha256": "5fe4c55c79e2fdacb8932b1ef9885088e4d5989b5f247f6ee14d01e5e612d057",
+    "changed": false
+  },
+  {
+    "path": "nmt/nllb.py",
+    "source_sha256": "fbeee63b8a61f62ca2905358ee39d8afd41beded5d1e6a5c7c125744cfa44f2a",
+    "changed": false
+  },
+  {
+    "path": "pipeline.py",
+    "source_sha256": "23397e6e310b4f027b6cc96b4a572fb35ae1c6bbf082e9eda6fced34c2899cf9",
+    "changed": true
+  },
+  {
+    "path": "prewarm_tts_cache.py",
+    "source_sha256": "cebf9a92dec2520fec6eae128b109bed7cf86c58f6cedc0b7a0477819725d96b",
+    "changed": false
+  },
+  {
+    "path": "qualcomm_auth.py",
+    "source_sha256": "39c77dc8657be6f78df495b5177a4cca28acc4845d20a83755be0883cd605f54",
+    "changed": false
+  },
+  {
+    "path": "requirements-qualcomm.txt",
+    "source_sha256": "8fb50bb94a510bb86d3d382bd2a3bf4676b4d9ca7cba88407db52b378b9ae578",
+    "changed": false
+  },
+  {
+    "path": "requirements.txt",
+    "source_sha256": "c4db011e9c40646cbbda4a3fa115d41b4a05ff9b57c999c7253e14ea3f574f7b",
+    "changed": true
+  },
+  {
+    "path": "run_multidevice_benchmark.py",
+    "source_sha256": "5409b0a420a66626f46412440370107283ae64f7675c14eccb9e41f6c8538193",
+    "changed": false
+  },
+  {
+    "path": "run_qdc_benchmark.py",
+    "source_sha256": "24030902a3c37b4019d095f844efa20ebd26a33892cf8dcef7ac0c999d291df7",
+    "changed": false
+  },
+  {
+    "path": "run_qdc_hardware_audit.py",
+    "source_sha256": "a8b52d6c7c4eaa5e23c861c9594dc17f5994073c55309b5db2d6005b163c4dc0",
+    "changed": true
+  },
+  {
+    "path": "run_qualcomm_workflow.py",
+    "source_sha256": "5409b0a420a66626f46412440370107283ae64f7675c14eccb9e41f6c8538193",
+    "changed": false
+  },
+  {
+    "path": "runtime/__init__.py",
+    "source_sha256": "a62ae811942e835dfae1e1a5e031ae461d9a016547931e4d08833751e1eadcc8",
+    "changed": false
+  },
+  {
+    "path": "runtime/aihub_workflow.py",
+    "source_sha256": "434342b533558fdda7859a97eec79ec81d723dca1594524cfc675066e342415c",
+    "changed": false
+  },
+  {
+    "path": "runtime/artifacts.py",
+    "source_sha256": "a7fec5c779cb29651887bbe7bfb4b8287f432640032977dcadf49cf2a15d7119",
+    "changed": false
+  },
+  {
+    "path": "runtime/evaluate_aihub_encoder.py",
+    "source_sha256": "75160a419d0d9f138b18f36087ccf4bcb80c82eebeeb1ad5ad85e67ef90bfb12",
+    "changed": false
+  },
+  {
+    "path": "runtime/export_nmt_body.py",
+    "source_sha256": "3144d647863e1500e9dbdb332852da6ca281f40d2f90fde72232f19025a2da6b",
+    "changed": false
+  },
+  {
+    "path": "runtime/export_piper_vocoder.py",
+    "source_sha256": "5d22b2067642a31f689d8c2438e3a004fdb426335288356b7ceacabe45ea6921",
+    "changed": false
+  },
+  {
+    "path": "runtime/export_qnn.py",
+    "source_sha256": "1990968dfd39a823c1013e133fc5fa85d6f3748b1771d8d1fc02061a9eea766c",
+    "changed": false
+  },
+  {
+    "path": "runtime/export_real_models.py",
+    "source_sha256": "571ac7450eacabcef43bf8cdded931e655b2d89de7abfe5797bc72feef28deb2",
+    "changed": false
+  },
+  {
+    "path": "runtime/onnx_runtime.py",
+    "source_sha256": "711c270aba6d3d1242fd882222a858f355e65ab58e896ee2159e43c6105b157f",
+    "changed": false
+  },
+  {
+    "path": "runtime/prepare_aihub_data.py",
+    "source_sha256": "9c6d3dd7fa4846f396b0c760e698b5542f09b2c73807133115555baf9549e7fb",
+    "changed": false
+  },
+  {
+    "path": "runtime/qnn_runtime.py",
+    "source_sha256": "79a85eba50f73339afdd90c7e29e524832e8fda2f08077319ced51537048a81b",
+    "changed": false
+  },
+  {
+    "path": "runtime/qualcomm_piper_tts.py",
+    "source_sha256": "f2b059ee4e588f84e049ea7db971883be193bb62016f441b78ced2ce2f6e571b",
+    "changed": false
+  },
+  {
+    "path": "runtime/ui_watchdog.py",
+    "source_sha256": "5d72a1dbd409f0db971cc010d633d3803ef7b5c36140046466043fc6adb8053d",
+    "changed": true
+  },
+  {
+    "path": "test_btc_vi_zh.py",
+    "source_sha256": "c596249685b7cb963af53ff2526a486a4bc630c172a2bc120c4c912b118ca554",
+    "changed": false
+  },
+  {
+    "path": "test_e2e_two_way.py",
+    "source_sha256": "d4d514c37e30ddccd8a2dab9f34823d12bf7b8cc0f8fdcca593e9a9a65887d12",
+    "changed": false
+  },
+  {
+    "path": "test_new_tts.py",
+    "source_sha256": "cb6289f3d518bb0f2f2786b7f8546b049ccc834f068264e587b0baae3f18ac2d",
+    "changed": false
+  },
+  {
+    "path": "test_system.py",
+    "source_sha256": "ee671a9c6c500d75ec7c53129349617da2fbce44cfc31087a8e3b6fae29f30ce",
+    "changed": false
+  },
+  {
+    "path": "tests/__init__.py",
+    "source_sha256": "467968938aded2020db4b0dd48f881192acb39e17a4cc4cece63a89181dcf911",
+    "changed": false
+  },
+  {
+    "path": "tests/test_aihub_artifacts.py",
+    "source_sha256": "222d102641ec9314b7325896a19bf0e41a9cdc77fa765c587cdad7b5e076f3af",
+    "changed": false
+  },
+  {
+    "path": "tests/test_aihub_entrypoints.py",
+    "source_sha256": "b553ebcb2d5ed1f98b73b4ec2da4cf4531296ce604e1b73b6bffb453fd70deb5",
+    "changed": false
+  },
+  {
+    "path": "tests/test_aihub_workflow.py",
+    "source_sha256": "36225b066cd05f6fd57fbecbfb4457256ef94120ab16413b667b5d1e4ac0c28f",
+    "changed": false
+  },
+  {
+    "path": "tests/test_analyze_replay.py",
+    "source_sha256": "0689c8c28d0e7b066fb4ddd3aa5486263f1b616ddf21ae5a730a66d509ccb7d2",
+    "changed": false
+  },
+  {
+    "path": "tests/test_audio_benchmark_validation.py",
+    "source_sha256": "4cc8b294dab0f3d7796a4e82f2ff0a0f79b23e91e58a53b58cc78bf233d96d6d",
+    "changed": false
+  },
+  {
+    "path": "tests/test_auto_conversation.py",
+    "source_sha256": "4e6d2f27cb16ae4674bceaee327cf860cb33d1dd5dfc3c988ab006cb89a335de",
+    "changed": true
+  },
+  {
+    "path": "tests/test_capture_buffer.py",
+    "source_sha256": "40f71a4622b8baf7f1db780c3ca79ca851d882d9aa96672cb133ee46f757eea8",
+    "changed": false
+  },
+  {
+    "path": "tests/test_cli_startup.py",
+    "source_sha256": "3c03c02b2715b95c9f61462c9f161a4fd5c2213add22d26fcc80d5c45f5c3661",
+    "changed": true
+  },
+  {
+    "path": "tests/test_conversation_gui.py",
+    "source_sha256": "b7c0c2de9e21e6087e1b57fc208bc598188260939ec24ed4b6488ebc0fc5874e",
+    "changed": true
+  },
+  {
+    "path": "tests/test_dataset.py",
+    "source_sha256": "ae05213cc682c35706767a71112d9fd9c842c0401677aeb1fbf8c3153e780230",
+    "changed": false
+  },
+  {
+    "path": "tests/test_deployment_validation.py",
+    "source_sha256": "4b977b355a87aa79c6928c84ac2ec21b69dd6bb9a67435fd5fb56ed7991a2eba",
+    "changed": false
+  },
+  {
+    "path": "tests/test_encoder_decode.py",
+    "source_sha256": "cca49fe524da7f16637bc5d8e99e90576ff8151237453b077eacdfc176bdfc2e",
+    "changed": false
+  },
+  {
+    "path": "tests/test_encoder_export.py",
+    "source_sha256": "92c4b72452f47b6baf78b392956746188c5e893f6c025517afa8bbcc0f1ed826",
+    "changed": false
+  },
+  {
+    "path": "tests/test_gui_evidence.py",
+    "source_sha256": "9c09ab54641abfcfcbf33462a395c6150923c4a088707aa7557e3ecac7378abd",
+    "changed": false
+  },
+  {
+    "path": "tests/test_gui_responsiveness.py",
+    "source_sha256": "e64eb1e9702cdd0c479112e4b6ad8916a858a6b690fed5d68010f3391d949af5",
+    "changed": true
+  },
+  {
+    "path": "tests/test_integrity.py",
+    "source_sha256": "06f54017706e5efe63e872de73dae33e55ff7adb175c92bf9853a9e6783c6e22",
+    "changed": false
+  },
+  {
+    "path": "tests/test_launchers.py",
+    "source_sha256": "8de7f67c814fbf2c5ba2ef37f49f522eac99175efbe2aca351bffd5271ac56cc",
+    "changed": false
+  },
+  {
+    "path": "tests/test_live_asr_quality.py",
+    "source_sha256": "2a328588d5093a465caf4588e000a36565035fa6521f5e66f382c7b2f81a90b8",
+    "changed": true
+  },
+  {
+    "path": "tests/test_long_speech.py",
+    "source_sha256": "2f17b6d083a6f9997c2bfc7ad39af50faf9c8961e54cb8a98a464a441cde65bd",
+    "changed": false
+  },
+  {
+    "path": "tests/test_long_translation.py",
+    "source_sha256": "d5652dd7f5f6b6b6d91d3f5bbe57d4ec4b3cc8e94289cbe3b372c0ed944f9d8b",
+    "changed": false
+  },
+  {
+    "path": "tests/test_measure_run.py",
+    "source_sha256": "2a8277b1efe67962b5ed813630509cde742addf80b23e1503dd62f035699ba42",
+    "changed": true
+  },
+  {
+    "path": "tests/test_nmt_encoder_body.py",
+    "source_sha256": "7da341e944aac4a9b337297eb345c9f7500e3168a2ab985f3ef11443f9eb3b51",
+    "changed": false
+  },
+  {
+    "path": "tests/test_noise_robustness.py",
+    "source_sha256": "a2c0dc6173c26677104b04a6c047a25c87602d7337722b8308b1cf31371c0aa6",
+    "changed": true
+  },
+  {
+    "path": "tests/test_offline_launcher.py",
+    "source_sha256": "1a7d9a9a43c98b1e70932f32cbe9f919e423750a8b9ea0c4788967260c3e07e0",
+    "changed": false
+  },
+  {
+    "path": "tests/test_piper_vocoder_export.py",
+    "source_sha256": "69dab487109907279dece4dcc95a87faf15dc698a6e3e0789d18ce1d8b7cc464",
+    "changed": false
+  },
+  {
+    "path": "tests/test_playback.py",
+    "source_sha256": "1936ef55e472e3364972443361c06796a1b3b1118c1367b56367a8c5b57286e9",
+    "changed": false
+  },
+  {
+    "path": "tests/test_preprocess.py",
+    "source_sha256": "5cab4bd7480bdd095bdf26ce5cb0cd012fed7122950e6c5539b53fbf07016aa2",
+    "changed": false
+  },
+  {
+    "path": "tests/test_regressions.py",
+    "source_sha256": "4cad7d968f8890dd716bc8df267f6f4ad84b12657c1b694f23e46c081f7931fc",
+    "changed": false
+  },
+  {
+    "path": "tests/test_request_cancellation.py",
+    "source_sha256": "2572023686f3936d394b99e60cb94a5d541de7121d12e993cb44bae8c2b92084",
+    "changed": false
+  },
+  {
+    "path": "tests/test_stale_tts_cleanup.py",
+    "source_sha256": "7e4a157b3b470acee21154603cc3ebdf1a570e2976ea491d45e4899da67cac5d",
+    "changed": false
+  },
+  {
+    "path": "tests/test_tts.py",
+    "source_sha256": "349d02995d05ecdd44d1c6d447e7ebdc6b3990709cb98fe6c4727a5e18b8a40b",
+    "changed": false
+  },
+  {
+    "path": "tests/test_tts_latency.py",
+    "source_sha256": "e961a917e4fa957e052cc2b895472a3421553e7bf4a7d620dbdec6aa6dd6e6aa",
+    "changed": false
+  },
+  {
+    "path": "tests/test_tts_quality.py",
+    "source_sha256": "e59b78ff618207b37b7cabf3910273c3e3134d2470bc34c71951a2ac37df7dab",
+    "changed": true
+  },
+  {
+    "path": "tests/test_tts_warmup.py",
+    "source_sha256": "919b4298f2b7a54949eca5658b3b3ca883ca9567e49f343c8aa9cecfee57be34",
+    "changed": false
+  },
+  {
+    "path": "tests/test_ui_watchdog.py",
+    "source_sha256": "218ee4a5f8ff1c264da89798acc0f85deb5a8dee8ccda320f90a97c724701067",
+    "changed": true
+  },
+  {
+    "path": "tests/test_whisper_audio.py",
+    "source_sha256": "ab7f23a24d5e9f76955a87e48c88805a54388ad0eba6e88ef419ed3a499d6f27",
+    "changed": false
+  },
+  {
+    "path": "tts/__init__.py",
+    "source_sha256": "4e5d219aec0cd8bca03b083a08f77908fcf4d09c1083ed540df5986dcce3e454",
+    "changed": false
+  },
+  {
+    "path": "tts/ble_audio.py",
+    "source_sha256": "a4155d91e7311416b279c61323662c8d4528598010b578afb8e5a9c382f9d5f3",
+    "changed": true
+  },
+  {
+    "path": "tts/cosyvoice.py",
+    "source_sha256": "7326b0cad604caa4589047ea1d5eacdcf0179aebd80a60fa79d97afbacaa0bf1",
+    "changed": true
+  },
+  {
+    "path": "tts/emergency_audio.py",
+    "source_sha256": "0203aea7381cb274c54060b0839e591f3009f94ee7b0f5d3a9a94edbb1236eaf",
+    "changed": false
+  },
+  {
+    "path": "tts/hifigan.py",
+    "source_sha256": "97b81c81c458f7bb7a11167d47f23d8d398320a9b2e9af6156e9fd5f2cb81ae5",
+    "changed": false
+  },
+  {
+    "path": "ui/app_gui.py",
+    "source_sha256": "a8cdc5849eff26b844cf467a9c4b5f02645a92497a04f96ea3d316e99a5ebaae",
+    "changed": true
+  }
+]

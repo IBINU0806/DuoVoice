@@ -1,0 +1,395 @@
+{
+  "date": "2026-11-03",
+  "backup_outside_repositories": "D:\\IBINU\\Contest\\OneVoice_cleanup_backup_2026_11_03",
+  "selected_removed_paths": 95,
+  "removed_files": 174,
+  "removed_bytes": 8086232124,
+  "removed_paths": [
+    {
+      "path": "DuoVoice/benchmarks/AIHUB_WORKBENCH_20261028.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/AIHUB_WORKBENCH_20261028.md",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/audio_e2e_results.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/audio_e2e_results_optimized.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/audio_e2e_results_optimized_1.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/audio_e2e_with_tts_results.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/benchmark_results_100.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/direct_zh_vi_verified.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/native_interrupt_bounded_precise.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/native_interrupt_bounded_verified.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/native_interrupt_verified.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/pipeline_final_bounded_verified.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/pipeline_final_verified.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/pipeline_final_verified_audio",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/pipeline_verified.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/pipeline_verified_audio",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/pipeline_verified_native.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/pipeline_verified_native_audio",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/pipeline_verified_playback.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/pipeline_verified_playback_audio",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/pipeline_verified_playback_v2.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/pipeline_verified_playback_v2_audio",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/pipeline_verified_playback_v3.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/pipeline_verified_playback_v3_audio",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/qai_piper_compile_failed",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/QDC_HARDWARE_AUDIT_EVIDENCE.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/QUALCOMM_AI_HUB_SUBMISSION_EVIDENCE.md",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/QUALCOMM_MULTI_DEVICE_EVIDENCE.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/QUALCOMM_MULTI_DEVICE_EVIDENCE.md",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/QUALCOMM_MULTI_DEVICE_RESULTS.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/qualcomm_nllb_encoder_reprofile.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/qualcomm_piper_real_vi_s23.wav",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/qualcomm_piper_tts.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/QUALCOMM_PIPER_TTS_EVIDENCE.md",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/QUALCOMM_REAL_COMPONENT_EVIDENCE.md",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/QUALCOMM_REAL_COMPONENT_JOBS.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/TABLE_3_SUBMISSION_EVIDENCE.md",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/__pycache__",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/aihub_runs/20261028_asr_fp32",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/aihub_runs/20261028_asr_int8",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/aihub_runs/20261028_asr_w8a16",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/aihub_runs/20261028_nmt_body_eager_fp32",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/aihub_runs/20261028_nmt_body_eager_w8a16",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/aihub_runs/20261028_nmt_body_w8a16",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/aihub_runs/20261028_nmt_int8",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/aihub_runs/20261028_piper_vi_cpu_fixed",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/aihub_runs/20261028_piper_vi_fp32",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/aihub_runs/20261028_piper_vi_vocoder_int8",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/aihub_runs/20261028_piper_zh_cpu_fixed",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/benchmarks/aihub_runs/20261028_piper_zh_fp32",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/cache_manager.py",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/fallback.py",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/model_manager.py",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/eval_btc_audio.py",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/eval_btc_man_dataset.py",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/qdc_benchmark_evidence.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/fastboot.exe",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/etc1tool.exe",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/hprof-conv.exe",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/libwinpthread-1.dll",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/make_f2fs.exe",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/make_f2fs_casefold.exe",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/mke2fs.exe",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/mke2fs.conf",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/sqlite3.exe",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/Screenshot 2026-10-29 185148.png",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/Screenshot 2026-10-29 185623.png",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/Screenshot 2026-10-29 185649.png",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/Screenshot 2026-10-29 185716.png",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "DuoVoice/models/nmt/nllb_200_distilled_600m_int8_qnn_manifest.json",
+      "reason": "superseded benchmark, orphaned legacy code, or unused development utility"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/backoff-2.2.1-py3-none-any.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/botocore-1.43.123-py3-none-any.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/charset_normalizer-3.5.2-cp312-cp312-win_amd64.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/deprecation-2.1.0-py2.py3-none-any.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/h5py-3.16.0-cp312-cp312-win_amd64.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/jmespath-1.1.0-py3-none-any.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/numpy-2.5.4-cp312-cp312-win_amd64.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/prettytable-3.18.0-py3-none-any.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/protobuf-7.36.2-cp310-abi3-win_amd64.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/python_dateutil-2.9.0.post0-py2.py3-none-any.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/qai_hub-0.57.0-py3-none-any.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/requests-2.34.2-py3-none-any.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/requests_toolbelt-1.0.0-py2.py3-none-any.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/s3transfer-0.19.3-py3-none-any.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/semver-3.1.0-py3-none-any.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/setuptools-84.2.1-py3-none-any.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/six-1.17.0-py2.py3-none-any.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/urllib3-2.8.0-py3-none-any.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "OneVoice_Submission_2026_11_02/wheelhouse/wcwidth-0.9.4-cp310-abi3-win_amd64.whl",
+      "reason": "wheel not in verified offline runtime dependency closure"
+    },
+    {
+      "path": "DuoVoice/HUONG_DAN_KET_NOI_VA_DEMO_TOAN_DIEN.md",
+      "reason": "obsolete demo guide with superseded or unsupported latency claims"
+    },
+    {
+      "path": "HUONG_DAN_CHUAN_BI_QUAY_VIDEO_PHASE_3.md",
+      "reason": "obsolete demo guide with superseded or unsupported latency claims"
+    },
+    {
+      "path": "Word/Phase 3/HUONG_DAN_CHUAN_BI_QUAY_VIDEO_PHASE_3.md",
+      "reason": "obsolete demo guide with superseded or unsupported latency claims"
+    },
+    {
+      "path": "DuoVoice/benchmarks/pipeline_final_bounded_verified_audio/002.wav",
+      "reason": "older replay waveform not referenced by current evidence"
+    },
+    {
+      "path": "DuoVoice/benchmarks/pipeline_final_bounded_verified_audio/003.wav",
+      "reason": "older replay waveform not referenced by current evidence"
+    },
+    {
+      "path": "DuoVoice/benchmarks/pipeline_final_bounded_verified_audio/004.wav",
+      "reason": "older replay waveform not referenced by current evidence"
+    }
+  ],
+  "preserved": [
+    "Complete 20261031 evidence, including failed gates and reference warnings",
+    "Required older native-interrupt source WAV 001",
+    "All 722 Vietnamese-Mandarin dataset files",
+    "Working local environments and model/cache assets; ignored by Git"
+  ]
+}

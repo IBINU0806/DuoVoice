@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<string>", line 35, in <module>
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "benchmarks\phase3_20261031\native_interrupt\run_native_interrupt.py", line 145, in <module>
+    if not run():
+           ^^^^^
+  File "benchmarks\phase3_20261031\native_interrupt\run_native_interrupt.py", line 33, in run
+    source_wave, source_rate = sf.read(source, dtype="float32")
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\IBINU\Contest\OneVoice\DuoVoice\myenv\Lib\site-packages\soundfile.py", line 313, in read
+    with SoundFile(file, 'r', samplerate, channels,
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\IBINU\Contest\OneVoice\DuoVoice\myenv\Lib\site-packages\soundfile.py", line 708, in __init__
+    self._file = self._open(file, mode_int, closefd)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\IBINU\Contest\OneVoice\DuoVoice\myenv\Lib\site-packages\soundfile.py", line 1296, in _open
+    raise LibsndfileError(err, prefix=f"Error opening {self.name!r}: ")
+soundfile.LibsndfileError: Error opening 'D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\benchmarks\\pipeline_final_bounded_verified_audio\\001.wav': System error.

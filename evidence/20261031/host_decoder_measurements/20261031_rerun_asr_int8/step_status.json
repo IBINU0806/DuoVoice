@@ -1,0 +1,30 @@
+{
+  "run_name": "20261031_rerun_asr_int8",
+  "component": "asr_encoder",
+  "inference_stage_status": "SUCCESS",
+  "parity_gate_passed": false,
+  "parity_gate_unchanged": true,
+  "manifest_sha256": "9bd142332ffd468ea9a569c71d2c882ba6e01dd76457839521607cdc297912d2",
+  "started_at_utc": "2026-10-31T13:19:23.752182+00:00",
+  "output_dir": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\host_decoder_measurements\\20261031_rerun_asr_int8",
+  "staged_manifest_sha256": "9bd142332ffd468ea9a569c71d2c882ba6e01dd76457839521607cdc297912d2",
+  "device_outputs_sha256": "8a824502655e4b631076e0e7f428e307de938d5f3424b176ee88b38f0831fa26",
+  "command": [
+    "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\myenv\\Scripts\\python.exe",
+    "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\runtime\\evaluate_aihub_encoder.py",
+    "--run-dir",
+    "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\host_decoder_measurements\\20261031_rerun_asr_int8\\staged_run",
+    "--data",
+    "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\.system_generated\\phase3_20261031_data\\asr_encoder"
+  ],
+  "decoder_scope": "CPU decoder with cloud-produced encoder tensors; not mobile/full-device E2E.",
+  "exit_code": 0,
+  "diagnostic": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\host_decoder_measurements\\20261031_rerun_asr_int8\\staged_run\\host_decoder_diagnostic.json",
+  "text_comparison": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\benchmarks\\phase3_20261031\\host_decoder_measurements\\20261031_rerun_asr_int8\\decoder_text_comparison.json",
+  "identical_token_sequences": 0,
+  "sample_count": 10,
+  "all_generations_ended_with_eos": true,
+  "status": "SUCCEEDED",
+  "source_manifest_unchanged": true,
+  "finished_at_utc": "2026-10-31T13:20:01.179168+00:00"
+}

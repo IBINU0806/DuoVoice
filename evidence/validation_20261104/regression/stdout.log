@@ -1,0 +1,86 @@
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_1
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_2
+profile: https://workbench.aihub.qualcomm.com/jobs/profile_3
+Finished C:\Users\Admin\AppData\Local\Temp\tmpzzmk7mgo\run: passed=True
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_1
+Finished C:\Users\Admin\AppData\Local\Temp\tmpw404y31d\run: passed=False
+prepare_onnx: https://workbench.aihub.qualcomm.com/jobs/compile_1
+quantize: https://workbench.aihub.qualcomm.com/jobs/quantize_2
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_3
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_4
+profile: https://workbench.aihub.qualcomm.com/jobs/profile_5
+Finished C:\Users\Admin\AppData\Local\Temp\tmpctl59ou4\run: passed=True
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_1
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_2
+profile: https://workbench.aihub.qualcomm.com/jobs/profile_3
+Finished C:\Users\Admin\AppData\Local\Temp\tmpgotll3gv\run: passed=True
+Finished C:\Users\Admin\AppData\Local\Temp\tmpgotll3gv\run: passed=True
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_1
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_2
+profile: https://workbench.aihub.qualcomm.com/jobs/profile_3
+Finished C:\Users\Admin\AppData\Local\Temp\tmpkotlh2ff\run: passed=True
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_1
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_2
+profile: https://workbench.aihub.qualcomm.com/jobs/profile_3
+Finished C:\Users\Admin\AppData\Local\Temp\tmpa75pjphz\run: passed=True
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_4
+Finished C:\Users\Admin\AppData\Local\Temp\tmpa75pjphz\run: passed=False
+progress
+None
+Saved C:\Users\Admin\AppData\Local\Temp\tmpnhnc1oer\summary.json
+[ASR] buf=38880 samp (2.43s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=77280 samp (4.83s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=115680 samp (7.23s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=154080 samp (9.63s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=192480 samp (12.03s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=230880 samp (14.43s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=269280 samp (16.83s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=307680 samp (19.23s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=346080 samp (21.63s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=384480 samp (24.03s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=422880 samp (26.43s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=461280 samp (28.83s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=38880 samp (2.43s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=77280 samp (4.83s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=115680 samp (7.23s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=154080 samp (9.63s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=192480 samp (12.03s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=230880 samp (14.43s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=269280 samp (16.83s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=307680 samp (19.23s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=346080 samp (21.63s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=384480 samp (24.03s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=422880 samp (26.43s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=461280 samp (28.83s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] ▶ Finalizing sentence: 480000 samples (30.00s, trigger=max-utterance, peak=0.100)…
+[ASR] buf=38799 samp (2.42s), rms=0.07068, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=77119 samp (4.82s), rms=0.07073, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=115439 samp (7.21s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=153759 samp (9.61s), rms=0.07070, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=192079 samp (12.00s), rms=0.07074, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=230399 samp (14.40s), rms=0.07068, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=268719 samp (16.79s), rms=0.07075, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=307039 samp (19.19s), rms=0.07068, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=345359 samp (21.58s), rms=0.07073, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=383679 samp (23.98s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=421999 samp (26.37s), rms=0.07070, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=460319 samp (28.77s), rms=0.07074, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=18639 samp (1.16s), rms=0.07068, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=38880 samp (2.43s), rms=0.07074, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=77280 samp (4.83s), rms=0.07070, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=115680 samp (7.23s), rms=0.07070, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=154080 samp (9.63s), rms=0.07074, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=192480 samp (12.03s), rms=0.07067, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=230880 samp (14.43s), rms=0.07074, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=269280 samp (16.83s), rms=0.07070, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=307680 samp (19.23s), rms=0.07070, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=346080 samp (21.63s), rms=0.07074, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=384480 samp (24.03s), rms=0.07067, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=422880 samp (26.43s), rms=0.07074, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=461280 samp (28.83s), rms=0.07070, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=20160 samp (1.26s), rms=0.07070, floor=0.00210, speech=True, sil=0/7200
+[BLE Audio] ⚠ Transmission failed: Headset disconnected.
+[LanguageManager] Warning: assets missing for vi->zh, skipping.
+[NLLB] vie_Latn→zho_Hans in 12ms: Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Không mở nắp máy khi đang chạy.
+Exported encoder body: 1114594 bytes; host embedding [5000, 128]
+Exported trained vocoder: C:\Users\Admin\AppData\Local\Temp\tmpmwqk_svm\vocoder.onnx, 1327808 bytes, input [1,192,128]

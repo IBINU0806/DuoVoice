@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "started_at_utc": "2026-11-03T07:13:01.905617+00:00",
+  "ended_at_utc": "2026-11-03T07:14:26.381762+00:00",
+  "duration_s": 84.469,
+  "command": [
+    "myenv\\Scripts\\python.exe",
+    "benchmarks\\run_pipeline_replay.py",
+    "--pair",
+    "both",
+    "--limit",
+    "2",
+    "--playback",
+    "--output",
+    "evidence\\validation_20261103\\replay.json"
+  ],
+  "exit_code": 0,
+  "source_sha256_before": {
+    "command_script": {
+      "D:\\IBINU\\Contest\\OneVoice\\OneVoice_Submission_2026_11_02\\benchmarks\\run_pipeline_replay.py": "2b86a756b47822e8e4d68d9cd6e3667fc07674e21d74f84318320ca3bf735e28"
+    },
+    "runtime_modules": {
+      "pipeline.py": "caf4abed454ea8a2aaabd4b4b0ec95e6d0220bbc79db6e4a4bb27353ba1b7bc6",
+      "config.py": "d3011b170a76023d4149eb55ff1297d55fa3a79a1408ea2734ec07dd2d872e3f",
+      "asr/whisper.py": "bc569d985966edec81bd71b07e4f72787dcea020eb69cf9e57cd3fd985a8f73f",
+      "asr/phowhisper.py": "243e675c81bcbf5292615dc27fdff8a90402857552e6e90b2c1c4207ff2ae242",
+      "nmt/nllb.py": "2a29f7d0bd69ffd55bebf635652f8f600a0028592631f1e4f401c24ba6bfb8ae",
+      "tts/cosyvoice.py": "87c3156384811e40fb2dc0fc1aac074e3e03afa5efa792bfb110f8c74a1ef4f8",
+      "audio/preprocess.py": "b149b526c6ad016b177acbccb06873133cbf73272e80602c0f44233b1b4a9a69",
+      "audio/aec.py": "5c4795fe51187013c571d171a8e2853311980745967d427bd366f912d79ff893",
+      "audio/playback.py": "279ba6563a2f45ce65da3683fb85b6ab1c35c75c7b34dca68eb2fa5e203d5836"
+    }
+  },
+  "source_sha256_after": {
+    "command_script": {
+      "D:\\IBINU\\Contest\\OneVoice\\OneVoice_Submission_2026_11_02\\benchmarks\\run_pipeline_replay.py": "2b86a756b47822e8e4d68d9cd6e3667fc07674e21d74f84318320ca3bf735e28"
+    },
+    "runtime_modules": {
+      "pipeline.py": "caf4abed454ea8a2aaabd4b4b0ec95e6d0220bbc79db6e4a4bb27353ba1b7bc6",
+      "config.py": "d3011b170a76023d4149eb55ff1297d55fa3a79a1408ea2734ec07dd2d872e3f",
+      "asr/whisper.py": "bc569d985966edec81bd71b07e4f72787dcea020eb69cf9e57cd3fd985a8f73f",
+      "asr/phowhisper.py": "243e675c81bcbf5292615dc27fdff8a90402857552e6e90b2c1c4207ff2ae242",
+      "nmt/nllb.py": "2a29f7d0bd69ffd55bebf635652f8f600a0028592631f1e4f401c24ba6bfb8ae",
+      "tts/cosyvoice.py": "87c3156384811e40fb2dc0fc1aac074e3e03afa5efa792bfb110f8c74a1ef4f8",
+      "audio/preprocess.py": "b149b526c6ad016b177acbccb06873133cbf73272e80602c0f44233b1b4a9a69",
+      "audio/aec.py": "5c4795fe51187013c571d171a8e2853311980745967d427bd366f912d79ff893",
+      "audio/playback.py": "279ba6563a2f45ce65da3683fb85b6ab1c35c75c7b34dca68eb2fa5e203d5836"
+    }
+  },
+  "source_unchanged_during_run": true,
+  "process_tree_peak_rss_bytes": 5207769088,
+  "sample_interval_ms": 100,
+  "rss_sample_count": 705,
+  "rss_measurement_caveat": "Sampled process and descendants RSS; brief peaks between samples may be missed.",
+  "minimum_system_available_ram_bytes": 4747264,
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.8 (tags/v3.12.8:2dc476b, Dec  3 2024, 19:30:04) [MSC v.1942 64 bit (AMD64)]",
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "logical_cpu_count": 22,
+    "total_ram_bytes": 16866729984,
+    "gpu": "unknown (not queried)"
+  },
+  "offline_environment_requested": true,
+  "python_network_guard_enabled": true,
+  "network_disconnected_verified": false,
+  "credential_env_vars_removed": [],
+  "network_guard_scope": "Child Python socket connect/connect_ex/sendto, sendmsg where supported, and getaddrinfo/gethostbyname/gethostbyname_ex; native libraries and spawned processes may bypass it.",
+  "stdout_file": "D:\\IBINU\\Contest\\OneVoice\\OneVoice_Submission_2026_11_02\\evidence\\validation_20261103\\replay_measurement\\stdout.log",
+  "stderr_file": "D:\\IBINU\\Contest\\OneVoice\\OneVoice_Submission_2026_11_02\\evidence\\validation_20261103\\replay_measurement\\stderr.log"
+}

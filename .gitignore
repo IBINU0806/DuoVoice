@@ -1,0 +1,48 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Caches and runtime artifacts
+cache/
+logs/
+*.log
+.system_generated/
+
+# Virtual environments
+myenv/
+venv/
+env/
+ENV/
+
+# OS and IDE configuration
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large reassembled model binary (assembled locally via tools/prepare_models.py from tracked transport parts)
+# NOTE: Transport parts in models/transport/nllb/ are tracked via Git LFS!
+models/hf/nllb-200-distilled-600M/pytorch_model.bin
+models/hf/nllb-200-distilled-600M/pytorch_model.bin.tmp
+
+# Temporary audio files
+temp_*.wav
+speech.wav
+
+# Secrets and local development state
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+client.ini
+.pytest_cache/
+.venv/
+*.tmp
+# Raw logs belong to immutable measurement evidence.
+!evidence/**/*.log
+!benchmarks/optimization_20261104/**/*.log
+!benchmarks/long_speech_20261104/**/*.log
+!benchmarks/phase3_review_20261104/**/*.log
+
