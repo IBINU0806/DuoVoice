@@ -287,7 +287,8 @@ class StreamingASR:
 
         # Dynamic Thresholds with Hysteresis
         start_threshold = max(self.base_rms_threshold, self.noise_floor * 2.5)
-        continue_threshold = max(self.base_rms_threshold * self.hysteresis_ratio, self.noise_floor * 1.35)
+        # Keep the peak-assisted gate above ordinary RMS variation in steady room noise.
+        continue_threshold = max(self.base_rms_threshold * self.hysteresis_ratio, self.noise_floor * 1.7)
 
         # Voice Activity Decision
         if not self._speech_seen:
@@ -295,7 +296,10 @@ class StreamingASR:
             is_speech = (chunk_rms >= start_threshold) and (chunk_peak >= start_threshold * 1.8)
         else:
             # Hysteresis continuation: lower threshold to avoid cutting soft trailing syllables
-            is_speech = (chunk_rms >= continue_threshold) or (chunk_peak >= continue_threshold * 1.6)
+            # A lone click above the peak gate must not keep background noise in an utterance.
+            is_speech = (chunk_rms >= continue_threshold) or (
+                chunk_rms >= continue_threshold * 0.8 and chunk_peak >= continue_threshold * 1.6
+            )
 
         # Notify audio level for GUI VU-Meter & status (30-50 FPS)
         if self.on_audio_level:

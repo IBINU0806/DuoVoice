@@ -31,22 +31,42 @@ def speech_segments(text, lang="zh"):
     """Keep punctuation and decimals while bounding the work before the first audio."""
     limit = 160 if lang == "vi" else 80
     parts = []
-    for sentence in re.split(r"(?<=[。！？!?;；，：])\s*|(?<=[.,:])(?=\s|\D|$)\s*", text):
+    # Closing quotes belong to their sentence; periods inside names are not endpoints.
+    boundary = r'''(?:[。！？!?;；，：]+|[,:](?!\d)|\.(?=\s|$|[”’"'»）)\]】」』]))[”’"'»）)\]】」』]*\s*'''
+    ends = [0, *(match.end() for match in re.finditer(boundary, text)), len(text)]
+    for start, end in zip(ends, ends[1:]):
+        sentence = text[start:end]
         sentence = sentence.strip()
         while len(sentence) > limit:
             end = sentence.rfind(" ", 0, limit + 1)
             if end < limit // 2:
                 end = limit
+            if not any(char.isalnum() for char in sentence[end:]):
+                # Leave a spoken character with the closing punctuation, not a silent phrase.
+                end = max((i for i, char in enumerate(sentence[:end]) if char.isalnum()), default=0)
+                if not end:
+                    end = len(sentence)
             # Do not split a decimal/number at an arbitrary character boundary.
             for number in re.finditer(r"\d+(?:[.,:]\d+)*", sentence):
                 if number.start() < end < number.end():
                     end = number.start() or number.end()
                     break
+            if not any(char.isalnum() for char in sentence[end:]):
+                end = len(sentence)
             parts.append(sentence[:end].strip())
             sentence = sentence[end:].strip()
         if sentence:
             parts.append(sentence)
-    return parts
+    spoken_parts, pending = [], ""
+    for part in parts:
+        if any(char.isalnum() for char in part):
+            spoken_parts.append(pending + part)
+            pending = ""
+        elif spoken_parts:
+            spoken_parts[-1] += part
+        else:
+            pending += part
+    return spoken_parts
 
 
 class SpeechTTS:
@@ -68,6 +88,10 @@ class SpeechTTS:
         audio = np.asarray(audio, np.float32)
         if audio.ndim != 1 or not len(audio) or not np.isfinite(audio).all() or np.max(np.abs(audio)) < 1e-6:
             raise RuntimeError("Speech backend returned an empty, silent or invalid waveform")
+        # Match playback headroom without hard-clipping Piper's full-scale peaks.
+        peak = np.max(np.abs(audio))
+        if peak > 0.95:
+            audio = audio * (0.95 / peak)
         return audio
 
     def _piper(self, text, lang):

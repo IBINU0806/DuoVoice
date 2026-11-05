@@ -216,6 +216,7 @@ class FallbackConfig:
 @dataclass
 class PipelineConfig:
     active_lang_pair: Tuple[str, str] = ("vi", "zh")
+    auto_detect_language: bool = False  # GUI/CLI opt in; explicit dataset/replay pairs remain fixed.
     preload_on_start: bool = True
     use_qnn: bool = False
     mic_device: int | None = None          # None=system default; set to device index to override

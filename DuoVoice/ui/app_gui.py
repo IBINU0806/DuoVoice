@@ -11,6 +11,7 @@ Dataset presets are test inputs, not substitutes for model predictions.
 import sys
 import time
 from concurrent.futures import CancelledError
+from contextlib import ExitStack
 import threading
 import queue
 import math
@@ -61,16 +62,25 @@ def format_tts_latency(milliseconds):
 
 
 class DuoVoiceGUI:
-    def __init__(self, root):
+    def __init__(self, root, heartbeat=None):
         self.root = root
-        self.root.title("DuoVoice — Industrial Speech Translation (PC Reference)")
-        self.root.geometry("1000x780")
-        self.root.minsize(880, 640)
+        self._ui_thread_id = threading.get_ident()
+        self._ui_events = queue.Queue()
+        self._ui_level_lock = threading.Lock()
+        self._ui_audio_level = None
+        self._closing = False
+        self._heartbeat = heartbeat
+        self._next_heartbeat = 0.0
+        self.root.title("DuoVoice — Hội thoại Việt ⇄ Trung")
+        self.root.geometry("1060x800")
+        self.root.minsize(920, 700)
         self.root.configure(bg="#0f172a")
 
         # Language state: Vietnamese ⇄ Chinese only
         self.current_src = "vi"
         self.current_tgt = "zh"
+        self._live_src, self._live_tgt = "vi", "zh"
+        self.auto_language_var = tk.BooleanVar(value=True)
 
         # Audio replay & export state
         self._last_audio = None
@@ -80,6 +90,7 @@ class DuoVoiceGUI:
 
         # Initialize Pipeline
         self.pipeline = OneVoicePipeline()
+        self.pipeline.set_auto_detect_language(True)
         self.is_running = False
         self._stream = None
         self.selected_mic_idx = None
@@ -98,6 +109,7 @@ class DuoVoiceGUI:
         self.pipeline.on_voice_state = self._handle_voice_state
         self.pipeline.on_audio_output = self._handle_audio_output
         self.pipeline.on_result = self._handle_result
+        self.pipeline.on_language_detected = self._handle_detected_language
 
         # Safe close protocol
         self.root.protocol("WM_DELETE_WINDOW", self._on_close)
@@ -110,6 +122,57 @@ class DuoVoiceGUI:
             self._handle_status("ready")
         elif self.pipeline._load_error:
             self._handle_status(f"error: {self.pipeline._load_error}")
+        self._ui_timer = self.root.after(25, self._drain_ui_events)
+        self.root.bind("<Destroy>", self._stop_ui_updates, add="+")
+
+    def _post_ui(self, callback, *args):
+        if getattr(self, "_closing", False):
+            return
+        if threading.get_ident() == getattr(self, "_ui_thread_id", threading.main_thread().ident):
+            callback(*args)
+        else:
+            # Workers must never marshal into Tk while holding capture/model locks.
+            self._ui_events.put_nowait((callback, args))
+
+    def _drain_ui_events(self):
+        if self._closing:
+            return
+        self._pulse_ui()
+        try:
+            for _ in range(64):
+                try:
+                    callback, args = self._ui_events.get_nowait()
+                except queue.Empty:
+                    break
+                try:
+                    callback(*args)
+                except Exception:
+                    self.root.report_callback_exception(*sys.exc_info())
+            with self._ui_level_lock:
+                level, self._ui_audio_level = self._ui_audio_level, None
+            if level is not None:
+                self._update_vu_meter(*level)
+        finally:
+            if not self._closing:
+                self._ui_timer = self.root.after(25, self._drain_ui_events)
+
+    def _pulse_ui(self):
+        if self._heartbeat is not None and time.monotonic() >= self._next_heartbeat:
+            try:
+                self._heartbeat()
+            except Exception as exc:
+                self._heartbeat = None
+                print(f"[GUI] Optional hang diagnostics disabled: {exc}")
+            self._next_heartbeat = time.monotonic() + 1.0
+
+    def _stop_ui_updates(self, event=None):
+        if event is not None and event.widget is not self.root:
+            return
+        self._closing = True
+        timer = getattr(self, "_ui_timer", None)
+        if timer is not None:
+            self.root.after_cancel(timer)
+            self._ui_timer = None
 
     def _setup_styles(self):
         style = ttk.Style()
@@ -121,6 +184,11 @@ class DuoVoiceGUI:
                         darkcolor="#1e293b",
                         lightcolor="#1e293b")
         style.map("TCombobox", fieldbackground=[("readonly", "#1e293b")])
+        style.configure("TNotebook", background="#0f172a", borderwidth=0)
+        style.configure("TNotebook.Tab", background="#1e293b", foreground="#cbd5e1",
+                        padding=(18, 9), font=("Segoe UI", 10, "bold"))
+        style.map("TNotebook.Tab", background=[("selected", "#2563eb")],
+                  foreground=[("selected", "#ffffff")])
 
     def _setup_ui(self):
         # ══════════════════════════════════════════════════════════════════
@@ -134,7 +202,7 @@ class DuoVoiceGUI:
 
         title_lbl = tk.Label(
             top_row,
-            text="⚡ DUOVOICE  ·  EDGE AI SPEECH TRANSLATION",
+            text="DUOVOICE  ·  Việt ⇄ 中文",
             font=("Segoe UI", 15, "bold"),
             fg="#ffffff",
             bg="#111827"
@@ -147,7 +215,7 @@ class DuoVoiceGUI:
 
         lbl_offline = tk.Label(
             badge_box,
-            text=" ☁ HYBRID TTS: READY " if TTS_ALLOW_ONLINE_FALLBACK else " ✈ OFFLINE MODE: READY ",
+            text=" TTS CÓ TRỰC TUYẾN " if TTS_ALLOW_ONLINE_FALLBACK else " XỬ LÝ OFFLINE ",
             font=("Segoe UI", 9, "bold"),
             fg="#10b981",
             bg="#064e3b",
@@ -174,7 +242,7 @@ class DuoVoiceGUI:
 
         sub_lbl = tk.Label(
             sub_row,
-            text="Vietnamese ⇄ Chinese  |  PC reference runtime  |  Snapdragon deployment: component validation only",
+            text="Nói luân phiên bằng tiếng Việt hoặc tiếng Trung · Tự nhận ngôn ngữ, dịch và đọc sau mỗi lượt nói",
             font=("Segoe UI", 9),
             fg="#94a3b8",
             bg="#111827"
@@ -188,16 +256,16 @@ class DuoVoiceGUI:
         metrics_frame.pack(fill=tk.X)
 
         self.card_asr, self.card_asr_sub = self._create_card(
-            metrics_frame, "ASR LATENCY", "-- ms", "PhoWhisper INT8", "#38bdf8", 0
+            metrics_frame, "NHẬN GIỌNG NÓI", "-- ms", "PhoWhisper / Whisper", "#38bdf8", 0
         )
         self.card_nmt, self.card_nmt_sub = self._create_card(
-            metrics_frame, "NMT LATENCY", "-- ms", "NLLB-200 / Cache", "#c084fc", 1
+            metrics_frame, "DỊCH VĂN BẢN", "-- ms", "NLLB-200 / Cache", "#c084fc", 1
         )
         self.card_tts, self.card_tts_sub = self._create_card(
-            metrics_frame, "TTS LATENCY", "-- ms", "Piper / matching SAPI voice", "#f472b6", 2
+            metrics_frame, "TẠO GIỌNG ĐỌC", "-- ms", "Piper offline", "#f472b6", 2
         )
         self.card_tot, self.card_tot_sub = self._create_card(
-            metrics_frame, "TOTAL E2E", "-- ms", "Measured runtime", "#34d399", 3
+            metrics_frame, "NGẮT CÂU → ÂM THANH", "-- ms", "Thời gian xử lý trên máy", "#34d399", 3
         )
 
         # ══════════════════════════════════════════════════════════════════
@@ -212,7 +280,7 @@ class DuoVoiceGUI:
 
         self.btn_toggle = tk.Button(
             ctrl_row1,
-            text="▶  START LIVE TRANSLATION",
+            text="▶  BẮT ĐẦU HỘI THOẠI",
             font=("Segoe UI", 10, "bold"),
             bg="#10b981",
             fg="#ffffff",
@@ -229,32 +297,35 @@ class DuoVoiceGUI:
         tk.Button(ctrl_row1, text="NGẮT PHÁT", command=self.pipeline.interrupt_playback,
                   bg="#334155", fg="#ffffff", relief=tk.FLAT, padx=8).pack(side=tk.LEFT, padx=(0, 8))
 
+        device_row = tk.Frame(ctrl_frame, bg="#1e293b")
+        device_row.pack(fill=tk.X, pady=(8, 0))
+
         tk.Label(
-            ctrl_row1,
+            device_row,
             text="🎤 Mic:",
             font=("Segoe UI", 9, "bold"),
             fg="#cbd5e1",
             bg="#1e293b"
         ).pack(side=tk.LEFT, padx=(0, 3))
 
-        self.combo_mic = ttk.Combobox(ctrl_row1, width=20, state="readonly")
-        self.combo_mic.pack(side=tk.LEFT, padx=(0, 8))
+        self.combo_mic = ttk.Combobox(device_row, width=24, state="readonly")
+        self.combo_mic.pack(side=tk.LEFT, padx=(0, 8), fill=tk.X, expand=True)
         self.combo_mic.bind("<<ComboboxSelected>>", self._on_mic_device_changed)
 
         tk.Label(
-            ctrl_row1,
+            device_row,
             text="🔊 Loa:",
             font=("Segoe UI", 9, "bold"),
             fg="#cbd5e1",
             bg="#1e293b"
         ).pack(side=tk.LEFT, padx=(0, 3))
 
-        self.combo_speaker = ttk.Combobox(ctrl_row1, width=22, state="readonly")
-        self.combo_speaker.pack(side=tk.LEFT, padx=(0, 6))
+        self.combo_speaker = ttk.Combobox(device_row, width=24, state="readonly")
+        self.combo_speaker.pack(side=tk.LEFT, padx=(0, 6), fill=tk.X, expand=True)
         self.combo_speaker.bind("<<ComboboxSelected>>", self._on_speaker_device_changed)
 
         self.btn_test_speaker = tk.Button(
-            ctrl_row1,
+            device_row,
             text="▶ Test Loa",
             font=("Segoe UI", 8, "bold"),
             bg="#334155",
@@ -270,14 +341,14 @@ class DuoVoiceGUI:
         self.btn_test_speaker.pack(side=tk.LEFT, padx=(0, 10))
 
         self.lbl_mic_status = tk.Label(
-            ctrl_row1,
-            text="⏳ Đang nạp Dual-Engine AI (PhoWhisper INT8 + Whisper INT8)... Chờ vài giây để dịch tức thì.",
+            ctrl_frame,
+            text="Đang nạp model nhận giọng, dịch và hai giọng đọc...",
             font=("Segoe UI", 9),
             fg="#38bdf8",
             bg="#1e293b",
             anchor="w"
         )
-        self.lbl_mic_status.pack(side=tk.LEFT, fill=tk.X, expand=True)
+        self.lbl_mic_status.pack(fill=tk.X, pady=(7, 0))
 
         # Row 2: Live VU Meter & Adaptive VAD Voice Activity Indicator
         ctrl_row2 = tk.Frame(ctrl_frame, bg="#1e293b")
@@ -318,13 +389,30 @@ class DuoVoiceGUI:
             bg="#1e293b"
         )
         self.lbl_vad_indicator.pack(side=tk.LEFT)
+        tk.Checkbutton(
+            ctrl_row2, text="Tự nhận Việt ⇄ Trung", variable=self.auto_language_var,
+            command=self._on_auto_language_changed, bg="#1e293b", fg="#e2e8f0",
+            selectcolor="#0f172a", activebackground="#1e293b", activeforeground="#ffffff",
+            font=("Segoe UI", 10, "bold"), cursor="hand2"
+        ).pack(side=tk.RIGHT)
+        self.lbl_direction = tk.Label(ctrl_row1, text="Tự động · Chờ tiếng Việt hoặc tiếng Trung",
+                                      bg="#1e293b", fg="#34d399", anchor="w",
+                                      font=("Segoe UI", 10, "bold"))
+        self.lbl_direction.pack(side=tk.RIGHT, padx=(12, 0))
+
+        notebook = ttk.Notebook(self.root)
+        notebook.pack(fill=tk.BOTH, expand=True, padx=16, pady=(0, 8))
+        conversation_frame = tk.Frame(notebook, bg="#0f172a")
+        test_tab = tk.Frame(notebook, bg="#0f172a")
+        notebook.add(conversation_frame, text="Hội thoại trực tiếp")
+        notebook.add(test_tab, text="Thử câu & dữ liệu")
 
         # ══════════════════════════════════════════════════════════════════
         # 4. Quick Test Industrial Sentences & Official BTC Dataset
         # ══════════════════════════════════════════════════════════════════
         test_frame = tk.LabelFrame(
-            self.root,
-            text="  Quick Test Industrial Sentences (Dành Cho BGK Thử Nghiệm Nhanh - Dữ Liệu BTC)  ",
+            test_tab,
+            text="  Thử câu mẫu / audio dataset  ",
             font=("Segoe UI", 9, "bold"),
             fg="#60a5fa",
             bg="#0f172a",
@@ -333,15 +421,15 @@ class DuoVoiceGUI:
             highlightthickness=1,
             highlightbackground="#334155"
         )
-        test_frame.pack(fill=tk.X, padx=16, pady=(0, 8))
+        test_frame.pack(fill=tk.X, padx=8, pady=8)
 
         # Row 1: Language Pair Selection + 1-Click Swap
-        pair_row = tk.Frame(test_frame, bg="#0f172a")
+        pair_row = tk.Frame(ctrl_frame, bg="#0f172a")
         pair_row.pack(fill=tk.X, pady=(0, 6))
 
         tk.Label(
             pair_row,
-            text="Language Pair:",
+            text="Chiều thủ công / câu thử:",
             font=("Segoe UI", 9, "bold"),
             fg="#e2e8f0",
             bg="#0f172a"
@@ -381,7 +469,7 @@ class DuoVoiceGUI:
 
         tk.Label(
             pair_row,
-            text="(Trọn bộ 180 câu chuẩn BTC Vie-Man VM-0223 ➔ VM-0402 + 7 câu EHS Nhà máy)",
+            text="Mic tự động hoạt động độc lập với chiều thử câu.",
             font=("Segoe UI", 8),
             fg="#94a3b8",
             bg="#0f172a"
@@ -527,7 +615,7 @@ class DuoVoiceGUI:
         # 4.5. Live capture status and optional interim results
         # ══════════════════════════════════════════════════════════════════
         interim_frame = tk.Frame(
-            self.root, bg="#0b1329", padx=12, pady=7, highlightthickness=1, highlightbackground="#1d4ed8"
+            conversation_frame, bg="#0b1329", padx=16, pady=8, highlightthickness=1, highlightbackground="#1d4ed8"
         )
         interim_frame.pack(fill=tk.X, padx=16, pady=(0, 8))
 
@@ -536,7 +624,7 @@ class DuoVoiceGUI:
 
         tk.Label(
             top_interim,
-            text="🎙 LIVE MIC — NHẬN DẠNG VÀ DỊCH SAU KHI NGẮT CÂU",
+            text="HỘI THOẠI TRỰC TIẾP",
             font=("Segoe UI", 9, "bold"),
             fg="#38bdf8",
             bg="#0b1329"
@@ -556,27 +644,27 @@ class DuoVoiceGUI:
         self.lbl_interim_src = tk.Label(
             interim_frame,
             text="🗣️ Đang nghe: Nói vào mic, sau đó ngừng một nhịp để nhận dạng.",
-            font=("Segoe UI", 10),
+            font=("Segoe UI", 14),
             fg="#93c5fd",
             bg="#0b1329",
-            anchor="w"
+            anchor="nw", justify=tk.LEFT, wraplength=840, height=2
         )
         self.lbl_interim_src.pack(fill=tk.X, pady=(3, 2))
 
         self.lbl_interim_tgt = tk.Label(
             interim_frame,
             text="🔊 Lời dịch được phát từng cụm sau khi có bản dịch hoàn chỉnh.",
-            font=("Segoe UI", 10, "bold"),
+            font=("Segoe UI", 15, "bold"),
             fg="#fbcfe8",
             bg="#0b1329",
-            anchor="w"
+            anchor="nw", justify=tk.LEFT, wraplength=840, height=2
         )
         self.lbl_interim_tgt.pack(fill=tk.X)
 
         # ══════════════════════════════════════════════════════════════════
         # 5. Conversation Display Stream
         # ══════════════════════════════════════════════════════════════════
-        log_frame = tk.Frame(self.root, bg="#0f172a", padx=16)
+        log_frame = tk.Frame(conversation_frame, bg="#0f172a", padx=16)
         log_frame.pack(fill=tk.BOTH, expand=True, pady=(0, 8))
 
         self.txt_stream = scrolledtext.ScrolledText(
@@ -605,14 +693,13 @@ class DuoVoiceGUI:
         self.txt_stream.tag_config("div", foreground="#222f47")
 
         # Initial Welcome Messages
-        self._append_system("DuoVoice PC runtime initialized.", "ASR/NMT local. TTS backend and cache use are reported per request; acoustic duplex has not been validated.")
-        self._append_system("Qualcomm component validation", "Samsung Galaxy S23 (SM8550): encoder evidence only; no E2E latency claim.")
+        self._append_system("Sẵn sàng cho hội thoại Việt ⇄ Trung.", "Chọn mic/loa, chờ model sẵn sàng rồi bắt đầu. Nói từng lượt và ngừng một nhịp; dùng tai nghe để giảm tiếng vọng.")
 
         # ══════════════════════════════════════════════════════════════════
         # 6. Bottom Utility Bar (Replay, Copy, Clear, Export)
         # ══════════════════════════════════════════════════════════════════
         bottom_bar = tk.Frame(self.root, bg="#111827", padx=16, pady=6, highlightthickness=1, highlightbackground="#1f2937")
-        bottom_bar.pack(fill=tk.X)
+        bottom_bar.pack(fill=tk.X, side=tk.BOTTOM, before=notebook)
 
         self.btn_replay = tk.Button(
             bottom_bar,
@@ -676,7 +763,7 @@ class DuoVoiceGUI:
 
         self.lbl_footer = tk.Label(
             bottom_bar,
-            text="PC runtime | Endpointed ASR | Sentence TTS | Acoustic duplex: not yet validated",
+            text="Nói từng lượt · Ngừng một nhịp để dịch",
             font=("Segoe UI", 8),
             fg="#64748b",
             bg="#111827"
@@ -846,16 +933,19 @@ class DuoVoiceGUI:
         self._last_audio = audio_data
 
     def _handle_interim_asr(self, text):
-        self.root.after(0, self._update_interim_src, text)
+        self._post_ui(self._update_interim_src, text)
 
     def _handle_interim_nmt(self, src_text, tgt_text):
-        self.root.after(0, self._update_interim_tgt, tgt_text)
+        self._post_ui(self._update_interim_tgt, tgt_text)
 
     def _handle_audio_level(self, rms, peak, is_speech, status_str):
-        self.root.after(0, self._update_vu_meter, rms, peak, is_speech, status_str)
+        if getattr(self, "_closing", False):
+            return
+        with self._ui_level_lock:
+            self._ui_audio_level = (rms, peak, is_speech, status_str)
 
     def _handle_voice_state(self, state):
-        self.root.after(0, self._update_voice_state, state)
+        self._post_ui(self._update_voice_state, state)
 
     def _update_interim_src(self, text):
         if not text:
@@ -918,41 +1008,62 @@ class DuoVoiceGUI:
             pass
 
     def _handle_asr(self, text, latency_ms):
-        self.root.after(0, self._append_log, "ASR", text)
-        self.root.after(0, self.card_asr.configure, {"text": f"{latency_ms:.0f} ms"})
-        self.root.after(0, self.card_asr_sub.configure, {"text": "Measured ASR latency"})
-        self.root.after(0, self._clear_interim_display)
+        src = getattr(self, "_live_src", self.current_src)
+        self._post_ui(self._append_log, f"{src.upper()} (ASR)", text)
+        self._post_ui(self.lbl_interim_src.configure, {"text": f"Đã nghe · {src.upper()}: {text}"})
+        self._post_ui(self.card_asr.configure, {"text": f"{latency_ms:.0f} ms"})
+        self._post_ui(self.card_asr_sub.configure, {"text": "Measured ASR latency"})
 
     def _handle_nmt(self, src_text, tgt_text, latency_ms):
         self._last_text_translated = tgt_text
-        self.root.after(0, self._append_log, "NMT", tgt_text)
+        tgt = getattr(self, "_live_tgt", self.current_tgt)
+        self._post_ui(self._append_log, f"{tgt.upper()} (NMT)", tgt_text)
+        self._post_ui(self.lbl_interim_tgt.configure, {"text": f"Bản dịch · {tgt.upper()}: {tgt_text}"})
         nmt_txt = f"{latency_ms:.1f} ms" if latency_ms < 10 else f"{latency_ms:.0f} ms"
-        self.root.after(0, self.card_nmt.configure, {"text": nmt_txt})
-        self.root.after(0, self.card_nmt_sub.configure, {"text": "NLLB neural inference"})
+        self._post_ui(self.card_nmt.configure, {"text": nmt_txt})
+        self._post_ui(self.card_nmt_sub.configure, {"text": "NLLB neural inference"})
 
     def _handle_latency(self, asr_ms, nmt_ms, tts_ms, tot_ms):
         nmt_txt = f"{nmt_ms:.1f} ms" if nmt_ms < 10 else f"{nmt_ms:.0f} ms"
         tts_txt = format_tts_latency(tts_ms)
-        self.root.after(0, self.card_tts.configure, {"text": tts_txt})
-        self.root.after(0, self.card_tot.configure, {"text": f"{tot_ms:.0f} ms"})
-        self.root.after(0, self._append_log, "Timing Breakdown",
+        self._post_ui(self.card_tts.configure, {"text": tts_txt})
+        self._post_ui(self.card_tot.configure, {"text": f"{tot_ms:.0f} ms"})
+        self._post_ui(self._append_log, "Timing Breakdown",
                         f"ASR: {asr_ms:.0f}ms | NMT: {nmt_txt} | TTS: {tts_txt} | Total: {tot_ms:.0f}ms")
 
     def _handle_result(self, record):
         record["input_type"] = "live_microphone"
         self._benchmark_records.append(record)
-        self.root.after(0, self.card_tts_sub.configure, {"text": record["tts_backend"]})
-        self.root.after(0, self.card_tot_sub.configure, {"text": "VAD end → waveform"})
+        self._post_ui(self.card_tts_sub.configure, {"text": record["tts_backend"]})
+        self._post_ui(self.card_tot_sub.configure, {"text": "VAD end → waveform"})
 
     def _handle_status(self, status):
         if status == "ready":
-            self.root.after(0, self.btn_toggle.configure, {"state": tk.NORMAL})
-            self.root.after(0, self.lbl_mic_status.configure, {
-                "text": "✓ ASR/NMT đã khởi tạo thành công. TTS dùng Piper offline hoặc backend được ghi trong kết quả.",
+            self._post_ui(self.btn_toggle.configure, {"state": tk.NORMAL})
+            self._post_ui(self.lbl_mic_status.configure, {
+                "text": "✓ Model sẵn sàng. Nhấn BẮT ĐẦU HỘI THOẠI để mở mic.",
                 "fg": "#10b981"
             })
         elif status.startswith(("error:", "overload:", "stopping:")):
-            self.root.after(0, self.lbl_mic_status.configure, {"text": status, "fg": "#f43f5e"})
+            self._post_ui(self.lbl_mic_status.configure, {"text": status, "fg": "#f43f5e"})
+
+    def _on_auto_language_changed(self):
+        enabled = self.auto_language_var.get()
+        self.pipeline.set_auto_detect_language(enabled)
+        if enabled:
+            self.lbl_direction.configure(text="Tự động · Chờ tiếng Việt hoặc tiếng Trung")
+        else:
+            self._show_detected_language(self.current_src, self.current_tgt)
+
+    def _handle_detected_language(self, src, tgt):
+        # Snapshot before the following ASR/NMT callbacks schedule their labels.
+        self._live_src, self._live_tgt = src, tgt
+        self._post_ui(self._show_detected_language, src, tgt)
+
+    def _show_detected_language(self, src, tgt):
+        names = {"vi": "Việt", "zh": "Trung"}
+        mode = "Tự động" if self.auto_language_var.get() else "Thủ công"
+        self.lbl_direction.configure(text=f"{mode} · {names[src]} → {names[tgt]}")
 
     def _on_pair_changed(self, event=None):
         val = self.combo_pair.get()
@@ -962,6 +1073,8 @@ class DuoVoiceGUI:
             self.current_src, self.current_tgt = "vi", "zh"
 
         self.pipeline.set_language_pair(self.current_src, self.current_tgt)
+        if not self.auto_language_var.get():
+            self._show_detected_language(self.current_src, self.current_tgt)
         self._update_presets_for_pair()
 
         # Update custom entry placeholder based on language
@@ -973,7 +1086,7 @@ class DuoVoiceGUI:
             self.custom_entry.insert(0, "今天二号生产线需要进行定期维护检查。")
 
         self.lbl_mic_status.configure(
-            text=f"Selected pair: {self.current_src.upper()} ➔ {self.current_tgt.upper()}. Ready.",
+            text=f"Chiều thủ công / câu thử: {self.current_src.upper()} → {self.current_tgt.upper()}.",
             fg="#94a3b8"
         )
 
@@ -1056,19 +1169,19 @@ class DuoVoiceGUI:
     def _execute_inference_thread(self, text, source_desc="Preset", pair=None, expected_context=None):
         src_lang, tgt_lang = pair or (self.current_src, self.current_tgt)
         context = self.pipeline.response_context if expected_context is None else expected_context
-        self.root.after(0, self.btn_run_test.configure, {"state": tk.DISABLED})
-        self.root.after(0, self.btn_run_audio.configure, {"state": tk.DISABLED})
+        self._post_ui(self.btn_run_test.configure, {"state": tk.DISABLED})
+        self._post_ui(self.btn_run_audio.configure, {"state": tk.DISABLED})
 
         try:
             if context != self.pipeline.response_context:
                 raise CancelledError("Speech request cancelled")
             t0 = time.perf_counter()
-            self.root.after(0, self.lbl_mic_status.configure, {"text": f"Running preset test: '{text[:40]}...'", "fg": "#38bdf8"})
-            self.root.after(0, self._append_log, f"{src_lang.upper()} (Source)", text)
+            self._post_ui(self.lbl_mic_status.configure, {"text": f"Running preset test: '{text[:40]}...'", "fg": "#38bdf8"})
+            self._post_ui(self._append_log, f"{src_lang.upper()} (Source)", text)
 
             # Text presets do not pass through ASR; show only measured NMT/TTS work.
-            self.root.after(0, self.card_asr.configure, {"text": "N/A"})
-            self.root.after(0, self.card_asr_sub.configure, {"text": "Text preset"})
+            self._post_ui(self.card_asr.configure, {"text": "N/A"})
+            self._post_ui(self.card_asr_sub.configure, {"text": "Text preset"})
 
             # 1. NMT inference
             t_nmt = time.perf_counter()
@@ -1081,9 +1194,9 @@ class DuoVoiceGUI:
             nmt_sub = "NLLB-200 neural inference"
 
             self._last_text_translated = translated
-            self.root.after(0, self._append_log, f"{tgt_lang.upper()} (Translated)", translated)
-            self.root.after(0, self.card_nmt.configure, {"text": nmt_str})
-            self.root.after(0, self.card_nmt_sub.configure, {"text": nmt_sub})
+            self._post_ui(self._append_log, f"{tgt_lang.upper()} (Translated)", translated)
+            self._post_ui(self.card_nmt.configure, {"text": nmt_str})
+            self._post_ui(self.card_nmt_sub.configure, {"text": nmt_sub})
 
             # 2. TTS speech synthesis
             audio, speech = self.pipeline.synthesize_speech(translated, tgt_lang, expected_context=context)
@@ -1092,16 +1205,16 @@ class DuoVoiceGUI:
             tts_backend = speech["tts_backend"]
 
             tts_str = format_tts_latency(tts_ms)
-            self.root.after(0, self.card_tts.configure, {"text": tts_str})
-            self.root.after(0, self.card_tts_sub.configure, {"text": tts_backend})
+            self._post_ui(self.card_tts.configure, {"text": tts_str})
+            self._post_ui(self.card_tts_sub.configure, {"text": tts_backend})
 
             # 3. Total measured latency
             tot_ms = (time.perf_counter() - t0) * 1000.0
-            self.root.after(0, self.card_tot.configure, {"text": f"{tot_ms:.0f} ms"})
-            self.root.after(0, self.card_tot_sub.configure, {"text": "Measured runtime"})
+            self._post_ui(self.card_tot.configure, {"text": f"{tot_ms:.0f} ms"})
+            self._post_ui(self.card_tot_sub.configure, {"text": "Measured runtime"})
 
             # Append Breakdown to chat
-            self.root.after(0, self._append_log, "Timing Breakdown",
+            self._post_ui(self._append_log, "Timing Breakdown",
                             f"ASR: N/A (text preset) | NMT: {nmt_str} | TTS: {tts_str} | Total: {tot_ms:.0f}ms")
 
             if audio is not None and len(audio) > 0 and not speech["playback_streamed"]:
@@ -1126,18 +1239,18 @@ class DuoVoiceGUI:
                 "total_e2e_ms": round(tot_ms, 2)
             })
 
-            self.root.after(0, self.lbl_mic_status.configure, {
+            self._post_ui(self.lbl_mic_status.configure, {
                 "text": "Preset test finished successfully. Ready for next query.",
                 "fg": "#34d399"
             })
 
         except CancelledError:
-            self.root.after(0, self.lbl_mic_status.configure, {"text": "Đã hủy phát lời dịch.", "fg": "#94a3b8"})
+            self._post_ui(self.lbl_mic_status.configure, {"text": "Đã hủy phát lời dịch.", "fg": "#94a3b8"})
         except Exception as e:
-            self.root.after(0, self.lbl_mic_status.configure, {"text": f"Error: {e}", "fg": "#f43f5e"})
+            self._post_ui(self.lbl_mic_status.configure, {"text": f"Error: {e}", "fg": "#f43f5e"})
         finally:
-            self.root.after(0, self.btn_run_test.configure, {"state": tk.NORMAL})
-            self.root.after(0, self.btn_run_audio.configure, {"state": tk.NORMAL})
+            self._post_ui(self.btn_run_test.configure, {"state": tk.NORMAL})
+            self._post_ui(self.btn_run_audio.configure, {"state": tk.NORMAL})
 
     def _resolve_preset_audio(self, val: str):
         """Resolve the exact matching .wav file and text for the selected dropdown preset."""
@@ -1210,17 +1323,17 @@ class DuoVoiceGUI:
             wav_path, sample_id, text = selection
 
             if not wav_path or not wav_path.exists():
-                self.root.after(0, self.lbl_mic_status.configure, {
+                self._post_ui(self.lbl_mic_status.configure, {
                     "text": "Không tìm thấy file audio tương ứng cho câu đã chọn.",
                     "fg": "#f59e0b"
                 })
                 return
 
-            self.root.after(0, self.lbl_mic_status.configure, {
+            self._post_ui(self.lbl_mic_status.configure, {
                 "text": f"Đang phát và dịch audio mẫu [{sample_id}]...",
                 "fg": "#38bdf8"
             })
-            self.root.after(0, self._append_log, "Audio Test", f"Đang nạp file audio chuẩn: {wav_path.name} ({sample_id})")
+            self._post_ui(self._append_log, "Audio Test", f"Đang nạp file audio chuẩn: {wav_path.name} ({sample_id})")
 
             # 1. Load audio and resample to 16kHz for ASR
             data, sr = sf.read(str(wav_path), dtype="float32")
@@ -1242,9 +1355,9 @@ class DuoVoiceGUI:
             if not asr_text:
                 raise RuntimeError("ASR did not return a transcript for the selected audio.")
 
-            self.root.after(0, self.card_asr.configure, {"text": f"{asr_ms:.0f} ms"})
-            self.root.after(0, self.card_asr_sub.configure, {"text": "Measured ASR latency"})
-            self.root.after(0, self._append_log, f"{src_lang.upper()} (ASR)", asr_text)
+            self._post_ui(self.card_asr.configure, {"text": f"{asr_ms:.0f} ms"})
+            self._post_ui(self.card_asr_sub.configure, {"text": "Measured ASR latency"})
+            self._post_ui(self._append_log, f"{src_lang.upper()} (ASR)", asr_text)
 
             # 3. NMT Translation (Strict Language Enforcement)
             t_nmt = time.perf_counter()
@@ -1257,9 +1370,9 @@ class DuoVoiceGUI:
             nmt_sub = "NLLB-200 neural inference"
 
             self._last_text_translated = translated
-            self.root.after(0, self._append_log, f"{tgt_lang.upper()} (Translated)", translated)
-            self.root.after(0, self.card_nmt.configure, {"text": nmt_str})
-            self.root.after(0, self.card_nmt_sub.configure, {"text": nmt_sub})
+            self._post_ui(self._append_log, f"{tgt_lang.upper()} (Translated)", translated)
+            self._post_ui(self.card_nmt.configure, {"text": nmt_str})
+            self._post_ui(self.card_nmt_sub.configure, {"text": nmt_sub})
 
             # 4. Neural TTS Synthesis
             audio_out, speech = self.pipeline.synthesize_speech(translated, tgt_lang, expected_context=context)
@@ -1268,16 +1381,16 @@ class DuoVoiceGUI:
             tts_backend = speech["tts_backend"]
 
             tts_str = format_tts_latency(tts_ms)
-            self.root.after(0, self.card_tts.configure, {"text": tts_str})
-            self.root.after(0, self.card_tts_sub.configure, {"text": tts_backend})
+            self._post_ui(self.card_tts.configure, {"text": tts_str})
+            self._post_ui(self.card_tts_sub.configure, {"text": tts_backend})
 
             # 5. Total End-to-End Latency
             tot_ms = (time.perf_counter() - t0) * 1000.0
-            self.root.after(0, self.card_tot.configure, {"text": f"{tot_ms:.0f} ms"})
-            self.root.after(0, self.card_tot_sub.configure, {"text": "Measured runtime"})
+            self._post_ui(self.card_tot.configure, {"text": f"{tot_ms:.0f} ms"})
+            self._post_ui(self.card_tot_sub.configure, {"text": "Measured runtime"})
 
             # Append Breakdown to chat
-            self.root.after(0, self._append_log, "Timing Breakdown",
+            self._post_ui(self._append_log, "Timing Breakdown",
                             f"ASR: {asr_ms:.0f}ms | NMT: {nmt_str} | TTS: {tts_str} | Total: {tot_ms:.0f}ms")
 
             if audio_out is not None and len(audio_out) > 0 and not speech["playback_streamed"]:
@@ -1301,24 +1414,24 @@ class DuoVoiceGUI:
                 "total_e2e_ms": round(tot_ms, 2),
             })
 
-            self.root.after(0, self.lbl_mic_status.configure, {
+            self._post_ui(self.lbl_mic_status.configure, {
                 "text": f"Hoàn tất thử nghiệm audio [{sample_id}]! Đã phát âm bản dịch.",
                 "fg": "#34d399"
             })
         except CancelledError:
-            self.root.after(0, self.lbl_mic_status.configure, {"text": "Đã hủy phát lời dịch.", "fg": "#94a3b8"})
+            self._post_ui(self.lbl_mic_status.configure, {"text": "Đã hủy phát lời dịch.", "fg": "#94a3b8"})
         except Exception as e:
-            self.root.after(0, self.lbl_mic_status.configure, {"text": f"Audio test error: {e}", "fg": "#f43f5e"})
+            self._post_ui(self.lbl_mic_status.configure, {"text": f"Audio test error: {e}", "fg": "#f43f5e"})
         finally:
-            self.root.after(0, self.btn_run_test.configure, {"state": tk.NORMAL})
-            self.root.after(0, self.btn_run_audio.configure, {"state": tk.NORMAL})
+            self._post_ui(self.btn_run_test.configure, {"state": tk.NORMAL})
+            self._post_ui(self.btn_run_audio.configure, {"state": tk.NORMAL})
 
     def _toggle_live(self):
         if self.is_running:
             self.is_running = False
             self._stop_mic_stream()
             self.pipeline.stop_pipeline(timeout=0.1)
-            self.btn_toggle.configure(text="START LIVE TRANSLATION", bg="#10b981")
+            self.btn_toggle.configure(text="▶  BẮT ĐẦU HỘI THOẠI", bg="#10b981")
             self.lbl_mic_status.configure(text="Microphone stopped; pending native inference will finish safely.", fg="#94a3b8")
             self._clear_interim_display()
             return
@@ -1327,7 +1440,7 @@ class DuoVoiceGUI:
             self.is_running = True
             if not self._start_mic_stream():
                 raise RuntimeError("Could not open the selected microphone")
-            self.btn_toggle.configure(text="STOP TRANSLATION", bg="#ef4444")
+            self.btn_toggle.configure(text="■  DỪNG HỘI THOẠI", bg="#ef4444")
             self._clear_interim_display()
         except Exception as exc:
             self.is_running = False
@@ -1380,12 +1493,16 @@ class DuoVoiceGUI:
             self._stream.start()
             mic_info = f"Mic #{dev_idx}" if dev_idx is not None else "Default Mic"
             self.lbl_mic_status.configure(
-                text=f"● Microphone LIVE ({mic_info}). Hãy nói tiếng Việt hoặc Trung Quốc...",
+                text=f"● Đang nghe ({mic_info}). " + (
+                    "Nói tiếng Việt hoặc tiếng Trung, ngừng một nhịp để dịch."
+                    if self.auto_language_var.get() else f"Nói tiếng {('Việt' if self.current_src == 'vi' else 'Trung')} để dịch."
+                ),
                 fg="#10b981"
             )
             return True
         except Exception as e:
             # Fallback without latency="low"
+            self._stop_mic_stream()
             try:
                 self._stream = sd.InputStream(
                     samplerate=SAMPLE_RATE,
@@ -1398,6 +1515,7 @@ class DuoVoiceGUI:
                 self._stream.start()
                 return True
             except Exception as e2:
+                self._stop_mic_stream()
                 self.lbl_mic_status.configure(
                     text=f"Lỗi Mic: {e2}. Vui lòng thử chọn thiết bị mic khác ở trên.",
                     fg="#f59e0b"
@@ -1407,8 +1525,10 @@ class DuoVoiceGUI:
     def _stop_mic_stream(self):
         if self._stream is not None:
             try:
-                self._stream.stop()
-                self._stream.close()
+                try:
+                    self._stream.stop()
+                finally:
+                    self._stream.close()
             except Exception:
                 pass
             self._stream = None
@@ -1459,19 +1579,46 @@ class DuoVoiceGUI:
 
     def _on_close(self):
         """Clean shutdown on window close."""
+        if self._closing:
+            return
+        self._stop_ui_updates()
         self.is_running = False
-        self._stop_mic_stream()
-        try:
-            self.pipeline.close()
-        except Exception:
-            pass
-        self.root.destroy()
+        self.root.withdraw()
+        self.btn_toggle.configure(state=tk.DISABLED)
+        self.lbl_mic_status.configure(text="Đang dừng mic và đóng model...", fg="#94a3b8")
+        self._shutdown_done = threading.Event()
+
+        def shutdown():
+            try:
+                self._stop_mic_stream()
+                self.pipeline.close()
+            except Exception as exc:
+                print(f"[GUI] Shutdown failed: {exc}")
+            finally:
+                self._shutdown_done.set()
+
+        threading.Thread(target=shutdown, daemon=True).start()
+        self.root.after(25, self._finish_close)
+
+    def _finish_close(self):
+        self._pulse_ui()
+        if self._shutdown_done.is_set():
+            self.root.destroy()
+        else:
+            self.root.after(25, self._finish_close)
 
 
 def main():
-    root = tk.Tk()
-    app = DuoVoiceGUI(root)
-    root.mainloop()
+    with ExitStack() as resources:
+        heartbeat = None
+        try:
+            from runtime.ui_watchdog import watch_gui
+            heartbeat = resources.enter_context(watch_gui())
+        except Exception as exc:
+            print(f"[GUI] Optional hang diagnostics unavailable: {exc}")
+        root = tk.Tk()
+        app = DuoVoiceGUI(root, heartbeat=heartbeat)
+        root.mainloop()
 
 
 if __name__ == "__main__":

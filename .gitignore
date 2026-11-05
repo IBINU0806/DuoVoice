@@ -41,6 +41,7 @@ Thumbs.db
 # Standalone submission: publish from its own directory/repository.
 /OneVoice_Submission_2026_11_02/
 /OneVoice_Submission*/
+/OneVoice_DuoVoice_C.T.L.B.T_Submission/
 **/.venv/
 *.pem
 *.key

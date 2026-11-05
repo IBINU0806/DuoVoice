@@ -9,6 +9,7 @@ Usage:
     python app.py --mic-device 21     # Use specific device (e.g., #21 for Microphone Array 3 @ 16kHz)
     python app.py --list-devices      # List all audio devices and exit
     python app.py --pair zh-vi         # Translate Chinese speech into Vietnamese
+    python app.py --pair auto          # Detect Vietnamese/Chinese per utterance (default)
 
 Press Ctrl+C to exit.
 """
@@ -35,7 +36,8 @@ class OneVoiceApp:
     def __init__(self, mic_device: int | None = None):
         print("=" * 56)
         print("  ONEVOICE — Real-Time Speech Translation")
-        print(f"  {cfg.src_lang.upper()} → {cfg.tgt_lang.upper()}  |  {cfg.target_platform}")
+        direction = "VI ⇄ ZH (AUTO)" if cfg.auto_detect_language else f"{cfg.src_lang.upper()} → {cfg.tgt_lang.upper()}"
+        print(f"  {direction}  |  {cfg.target_platform}")
         print("=" * 56)
 
         self.mic_device = mic_device if mic_device is not None else cfg.mic_device
@@ -66,7 +68,8 @@ class OneVoiceApp:
             chunk_samples = int(SAMPLE_RATE * CHUNK_DURATION_MS / 1000.0)  # 480 samples @ 16kHz, 30ms
 
             print(f"\n[Microphone] Opening stream: {SAMPLE_RATE} Hz, {CHUNK_DURATION_MS} ms chunks, mono")
-            source_language = {"vi": "Vietnamese", "zh": "Chinese"}[cfg.src_lang]
+            source_language = ("Vietnamese or Chinese" if self.pipeline.auto_detect_language
+                               else {"vi": "Vietnamese", "zh": "Chinese"}[cfg.src_lang])
             print(f"[Microphone] Speak {source_language} into your mic. Press Ctrl+C to exit.\n")
 
             # Diagnostic: track callback health
@@ -218,8 +221,8 @@ def main(argv=None) -> int:
         "--list-devices", action="store_true",
         help="List all audio input devices and exit."
     )
-    parser.add_argument("--pair", choices=["vi-zh", "zh-vi"], default=None,
-                        help="Speech translation direction (default: configured pair).")
+    parser.add_argument("--pair", choices=["auto", "vi-zh", "zh-vi"], default="auto",
+                        help="Detect Vietnamese/Chinese per utterance, or force a direction (default: auto).")
     parser.add_argument("--barge-in", action="store_true", help="Experimental cancel-on-speech; calibrate AEC first")
     parser.add_argument("--aec-delay-ms", type=float, default=0.0, help="Measured speaker-to-microphone reference delay")
     parser.add_argument("--dual-mic", action="store_true", help="Use calibrated independent microphone channels for beamforming")
@@ -229,7 +232,8 @@ def main(argv=None) -> int:
     cfg.enable_barge_in = args.barge_in
     cfg.aec_delay_ms = args.aec_delay_ms
     cfg.enable_beamforming = args.dual_mic
-    if args.pair is not None:
+    cfg.auto_detect_language = args.pair == "auto"
+    if not cfg.auto_detect_language:
         cfg.src_lang, cfg.tgt_lang = args.pair.split("-")
         cfg.active_lang_pair = (cfg.src_lang, cfg.tgt_lang)
 

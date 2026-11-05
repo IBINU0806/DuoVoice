@@ -117,7 +117,7 @@ class CLIStartupTests(unittest.TestCase):
 
         output = io.StringIO()
         with patch.multiple(cfg, active_lang_pair=("vi", "zh"), src_lang="vi", tgt_lang="zh",
-                            enable_barge_in=False, aec_delay_ms=0, enable_beamforming=False), patch.dict(
+                            auto_detect_language=False, enable_barge_in=False, aec_delay_ms=0, enable_beamforming=False), patch.dict(
             sys.modules, {"sounddevice": device}
         ), patch("pipeline.OneVoicePipeline", side_effect=create_pipeline), patch.object(
             sys, "argv", ["app.py", *arguments]
@@ -129,6 +129,14 @@ class CLIStartupTests(unittest.TestCase):
             else:
                 code = 0
         return code, output.getvalue(), pipelines
+
+    def test_default_and_explicit_auto_enable_bidirectional_live_conversation(self):
+        for arguments in ([], ["--pair", "auto"]):
+            with self.subTest(arguments=arguments):
+                code, output, pipelines = self.run_entrypoint(arguments, InputDevice(start_error=KeyboardInterrupt()))
+                self.assertEqual(code, 0, output)
+                self.assertTrue(pipelines[0].auto_detect_language)
+                self.assertIn("Speak Vietnamese or Chinese", output)
 
     def test_pair_is_applied_before_pipeline_creation_and_changes_prompt(self):
         for pair, expected, prompt in (("vi-zh", ("vi", "zh"), "Vietnamese"),

@@ -5,6 +5,9 @@
 | [Ứng dụng](../README.md) | Cài đặt, model, GUI/CLI, cấu hình và troubleshooting |
 | [Model](../models/README.md) | Weights thật, conversion và chạy offline |
 | [Benchmark](../benchmarks/README.md) | Số liệu hiện hành, raw evidence và cách đo lại |
+| [Hội thoại tự nhận Việt–Trung 05/11](CONVERSATION_UPGRADE_2026_11_05.md) | Kế hoạch, chế độ tự động, GUI, endpoint/TTS và kiểm chứng local |
+| [Đơ GUI và tiếng ồn nền 05/11](FREEZE_NOISE_2026_11_05.md) | Deadlock đã tái hiện, queue Tk, log hang và đối chiếu nền quạt |
+| [Đồng bộ bản nộp 05/11](RELEASE_2026_11_05.md) | Requirements, README, hash đồng bộ và kiểm chứng trước phát hành |
 | [Tối ưu local 04/11](OPTIMIZATION_2026_11_04.md) | So sánh TTS/DSP trước–sau, replay nhỏ và phạm vi kiểm tra |
 | [Mic và câu dài 04/11](LONG_SPEECH_2026_11_04.md) | ASR beam/prompt, sửa tiền xử lý, giới hạn dịch và phát TTS từng cụm |
 | [Đối chiếu Phase 3 và kế hoạch](PHASE3_REVIEW_AND_PLAN_2026_11_04.md) | Yêu cầu Brief/template, tối ưu source đã thực hiện, bằng chứng và ba bước tiếp theo |

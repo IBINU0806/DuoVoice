@@ -31,6 +31,7 @@ class Utterance:
     conversation: int
     speech_ended_at: float
     queued_at: float
+    auto_detect_language: bool = False
 
 
 class OneVoicePipeline:
@@ -40,6 +41,7 @@ class OneVoicePipeline:
         self.on_status = self.on_interim_transcription = self.on_interim_translation = None
         self.on_audio_level = self.on_voice_state = self.on_audio_output = None
         self.on_result = None
+        self.on_language_detected = None
         self.speaker_device: Optional[int] = None
         self.preprocessor = AudioPreprocessor()
         self.beamformer = DualMEMSBeamformer()
@@ -48,6 +50,8 @@ class OneVoicePipeline:
         self.asr_zh = WhisperASR(model_id="openai/whisper-small", language="zh")
         self._pair = tuple(cfg.active_lang_pair)
         self._capture_pair = self._pair
+        self._auto_detect_language = bool(getattr(cfg, "auto_detect_language", False))
+        self._capture_auto_detect_language = self._auto_detect_language
         self.asr = StreamingASR(asr_engine=self.asr_vi if self._pair[0] == "vi" else self.asr_zh)
         self.asr.on_utterance = self._queue_segment
         self.asr.on_audio_level = self._handle_audio_level
@@ -138,6 +142,14 @@ class OneVoicePipeline:
             cfg.active_lang_pair = self._pair
             self.asr.asr = self.asr_vi if src_lang == "vi" else self.asr_zh
 
+    @property
+    def auto_detect_language(self):
+        return self._auto_detect_language
+
+    def set_auto_detect_language(self, enabled):
+        with self._capture_lock:
+            self._auto_detect_language = bool(enabled)
+
     def transcribe_audio(self, audio, sample_rate=16000, pair=None):
         pair = pair or self._pair
         engine = self.asr_vi if pair[0] == "vi" else self.asr_zh
@@ -201,7 +213,8 @@ class OneVoicePipeline:
         if not self.is_running:
             return False
         packet = (np.asarray(audio_frame, np.float32).copy(), self._pair,
-                  time.monotonic(), stream_time, self._generation, self._capture_sequence)
+                  time.monotonic(), stream_time, self._generation, self._capture_sequence,
+                  self._auto_detect_language)
         try:
             self.audio_queue.put_nowait(packet)
             return True
@@ -214,29 +227,32 @@ class OneVoicePipeline:
     def _pipeline_worker(self):
         while not self._stop_event.is_set():
             try:
-                audio, pair, captured_at, stream_time, generation, sequence = self.audio_queue.get(timeout=0.05)
+                audio, pair, captured_at, stream_time, generation, sequence, automatic = self.audio_queue.get(timeout=0.05)
             except queue.Empty:
                 continue
             try:
                 if generation == self._generation:
-                    self._process_chunk(audio, pair, captured_at, stream_time, sequence)
+                    self._process_chunk(audio, pair, captured_at, stream_time, sequence, automatic)
             except Exception as exc:
                 self._emit("on_status", f"error: Capture processing failed: {exc}")
             finally:
                 self.audio_queue.task_done()
 
-    def _process_chunk(self, audio_frame, pair=None, captured_at=None, stream_time=None, sequence=None):
+    def _process_chunk(self, audio_frame, pair=None, captured_at=None, stream_time=None, sequence=None,
+                       auto_detect_language=None):
         with self._capture_lock:
             pair = pair or self._pair
+            automatic = self._auto_detect_language if auto_detect_language is None else auto_detect_language
             if sequence is not None and sequence != self._processed_sequence:
                 self.asr.reset_buffer()
                 self._processed_sequence = sequence
-            if pair != self._capture_pair:
+            if pair != self._capture_pair or automatic != self._capture_auto_detect_language:
                 # Flush the old language segment before changing its interpretation.
                 if len(self.asr.buffer):
                     self.asr._transcribe("language-change")
                 self.asr.reset_buffer()
                 self._capture_pair = pair
+                self._capture_auto_detect_language = automatic
             self._last_capture_at = captured_at or time.monotonic()
             frame = np.asarray(audio_frame, np.float32)
             if cfg.enable_beamforming and frame.ndim > 1 and frame.shape[1] >= 2:
@@ -274,14 +290,18 @@ class OneVoicePipeline:
 
     def _queue_segment(self, audio, reason):
         return self.submit_utterance(audio, self._capture_pair, self._last_speech_at,
-                                     self._segment_conversation)
+                                     self._segment_conversation,
+                                     auto_detect_language=self._capture_auto_detect_language)
 
-    def submit_utterance(self, audio, pair=None, speech_ended_at=None, conversation=None):
+    def submit_utterance(self, audio, pair=None, speech_ended_at=None, conversation=None,
+                         auto_detect_language=None):
         if not self.is_running:
             raise RuntimeError("Start the pipeline before submitting an utterance")
         job = Utterance(np.asarray(audio, np.float32).copy(), pair or self._pair,
                         self._generation, self._conversation if conversation is None else conversation,
-                        speech_ended_at or time.monotonic(), time.monotonic())
+                        speech_ended_at or time.monotonic(), time.monotonic(),
+                        (self._auto_detect_language and pair is None) if auto_detect_language is None
+                        else bool(auto_detect_language))
         try:
             self.utterance_queue.put_nowait(job)
             return True
@@ -317,7 +337,16 @@ class OneVoicePipeline:
         started = time.monotonic()
         # Windows monotonic can tick every 15.6 ms; stage timings need finer precision.
         stage = time.perf_counter()
-        transcript = self.transcribe_audio(job.audio, pair=job.pair)
+        confidence, detection_ms = None, 0.0
+        if job.auto_detect_language:
+            src, confidence = self.asr_zh.detect_language(job.audio)
+            detection_ms = (time.perf_counter() - stage) * 1000
+            if not self._valid(job):
+                return
+            if src not in {"vi", "zh"}:
+                raise RuntimeError("Could not confidently recognize Vietnamese or Chinese; please speak a complete phrase")
+            tgt = "zh" if src == "vi" else "vi"
+        transcript = self.transcribe_audio(job.audio, pair=(src, tgt))
         asr_ms = (time.perf_counter() - stage) * 1000
         # Validate each utterance independently; legitimate repeated commands are allowed.
         transcript = AntiHallucinationFilter().validate(transcript)
@@ -325,6 +354,7 @@ class OneVoicePipeline:
             raise RuntimeError("ASR returned empty or rejected text")
         if not self._valid(job):
             return
+        self._emit("on_language_detected", src, tgt)
         self._emit("on_transcription", transcript, asr_ms)
         stage = time.perf_counter()
         translated = self.nmt.translate(transcript, src_lang=src, tgt_lang=tgt)
@@ -335,6 +365,8 @@ class OneVoicePipeline:
             return
         self._emit("on_translation", transcript, translated, nmt_ms)
         record = {"pair": f"{src}-{tgt}", "transcript": transcript, "translation": translated,
+                  "auto_detect_language": job.auto_detect_language,
+                  "language_confidence": confidence, "language_detection_ms": detection_ms,
                   "asr_ms": asr_ms, "nmt_ms": nmt_ms,
                   "queue_wait_ms": (started - job.queued_at) * 1000,
                   "asr_backend": (self.asr_vi if src == "vi" else self.asr_zh)._backend,

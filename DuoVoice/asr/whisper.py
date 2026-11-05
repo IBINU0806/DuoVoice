@@ -146,17 +146,17 @@ class WhisperASR:
             print(f"[WhisperASR] [OK] Loaded in {time.time() - t0:.1f}s "
                   f"({torch.float16 if use_fp16 else torch.float32}).")
 
-    def transcribe(self, audio: np.ndarray, sample_rate: int = 16000, language: Optional[str] = None) -> str:
-        """Transcribe float32 mono audio to text (Vietnamese or multilingual)."""
-        self._ensure_loaded()
-
+    @staticmethod
+    def _prepare_audio(audio, sample_rate):
         if audio is None or len(audio) == 0:
-            return ""
+            return None
 
         # Ensure float32, mono
         audio = np.asarray(audio, dtype=np.float32)
         if audio.ndim > 1:
             audio = audio.mean(axis=1)
+        if not np.isfinite(audio).all():
+            raise ValueError("ASR audio must contain finite samples")
 
         # Automatic resampling to 16kHz if audio has different sample rate (e.g. 48kHz from BTC)
         if sample_rate != 16000:
@@ -171,10 +171,49 @@ class WhisperASR:
         from config import ASR_MIN_UTTERANCE_PEAK, ASR_MIN_UTTERANCE_RMS
         if peak < ASR_MIN_UTTERANCE_PEAK or rms < ASR_MIN_UTTERANCE_RMS:
             # Below human vocal energy floor: pure ambient hiss/room silence -> reject immediately
-            return ""
+            return None
 
         # Safe peak normalization only for genuine speech signals
-        audio = (audio / peak) * 0.85
+        return (audio / peak) * 0.85
+
+    def detect_language(self, audio, sample_rate=16000):
+        """Return the audio language and probability; ambiguous speech returns None.
+
+        Compare every language token so unsupported speech is never forced into
+        Vietnamese/Chinese. Uses Whisper's start-token language classification.
+        """
+        audio = self._prepare_audio(audio, sample_rate)
+        if audio is None:
+            return None, 0.0
+        self._ensure_loaded()
+        if self.model_id != "openai/whisper-small" or self._backend != "transformers":
+            raise RuntimeError("Language detection requires the multilingual Whisper model")
+        import torch
+
+        with self._inference_lock, torch.inference_mode():
+            inputs = self._processor(audio[:30 * 16000], sampling_rate=16000, return_tensors="pt")
+            inputs = {key: value.to(self._device) for key, value in inputs.items()}
+            generation = self._model.generation_config
+            decoder_input_ids = torch.tensor([[generation.decoder_start_token_id]], device=self._device)
+            logits = self._model(**inputs, decoder_input_ids=decoder_input_ids, use_cache=False).logits[0, -1]
+            language_tokens = list(generation.lang_to_id)
+            token_ids = list(generation.lang_to_id.values())
+            probabilities = logits[token_ids].float().softmax(dim=-1)
+            best = probabilities.topk(min(2, len(token_ids)))
+            confidence = float(best.values[0])
+            margin = confidence - (float(best.values[1]) if len(best.values) > 1 else 0.0)
+            # shortcut: conservative fixed gates; calibrate with real short/noisy microphone turns.
+            if confidence < 0.45 or margin < 0.15:
+                return None, confidence
+            language = language_tokens[int(best.indices[0])][2:-2]
+            return language, confidence
+
+    def transcribe(self, audio: np.ndarray, sample_rate: int = 16000, language: Optional[str] = None) -> str:
+        """Transcribe float32 mono audio to text (Vietnamese or multilingual)."""
+        audio = self._prepare_audio(audio, sample_rate)
+        if audio is None:
+            return ""
+        self._ensure_loaded()
 
         active_lang = language or self.language
 
