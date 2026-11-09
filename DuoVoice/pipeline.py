@@ -42,6 +42,7 @@ class OneVoicePipeline:
         self.on_audio_level = self.on_voice_state = self.on_audio_output = None
         self.on_result = None
         self.on_language_detected = None
+        self.on_trace = None
         self.speaker_device: Optional[int] = None
         self.preprocessor = AudioPreprocessor()
         self.beamformer = DualMEMSBeamformer()
@@ -88,6 +89,20 @@ class OneVoicePipeline:
                 callback(*args)
             except Exception as exc:
                 print(f"[Pipeline] {name} callback failed: {exc}")
+
+    def _trace(self, event, job=None, **data):
+        # Capture at the producer; observers must enqueue rather than write files here.
+        if self.on_trace is None:
+            return
+        marker = {"event": event, "perf_counter_ns": time.perf_counter_ns(),
+                  "monotonic_s": time.monotonic(), "wall_time_ns": time.time_ns()}
+        if job is not None:
+            marker.update(job_key=f"{id(job)}:{job.queued_at:.9f}", job_pair=job.pair,
+                          speech_ended_at_monotonic_s=job.speech_ended_at,
+                          queued_at_monotonic_s=job.queued_at,
+                          auto_detect_language=job.auto_detect_language)
+        marker.update(data)
+        self._emit("on_trace", marker)
 
     def _prewarm_models(self):
         self._ready_event.clear()
@@ -302,11 +317,14 @@ class OneVoicePipeline:
                         speech_ended_at or time.monotonic(), time.monotonic(),
                         (self._auto_detect_language and pair is None) if auto_detect_language is None
                         else bool(auto_detect_language))
+        self._trace("utterance_submit", job)
         try:
             self.utterance_queue.put_nowait(job)
+            self._trace("utterance_accepted", job)
             return True
         except queue.Full:
             self._utterance_drops += 1
+            self._trace("utterance_rejected", job)
             self._emit("on_status", f"overload: {self._utterance_drops} complete utterances rejected; inference cannot keep up")
             return False
 
@@ -323,11 +341,16 @@ class OneVoicePipeline:
             try:
                 if self._valid(job):
                     self._translate_utterance(job)
+                    if not self._valid(job):
+                        self._trace("inference_cancelled", job)
                 else:
                     self._cancelled += 1
+                    self._trace("inference_cancelled", job)
             except CancelledError:
                 self._cancelled += 1
+                self._trace("inference_cancelled", job)
             except Exception as exc:
+                self._trace("inference_error", job, error=f"{type(exc).__name__}: {exc}")
                 self._emit("on_status", f"error: Inference failed: {exc}")
             finally:
                 self.utterance_queue.task_done()
@@ -335,12 +358,16 @@ class OneVoicePipeline:
     def _translate_utterance(self, job):
         src, tgt = job.pair
         started = time.monotonic()
+        self._trace("inference_start", job)
         # Windows monotonic can tick every 15.6 ms; stage timings need finer precision.
         stage = time.perf_counter()
         confidence, detection_ms = None, 0.0
+        self._trace("asr_start", job)
         if job.auto_detect_language:
+            self._trace("language_detection_start", job)
             src, confidence = self.asr_zh.detect_language(job.audio)
             detection_ms = (time.perf_counter() - stage) * 1000
+            self._trace("language_detection_end", job, detected_language=src, confidence=confidence)
             if not self._valid(job):
                 return
             if src not in {"vi", "zh"}:
@@ -348,6 +375,7 @@ class OneVoicePipeline:
             tgt = "zh" if src == "vi" else "vi"
         transcript = self.transcribe_audio(job.audio, pair=(src, tgt))
         asr_ms = (time.perf_counter() - stage) * 1000
+        self._trace("asr_end", job, asr_ms=asr_ms)
         # Validate each utterance independently; legitimate repeated commands are allowed.
         transcript = AntiHallucinationFilter().validate(transcript)
         if not transcript:
@@ -357,8 +385,10 @@ class OneVoicePipeline:
         self._emit("on_language_detected", src, tgt)
         self._emit("on_transcription", transcript, asr_ms)
         stage = time.perf_counter()
+        self._trace("translation_start", job)
         translated = self.nmt.translate(transcript, src_lang=src, tgt_lang=tgt)
         nmt_ms = (time.perf_counter() - stage) * 1000
+        self._trace("translation_end", job, nmt_ms=nmt_ms)
         if not translated:
             raise RuntimeError("NMT returned an empty translation")
         if not self._valid(job):
@@ -382,12 +412,14 @@ class OneVoicePipeline:
         record.update(speech)
         record["speech_end_to_waveform_ms"] = total_ms
         self.results.append(record)
+        self._trace("waveform_ready", job, record=record, audio=audio)
         self._emit("on_result", record)
         self._emit("on_latency", asr_ms, nmt_ms, speech["tts_ms"], total_ms)
         if speech["playback_streamed"]:
             self._emit("on_audio_output", audio)
         else:
             self._play_audio(audio, record=record, job=job)
+        self._trace("inference_end", job, record=record)
 
     def synthesize_speech(self, text, lang, record=None, job=None, expected_context=None):
         """Play each phrase when ready; retain one complete WAV for export/replay."""
@@ -401,10 +433,14 @@ class OneVoicePipeline:
         check_cancelled()
         cache_enabled = self.tts.tts.cache_enabled
         start = time.perf_counter()
+        self._trace("tts_start", job)
         if len(speech_segments(text, lang)) <= 1:
+            self._trace("tts_chunk_start", job, chunk_index=0)
             audio = self.tts.synthesize_stream(text, lang=lang)
+            self._trace("tts_chunk_end", job, chunk_index=0, first_waveform=True)
             check_cancelled()
             elapsed = (time.perf_counter() - start) * 1000
+            self._trace("tts_end", job, tts_ms=elapsed)
             return audio, {"tts_ms": elapsed, "tts_wall_ms": elapsed, "tts_first_chunk_ms": elapsed,
                            "tts_chunk_count": 1, "playback_streamed": False,
                            "tts_backend": self.tts.tts.last_backend,
@@ -412,17 +448,24 @@ class OneVoicePipeline:
         chunks, backends = [], []
         compute_ms, first_ms = 0.0, None
         previous = None
+        chunk_index = 0
         stream = iter(self.tts.iter_audio(text, lang=lang))
 
         try:
             while True:
                 check_cancelled()
                 stage = time.perf_counter()
+                self._trace("tts_chunk_start", job, chunk_index=chunk_index)
                 try:
                     chunk = next(stream)
                 except StopIteration:
+                    self._trace("tts_chunk_end", job, chunk_index=chunk_index,
+                                first_waveform=False, exhausted=True)
                     break
                 compute_ms += (time.perf_counter() - stage) * 1000
+                self._trace("tts_chunk_end", job, chunk_index=chunk_index,
+                            first_waveform=first_ms is None)
+                chunk_index += 1
                 check_cancelled()
                 if first_ms is None:
                     first_ms = (time.perf_counter() - start) * 1000
@@ -446,7 +489,9 @@ class OneVoicePipeline:
                     if (generation, conversation) == (self._generation, self._conversation):
                         self.playback.cancel()
             raise
-        return np.concatenate(chunks), {"tts_ms": compute_ms,
+        audio = np.concatenate(chunks)
+        self._trace("tts_end", job, tts_ms=compute_ms)
+        return audio, {"tts_ms": compute_ms,
             "tts_wall_ms": (time.perf_counter() - start) * 1000, "tts_first_chunk_ms": first_ms,
             "tts_chunk_count": len(chunks), "playback_streamed": self.playback_enabled,
             "tts_chunk_backends": backends, "tts_backend": backends[0] if len(set(backends)) == 1 else "mixed",
@@ -466,8 +511,12 @@ class OneVoicePipeline:
                     record["playback_started"] = True
                     record["playback_timing"] = "driver_clock_and_latency_estimate"
                     record["speech_end_to_playback_ms"] = (at - job.speech_ended_at) * 1000
+                    self._trace("playback_start", job, record=record,
+                                driver_estimated_start_monotonic_s=at)
             ticket = (self.playback.play(audio, sample_rate, self.speaker_device, on_started=started)
                       if self.playback_enabled else None)
+        if ticket is not None:
+            self._trace("playback_queued", job, record=record, ticket=ticket)
         if emit_output:
             self._emit("on_audio_output", audio)
         return ticket

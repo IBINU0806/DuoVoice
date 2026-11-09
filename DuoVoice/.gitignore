@@ -48,10 +48,7 @@ models/hf/
 models/deployment/
 benchmarks/aihub_runs/**/*.zip
 benchmarks/aihub_runs/**/*.npz
-# Preserve raw evidence from the current complete evaluation.
-!benchmarks/aihub_runs/20261031*/device_outputs.npz
-!benchmarks/phase3_20261031/**/*.log
-!benchmarks/validation_20261103/**/*.log
-!benchmarks/optimization_20261104/**/*.log
-!benchmarks/long_speech_20261104/**/*.log
-!benchmarks/phase3_review_20261104/**/*.log
+# Fresh benchmark evidence belongs in the ignored .system_generated/ directory.
+# The reviewed, immutable release evidence is versioned separately.
+!evidence/**/*.log
+/benchmark_gui_*.json

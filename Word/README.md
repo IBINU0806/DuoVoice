@@ -7,11 +7,12 @@ trong repository phát triển. Source ứng dụng và cách chạy nằm tại
 - **Phase 2:** proposal, định hướng kỹ thuật và hình kiến trúc. Đây là bối cảnh
   thiết kế lịch sử; các mục tiêu/claim trong proposal không thay thế kết quả đo.
 - **Phase 3:** brief/template của cuộc thi, hướng dẫn phân công và báo cáo tổng hợp
-  ngày 31/10. Hai script Python dùng để tạo báo cáo, không phải runtime dịch giọng nói.
+  lịch sử. Script sinh báo cáo với số liệu cũ và text trích tạm đã được dọn.
 
-Số liệu hiện hành và giới hạn có bằng chứng nằm tại
-[benchmark index](../DuoVoice/benchmarks/README.md). Giữ raw JSON/profile/WAV làm
-nguồn kiểm chứng; không sửa báo cáo lịch sử để biến thành phép đo mới.
+Các báo cáo và tài liệu Word lịch sử được giữ để tham khảo, bao gồm bản người dùng
+đang chỉnh sửa. Không coi số liệu trong đó là kết quả build hiện tại. Artifact
+benchmark cũ trong source đã được dọn; lấy lại bằng chứng theo
+[runbook 5 log](../DuoVoice/docs/EVIDENCE_RUNBOOK_VI.md).
 Các bản export text tạm, backup và prompt đóng gói không cần cho repo đã được loại.
 Video ghi hình lớn là tài nguyên local, được Git ignore.
 

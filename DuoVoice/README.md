@@ -105,9 +105,8 @@ sinh giọng mới khi báo cáo hiệu năng.
 .\myenv\Scripts\python.exe test_new_tts.py
 ~~~
 
-Source 05/11: **173 test, OK, 1 skip trên Windows**. GUI tests cần Tcl/Tk và
-desktop; có thể skip với lý do rõ nếu môi trường thiếu GUI. Unit test không
-thay thế phép thử mic/loa thực.
+GUI tests cần Tcl/Tk và desktop; có thể skip với lý do rõ nếu môi trường thiếu
+GUI. Unit test không thay thế phép thử mic/loa thực.
 
 Replay model thật, không mở mic (chưa bật loa nếu không truyền --playback):
 
@@ -115,10 +114,11 @@ Replay model thật, không mở mic (chưa bật loa nếu không truyền --pl
 .\myenv\Scripts\python.exe benchmarks\run_pipeline_replay.py --pair both --limit 2 --output .system_generated\smoke_20261105\replay.json
 ~~~
 
-Dùng output mới mỗi lần. Runner này kiểm tra chiều chỉ định; kiểm chứng auto
-và noise có phạm vi riêng ở [báo cáo hội thoại](docs/CONVERSATION_UPGRADE_2026_11_05.md)
-và [báo cáo GUI/noise](docs/FREEZE_NOISE_2026_11_05.md). Số đo đầy đủ 31/10 trong
-[benchmark](benchmarks/README.md) là baseline lịch sử, không phải build auto mới.
+Dùng output mới mỗi lần. Để lấy đủ bằng chứng chất lượng dịch, thời gian,
+dung lượng model, peak memory và UX, làm theo
+[hướng dẫn 5 log từ đầu đến cuối](docs/EVIDENCE_RUNBOOK_VI.md).
+Kết quả benchmark cũ đã dọn khỏi source. Bộ [bằng chứng 08/11](evidence/README.md)
+giữ riêng một phiên có lỗi và phép thử microphone; không trộn hai workload này.
 
 ## 7. Xử lý lỗi
 
@@ -143,7 +143,7 @@ Giọng đọc và dịch ngữ nghĩa cần đánh giá riêng. Không có voic
 - [Kiến trúc và giới hạn](PIPELINE_ASSESSMENT.md)
 - [Model, nguồn và giấy phép](models/README.md)
 - [Mục lục tài liệu](docs/README.md)
-- [Tối ưu và đối chiếu Phase 3](docs/PHASE3_REVIEW_AND_PLAN_2026_11_04.md)
+- [Hướng dẫn lấy 5 log](docs/EVIDENCE_RUNBOOK_VI.md)
 
 Workflow Qualcomm nằm trong runtime và run_qualcomm_workflow.py; chỉ chạy khi
 thực hiện export/profile thật. Không cần SDK, token hoặc ADB để mở GUI PC.

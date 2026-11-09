@@ -1,5 +1,0 @@
-compile: https://workbench.aihub.qualcomm.com/jobs/j5mk86j7p/
-Downloaded model to D:\IBINU\Contest\OneVoice\DuoVoice\benchmarks\aihub_runs\20261031_rerun_asr_cpu_fp32\compile.onnx.onnx.zip
-inference: https://workbench.aihub.qualcomm.com/jobs/jgl8l2n2p/
-profile: https://workbench.aihub.qualcomm.com/jobs/jp2de9865/
-Finished D:\IBINU\Contest\OneVoice\DuoVoice\benchmarks\aihub_runs\20261031_rerun_asr_cpu_fp32: passed=True

@@ -1,8 +1,0 @@
-Concurrency addendum (Asia/Saigon)
-
-The parent reported its PC native playback smoke started at 19:31:30. My three
-native interrupt trials ran from 19:31:42.581 through 19:31:46.009 on the same
-host, so they overlapped that smoke and may have experienced shared output
-device contention. Trial UTC timestamps are recorded in native_interrupt.json.
-The measured cancellation values remain the raw observations; repeat under
-exclusive output-device use if uncontended timing is required.

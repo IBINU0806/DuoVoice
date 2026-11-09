@@ -44,8 +44,8 @@ Sau đó làm theo [hướng dẫn tải model](DuoVoice/models/README.md), rồ
 
 **Requirements không chứa model.** Lần cài dependency/tải model cần mạng; sau
 khi chuẩn bị đủ tài nguyên, run_offline.bat chạy GUI với online TTS bị tắt.
-Qualcomm SDK không cần cho demo PC. Git LFS chỉ cần nếu tải raw tensor benchmark
-đang lưu bằng LFS; nó không tự tải các model runtime đã được ignore.
+Qualcomm SDK không cần cho demo PC. Model runtime tải riêng theo hướng dẫn;
+weights không được lưu trong repository.
 
 ## 3. Bắt đầu hội thoại
 
@@ -90,24 +90,23 @@ Từ DuoVoice:
 .\myenv\Scripts\python.exe -m pip check
 ~~~
 
-Kiểm tra source ngày 05/11: **173 test, OK, 1 skip trên Windows**. Probe model
-thật xác nhận định tuyến tự động và sinh speech; tiếng quạt mô phỏng vừa có
-ngắt câu tốt hơn. Chưa lặp lại phép thử mic/quạt thật hoặc đo lại toàn corpus.
+Unit test kiểm tra logic bằng fixture; kết quả benchmark phải lấy lại trên
+build hiện tại theo [hướng dẫn lấy 5 log](DuoVoice/docs/EVIDENCE_RUNBOOK_VI.md).
 
 Đây là dịch theo lượt sau khi ngắt câu. ASR/dịch vẫn có thể sai từ, số hoặc ý;
 tiếng ồn lớn và hai người nói chồng chưa được giải quyết. Chưa xác nhận acoustic
 full-duplex, voice cloning hoặc toàn app E2E trên Snapdragon.
 
-Số liệu đầy đủ **31/10** là baseline lịch sử riêng: 360 WAV, 387 segment, mean
-cuối lời nói → waveform 3.985 ms, → driver playback 4.605 ms, peak RSS lấy mẫu
-5,144 GiB. Không dùng số đo này làm kết quả của build tự nhận ngôn ngữ mới.
+Artifact và báo cáo benchmark cũ đã được dọn khỏi source làm việc. Xem
+[bằng chứng 08/11/2026](DuoVoice/evidence/README.md): một phiên corpus có lỗi,
+đánh giá AI trên văn bản và 7 lượt microphone xác minh UX một phần.
 
 ## Tài liệu thêm
 
 - [Hướng dẫn ứng dụng và requirements](DuoVoice/README.md)
 - [Model và tải một lần](DuoVoice/models/README.md)
-- [Hội thoại tự nhận Việt–Trung](DuoVoice/docs/CONVERSATION_UPGRADE_2026_11_05.md)
-- [Lỗi đơ GUI và tiếng ồn nền](DuoVoice/docs/FREEZE_NOISE_2026_11_05.md)
-- [Benchmark và bằng chứng gốc](DuoVoice/benchmarks/README.md)
+- [Chạy tuần tự để lấy 5 log](DuoVoice/docs/EVIDENCE_RUNBOOK_VI.md)
+- [Công cụ benchmark](DuoVoice/benchmarks/README.md)
+- [Bằng chứng hiện hành và giới hạn](DuoVoice/evidence/README.md)
 - [Kiến trúc, giới hạn và giấy phép](DuoVoice/PIPELINE_ASSESSMENT.md)
 - [Tài liệu cuộc thi](Word/README.md)
