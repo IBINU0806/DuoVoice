@@ -1,5 +1,6 @@
 # Manifest hashes require exact payload bytes across checkouts.
 * -text
+evidence/** -whitespace
 # Git LFS tracking for large binary files and model weights
 *.bat text eol=crlf
 *.safetensors filter=lfs diff=lfs merge=lfs -text

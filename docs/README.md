@@ -1,16 +1,11 @@
-# Tài liệu bản nộp
+# Tài liệu gói nộp — đồng bộ 09/11/2026
 
-| Cần làm gì? | Đọc |
-| --- | --- |
-| Cài và mở app | [README gói](../README.md), [cài offline](INSTALL_OFFLINE_VI.md) |
-| Xem bản source/commit đã đồng bộ | [BUILD_INFO](BUILD_INFO.json) |
-| Kiểm tra danh sách/hash payload | [PACKAGE_MANIFEST](PACKAGE_MANIFEST.json), [MODEL_MANIFEST](MODEL_MANIFEST.json) |
-| Xem kết quả build 05/11 | [Báo cáo kiểm tra](TEST_REPORT_2026_11_05.md) |
-| Hội thoại tự nhận Việt–Trung | [Báo cáo hội thoại](CONVERSATION_UPGRADE_2026_11_05.md) |
-| Lỗi đơ GUI và tiếng ồn nền | [Báo cáo GUI/noise](FREEZE_NOISE_2026_11_05.md) |
-| Số đo đầy đủ lịch sử | [Evidence](../evidence/README.md) |
-| Giấy phép/model | [Thông báo bên thứ ba](THIRD_PARTY_NOTICES.md) |
-| Chuẩn bị repo nộp riêng | [Checklist](SUBMISSION_CHECKLIST.md) |
+- [Cài đặt offline](INSTALL_OFFLINE_VI.md).
+- [Ứng dụng và chạy GUI/CLI](../README.md).
+- [Bằng chứng 08/11 và giới hạn](../evidence/README.md).
+- [Hướng dẫn đo 5 tiêu chí](EVIDENCE_RUNBOOK_VI.md). Các lệnh thực hiện tại root gói này; thay đường dẫn source ví dụ bằng đường dẫn gói trên máy bạn.
+- [Kết quả kiểm tra gói](TEST_REPORT_2026_11_09.md).
+- [Build và hash source](BUILD_INFO.json), [inventory gói](PACKAGE_MANIFEST.json), [manifest model](MODEL_MANIFEST.json).
+- [Giới hạn](LIMITATIONS.md), [nguồn/giấy phép](THIRD_PARTY_NOTICES.md), [checklist Git](SUBMISSION_CHECKLIST.md).
 
-Các báo cáo 03/11 và 04/11 giữ nguyên để truy vết lịch sử; BUILD_INFO và báo cáo
-05/11 mô tả bản đồng bộ hiện tại. Không dùng timing lịch sử để thay số đo build mới.
+Báo cáo và artifact build cũ đã đưa vào kho local được Git ignore. Model, dataset Việt–Trung, wheelhouse, lock và launcher offline được giữ nguyên. Bộ bằng chứng đã chốt được sao chép nguyên byte; đồng bộ gói không phải lần đo model mới.

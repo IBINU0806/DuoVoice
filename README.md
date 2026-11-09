@@ -2,7 +2,8 @@
 
 Dịch giọng nói **Việt ⇄ Trung tự động theo từng lượt nói**, chạy local trên
 Windows x64. Gói có model, dataset Việt–Trung và wheelhouse để cài dependency
-offline. **Đồng bộ source ngày 05/11/2026**, gồm sửa đơ GUI và ngắt câu dưới nền quạt vừa.
+offline. **Đồng bộ source ngày 09/11/2026**, gồm pipeline, công cụ đo 5 tiêu chí,
+tests và bộ bằng chứng thực nghiệm 08/11 đã rà soát.
 
 ## 1. Chuẩn bị trước khi chạy
 
@@ -92,8 +93,9 @@ Không cần CUDA, Qualcomm SDK, token hoặc ADB để chạy GUI.
 
 [BUILD_INFO](docs/BUILD_INFO.json) ghi commit source, ngày đồng bộ và hash runtime.
 [PACKAGE_MANIFEST](docs/PACKAGE_MANIFEST.json) liệt kê payload với SHA-256.
-[Báo cáo kiểm tra 05/11](docs/TEST_REPORT_2026_11_05.md) ghi kết quả build hiện tại;
-[bằng chứng lịch sử](evidence/README.md) giữ nguyên số đo 31/10 và các lần kiểm tra trước.
+[Báo cáo kiểm tra gói](docs/TEST_REPORT_2026_11_09.md) ghi kết quả kiểm tra local;
+[bằng chứng hiện hành](evidence/README.md) ghi một phiên corpus có lỗi và 7 lượt
+microphone xác minh UX một phần. Không chạy lại model khi đồng bộ gói này.
 
 ## 5. Khi gặp lỗi
 
@@ -115,12 +117,14 @@ thời từng từ. Chưa xác nhận acoustic full-duplex, hội thoại 30 ph�
 app E2E trên Snapdragon. Không có voice cloning. ASR/dịch vẫn có thể sai nội dung.
 
 Cải thiện nền quạt mới được thử trên noise mô phỏng vừa, chưa phải khử nhiễu
-mạnh hoặc bảo đảm chất lượng mic thật. Số liệu 360 WAV ngày 31/10 là baseline
-lịch sử, không dùng làm kết quả của build tự nhận ngôn ngữ mới.
+mạnh hoặc bảo đảm chất lượng mic thật. Corpus 08/11 có 349/360 input steady-state
+thành công, 11 lỗi; timing trên 381 segment hợp lệ. Chất lượng là đánh giá AI
+trên văn bản. Phiên mic giữ `partial_verification`: nghe loa, thao tác phục hồi
+và thời lượng hội thoại chưa xác nhận. Không coi cả 5 tiêu chí là PASS.
 
 - [Hướng dẫn cài offline chi tiết](docs/INSTALL_OFFLINE_VI.md)
-- [Hội thoại tự động](docs/CONVERSATION_UPGRADE_2026_11_05.md)
-- [Đơ GUI và tiếng ồn](docs/FREEZE_NOISE_2026_11_05.md)
+- [Hướng dẫn lấy 5 log](docs/EVIDENCE_RUNBOOK_VI.md)
+- [Bằng chứng và giới hạn](evidence/README.md)
 - [Nguồn/giấy phép bên thứ ba](docs/THIRD_PARTY_NOTICES.md)
 - [Checklist repo nộp riêng](docs/SUBMISSION_CHECKLIST.md)
 

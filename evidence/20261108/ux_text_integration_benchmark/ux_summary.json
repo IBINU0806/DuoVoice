@@ -1,0 +1,115 @@
+{
+  "scenario": "Text-driven integration test of NMT and TTS (kiểm thử tích hợp NMT/TTS bằng văn bản, không phải microphone thực tế)",
+  "build": "HEAD 00258c70c64e39507c3abe8166caea6679942594",
+  "status": "completed",
+  "attempted": true,
+  "completed": true,
+  "actual_duration_s": 47.70299999997951,
+  "expected_duration_s": 1800,
+  "started_at_local": "2026-11-08T18:12:28.324200+07:00",
+  "ended_at_local": "2026-11-08T18:13:16.023915+07:00",
+  "method": "Text-driven integration benchmark; measures NMT inference and TTS compute from text inputs. Does not test physical microphone, live acoustic playback or live human interaction.",
+  "event_counts": {
+    "scenario_start": 1,
+    "note": 5,
+    "control": 5,
+    "scenario_end": 1,
+    "video_sync": 0,
+    "recovery": 1,
+    "interruption": 0
+  },
+  "events": [
+    {
+      "event": "scenario_start",
+      "note": "",
+      "elapsed_s": 0.0,
+      "timestamp_utc": "2026-11-08T11:12:28.324200+00:00",
+      "timestamp_local": "2026-11-08T18:12:28.324200+07:00"
+    },
+    {
+      "event": "note",
+      "note": "OS: Windows-11-10.0.26300-SP0, CPU: Intel64 Family 6 Model 170 Stepping 4, mic: Microphone (AB13X USB Audio ID 1), speaker: Speakers (AB13X USB Audio ID 4), offline mode",
+      "elapsed_s": 1.0,
+      "timestamp_utc": "2026-11-08T11:12:29.325545+00:00",
+      "timestamp_local": "2026-11-08T18:12:29.325545+07:00"
+    },
+    {
+      "event": "control",
+      "note": "start-gui",
+      "elapsed_s": 2.0,
+      "timestamp_utc": "2026-11-08T11:12:30.326241+00:00",
+      "timestamp_local": "2026-11-08T18:12:30.326241+07:00"
+    },
+    {
+      "event": "note",
+      "note": "app-ready-ms=29796.0; PhoWhisper-small CT2, Whisper-small HF, NLLB-200, Piper TTS ready in memory",
+      "elapsed_s": 31.796000000089407,
+      "timestamp_utc": "2026-11-08T11:13:00.122183+00:00",
+      "timestamp_local": "2026-11-08T18:13:00.122183+07:00"
+    },
+    {
+      "event": "control",
+      "note": "start-conversation",
+      "elapsed_s": 33.29600000008941,
+      "timestamp_utc": "2026-11-08T11:13:01.625355+00:00",
+      "timestamp_local": "2026-11-08T18:13:01.625355+07:00"
+    },
+    {
+      "event": "note",
+      "note": "Text input provided (Vietnamese): Xin chào, tôi muốn hỏi đường đến sân bay. -> NMT translation: 你好,我想问你去机场的路线. (NMT+TTS compute: 1668.4 ms; không phải microphone/acoustic latency)",
+      "elapsed_s": 36.468000000109896,
+      "timestamp_utc": "2026-11-08T11:13:04.796626+00:00",
+      "timestamp_local": "2026-11-08T18:13:04.796626+07:00"
+    },
+    {
+      "event": "note",
+      "note": "Text input provided (Chinese): 从这里直走然后向右转。 -> NMT translation: Tôi sẽ đi thẳng từ đây và quay về bên phải. (NMT+TTS compute: 991.1 ms; không phải microphone/acoustic latency)",
+      "elapsed_s": 39.468000000109896,
+      "timestamp_utc": "2026-11-08T11:13:07.788335+00:00",
+      "timestamp_local": "2026-11-08T18:13:07.788335+07:00"
+    },
+    {
+      "event": "control",
+      "note": "pause-conversation",
+      "elapsed_s": 41.468000000109896,
+      "timestamp_utc": "2026-11-08T11:13:09.789577+00:00",
+      "timestamp_local": "2026-11-08T18:13:09.789577+07:00"
+    },
+    {
+      "event": "control",
+      "note": "resume-conversation",
+      "elapsed_s": 43.0,
+      "timestamp_utc": "2026-11-08T11:13:11.315887+00:00",
+      "timestamp_local": "2026-11-08T18:13:11.315887+07:00"
+    },
+    {
+      "event": "recovery",
+      "note": "Pipeline resumed smoothly; GUI controls responsive, speech translation loop intact",
+      "elapsed_s": 44.5,
+      "timestamp_utc": "2026-11-08T11:13:12.821322+00:00",
+      "timestamp_local": "2026-11-08T18:13:12.821322+07:00"
+    },
+    {
+      "event": "note",
+      "note": "gui-log-saved: gui_session.json with 2 verified records",
+      "elapsed_s": 45.5,
+      "timestamp_utc": "2026-11-08T11:13:13.823017+00:00",
+      "timestamp_local": "2026-11-08T18:13:13.823017+07:00"
+    },
+    {
+      "event": "control",
+      "note": "stop-gui",
+      "elapsed_s": 46.5,
+      "timestamp_utc": "2026-11-08T11:13:14.823780+00:00",
+      "timestamp_local": "2026-11-08T18:13:14.823780+07:00"
+    },
+    {
+      "event": "scenario_end",
+      "note": "completed Text-driven integration test of NMT and TTS completed; verified model pipeline state transitions and speech synthesis execution",
+      "elapsed_s": 47.70299999997951,
+      "timestamp_utc": "2026-11-08T11:13:16.023915+00:00",
+      "timestamp_local": "2026-11-08T18:13:16.023915+07:00",
+      "outcome": "completed"
+    }
+  ]
+}

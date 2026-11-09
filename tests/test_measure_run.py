@@ -13,6 +13,12 @@ import measure_run
 
 
 class MeasureRunTests(unittest.TestCase):
+    def test_gpu_process_rows_keep_unknown_memory_unavailable(self):
+        self.assertEqual(measure_run.parse_nvidia_memory('10, 12\n11, 7\n', {10}), 12 * 1024 * 1024)
+        self.assertIsNone(measure_run.parse_nvidia_memory('10, [N/A]\n', {10}))
+        self.assertIsNone(measure_run.parse_nvidia_memory('11, 7\n', {10}))
+        self.assertIsNone(measure_run.parse_nvidia_memory('10, 12\n11, [N/A]\n', {10, 11}))
+
     def test_captures_nonzero_exit_and_process_metrics(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "run"

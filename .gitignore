@@ -42,7 +42,5 @@ client.ini
 *.tmp
 # Raw logs belong to immutable measurement evidence.
 !evidence/**/*.log
-!benchmarks/optimization_20261104/**/*.log
-!benchmarks/long_speech_20261104/**/*.log
-!benchmarks/phase3_review_20261104/**/*.log
+/benchmark_gui_*.json
 

@@ -1,30 +1,16 @@
-# Tạo GitHub submission riêng
+# Kiểm tra và push repo nộp
 
-Chạy tại thư mục `OneVoice_DuoVoice_C.T.L.B.T_Submission`, sau khi tạo repo GitHub mới.
-Repo nhóm giữ remote của nhóm; folder submission đồng bộ ngày 05/11 không được
-push vào repo nhóm. Khi tạo repo nộp, đặt **Private** và chỉ cấp quyền cho thành
-viên nhóm cùng **saigonaihub** theo Brief cập nhật 29/10. Chữ “Public source
-repository” còn trong template cũ không thay thế cập nhật này.
+Repo nộp: https://github.com/IBINU0806/OneVoice_DuoVoice_C.T.L.B.T_Submission
+Repo làm việc: https://github.com/IBINU0806/OneVoice
 
-```powershell
-git init
-git lfs install
-git add .gitattributes .gitignore
-git add .
-git status --short
-git lfs ls-files
-git commit -m "Prepare OneVoice Phase 3 offline submission"
-git branch -M main
-git remote add origin https://github.com/USERNAME/REPO_SUBMISSION.git
-git push -u origin main
-```
+Giữ hai lịch sử Git riêng. Repo làm việc ignore thư mục gói nộp. Runtime/tests/công cụ đo dùng chung được đối chiếu hash; launcher GUI/CLI riêng của gói ép offline và yêu cầu môi trường đã cài.
 
-Đối chiếu quyền truy cập và tài khoản BGK với brief hiện hành trong `reference/`.
-Trước khi push, kiểm tra không có `myenv/`, cache, credentials hay NLLB nguyên khối
-trong staged files. Transport part, model và wheel phải được Git LFS quản lý.
-Hạn mức LFS của tài khoản cần đủ cho payload thực tế ghi trong `PACKAGE_MANIFEST.json`.
+Trước khi commit:
 
-Sau khi push, clone vào thư mục mới, chạy `git lfs pull`, `setup_offline.bat`,
-`verify_submission.bat`, `test_system.py` và replay hai chiều theo README.
-Kiểm tra microphone, loa và video thật trên thiết bị bàn giao.
-Không dùng `git add -f` cho file đang bị ignore.
+1. Chạy test_system.py, tools/verify_package.py và kiểm tra checksum trong evidence/20261108.
+2. Cập nhật BUILD_INFO.json và PACKAGE_MANIFEST.json cho payload thực tế.
+3. Kiểm tra staged files không chứa venv, cache, private key/token hoặc NLLB nguyên khối. Model/transport parts/wheelhouse dùng LFS theo .gitattributes.
+4. Ghi rõ một phiên benchmark có lỗi, điểm AI text-only và UX partial; không sửa raw log hoặc trạng thái để gọi tất cả PASS.
+5. Commit và push nhánh main tới origin, không force push. Giữ quyền truy cập theo yêu cầu cuộc thi; push không tự thay đổi quyền repo.
+
+Sau khi nhận gói trên máy khác, dùng Git LFS để tải payload nếu clone từ GitHub, rồi tạo venv mới bằng setup_offline.bat. Kiểm tra GUI, microphone và loa trên máy nhận; không chép venv từ máy phát triển. Xem README để biết giới hạn phép đo và điều kiện chưa xác minh.

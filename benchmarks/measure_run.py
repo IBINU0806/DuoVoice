@@ -6,13 +6,16 @@ or child processes; it never proves physical network disconnection. CLI accepts
 Python SCRIPT [ARGS...] or Python -c CODE [ARGS...], not other Python options.
 """
 import argparse
+import csv
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import platform
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -120,7 +123,48 @@ def _pump(pipe, path, destination):
         pipe.close()
 
 
-def run(command, output_dir, *, deny_python_network=False, sample_interval_s=0.1):
+def parse_nvidia_memory(text, pids):
+    values = []
+    for row in csv.reader(text.splitlines()):
+        try:
+            if int(row[0].strip()) not in pids:
+                continue
+            value = float(row[1].strip())
+            if not math.isfinite(value) or value < 0:
+                return None
+            values.append(int(value * 1024 * 1024))
+        except (ValueError, IndexError):
+            return None
+    return sum(values) if values else None
+
+
+def _sample_vram(process, stop, report, path):
+    executable = shutil.which('nvidia-smi')
+    if not executable:
+        report['status'] = 'unavailable: nvidia-smi not found'
+        return
+    with path.open('x', encoding='utf-8') as stream:
+        while not stop.is_set():
+            try:
+                pids = {p.pid for p in [process, *process.children(recursive=True)]}
+                probe = subprocess.run([executable, '--query-compute-apps=pid,used_gpu_memory',
+                                        '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=2)
+                value = parse_nvidia_memory(probe.stdout, pids) if probe.returncode == 0 else None
+                stream.write(json.dumps({'timestamp_utc': datetime.now(timezone.utc).isoformat(),
+                                         'pids': sorted(pids), 'bytes': value,
+                                         'raw_stdout': probe.stdout, 'raw_stderr': probe.stderr,
+                                         'exit_code': probe.returncode}) + '\n'); stream.flush()
+                report['attempts'] += 1
+                if value is not None:
+                    report['valid_samples'] += 1
+                    report['peak_process_tree_bytes'] = max(report['peak_process_tree_bytes'] or 0, value)
+                    report['status'] = 'sampled'
+            except (OSError, psutil.NoSuchProcess, psutil.AccessDenied, subprocess.TimeoutExpired) as exc:
+                report['last_error'] = type(exc).__name__ + ': ' + str(exc)
+            stop.wait(1.0)
+
+
+def run(command, output_dir, *, deny_python_network=False, sample_interval_s=0.1, sample_nvidia_vram=False):
     if not command:
         raise ValueError("A command is required")
     if sample_interval_s <= 0:
@@ -149,6 +193,16 @@ def run(command, output_dir, *, deny_python_network=False, sample_interval_s=0.1
     err_thread = threading.Thread(target=_pump, args=(child.stderr, stderr_path, sys.stderr.buffer), daemon=True)
     out_thread.start(); err_thread.start()
     process = psutil.Process(child.pid)
+    gpu_report = {'status': 'unavailable: no valid process memory sample', 'requested': sample_nvidia_vram,
+                  'tool': 'nvidia-smi --query-compute-apps=pid,used_gpu_memory --format=csv,noheader,nounits',
+                  'sample_interval_ms': 1000, 'attempts': 0, 'valid_samples': 0,
+                  'peak_process_tree_bytes': None,
+                  'caveat': 'Compute-process allocations only; WDDM or unsupported drivers may omit memory. Integrated/shared GPU memory not measured. Probe overhead may affect timing.'}
+    gpu_stop = threading.Event()
+    gpu_thread = None
+    if sample_nvidia_vram:
+        gpu_thread = threading.Thread(target=_sample_vram, args=(process, gpu_stop, gpu_report, output_dir / 'nvidia_vram.jsonl'), daemon=True)
+        gpu_thread.start()
     peak_rss = None
     min_available = psutil.virtual_memory().available
     samples = 0
@@ -163,6 +217,9 @@ def run(command, output_dir, *, deny_python_network=False, sample_interval_s=0.1
         min_available = min(min_available, psutil.virtual_memory().available)
         time.sleep(sample_interval_s)
     out_thread.join(); err_thread.join()
+    gpu_stop.set()
+    if gpu_thread:
+        gpu_thread.join(3)
     ended = time.monotonic()
     source_after = _source_hashes(script_path)
     caveat = "Sampled process and descendants RSS; brief peaks between samples may be missed."
@@ -176,6 +233,7 @@ def run(command, output_dir, *, deny_python_network=False, sample_interval_s=0.1
         "process_tree_peak_rss_bytes": peak_rss,
         "sample_interval_ms": round(sample_interval_s * 1000), "rss_sample_count": samples,
         "rss_measurement_caveat": caveat,
+        "nvidia_vram": gpu_report,
         "minimum_system_available_ram_bytes": min_available,
         "host": {"os": platform.platform(), "python": sys.version, "cpu": platform.processor() or "unknown",
                  "logical_cpu_count": psutil.cpu_count(), "total_ram_bytes": psutil.virtual_memory().total,
@@ -201,10 +259,11 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--deny-python-network", action="store_true")
+    parser.add_argument("--sample-nvidia-vram", action="store_true")
     parser.add_argument("--sample-interval-ms", type=int, default=100)
     args = parser.parse_args(wrapper_args)
     report = run(command, args.output_dir, deny_python_network=args.deny_python_network,
-                 sample_interval_s=args.sample_interval_ms / 1000)
+                 sample_interval_s=args.sample_interval_ms / 1000, sample_nvidia_vram=args.sample_nvidia_vram)
     print(f"Measurement saved to {args.output_dir / 'measurement.json'}; child exit={report['exit_code']}")
     return report["exit_code"]
 

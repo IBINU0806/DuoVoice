@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "D:\IBINU\Contest\OneVoice\DuoVoice\runtime\prepare_aihub_data.py", line 134, in <module>
-    main()
-  File "D:\IBINU\Contest\OneVoice\DuoVoice\runtime\prepare_aihub_data.py", line 130, in main
-    prepare(args.component, args.model, args.output, args.calibration_count, args.evaluation_count)
-  File "D:\IBINU\Contest\OneVoice\DuoVoice\runtime\prepare_aihub_data.py", line 37, in prepare
-    raise ValueError(inspection.get("reason"))
-ValueError: OSError: [Errno 22] Invalid argument

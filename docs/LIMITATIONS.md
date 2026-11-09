@@ -1,16 +1,17 @@
 # Phạm vi xác minh
 
 - Demo PC: Windows x64/Python 3.12, model local, dịch Việt ↔ Trung, phát bằng Piper.
-- Benchmark chính: 360 file đầu vào ngày 31/10, 387 đoạn sinh và bắt đầu phát;
-  có guard mạng Python nhưng chưa xác nhận ngắt Wi-Fi vật lý.
-- Qualcomm: encoder/vocoder riêng lẻ trên AI Hub, decoder diagnostic trên CPU máy tính;
-  chưa có application E2E trên Snapdragon. Giữ cả cấu hình không đạt gate số học.
+- Benchmark hiện hành 08/11: một phiên có lỗi; 360 input steady-state, 349 thành công,
+  11 lỗi và 4 warm-up. Timing trên 381 segment hợp lệ/392 tổng. Guard Python socket
+  không chứng minh đã ngắt mạng vật lý. Không có application E2E trên Snapdragon.
 - Chưa xác nhận acoustic full-duplex, AEC trong môi trường thực, hai người nói đồng thời,
-  chất lượng dịch ngữ nghĩa hay video hội thoại liên tục 30 phút.
-- `passed=true` của replay là chạy không ghi nhận lỗi runtime; không có nghĩa mọi câu dịch đúng.
-- WER/CER, character similarity và exact match là chỉ số lexical. Cảnh báo lệch reference
-  của dataset được giữ nguyên và cần người song ngữ kiểm tra.
+  video hội thoại liên tục 30 phút. Chất lượng văn bản do AI chấm rubric nội bộ,
+  chưa thay thế hội đồng song ngữ hoặc đánh giá nghe.
+- 7 lượt microphone có callback playback; trải nghiệm nghe, ngắt/dừng/phục hồi và
+  thời lượng hội thoại chưa xác nhận. Trạng thái UX là partial_verification.
+- Không chuyển lexical similarity thành độ chính xác ngữ nghĩa. Giữ nguyên lỗi,
+  prediction và reference; không loại mẫu lỗi để cải thiện số liệu.
 - NLLB được chia ba part vận chuyển; model hoàn chỉnh chỉ ghép cục bộ và bị Git ignore.
 - Model bên thứ ba có giấy phép riêng, xem `THIRD_PARTY_NOTICES.md`.
 
-Xem [evidence index](../evidence/README.md) và [kết quả kiểm tra gói](TEST_REPORT.md).
+Xem [evidence index](../evidence/README.md) và [kiểm tra gói](TEST_REPORT_2026_11_09.md).

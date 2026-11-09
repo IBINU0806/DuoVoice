@@ -1,0 +1,253 @@
+{
+  "timestamp_utc": "2026-11-08T06:55:23.229633+00:00",
+  "unit": "bytes",
+  "definition": "Logical file bytes; MB=10^6, GB=10^9, MiB=2^20, GiB=2^30. Disk allocation and runtime RAM differ.",
+  "model_groups": {
+    "vi_asr": {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\ct2\\phowhisper-small-int8",
+      "weight_bytes": 248203797,
+      "resource_bytes": 251530717,
+      "n_files": 5,
+      "weight_MB": 248.203797,
+      "resource_MB": 251.530717,
+      "status": "available"
+    },
+    "zh_asr": {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\whisper-small",
+      "weight_bytes": 966995080,
+      "resource_bytes": 971367937,
+      "n_files": 11,
+      "weight_MB": 966.99508,
+      "resource_MB": 971.367937,
+      "status": "available"
+    },
+    "nmt": {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\nllb-200-distilled-600M",
+      "weight_bytes": 2460457927,
+      "resource_bytes": 2482646304,
+      "n_files": 7,
+      "weight_MB": 2460.457927,
+      "resource_MB": 2482.646304,
+      "status": "available"
+    },
+    "tts": {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\tts",
+      "weight_bytes": 126402768,
+      "resource_bytes": 126412452,
+      "n_files": 5,
+      "weight_MB": 126.402768,
+      "resource_MB": 126.412452,
+      "status": "available"
+    }
+  },
+  "all_model_resources_bytes": 3831957410,
+  "all_model_resources_GB": 3.83195741,
+  "installation": {
+    "root": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice",
+    "logical_bytes": 16588015785,
+    "logical_GB": 16.588015785,
+    "n_files": 72541,
+    "excluded": [
+      "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\.system_generated\\evidence_20261108_135432\\sizes",
+      ".git"
+    ]
+  },
+  "files": [
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\ct2\\phowhisper-small-int8\\config.json",
+      "bytes": 2609,
+      "mtime_utc": "2026-10-26T06:20:21.800099+00:00",
+      "sha256": "364e66f09ce360358f61e549786419eedc8e6ab709186304dc77f84a3c4966c8",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\ct2\\phowhisper-small-int8\\model.bin",
+      "bytes": 248203797,
+      "mtime_utc": "2026-10-26T06:20:21.800099+00:00",
+      "sha256": "25c9e77010ce22372d6c12831d2f33fb1a86bdceb9fa9cd41f4596fd37b71db1",
+      "weight_file": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\ct2\\phowhisper-small-int8\\preprocessor_config.json",
+      "bytes": 339,
+      "mtime_utc": "2026-10-26T06:20:21.803093+00:00",
+      "sha256": "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\ct2\\phowhisper-small-int8\\tokenizer.json",
+      "bytes": 2204003,
+      "mtime_utc": "2026-10-26T06:20:21.802099+00:00",
+      "sha256": "c218b12acbc2168cad951ae8a8c8d345df09dfa63b787214d4ac27762170fd7b",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\ct2\\phowhisper-small-int8\\vocabulary.json",
+      "bytes": 1119969,
+      "mtime_utc": "2026-10-26T06:20:21.619741+00:00",
+      "sha256": "aa4e6188766a36f6a7f3e44db3f74823c6fee0bf33a9559247e18fedb3bc8d55",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\whisper-small\\added_tokens.json",
+      "bytes": 34604,
+      "mtime_utc": "2026-08-11T07:19:33.669516+00:00",
+      "sha256": "9715fd2243b6f06a5858b5e32950d2853f73dd5bc201aafcf76f5082a2d8acd1",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\whisper-small\\config.json",
+      "bytes": 1967,
+      "mtime_utc": "2026-08-11T07:19:09.922298+00:00",
+      "sha256": "e6a2b489da1b5aed65a8eb8d1e7466fa867ad5643a8bc138ba708bd56b2875c4",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\whisper-small\\generation_config.json",
+      "bytes": 3868,
+      "mtime_utc": "2026-08-11T07:19:27.455823+00:00",
+      "sha256": "71565b8ef50d0bf7a1193ed4bbed195b94e70c18894d81bba2f1233dcec3ab53",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\whisper-small\\merges.txt",
+      "bytes": 493869,
+      "mtime_utc": "2026-08-11T07:19:31.982074+00:00",
+      "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\whisper-small\\model.safetensors",
+      "bytes": 966995080,
+      "mtime_utc": "2026-08-11T07:19:26.364552+00:00",
+      "sha256": "1d7734884874f1a1513ed9aa760a4f8e97aaa02fd6d93a3a85d27b2ae9ca596b",
+      "weight_file": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\whisper-small\\normalizer.json",
+      "bytes": 52666,
+      "mtime_utc": "2026-08-11T07:19:32.792464+00:00",
+      "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\whisper-small\\preprocessor_config.json",
+      "bytes": 184990,
+      "mtime_utc": "2026-08-11T07:19:35.950315+00:00",
+      "sha256": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\whisper-small\\special_tokens_map.json",
+      "bytes": 2194,
+      "mtime_utc": "2026-08-11T07:19:34.477492+00:00",
+      "sha256": "e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\whisper-small\\tokenizer.json",
+      "bytes": 2480466,
+      "mtime_utc": "2026-08-11T07:19:31.162554+00:00",
+      "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\whisper-small\\tokenizer_config.json",
+      "bytes": 282683,
+      "mtime_utc": "2026-08-11T07:19:28.330592+00:00",
+      "sha256": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\whisper-small\\vocab.json",
+      "bytes": 835550,
+      "mtime_utc": "2026-08-11T07:19:29.765189+00:00",
+      "sha256": "8f680bba319e01a653d2e8a5dbc17a9157179e0576e6ce74ce0c06356c6e24f9",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\nllb-200-distilled-600M\\config.json",
+      "bytes": 846,
+      "mtime_utc": "2026-08-10T12:19:56.325074+00:00",
+      "sha256": "f9b4081d3d108e9d06532ea8d92b932c04ed3a15ff2f87e6982f8e14db51fbc5",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\nllb-200-distilled-600M\\generation_config.json",
+      "bytes": 189,
+      "mtime_utc": "2026-08-10T12:24:02.159550+00:00",
+      "sha256": "0bb604cdb8392649176935a447ce994128f170a6908c135a17d0e3dfb8113cb2",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\nllb-200-distilled-600M\\pytorch_model.bin",
+      "bytes": 2460457927,
+      "mtime_utc": "2026-08-10T12:24:00.341525+00:00",
+      "sha256": "c266c2cfd19758b6d09c1fc31ecdf1e485509035f6b51dfe84f1ada83eefcc42",
+      "weight_file": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\nllb-200-distilled-600M\\sentencepiece.bpe.model",
+      "bytes": 4852054,
+      "mtime_utc": "2026-08-10T12:20:00.812562+00:00",
+      "sha256": "14bb8dfb35c0ffdea7bc01e56cea38b9e3d5efcdcb9c251d6b40538e1aab555a",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\nllb-200-distilled-600M\\special_tokens_map.json",
+      "bytes": 3548,
+      "mtime_utc": "2026-08-10T12:20:05.150314+00:00",
+      "sha256": "992bd4ed610d644d6823081937bcc91bb8878dd556cea4ae5327f2480361330e",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\nllb-200-distilled-600M\\tokenizer.json",
+      "bytes": 17331176,
+      "mtime_utc": "2026-08-10T12:20:03.949999+00:00",
+      "sha256": "e316b82de11d0f951f370943b3c438311629547285129b0b81dadabd01bca665",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\hf\\nllb-200-distilled-600M\\tokenizer_config.json",
+      "bytes": 564,
+      "mtime_utc": "2026-08-10T12:19:57.154501+00:00",
+      "sha256": "d1aa8c3697d3e35674f97b5b7e9c99d22b010f528e80140257d97316be90d044",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\tts\\cosyvoice_int8.onnx",
+      "bytes": 180,
+      "mtime_utc": "2026-10-20T14:23:37.905777+00:00",
+      "sha256": "9379c8d06ac06c1aec47228b042172c45645e641615a2560e324c9026eeb28b5",
+      "weight_file": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\tts\\vi_VN-vais1000-medium.onnx",
+      "bytes": 63201294,
+      "mtime_utc": "2026-10-27T14:57:16.280760+00:00",
+      "sha256": "ec7c89e2c85f4d1edc24b6120c18aaf1bda614f06b511567eb9c7c0de15e2dab",
+      "weight_file": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\tts\\vi_VN-vais1000-medium.onnx.json",
+      "bytes": 4861,
+      "mtime_utc": "2026-11-03T07:50:50.194928+00:00",
+      "sha256": "6e2fe6d653c8b2d09a117b581b2e60190792c800ea0fa18ea4c87263739d06bb",
+      "weight_file": false
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\tts\\zh_CN-huayan-medium.onnx",
+      "bytes": 63201294,
+      "mtime_utc": "2026-10-28T13:31:19.640052+00:00",
+      "sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d",
+      "weight_file": true
+    },
+    {
+      "path": "D:\\IBINU\\Contest\\OneVoice\\DuoVoice\\models\\tts\\zh_CN-huayan-medium.onnx.json",
+      "bytes": 4823,
+      "mtime_utc": "2026-11-03T07:50:50.196110+00:00",
+      "sha256": "b0d7008c61f59e97827d7ab2222adb541612304de2ee20a59bb47603d9b3b8f2",
+      "weight_file": false
+    }
+  ]
+}
