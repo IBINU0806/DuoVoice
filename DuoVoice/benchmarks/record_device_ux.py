@@ -142,6 +142,28 @@ def summarize_session(source):
         if field in meta:
             summary[field] = meta[field]
     evidence = summary.get('evidence_source', {})
+    if evidence.get('microphone_records_file'):
+        raw_path = (source / evidence['microphone_records_file']).resolve()
+        if not raw_path.is_relative_to(source.resolve()):
+            raise ValueError('Live microphone records must stay inside the UX folder')
+        actual_hash = hashlib.sha256(raw_path.read_bytes()).hexdigest()
+        if evidence.get('microphone_records_sha256') != actual_hash:
+            raise ValueError('Live microphone records differ from their evidence hash')
+        raw = json.loads(raw_path.read_text(encoding='utf-8-sig'))
+        if not isinstance(raw, list) or not all(isinstance(row, dict) for row in raw):
+            raise ValueError('Expected a list of live microphone records')
+        for event in events:
+            index = event.get('record_index')
+            if index is not None and (not isinstance(index, int) or isinstance(index, bool) or not 1 <= index <= len(raw)):
+                raise ValueError('Invalid live microphone record_index')
+            if index is not None and event.get('pair') not in (None, raw[index - 1].get('pair')):
+                raise ValueError('Live observation pair differs from its raw record')
+        summary['records'] = raw
+        summary['records_summary'] = {'total_records': len(raw),
+            'pairs': dict(Counter(row.get('pair', 'unknown') for row in raw)),
+            'all_records_live_microphone': bool(raw) and all(row.get('input_type') == 'live_microphone' for row in raw)}
+        summary['tts_cache_notes'] = 'Live microphone observations; see raw per-record backend/cache fields. Replay results are separate.'
+        summary['method'] = 'Timestamped live microphone scenario, hashed raw output records and explicit operator observations; driver onset is not acoustic hearing.'
     if evidence.get('raw_log_file'):
         raw_path = (source / evidence['raw_log_file']).resolve()
         if not raw_path.is_relative_to(source.resolve()):

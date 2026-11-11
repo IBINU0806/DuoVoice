@@ -14,7 +14,9 @@ Sau khi chạy đủ các bước, thư mục suite có đúng 5 file bằng ch�
 | `04_peak_memory.json` | Peak RAM RSS lấy mẫu, VRAM nếu đo được, điều kiện và exit code | `measurements/session_*/measurement.json`, stdout/stderr, NVIDIA raw probe |
 | `05_device_operation_ux.json` | Hoàn thành/thất bại, thời lượng thực, điều khiển, gián đoạn và phục hồi | `ux/ux_events.jsonl`, log xuất từ GUI nếu có |
 
-5 file là bản tổng hợp. **Giữ toàn bộ thư mục suite** để kiểm chứng raw evidence và `checksums.sha256`. JSON là log máy đọc được; report Markdown/CSV đi kèm giúp đọc thủ công. Không cần quay video; timestamp log đủ làm evidence locator. Nếu tự quay, `video_sync` chỉ ghi mốc đồng bộ quan sát được.
+5 file là bản tổng hợp theo quy ước của đội, tương ứng 5 hàng Table 3; BTC không quy định đúng tên 5 JSON. **Giữ toàn bộ thư mục suite** để kiểm chứng raw evidence và `checksums.sha256`. JSON là log máy đọc được; report Markdown/CSV đi kèm giúp đọc thủ công. Timestamp log dùng làm evidence locator, nhưng không thay thế video demo bắt buộc theo Brief Phase 3 mục 7: video thực tế không cắt dựng, thấy thao tác ngắt mạng ngay trước demo, bao phủ kịch bản khoảng 30 phút. `video_sync` chỉ ghi mốc đồng bộ quan sát được.
+
+Với AIBOX 8550 Linux tại campus, dùng [quy trình menu USB và bộ evidence](../campus_8550/PHASE3_READY_VI.md). Các lệnh Windows phía dưới phục vụ runtime PC hoặc tham khảo cơ chế báo cáo.
 
 ## 2. Chuẩn bị môi trường
 

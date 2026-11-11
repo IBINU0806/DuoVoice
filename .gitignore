@@ -48,3 +48,7 @@ Thumbs.db
 **/client.ini
 .env.*
 !.env.example
+
+# Local campus pack contains models, wheels and private test evidence.
+/campus_8550_ready*/
+/campus_results*/
