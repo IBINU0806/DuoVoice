@@ -8,6 +8,7 @@ import unittest
 import subprocess
 import shutil
 import hashlib
+import csv
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -76,7 +77,35 @@ class CampusEvidenceTests(unittest.TestCase):
             table=(suite/'TABLE_3.md').read_text(encoding='utf-8')
             self.assertIn('900',table)
             self.assertIn('01_translation_quality.json',table)
+            self.assertTrue((suite/'SUBMISSION_DRAFT.md').is_file())
             self.assertTrue((suite/'checksums.sha256').is_file())
+            finish = ROOT/'campus_8550/Finish-Evidence.ps1'
+            self.assertTrue(finish.is_file(), 'Laptop evidence finalizer is missing')
+            if sys.platform == 'win32':
+                result = subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+                    '-File', str(finish), '-Suite', str(suite), '-Python', sys.executable],
+                    capture_output=True, text=True, encoding='utf-8')
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(module.verify_checksums(suite), [])
+                with (suite/'quality_review.csv').open(encoding='utf-8-sig', newline='') as stream:
+                    reader = csv.DictReader(stream)
+                    fields, review = reader.fieldnames, list(reader)
+                review[0].update(reviewer='Bilingual reviewer', method='Audio and text review',
+                                 accuracy='4', clarity='4', naturalness='3', notes='Meaning retained')
+                with (suite/'quality_review.csv').open('w', encoding='utf-8-sig', newline='') as stream:
+                    writer = csv.DictWriter(stream, fieldnames=fields)
+                    writer.writeheader(); writer.writerows(review)
+                result = subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+                    '-File', str(finish), '-Suite', str(suite), '-Python', sys.executable],
+                    capture_output=True, text=True, encoding='utf-8')
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(json.loads((suite/'01_translation_quality.json').read_text(encoding='utf-8'))['n_reviewed'], 1)
+                (measured/'measurement.json').write_text('{"process_tree_peak_rss_bytes":999999999,"exit_code":0}')
+                result = subprocess.run(['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+                    '-File', str(finish), '-Suite', str(suite), '-Python', sys.executable],
+                    capture_output=True, text=True, encoding='utf-8')
+                self.assertNotEqual(result.returncode, 0, 'Finalizer must reject changed raw evidence before resealing')
+                self.assertEqual(json.loads((suite/'04_peak_memory.json').read_text(encoding='utf-8'))['peak_ram_bytes'], 2000)
 
     def test_cli_rejects_invalid_run_budget_before_loading_models(self):
         module=self.module()

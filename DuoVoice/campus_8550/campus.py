@@ -247,7 +247,8 @@ def build(output, assets=None):
             shutil.copytree(assets / 'native', output / 'deployment/snpe')
     shutil.copy2(ROOT / 'campus_8550/README_VI.md', output / 'README_VI.md')
     for filename in ('transfer.ps1', 'collect.ps1', 'setup_box.sh', 'run_box.sh', 'Start-Campus.ps1', 'CHAY_CAMPUS.bat',
-                     'PHASE3_READY_VI.md', 'SCENARIO_30_MIN_VI.md'):
+                     'PHASE3_READY_VI.md', 'SCENARIO_30_MIN_VI.md', 'Finish-Evidence.ps1',
+                     'HOAN_THIEN_EVIDENCE.bat', 'TEMPLATE_REVIEW_VI.md', 'DRIVE_REVIEW_20261112.json'):
         shutil.copy2(ROOT / 'campus_8550' / filename, output / filename)
     if (output / 'bootstrap').is_dir():
         shutil.copy2(ROOT / 'campus_8550/bootstrap_sitecustomize.py', output / 'bootstrap/sitecustomize.py')

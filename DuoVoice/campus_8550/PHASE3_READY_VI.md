@@ -4,6 +4,8 @@ Mở **CHAY_CAMPUS.bat** trong thư mục gói. Các bước còn cần người
 
 ADB và hai DLL Windows đã có trong `bootstrap/windows/`; menu tự dùng khi PATH chưa có ADB. Giữ nguyên cả thư mục gói khi sao chép sang ổ khác.
 
+Đối chiếu từng trường mục 1–3 và năm hàng kết quả tại [TEMPLATE_REVIEW_VI.md](TEMPLATE_REVIEW_VI.md). Luồng menu dùng console laptop qua USB ADB nên không cần HDMI; mic/loa cắm vào box. Sau Collect, chạy `HOAN_THIEN_EVIDENCE.bat` để xuất lại báo cáo và `SUBMISSION_DRAFT.md` sau khi chấm chất lượng. Gắn video gốc qua `Finish-Evidence.ps1` theo hướng dẫn đối chiếu.
+
 ## Trình tự tại chỗ
 
 1. Cắm laptop với box bằng **USB-C truyền dữ liệu**, cắm mic/loa hoặc tai nghe vào **box**. Giữ nguồn box ổn định. Chọn **1 — Prepare**: tự chọn thiết bị ADB duy nhất, chép gói vào thư mục mới của đội, kiểm tra SHA-256, chọn Python 3.10/3.12 phù hợp, tạo venv offline, nạp thư viện âm thanh riêng và in danh sách mic/loa. Nếu có nhiều box, chạy Start-Campus.ps1 với `-Serial` thật.
