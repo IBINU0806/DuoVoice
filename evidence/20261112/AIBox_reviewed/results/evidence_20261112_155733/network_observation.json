@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "all_observed_disconnected": true,
+  "samples": 795,
+  "sample_interval_s": 2,
+  "segments": [
+    {
+      "required": true,
+      "sample_interval_s": 2,
+      "samples": 520,
+      "failed_samples": 0,
+      "monitor_error": null,
+      "all_observed_disconnected": true,
+      "video_disconnection_proof": "pending separate operator-supplied video"
+    },
+    {
+      "required": true,
+      "sample_interval_s": 2,
+      "samples": 275,
+      "failed_samples": 0,
+      "monitor_error": null,
+      "all_observed_disconnected": true,
+      "video_disconnection_proof": "pending separate operator-supplied video"
+    }
+  ],
+  "resume_evidence": "resume_20261112_091925",
+  "gap_note": "Monitoring stopped after original session_02 and restarted for session_03; no claim of monitoring during the gap."
+}

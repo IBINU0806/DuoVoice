@@ -1,0 +1,29 @@
+{
+  "reason": "Original suite stopped after session_02 input recognition error; execute only missing planned session_03",
+  "same_pipeline_and_models": true,
+  "pack_manifest_sha256": "9be308a8959444c8e03fa7ae24606b338df1f015802c8e525efb02a51b25427d",
+  "command": [
+    "/data/duovoice_20261112_153747/.venv/bin/python",
+    "/data/duovoice_20261112_153747/source/DuoVoice/benchmarks/measure_run.py",
+    "--output-dir",
+    "/data/duovoice_20261112_153747/results/evidence_20261112_155733/measurements/session_03",
+    "--deny-python-network",
+    "--",
+    "/data/duovoice_20261112_153747/.venv/bin/python",
+    "/data/duovoice_20261112_153747/source/DuoVoice/benchmarks/run_response_time_benchmark.py",
+    "--manifest",
+    "/data/duovoice_20261112_153747/results/evidence_20261112_155733/dataset_manifest.jsonl",
+    "--output-dir",
+    "/data/duovoice_20261112_153747/results/evidence_20261112_155733/session_03",
+    "--session-id",
+    "session_03",
+    "--run-index",
+    "3",
+    "--mode",
+    "auto",
+    "--limit",
+    "10",
+    "--no-playback"
+  ],
+  "started_at_utc": "2026-11-12T09:19:25.627341+00:00"
+}

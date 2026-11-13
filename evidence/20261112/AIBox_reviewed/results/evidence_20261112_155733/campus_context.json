@@ -1,0 +1,135 @@
+{
+  "context": "campus",
+  "offline_required": true,
+  "pack_manifest_sha256": "9be308a8959444c8e03fa7ae24606b338df1f015802c8e525efb02a51b25427d",
+  "source_build": {
+    "source_commit": "0bed2653a394ab4c5fe370b35302c09ed4d501e0",
+    "source_dirty": true,
+    "target": "HSPTEK KIMQ8550 / QCS8550",
+    "workflow": "USB ADB menu + offline five-area Phase3 evidence, live dialogue and video linkage",
+    "physical_hardware_test": "pending",
+    "pipeline_scope": "CPU pipeline on actual host; DSP graph components separate",
+    "sdk_version": "2.52.0.261104",
+    "dataset_inputs": 360,
+    "default_evidence_sessions": 3,
+    "default_limit_per_direction": 10,
+    "template_source": "protocol/phase3_requirements.json",
+    "bundled_adb_version": "37.0.1-15733141",
+    "verification_tests": {
+      "full_suite": 228,
+      "full_suite_skipped": 13,
+      "campus_final": 22,
+      "failed": 0
+    }
+  },
+  "target_requested": "HSPTEK KIMQ8550 / QCS8550",
+  "actual_host": {
+    "created_utc": "2026-11-12T08:57:48.272249+00:00",
+    "platform": "Linux-5.15.170-qki-consolidate+-aarch64-with-glibc2.35",
+    "machine": "aarch64",
+    "python": "3.10.12 (main, Jun 22 2026, 18:55:27) [GCC 11.4.0]",
+    "packages": {
+      "torch": "2.11.0+cpu",
+      "torchaudio": "2.11.0+cpu",
+      "transformers": "5.15.0",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "piper-tts": "1.8.0",
+      "ctranslate2": "4.8.4",
+      "faster-whisper": "1.2.1",
+      "onnxruntime": "1.22.1",
+      "sounddevice": "0.5.5",
+      "psutil": "7.2.2"
+    },
+    "system": {
+      "/etc/os-release": "PRETTY_NAME=\"Ubuntu 22.04.2 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.2 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n",
+      "/etc/os-version": "HSPTEK-20260820-3.0.0\n",
+      "/proc/meminfo": "MemTotal:       15552716 kB\nMemFree:         2541208 kB\nMemAvailable:   14704012 kB\nBuffers:          206128 kB\nCached:         11180364 kB\nSwapCached:            0 kB\nActive:          8100712 kB\nInactive:        3418016 kB\nActive(anon):       2960 kB\nInactive(anon):   151832 kB\nActive(file):    8097752 kB\nInactive(file):  3266184 kB\nUnevictable:        1404 kB\nMlocked:               0 kB\nSwapTotal:       7776356 kB\nSwapFree:        7776356 kB\nDirty:                 0 kB\nWriteback:             0 kB\nAnonPages:        133716 kB\nMapped:           122496 kB\nShmem:             22552 kB\nKReclaimable:     895828 kB\nSlab:             732840 kB\nSReclaimable:     595300 kB\nSUnreclaim:       137540 kB\nKernelStack:       10400 kB\nShadowCallStack:    2624 kB\nPageTables:         5476 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    15552712 kB\nCommitted_AS:    2310124 kB\nVmallocTotal:   259653632 kB\nVmallocUsed:       82948 kB\nVmallocChunk:          0 kB\nPercpu:            11736 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nCmaTotal:         663552 kB\nCmaFree:               0 kB\n",
+      "/sys/devices/soc0/machine": "QCS_KALAMAP\n",
+      "/sys/devices/soc0/soc_id": "603\n"
+    },
+    "tools": {
+      "adb": null,
+      "ssh": "/usr/bin/ssh",
+      "scp": "/usr/bin/scp",
+      "snpe-platform-validator": "/usr/bin/snpe-platform-validator",
+      "qnn-platform-validator": "/usr/bin/qnn-platform-validator",
+      "snpe-net-run": "/usr/bin/snpe-net-run",
+      "qnn-net-run": "/usr/bin/qnn-net-run",
+      "snpe-onnx-to-dlc": null,
+      "snpe-dlc-quant": null,
+      "snpe-dlc-quantize": null,
+      "qnn-onnx-converter": null
+    },
+    "checks": [
+      {
+        "command": [
+          "/data/duovoice_20261112_153747/.venv/bin/python",
+          "-m",
+          "pip",
+          "check"
+        ],
+        "exit_code": 0,
+        "stdout": "No broken requirements found.\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "ldd",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "ldd (Ubuntu GLIBC 2.35-0ubuntu3.1) 2.35\nCopyright (C) 2022 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\nWritten by Roland McGrath and Ulrich Drepper.\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "df",
+          "-h"
+        ],
+        "exit_code": 0,
+        "stdout": "Filesystem      Size  Used Avail Use% Mounted on\ntmpfs           7.4G  248K  7.4G   1% /dev/shm\ntmpfs           3.0G   20M  3.0G   1% /run\ntmpfs           5.0M  4.0K  5.0M   1% /run/lock\n/dev/sda2       114G   29G   85G  26% /\n/dev/sde7        64M  1.4M   63M   3% /bt_firmware\n/dev/sde6       320M   98M  223M  31% /firmware\n/dev/sde11       59M   42M   16M  73% /dsp\ntmpfs           1.5G     0  1.5G   0% /run/user/0\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "ip",
+          "-brief",
+          "address"
+        ],
+        "exit_code": 0,
+        "stdout": "lo               UNKNOWN        127.0.0.1/8 ::1/128 \ndummy0           DOWN           \nifb0             DOWN           \nifb1             DOWN           \ntunl0@NONE       DOWN           \ngre0@NONE        DOWN           \ngretap0@NONE     DOWN           \nerspan0@NONE     DOWN           \nip_vti0@NONE     DOWN           \nip6_vti0@NONE    DOWN           \nsit0@NONE        DOWN           \nip6tnl0@NONE     DOWN           \nip6gre0@NONE     DOWN           \neth0             DOWN           \ntailscale0       DOWN           100.68.199.119/32 \n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "aplay",
+          "-l"
+        ],
+        "exit_code": 0,
+        "stdout": "**** List of PLAYBACK Hardware Devices ****\ncard 0: Device [USB PnP Sound Device], device 0: USB Audio [USB Audio]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "arecord",
+          "-l"
+        ],
+        "exit_code": 0,
+        "stdout": "**** List of CAPTURE Hardware Devices ****\ncard 0: Device [USB PnP Sound Device], device 0: USB Audio [USB Audio]\n  Subdevices: 1/1\n  Subdevice #0: subdevice #0\n",
+        "stderr": ""
+      }
+    ],
+    "expected_from_hsptek": {
+      "os": "Ubuntu 22.04",
+      "architecture": "aarch64",
+      "ram_gb": 16,
+      "ufs_gb": 128,
+      "dsp": "hexagon-v73"
+    },
+    "physical_qcs8550_verified": false,
+    "note": "Record box identity with BTC. Host architecture or validator alone does not verify DuoVoice NPU execution."
+  },
+  "pipeline_scope": "CPU on the actual host; native DSP component results are separate",
+  "protocol": "Table 3 of Phase 3 template; three sessions and five JSON files are team collection conventions"
+}

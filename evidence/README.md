@@ -1,26 +1,23 @@
-# Bằng chứng DuoVoice — 08/11/2026
+# Evidence index -- finish-v1
 
-Bộ [20261108](20261108/) được sao chép nguyên byte từ suite đã rà soát trong
-repo làm việc. `20261108/checksums.sha256` bao phủ 441 file bằng chứng; bản thân
-file checksum không nằm trong danh sách. Không chạy lại model khi đồng bộ gói.
+## PC, 13 November 2026
 
-| Tiêu chí | Kết quả và phạm vi |
-|---|---|
-| [Chất lượng](20261108/01_translation_quality.json) | 360 input steady-state; 349 thành công, 11 lỗi. Accuracy 3,306; clarity 3,914; naturalness 3,908 trên rubric 1–5. Reviewer AI tự khai trong CSV; chỉ chấm văn bản, không nghe audio hoặc thay thế hội đồng người thật. |
-| [Timing](20261108/02_inference_response_time.json) | Một session, `complete_with_errors`, exit code 1. 381 segment hợp lệ/392 tổng; thêm 4 input warm-up. VAD-end → waveform mean 4.631,04 ms, median 4.234,00 ms, P95 7.094,00 ms. VAD-end → driver playback mean 4.758,82 ms, median 4.508,32 ms, P95 6.320,32 ms. Không phải acoustic onset. |
-| [Dung lượng](20261108/03_model_size.json) | Weights 3.802.059.572 byte; resources 3.831.957.410 byte. 16.588.015.785 byte là toàn workspace lúc đo, không phải dung lượng bộ cài tối thiểu hoặc dung lượng gói hiện tại. |
-| [Bộ nhớ](20261108/04_peak_memory.json) | Peak sampled process-tree RSS 4.486,574 MB (4,178 GiB), chu kỳ cấu hình 100 ms, 30.460 mẫu. Backend CPU; VRAM null. RSS có thể đếm trùng shared pages và bỏ lỡ peak ngắn. |
-| [UX](20261108/05_device_operation_ux.json) | 7 lượt microphone (4 vi-zh, 3 zh-vi), playback callback 7/7; `partial_verification`, completed=false. Nghe loa, ngắt/dừng/phục hồi và thời lượng hội thoại chưa xác nhận. Cache một phần ở lượt 1, toàn bộ ở lượt 4; không gộp timing mic vào corpus tắt cache. |
+`20261113/pc_demo/benchmark_gui_1794549029.json` contains 104 exported microphone translation segments (51 VI-to-ZH, 53 ZH-to-VI). Mean VAD-end-to-complete-waveform latency is 8.556 seconds; P95 is 12.162 seconds. Playback-driver timing is a software estimate, not an acoustic measurement. Five records contain cached TTS chunks. Exported records do not establish all attempted inputs succeeded or translation accuracy.
 
-Raw session, output WAV, CSV reviewer, measurement stdout/stderr, log GUI gốc,
-diagnostic GUI đã đóng gói và lịch sử hiệu chỉnh đều nằm trong suite. Timestamp
-từng lượt microphone không có trong raw nên để null. `application_lifecycle`
-chỉ là thời gian mở/đóng GUI. `gui_session.json` ở root suite là phép thử từ văn
-bản cũ; bằng chứng microphone thật nằm trong `ux_user_microphone/`.
+`VIDEO_REFERENCE.json` identifies the separately supplied 33:04.81 PC video by URL and SHA-256. `OPERATOR_CONFIRMATION.json` records the user's confirmation that the 9 November model/configuration match the 13 November demonstration. Historical review files are retained unchanged; they predate that confirmation. No network-disconnection action has been verified by the sampled review.
 
-Đường dẫn tuyệt đối và commit trong raw phản ánh máy/build lúc đo. Việc đóng gói
-không sửa chúng thành đường dẫn hoặc kết quả của một lần chạy mới. Runtime dùng
-chung được so hash khi đồng bộ; công cụ tổng hợp báo cáo đã được sửa sau phép đo.
-Không gọi toàn bộ năm tiêu chí là PASS hoặc khẳng định hội thoại 30 phút.
+## AIBox, 12 November 2026
 
-Hướng dẫn tái lập: [runbook](../docs/EVIDENCE_RUNBOOK_VI.md).
+`20261112/AIBox_reviewed/results/evidence_20261112_155733/` contains the five JSON reports, TABLE_3.md, sessions, errors, output waveforms, network observations and raw resource measurements. Three sessions completed with 24/24, 23/24 and 22/24 successful input executions, including warm-up. This execution count is not translation accuracy. Twenty quality samples remain unreviewed.
+
+The reviewed bundle preserves original raw data and the audit trail for a nested checksum correction. The outer `BUNDLE_CHECKSUMS.sha256` and inner manifests remain unchanged. Separate DSP profiles do not establish end-to-end NPU execution; the ASR component failed its numerical parity screen.
+
+`20261112/collection_source/` archives acquisition scripts and relevant tests from the original full laptop/AIBox workspace. Its launchers retain their original workspace paths. They are supplementary source records, not installed PC entry points. The PC entry point is run_offline.bat at the package root. ARM64 dependencies and SDK are not part of the Windows PC wheelhouse.
+
+## Historical measurements
+
+`20261108/` and `packaging_validation_20261109/` retain the earlier evidence and its limitations. Do not describe those logs as the newer PC or AIBox sessions.
+
+## Working document and validation
+
+`docs/Prototype_Submission_WORKING_20261113.docx` is an unchanged snapshot of the document being edited, not a final submission. Package validation logs are stored under `packaging_validation_finish_v1/`. No inference benchmark is rerun during packaging.

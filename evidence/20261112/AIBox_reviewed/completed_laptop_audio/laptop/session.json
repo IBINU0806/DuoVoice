@@ -1,0 +1,32 @@
+{
+  "started_at_utc": "2026-11-12T10:22:11.146608+00:00",
+  "mic": {
+    "name": "Microphone (AB13X USB Audio)",
+    "index": 15,
+    "hostapi": 2,
+    "max_input_channels": 2,
+    "max_output_channels": 0,
+    "default_low_input_latency": 0.002,
+    "default_low_output_latency": 0.0,
+    "default_high_input_latency": 0.01,
+    "default_high_output_latency": 0.0,
+    "default_samplerate": 48000.0
+  },
+  "speaker": {
+    "name": "Speakers (AB13X USB Audio)",
+    "index": 12,
+    "hostapi": 2,
+    "max_input_channels": 0,
+    "max_output_channels": 2,
+    "default_low_input_latency": 0.0,
+    "default_low_output_latency": 0.002,
+    "default_high_input_latency": 0.0,
+    "default_high_output_latency": 0.01,
+    "default_samplerate": 48000.0
+  },
+  "model_inference_location": "AIBox only",
+  "control": "manual recording boundaries",
+  "operator_outcome": "finish",
+  "elapsed_s": 323.4530000000086,
+  "status": "finished"
+}

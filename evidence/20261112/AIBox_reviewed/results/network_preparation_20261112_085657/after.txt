@@ -1,0 +1,15 @@
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+dummy0           DOWN           0e:4c:b3:f3:fe:69 <BROADCAST,NOARP> 
+ifb0             DOWN           fe:1a:e2:ac:68:6b <BROADCAST,NOARP> 
+ifb1             DOWN           66:4d:4d:d2:56:bf <BROADCAST,NOARP> 
+tunl0@NONE       DOWN           0.0.0.0 <NOARP> 
+gre0@NONE        DOWN           0.0.0.0 <NOARP> 
+gretap0@NONE     DOWN           00:00:00:00:00:00 <BROADCAST,MULTICAST> 
+erspan0@NONE     DOWN           00:00:00:00:00:00 <BROADCAST,MULTICAST> 
+ip_vti0@NONE     DOWN           0.0.0.0 <NOARP> 
+ip6_vti0@NONE    DOWN           :: <NOARP> 
+sit0@NONE        DOWN           0.0.0.0 <NOARP> 
+ip6tnl0@NONE     DOWN           :: <NOARP> 
+ip6gre0@NONE     DOWN           :: <NOARP> 
+eth0             DOWN           74:25:84:c0:0f:16 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+tailscale0       DOWN           <POINTOPOINT,MULTICAST,NOARP> 

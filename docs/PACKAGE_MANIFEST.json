@@ -1,30 +1,20 @@
 {
   "schema_version": "1.1.0",
-  "date_asia_saigon": "2026-11-09",
+  "date_asia_saigon": "2026-11-13",
   "package_root": "OneVoice_DuoVoice_C.T.L.B.T_Submission",
   "description": "Exact Git payload inventory; SHA-256 checked by tools/verify_package.py.",
-  "scope_notes": "Excludes itself, ignored venv/cache/local retirement archive and assembled NLLB. MODEL_MANIFEST covers assembled model weights. Evidence 20261108 copied unchanged from reviewed source suite.",
+  "scope_notes": "Excludes itself, ignored venv/cache/.git, assembled NLLB and separately supplied video. MODEL_MANIFEST covers assembled weights. Historical and 12/13 November evidence remain labeled separately. Untracked OS metadata is not required.",
   "categories": {
     "root_files": [
       {
         "path": ".gitattributes",
-        "size_bytes": 532,
-        "sha256": "5739a65a6b8bd931e87eedae26ad89a2b2d734340cdce14eb2559200f9618d1b"
+        "size_bytes": 636,
+        "sha256": "4789f127a0273e39231cc118e624ed0447d8468fe78f6713752d077bbb92b062"
       },
       {
         "path": ".gitignore",
         "size_bytes": 807,
         "sha256": "b782a8cacb73d99f2dfae295976d3a58a210fe1faeee8c91f6af6595a0472d04"
-      },
-      {
-        "path": "PIPELINE_ASSESSMENT.md",
-        "size_bytes": 1740,
-        "sha256": "62ae289e1415a62f9b1e114b28784ee85562e6daec4b144e0881b00aa68e2ed7"
-      },
-      {
-        "path": "README.md",
-        "size_bytes": 6945,
-        "sha256": "502ac76abcff5b44ae936ab543405c417fbd6fd94801c8e9431c8b245996512e"
       },
       {
         "path": "app.py",
@@ -62,6 +52,11 @@
         "sha256": "b2d69c301fc026c6a481a9259c7dad417e78bf9ed783927dad61c280ad19988f"
       },
       {
+        "path": "PIPELINE_ASSESSMENT.md",
+        "size_bytes": 1740,
+        "sha256": "62ae289e1415a62f9b1e114b28784ee85562e6daec4b144e0881b00aa68e2ed7"
+      },
+      {
         "path": "prewarm_tts_cache.py",
         "size_bytes": 672,
         "sha256": "cebf9a92dec2520fec6eae128b109bed7cf86c58f6cedc0b7a0477819725d96b"
@@ -70,6 +65,11 @@
         "path": "qualcomm_auth.py",
         "size_bytes": 821,
         "sha256": "39c77dc8657be6f78df495b5177a4cca28acc4845d20a83755be0883cd605f54"
+      },
+      {
+        "path": "README.md",
+        "size_bytes": 8028,
+        "sha256": "8d12fb34ac0e4732ff751598a7024bc88247d10469367ae673283adc575dee9c"
       },
       {
         "path": "requirements-offline.lock.txt",
@@ -213,11 +213,6 @@
     ],
     "benchmarks": [
       {
-        "path": "benchmarks/README.md",
-        "size_bytes": 2166,
-        "sha256": "a8265c8882477c8eb2a94fa670675e2056ecc04764460e195c9aaa6fae10ae02"
-      },
-      {
         "path": "benchmarks/analyze_replay.py",
         "size_bytes": 10273,
         "sha256": "91ece2c4db65f9577839515e1c3954a4c7e78d35168d5b68385559f355702ef5"
@@ -238,9 +233,14 @@
         "sha256": "6a978c7708a6b6ad919061ce9fa1c3850598e57995cb999b34fda83f0de15ee3"
       },
       {
+        "path": "benchmarks/README.md",
+        "size_bytes": 2166,
+        "sha256": "a8265c8882477c8eb2a94fa670675e2056ecc04764460e195c9aaa6fae10ae02"
+      },
+      {
         "path": "benchmarks/record_device_ux.py",
-        "size_bytes": 13222,
-        "sha256": "a75df0464b7e613e384f7359eecad0ca8a7536e4389f083be8c0fb6d6395fe46"
+        "size_bytes": 15196,
+        "sha256": "a2cccd7d9da84727f3c9471ae5e4911b4430e68d1d8731d108ac3e572938b458"
       },
       {
         "path": "benchmarks/record_model_sizes.py",
@@ -3872,9 +3872,14 @@
     ],
     "docs": [
       {
+        "path": "docs/1V_P3_Prototype_Brief.pdf",
+        "size_bytes": 763316,
+        "sha256": "aee602a6a8dadc3e583ccd4eaf3b6d897667aebae8c8625bc06174127248b77e"
+      },
+      {
         "path": "docs/BUILD_INFO.json",
-        "size_bytes": 15420,
-        "sha256": "073026162e41feca746bd4d1aa371b2f0287911da90ff27d6364d4c6aaecf684"
+        "size_bytes": 16963,
+        "sha256": "3b0237413b76772c5ecbffa1304e57de9d9d1ef6f00d2bf36caa0f4a50e94436"
       },
       {
         "path": "docs/EVIDENCE_RUNBOOK_VI.md",
@@ -3882,44 +3887,14 @@
         "sha256": "bd2511635ada011268ed8d3c1eb1ec07a4afec2c2d68409fb52aa2633cb5c63f"
       },
       {
+        "path": "docs/FINISH_V1.json",
+        "size_bytes": 1869,
+        "sha256": "e4f6c7e425ea1145503d7ff41fd423b910f9c97c859c88091cc49bcc03d26338"
+      },
+      {
         "path": "docs/INSTALL_OFFLINE_VI.md",
         "size_bytes": 2967,
         "sha256": "5e1af1310629a7a4d659c5c0b891b592d7d9b2be9e4a124b9f332443d21b4d54"
-      },
-      {
-        "path": "docs/LIMITATIONS.md",
-        "size_bytes": 1362,
-        "sha256": "5588fbeb7199ea04aae7fd82996e0179856c120398108f59fd023a89c228f6be"
-      },
-      {
-        "path": "docs/MODEL_MANIFEST.json",
-        "size_bytes": 7569,
-        "sha256": "f67dfdf93d5e1c37f6160e55d9552a80bdd25849b6858619f9cd9d5948fbcb07"
-      },
-      {
-        "path": "docs/README.md",
-        "size_bytes": 1013,
-        "sha256": "3bbbd8040d0047e1174909527928a44d64ca1aa9ccdf02c7f261085ed40c0f36"
-      },
-      {
-        "path": "docs/RELEASE_2026_11_09.md",
-        "size_bytes": 1552,
-        "sha256": "e54f561fc786c7cc796bfe1cb498fa2c976cf5f4b36a632d97bbc82769fc24c0"
-      },
-      {
-        "path": "docs/SUBMISSION_CHECKLIST.md",
-        "size_bytes": 1420,
-        "sha256": "8c69211c176d9f0291b1b34eea9c214fb3a54ec467273fdfd60e28038ed1f3de"
-      },
-      {
-        "path": "docs/TEST_REPORT_2026_11_09.md",
-        "size_bytes": 1590,
-        "sha256": "d80f30993b8a0bba4026d5a83ed1666c454da4db17f73549b43b47aeaaa9d611"
-      },
-      {
-        "path": "docs/THIRD_PARTY_NOTICES.md",
-        "size_bytes": 4072,
-        "sha256": "c7e50911c31a79f0c72376d0c0a0657d2e5e3309402366764a174ec1301db2d3"
       },
       {
         "path": "docs/licenses/piper-tts-1.8.0_COPYING",
@@ -3937,9 +3912,34 @@
         "sha256": "d2e0ee4e999f4d541244cae1553247443f3618f58477ec0edbb066e03766e6cb"
       },
       {
+        "path": "docs/LIMITATIONS.md",
+        "size_bytes": 1362,
+        "sha256": "5588fbeb7199ea04aae7fd82996e0179856c120398108f59fd023a89c228f6be"
+      },
+      {
+        "path": "docs/MODEL_MANIFEST.json",
+        "size_bytes": 7569,
+        "sha256": "f67dfdf93d5e1c37f6160e55d9552a80bdd25849b6858619f9cd9d5948fbcb07"
+      },
+      {
+        "path": "docs/Prototype_Submission_WORKING_20261113.docx",
+        "size_bytes": 4336711,
+        "sha256": "1b31f078730b7c1c463a865ac943ef1e0375e5defe2bce63c0951703a6e17cf5"
+      },
+      {
+        "path": "docs/README.md",
+        "size_bytes": 1013,
+        "sha256": "3bbbd8040d0047e1174909527928a44d64ca1aa9ccdf02c7f261085ed40c0f36"
+      },
+      {
         "path": "docs/reference/1V_P3_Prototype_Brief.pdf",
         "size_bytes": 763316,
         "sha256": "aee602a6a8dadc3e583ccd4eaf3b6d897667aebae8c8625bc06174127248b77e"
+      },
+      {
+        "path": "docs/reference/[MAKE A COPY TO USE] 1V_P3_Prototype Submission_Template.docx",
+        "size_bytes": 640895,
+        "sha256": "b7554948fcd7144b66868877939182223e69bed581275b2b3a7da85be8cb128d"
       },
       {
         "path": "docs/reference/Tong_hop_so_lieu_va_tra_loi_Phase_3_DuoVoice_2026_10_31.docx",
@@ -3947,9 +3947,29 @@
         "sha256": "0fefcafa080b720c881b893fdff1c05fcfdaa32d70bc5936eeb14e64703a0f90"
       },
       {
-        "path": "docs/reference/[MAKE A COPY TO USE] 1V_P3_Prototype Submission_Template.docx",
-        "size_bytes": 640895,
-        "sha256": "b7554948fcd7144b66868877939182223e69bed581275b2b3a7da85be8cb128d"
+        "path": "docs/RELEASE_2026_11_09.md",
+        "size_bytes": 1552,
+        "sha256": "e54f561fc786c7cc796bfe1cb498fa2c976cf5f4b36a632d97bbc82769fc24c0"
+      },
+      {
+        "path": "docs/RELEASE_FINISH_V1.md",
+        "size_bytes": 2303,
+        "sha256": "3514e60c7f671debbcb3c2ed780b40053587bfd2e132207bef90e843159547a6"
+      },
+      {
+        "path": "docs/SUBMISSION_CHECKLIST.md",
+        "size_bytes": 1420,
+        "sha256": "8c69211c176d9f0291b1b34eea9c214fb3a54ec467273fdfd60e28038ed1f3de"
+      },
+      {
+        "path": "docs/TEST_REPORT_2026_11_09.md",
+        "size_bytes": 1590,
+        "sha256": "d80f30993b8a0bba4026d5a83ed1666c454da4db17f73549b43b47aeaaa9d611"
+      },
+      {
+        "path": "docs/THIRD_PARTY_NOTICES.md",
+        "size_bytes": 4072,
+        "sha256": "c7e50911c31a79f0c72376d0c0a0657d2e5e3309402366764a174ec1301db2d3"
       }
     ],
     "evidence": [
@@ -6164,9 +6184,1814 @@
         "sha256": "ffd5389696d66812ced6e6585f22a456470394e423196ba2dd5990e850343499"
       },
       {
-        "path": "evidence/README.md",
-        "size_bytes": 2819,
-        "sha256": "20e4596867aef47b16b808d9f8f42c38ee536e8fc78ae3d4ae8d78170b3359ef"
+        "path": "evidence/20261112/AIBox_reviewed/AUDIT.json",
+        "size_bytes": 4950,
+        "sha256": "a5b975744694563419ac86ed98cdf77dbca3d18a96e791f4801dcadfbffa9cb6"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/audit_provenance/full_tests.log",
+        "size_bytes": 52099,
+        "sha256": "fdc3aa1eb564e5c06c1fa79a49cfc70aa98d97a47e0221c0f43723b8e9263d9a"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/audit_provenance/original_size_checksums.sha256",
+        "size_bytes": 254,
+        "sha256": "68f5bb56281f7b17b35baae0e6c61d31d08cb023de7bb3f6c65719fcf2525dd5"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/audit_provenance/original_suite_checksums.sha256",
+        "size_bytes": 15990,
+        "sha256": "ddd25905c7de48c6657b64b98903ddf0fb1ee46d4a4d76dc7f2990efeab2df00"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/BUNDLE_CHECKSUMS.sha256",
+        "size_bytes": 42860,
+        "sha256": "920f4fb8bab8b868ace959f00b142595fe5b5f50c6783546d65c0f82a6a9b157"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/bridge_context.json",
+        "size_bytes": 450,
+        "sha256": "5fe5b8b58202a93d006b28719b8717f0495723e266b38b12de9a36ee99b127df"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/bridge_session.json",
+        "size_bytes": 138,
+        "sha256": "798f1896595df02352bac4417cc80b508e311b0780c448a616c06c4f07ca6c4f"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/checksums.sha256",
+        "size_bytes": 1488,
+        "sha256": "dac650036c109c42c54ec2f30d4335076619b01569d723e6d0e0a71722460321"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/input_0001.wav",
+        "size_bytes": 97324,
+        "sha256": "e271637779d937503b1a9cf7f2482908500b0531a2e1065db8ce3be9f456b290"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/input_0002.wav",
+        "size_bytes": 129324,
+        "sha256": "8c80571dde1ca8e3a739e6f8fbb5225ca27ec4d6b0407c11795006cfc8b17616"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/input_0003.wav",
+        "size_bytes": 112364,
+        "sha256": "4cf53c1e7ee18c7985286cc00ad83bbabc984939e39e7a985f0d83951525323e"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/input_0004.wav",
+        "size_bytes": 71084,
+        "sha256": "330f9930fddfd7b0ca6b545ee04ec54071a5c7dfa760a27ebd9cee1621818f3d"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/input_0005.wav",
+        "size_bytes": 231404,
+        "sha256": "36b054ad24519b341dc11729a49c1c4dd95b9c4848eaa1f15d5fc0d230c411cb"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/network_observation.json",
+        "size_bytes": 227,
+        "sha256": "9be2de14f3c5777b5ba3a67d1c4a6353d110ca5d8a56226ea8d6ba472bace8e9"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/network_samples.jsonl",
+        "size_bytes": 190440,
+        "sha256": "4d2e7b46bfdf83ea9e7a347954c2e560b858bbc0deca03b25534fc36b37b5064"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/operator_events.jsonl",
+        "size_bytes": 94,
+        "sha256": "a54fa1b7b31548029a21eb479995b95a8bc782035e7298fbd886dc9aa0b91de2"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/output_0001.wav",
+        "size_bytes": 83638,
+        "sha256": "a18265c338c55a60b21988b4b52def8a21cde137e3791031ad3fc94ac7a561d6"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/output_0002.wav",
+        "size_bytes": 72492,
+        "sha256": "89e27389a0ddca67818e45034104e4ba4f762ab1238fd3290a3e1d9f56227c61"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/output_0003.wav",
+        "size_bytes": 80294,
+        "sha256": "9a162608bbb28307a88de82288a4358773d538d80100d74079122ecaa7b7c9c4"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/output_0004.wav",
+        "size_bytes": 40726,
+        "sha256": "f8d17829d26aaf957e0cc986e483c015d3ebc508e412387a855bd5b514887a87"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/output_0005.wav",
+        "size_bytes": 166672,
+        "sha256": "9ac84fd4fcf5419ae550330b565d6949ec230983381ef0bafe5ddf83188bfdf9"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/ready.json",
+        "size_bytes": 62,
+        "sha256": "a57e4d19a700c06e00168e86141a26a19a18aeb56cb95f43997f16764d3d5eea"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/runtime.json",
+        "size_bytes": 1488,
+        "sha256": "b2fd6a68600298634527a649c20142025ff1d7c609b482935efaca1e8ec6e684"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/evidence/turns.jsonl",
+        "size_bytes": 4318,
+        "sha256": "b4a30687c94ec84333ad5d9b158e24fe77caf0735300cedd8bb1db390526f42b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/server.pid",
+        "size_bytes": 6,
+        "sha256": "c6203181c47c9e6d36d08b55c2c578d1c80e2f14448b6428a8d73ea257d26d19"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box/usb_audio_bridge.py",
+        "size_bytes": 15088,
+        "sha256": "6bf31c72598531a431a9eab8f450226a3bf2afb96425379cd62908d244eed3b1"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box_stderr.log",
+        "size_bytes": 3315,
+        "sha256": "10eb8d3d2ea8faba8ecb7c55368b47aaf47692cd5256acb5f1a84b1350432099"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/box_stdout.log",
+        "size_bytes": 902,
+        "sha256": "b554bff39e818b97269a9293d05627ed12f59ae07fd9b23f9f4eb89594ed0336"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/laptop/connection.json",
+        "size_bytes": 139,
+        "sha256": "5a0a6cdd0dacec580b2451a2682bbcdcf87de7c39d508f3f00d79571e096a341"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/laptop/input_0001.wav",
+        "size_bytes": 97324,
+        "sha256": "e271637779d937503b1a9cf7f2482908500b0531a2e1065db8ce3be9f456b290"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/laptop/input_0002.wav",
+        "size_bytes": 129324,
+        "sha256": "8c80571dde1ca8e3a739e6f8fbb5225ca27ec4d6b0407c11795006cfc8b17616"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/laptop/input_0003.wav",
+        "size_bytes": 112364,
+        "sha256": "4cf53c1e7ee18c7985286cc00ad83bbabc984939e39e7a985f0d83951525323e"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/laptop/input_0004.wav",
+        "size_bytes": 71084,
+        "sha256": "330f9930fddfd7b0ca6b545ee04ec54071a5c7dfa760a27ebd9cee1621818f3d"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/laptop/input_0005.wav",
+        "size_bytes": 231404,
+        "sha256": "36b054ad24519b341dc11729a49c1c4dd95b9c4848eaa1f15d5fc0d230c411cb"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/laptop/output_0001.wav",
+        "size_bytes": 83638,
+        "sha256": "a18265c338c55a60b21988b4b52def8a21cde137e3791031ad3fc94ac7a561d6"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/laptop/output_0002.wav",
+        "size_bytes": 72492,
+        "sha256": "89e27389a0ddca67818e45034104e4ba4f762ab1238fd3290a3e1d9f56227c61"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/laptop/output_0003.wav",
+        "size_bytes": 80294,
+        "sha256": "9a162608bbb28307a88de82288a4358773d538d80100d74079122ecaa7b7c9c4"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/laptop/output_0004.wav",
+        "size_bytes": 40726,
+        "sha256": "f8d17829d26aaf957e0cc986e483c015d3ebc508e412387a855bd5b514887a87"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/laptop/output_0005.wav",
+        "size_bytes": 166672,
+        "sha256": "9ac84fd4fcf5419ae550330b565d6949ec230983381ef0bafe5ddf83188bfdf9"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/laptop/session.json",
+        "size_bytes": 963,
+        "sha256": "9e263e60f6753c8ac1566937aaef3d9c22d729cd42ff8db020bf9ffc2b7baef9"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/completed_laptop_audio/laptop/turns.jsonl",
+        "size_bytes": 6511,
+        "sha256": "dd4d0fc6f553773b812b8f82d8472b0f6d2f02adac0af9b43fbba9d8d44aba80"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/KIEM_TRA_CUOI_VI.md",
+        "size_bytes": 6279,
+        "sha256": "58926bff5a80bd8bd7934ea870825f07ccf4ec388535a833ba5d5d078edf6452"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/bridge_tools_20261112/usb_audio_bridge.py",
+        "size_bytes": 13201,
+        "sha256": "577399d04a47af610b43cb5633d893d2cb4ff287743d895b20de46d4f11e7f89"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/bridge_tools_20261112/usb_audio_bridge_v2.py",
+        "size_bytes": 14922,
+        "sha256": "1867ca9f81750b1d4963c7245819e3f62e026c383dfa4158681d4ccb00f014ed"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/01_translation_quality.json",
+        "size_bytes": 50084,
+        "sha256": "c2e0e9cc3a973f75ef46754f16754e25d418ad1db9942f5e6beee0c95d1d980b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/02_inference_response_time.json",
+        "size_bytes": 378276,
+        "sha256": "be541a4ae6ab88719cdcb18058743d59ec6676c4395d12e9fd587423068198ad"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/03_model_size.json",
+        "size_bytes": 10111,
+        "sha256": "f23ac45fa3a85eb806342139c80b64d5a11dffba70c4dbb7cd441add857be258"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/04_peak_memory.json",
+        "size_bytes": 15674,
+        "sha256": "4afe2c189d147422962ded32d12e5be01d0717b030c0068007539d94b42ddd5d"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/05_device_operation_ux.json",
+        "size_bytes": 3795,
+        "sha256": "c057f0ecb7caa10f252cb3c2547b2c9df867636b9aa03e763069a2d96c28809f"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/all_session_failure_index.json",
+        "size_bytes": 2215,
+        "sha256": "57f2185357a1fe955b7ce997e7a1e8611e0db3280248a01ab913f38e5dbe95a4"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/campus_context.json",
+        "size_bytes": 7111,
+        "sha256": "33268f1060ff3037eff1564d06c1c2fac6f03c497990ef4e326755a3aeca585c"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/checksums.sha256",
+        "size_bytes": 16143,
+        "sha256": "95ddbcc79c172b10e79e1fb17fd93d62e69e8b1d257d809db2fe17edf45cc29a"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/dataset_manifest.jsonl",
+        "size_bytes": 131094,
+        "sha256": "7482d2dd00a8ad15487d4b0e3efc30c15dfb716d0e2f795d5ed083422801199e"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/evidence_index.csv",
+        "size_bytes": 18968,
+        "sha256": "e4b661a08db1ae254586f9442d564de999232a1c7a628a3e0dde82e939d25c88"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/evidence_status.json",
+        "size_bytes": 339,
+        "sha256": "ae88cc30438733e28ac4b7db91a01819a6b61692ead37121e600b7511fce4112"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/inference_response_time_report.md",
+        "size_bytes": 4681,
+        "sha256": "8949cdb869400daf48a052b7ecffdaf23f9e154e469d8586eb662be42a7869b7"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/latency_summary.csv",
+        "size_bytes": 32989,
+        "sha256": "7e093b93c6fc13edfd02e61484006b3e8bba1d3a423b19010aa4e7f4868f9b9c"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/latency_summary.json",
+        "size_bytes": 377265,
+        "sha256": "56008f03eedc75b38f17c8931eb4bb1c26bd6dada2afdb72674f419e763a5463"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/measurements/session_01/measurement.json",
+        "size_bytes": 4534,
+        "sha256": "30b5e0a64ab1be6c697638c5379e3a19239ad0a537c21a8aa8175d1fd5d7a52d"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/measurements/session_01/network_attempts.json",
+        "size_bytes": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/measurements/session_01/stderr.log",
+        "size_bytes": 5861,
+        "sha256": "ab25b24b06638b7f81b733d8f37e3d40daab5d124a81a2a9e4d4dfc1b67c0997"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/measurements/session_01/stdout.log",
+        "size_bytes": 6000,
+        "sha256": "9e5951d61170f40a01caa65fb45ec3b123af5d46d7fc164975cf75a2de07deeb"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/measurements/session_02/measurement.json",
+        "size_bytes": 4534,
+        "sha256": "1b97a7a9b96b57eb1800a741eacb21530cef341017d26a73bf03c2a2683ab553"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/measurements/session_02/network_attempts.json",
+        "size_bytes": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/measurements/session_02/stderr.log",
+        "size_bytes": 6549,
+        "sha256": "9cd9b35cb14370d22cb0416ab3ce30fbc305e2cde44455adae714c4663213981"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/measurements/session_02/stdout.log",
+        "size_bytes": 6008,
+        "sha256": "32a5bb9f76eef9e099a6f013e7f6ed97b70030646e865f44322be2e53ac1cadb"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/measurements/session_03/measurement.json",
+        "size_bytes": 4534,
+        "sha256": "ebce48c80cc936d7f610fd7da3d63af6d6444d2a684037f1e640c4482c1465e2"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/measurements/session_03/network_attempts.json",
+        "size_bytes": 2,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/measurements/session_03/stderr.log",
+        "size_bytes": 6204,
+        "sha256": "dbc77254f9ebae48ec62ffec0af200e528f1b53c4f1bccdcc36d88c939d67595"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/measurements/session_03/stdout.log",
+        "size_bytes": 6296,
+        "sha256": "472a7e7a932d64ca4b67efcdd5ad64e2859bad420a02623a130d6d8207164f72"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/network_observation.json",
+        "size_bytes": 830,
+        "sha256": "382d8f4ffd8f5933cbc1e28bb2411bed1e213d1c049530035fc29177c8b8c04a"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/network_samples.jsonl",
+        "size_bytes": 550160,
+        "sha256": "091e4fba52c30a4f28563d7202c93ce176886d2ed6a268f9cf8f5561b2d09ced"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/protocol/Phase3_Brief.pdf",
+        "size_bytes": 763316,
+        "sha256": "aee602a6a8dadc3e583ccd4eaf3b6d897667aebae8c8625bc06174127248b77e"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/protocol/phase3_requirements.json",
+        "size_bytes": 2597,
+        "sha256": "0320d857939393441a8c8c71b1bc93f36ec356e94f77de593d6ca902ad47ff14"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/protocol/Phase3_Template_Original.docx",
+        "size_bytes": 640920,
+        "sha256": "dfcaa9261489da1efd965a83861171f1ae1cc1292a1422c61a01b7d6a1743cdd"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/protocol/Phase3_Template_Reference.docx",
+        "size_bytes": 5222719,
+        "sha256": "fd623a4de7c6cfd67f94070c69d4ce41e4a7339555434774ad9e4d18520d4d10"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/quality_review.csv",
+        "size_bytes": 5963,
+        "sha256": "5c1138458b5b1173e0f7713dd4228d18981bfed2a148fbe4c06ebee82ae9ee89"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/resume_20261112_091925/before_checksums.sha256",
+        "size_bytes": 10360,
+        "sha256": "df923899c64d8988245945600eb90ff28a373171fb58f8986797dea79f6c242c"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/resume_20261112_091925/before_network_observation.json",
+        "size_bytes": 227,
+        "sha256": "fe75bae99a553838e8d5197e0a07d0c054b8ff99afe3b791bbec5b78e01ebdf5"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/resume_20261112_091925/before_run_status.json",
+        "size_bytes": 117,
+        "sha256": "7dc68ac14d9c6795853a51b61c37d4445b79177b7f6ad65c4d7221ede49f35b5"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/resume_20261112_091925/network_observation.json",
+        "size_bytes": 227,
+        "sha256": "13883bf0b3b2595ed45c84d536757c1be2409045307c77297849962c6a979f8b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/resume_20261112_091925/network_samples.jsonl",
+        "size_bytes": 290950,
+        "sha256": "089edbb55d11324010a77de92867de663be2299c0a9f02340ea455e5a027df4b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/resume_20261112_091925/resume_record.json",
+        "size_bytes": 1120,
+        "sha256": "7a3c493c8efad03a1db10fcce770cc5c8311c7f600fd03bdb9524d0fe27427e9"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/run_plan.json",
+        "size_bytes": 160,
+        "sha256": "31b87db095d8581a0dc3a8a0dc1ea232d044950319c2b25428ffa80cfeb2499d"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/run_status.json",
+        "size_bytes": 174,
+        "sha256": "c074e37ada10c1d84086646e49a21744a003b0f2ed793a2e476051370c079e3b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/dataset_manifest.jsonl",
+        "size_bytes": 131094,
+        "sha256": "7482d2dd00a8ad15487d4b0e3efc30c15dfb716d0e2f795d5ed083422801199e"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/events.jsonl",
+        "size_bytes": 282338,
+        "sha256": "7e3cd6d96e4917a5a2f57bb9f1abeba552f8658df7e03759575dda0948899ed7"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/execution_manifest.jsonl",
+        "size_bytes": 9766,
+        "sha256": "b9207454f80192f32b00e604d2cfb98f719a8b8c15abce68a0009571c859d676"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/input_results.jsonl",
+        "size_bytes": 9065,
+        "sha256": "99e5a1284d40d4bf6b43e0dc3dfe015f6e026eaf905fe84a76e1740b39e96ad2"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0001_VM-0244_seg01.wav",
+        "size_bytes": 101470,
+        "sha256": "16312a8522743a288b3deed2326181dd8a07a80370a895ca4e865804b72a0073"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0002_VM-2129_seg01.wav",
+        "size_bytes": 118746,
+        "sha256": "e1f4a97528f12b353b48087983bb9a2a60e5dab202b3823f5a0f3e501d12b11a"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0003_VM-7843_seg01.wav",
+        "size_bytes": 130448,
+        "sha256": "27d1dd7cfc9b87c136e1fe928b6ae4f33873cadf7d25cee64c18617af4e6de6f"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0004_VM-5573_seg01.wav",
+        "size_bytes": 124876,
+        "sha256": "41e0ac92ad9aa5b0c7926504583a5bde27847902fd0b12639abce008df98fb15"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0005_VM-0244_seg01.wav",
+        "size_bytes": 96454,
+        "sha256": "d6bcf44a3251223f590cfd908cc911cfc49b74de799b69987bababbd1ea0e3f0"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0006_VM-2129_seg01.wav",
+        "size_bytes": 117074,
+        "sha256": "3a584939df220d37f47c5df1987d2a80a0c1cff53b2230294cd5ad8209e6984f"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0007_VM-7843_seg01.wav",
+        "size_bytes": 127106,
+        "sha256": "11cf00c6776087f4c7ce79114f0bbacc361a397f0dbbb846d64636f08ccee2c5"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0008_VM-5573_seg01.wav",
+        "size_bytes": 124876,
+        "sha256": "51e152a6dc5d4c4f01f310f41e024af3f165b5dbb7423ddc72776cc6bfad43d6"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0009_VM-0815_seg01.wav",
+        "size_bytes": 118746,
+        "sha256": "b70711b25a4e7df0611dd1b4d86ea8187498be6389c06858368ae01420394e46"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0009_VM-0815_seg02.wav",
+        "size_bytes": 146610,
+        "sha256": "49ded2ce957aedb85f2247c5f9e56bc986e0d3132e90abd2ca5f0430961ce47d"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0010_VM-9698_seg01.wav",
+        "size_bytes": 79736,
+        "sha256": "415fc06f325e9b71bfa376798281d47fb0c5836eb1c63da421284934df9ab51f"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0011_VM-2129_seg01.wav",
+        "size_bytes": 179488,
+        "sha256": "827017599b55f937e1a53a4a02ffc5803299324749eafc828182b209d3927a2d"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0012_VM-7523_seg01.wav",
+        "size_bytes": 143268,
+        "sha256": "9f9829bd36ebaab89bbb061aa9484f2502d27b7de618d645d43c31c889f4e2ff"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0013_VM-7703_seg01.wav",
+        "size_bytes": 83636,
+        "sha256": "b13f605bc37259ee65fc37563d589f6ea5d896f79df1cf09c3f5b0960b552347"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0014_VM-8608_seg01.wav",
+        "size_bytes": 117074,
+        "sha256": "208a85c66105c051812d6e41c2234a3a28f4ddea0d6a1716569e3bc3ca9980dd"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0015_VM-0430_seg01.wav",
+        "size_bytes": 64132,
+        "sha256": "b37ad57e278b2c86dd678f41f6e8aea6cc1a06e84708d2fd646d99d56298b5f7"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0016_VM-0815_seg01.wav",
+        "size_bytes": 144380,
+        "sha256": "a3bc1c78e121309dcfe8b52d5fa9da0f46a825eb88b1ecea3fb7ea8bcd1a9c0b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0017_VM-0571_seg01.wav",
+        "size_bytes": 165000,
+        "sha256": "f9e1a36973585c1e5d172f099ff6a86cbefcdb2a212c2fbb40ead4c45503aebd"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0018_VM-4114_seg01.wav",
+        "size_bytes": 79180,
+        "sha256": "75d94b83f3cc2307a9994382c6df6a05eebec1c8771039689e844ddecdf4f0da"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0019_VM-5021_seg01.wav",
+        "size_bytes": 79736,
+        "sha256": "d45751768239e21fd46e129da8848ddee65ddfbeea96204968f3320e07422d50"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0020_VM-7195_seg01.wav",
+        "size_bytes": 55216,
+        "sha256": "8bd7fe30c1cee20914ac1a61f54519c9760626a9c380cafc9eddfd13a0247a4d"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0021_VM-5074_seg01.wav",
+        "size_bytes": 88096,
+        "sha256": "3706ea0927714894a1fe4f4037aa5d427934d8bb09fde2f42ed014561597689b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0022_VM-6376_seg01.wav",
+        "size_bytes": 50758,
+        "sha256": "3effb69aeb138a6a87d1fa1beb9bb5473b341df687a1370a6021cd3da58a0db8"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0023_VM-5408_seg01.wav",
+        "size_bytes": 195094,
+        "sha256": "ba0d799a58e6b7c2c6475e212504efc67b829ee24c6ff4da2d8346112861d734"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/output_audio/0024_VM-0430_seg01.wav",
+        "size_bytes": 45184,
+        "sha256": "9093300b8465c1db68691c3f9e7647703b1c3b3d1b163790b5c013e0bda5f639"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/run_metadata.json",
+        "size_bytes": 16552,
+        "sha256": "6a260c8d4d3ed5aaf7ad0e0e2b774202c925ce269ba72607ed0bd2869b263084"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_01/utterance_timings.jsonl",
+        "size_bytes": 27681,
+        "sha256": "65cc25c80382282b09064b61cd3814bd87543b0c98714cedde9155c7db67291c"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/dataset_manifest.jsonl",
+        "size_bytes": 131094,
+        "sha256": "7482d2dd00a8ad15487d4b0e3efc30c15dfb716d0e2f795d5ed083422801199e"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/events.jsonl",
+        "size_bytes": 303990,
+        "sha256": "7f8238b8668a91243469fd5312861f081e6a14b5e025db4c6ba60f3e6d34b863"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/execution_manifest.jsonl",
+        "size_bytes": 9700,
+        "sha256": "cc3750d723a43c6b4c0bebe98156ad6b8da22a57075529b3fe93460fdb89a992"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/input_results.jsonl",
+        "size_bytes": 9219,
+        "sha256": "eda52e79482a8c88d42be6733de787b525f8a8467878664c095a42cb44b98b6f"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0001_VM-1034_seg01.wav",
+        "size_bytes": 98126,
+        "sha256": "f7417415424bf45f41b35b7908422e25564a3024a0c912b403a76ee97d2a8e17"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0002_VM-4114_seg01.wav",
+        "size_bytes": 78624,
+        "sha256": "8ccbc492ea206af6b18adffb96df62061a5f2001fec07eddd612b4ca801752b3"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0003_VM-7657_seg01.wav",
+        "size_bytes": 221286,
+        "sha256": "26d3db18fa3d5f85ffe7cb62e028782444114cccd4280886f9dbd29a43ec9686"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0004_VM-5351_seg01.wav",
+        "size_bytes": 65804,
+        "sha256": "5f471ed110e6946d1d24574a5a5e4cdd62222fc5fe292e59df84d9424921bfd3"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0005_VM-1034_seg01.wav",
+        "size_bytes": 94226,
+        "sha256": "c2da7b110d1b8128a097db530bf4fcd9be91ea9d1d53702e28b80f163586cd07"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0006_VM-4114_seg01.wav",
+        "size_bytes": 78622,
+        "sha256": "94e96f23f31c51cacfeda46528a1bf04eaf637826ed820f15f0de99d02f2371b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0007_VM-7657_seg01.wav",
+        "size_bytes": 216272,
+        "sha256": "6d7bb7bfdb920231fb9377ab93977453f794ccbb307f41b64ebb7a8988653c7e"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0008_VM-5351_seg01.wav",
+        "size_bytes": 63018,
+        "sha256": "bf4a426f72fbb0e308993e1be95f991836b57012ce830d6db35513ad99bcb614"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0009_VM-5274_seg01.wav",
+        "size_bytes": 104814,
+        "sha256": "d4441464cdc63361b09d4ec55cddbec20ca5110ad27e86986022ebfaafa5d579"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0010_VM-7149_seg01.wav",
+        "size_bytes": 59116,
+        "sha256": "d30e10836e7cba8cd51a3886f319e48a2e4ab938c20db790bc67e94f4991e157"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0011_VM-9540_seg01.wav",
+        "size_bytes": 76950,
+        "sha256": "d8b22d1d4b8fc9835eb17c318762c6600c3c2332906d409d5616ba82ab277930"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0012_VM-1730_seg01.wav",
+        "size_bytes": 107044,
+        "sha256": "f87a15341974963ff3e140ab2af8217e5485e0e413d3fa8513aac07d2f369751"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0012_VM-1730_seg02.wav",
+        "size_bytes": 75834,
+        "sha256": "43e62bedb70f7682219e3e6681240f40bc861605b6c3f03c302979bbff5c3040"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0012_VM-1730_seg03.wav",
+        "size_bytes": 68034,
+        "sha256": "52fced590dfa7a6cc0a3541d4f0b3a5048ee169f30cd9e6dc0a4c05680dc504a"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0013_VM-9894_seg01.wav",
+        "size_bytes": 169458,
+        "sha256": "b9e8ef6ec7baca6b2f573fab1508317cd3cf5c1d24b62585060f6ab51b7d1be3"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0014_VM-9568_seg01.wav",
+        "size_bytes": 158314,
+        "sha256": "388f928874419c0f369baaee7324935ad2b576489745d9b7863a5b72b27cf78a"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0015_VM-7427_seg01.wav",
+        "size_bytes": 46856,
+        "sha256": "e3782b063a1ef3b4829f0af1fc3978ad45eb2a85e13961c401144416f568bef9"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0016_VM-7870_seg01.wav",
+        "size_bytes": 123764,
+        "sha256": "e883a4111ec6ad269fede82658cfd2a893f153df966a14ad90ac246871771f6f"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0017_VM-8069_seg01.wav",
+        "size_bytes": 186176,
+        "sha256": "a1e1e06feec8f5f9d53a1aee1ea003656eb79105036cac3bca2c04f19d5b85f0"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0018_VM-8608_seg01.wav",
+        "size_bytes": 118188,
+        "sha256": "0504aa9bcb67360ada37328e74bca1c59449492bbf13e43b0b5a977869d77c97"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0019_VM-7787_seg01.wav",
+        "size_bytes": 82522,
+        "sha256": "e145b58451668969a3dea12feabb268291ec11e42d53c942dbde6d58573943e4"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0020_VM-9841_seg01.wav",
+        "size_bytes": 82522,
+        "sha256": "525c1e4871441d0baeae040f8c837e076f2efcfb6e953624000cce1ee0ef87db"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0021_VM-7327_seg01.wav",
+        "size_bytes": 109272,
+        "sha256": "fc7e6780961f3122b0e2a899df759d0f77aabfb7a0ff9c7a88572ae257beb4ef"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0022_VM-0527_seg01.wav",
+        "size_bytes": 180604,
+        "sha256": "2018b48066203553cdfd6fb10c3b59287189057087d7c335dcf4e465c9ec3bb4"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/output_audio/0024_VM-5294_seg01.wav",
+        "size_bytes": 152182,
+        "sha256": "def8e27aaaa8bb48184ff06f0f9ae8248ef6567ce7ff095d1a992cc65737125c"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/run_metadata.json",
+        "size_bytes": 16709,
+        "sha256": "2fa915f2f9ad9fad276fc494a140ad2b1967883fefc9f67034f0de01f8386f35"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_02/utterance_timings.jsonl",
+        "size_bytes": 28820,
+        "sha256": "334cce5e63df39c8960f5e3d66b843a508432ab4f0ddc7e644897b2b8f8d3f85"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/dataset_manifest.jsonl",
+        "size_bytes": 131094,
+        "sha256": "7482d2dd00a8ad15487d4b0e3efc30c15dfb716d0e2f795d5ed083422801199e"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/events.jsonl",
+        "size_bytes": 295403,
+        "sha256": "7eb1ccecc6ace8b31ec36e0012c33e7149211a31ed605a7d1d61879b7b72df67"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/execution_manifest.jsonl",
+        "size_bytes": 9981,
+        "sha256": "245acd9713c446ab9a2ce74df1b0147d8abbcf1f707400ef21d7895bd184fa49"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/input_results.jsonl",
+        "size_bytes": 9379,
+        "sha256": "7fc3dcb4f80cd398063dc1dd0ff032d0d68d2ffc5c961523de76c75fcb0f9273"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0001_VM-8036_seg02.wav",
+        "size_bytes": 71376,
+        "sha256": "456968c5730c3fa743679e71798c64ebef73a9f82252c904d94ff0be240c6de0"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0002_VM-1985_seg01.wav",
+        "size_bytes": 65804,
+        "sha256": "8a4641861cb821c3bb7749fbb5d1dd4e3389562490acca732a5916fa3324ddce"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0003_VM-7427_seg01.wav",
+        "size_bytes": 47414,
+        "sha256": "b6e269b70351bbcf10ced68845edad976cbfc54561b7a5aecea6386845d2bf65"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0004_VM-6721_seg01.wav",
+        "size_bytes": 104814,
+        "sha256": "e9679ae46af9af02cd41115c0ef1419e081e572d6fcb6012e0d77c57c21a5cb9"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0005_VM-8036_seg02.wav",
+        "size_bytes": 84194,
+        "sha256": "e1e48885e2b5c17feb408443ae0f7ee8642bc12ae35bfecac57b8c96d2adb5cc"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0006_VM-1985_seg01.wav",
+        "size_bytes": 64132,
+        "sha256": "fc5d43b6cd8749c268053984f0c6924542548b20b76ae8360989c04e6299c263"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0007_VM-7427_seg01.wav",
+        "size_bytes": 48528,
+        "sha256": "cfbbc901a46511e4e08ff1627a79171edfd94364742cfa98a07df41edb4b2b8f"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0008_VM-6721_seg01.wav",
+        "size_bytes": 104256,
+        "sha256": "027ff4dc1e15b4f4e97aa115b34f5cf049d520f6c5426a967a76223918784d8b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0009_VM-0237_seg01.wav",
+        "size_bytes": 225744,
+        "sha256": "62002c144b0b20125c5ef86cbf81f2e7cff7403f54045dc910991e9795423621"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0010_VM-5201_seg01.wav",
+        "size_bytes": 83636,
+        "sha256": "dfd39ec1591ed5a9180080c710a827479324bf7266e57bfa2b184e2defee508b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0010_VM-5201_seg02.wav",
+        "size_bytes": 94226,
+        "sha256": "06d685af2e40dfc9632e13607f6e85c7935e6c6cafedc1cc6492136058465f10"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0011_VM-9169_seg01.wav",
+        "size_bytes": 60788,
+        "sha256": "a35892e90620f249b43154704c2598028ce7a628eb29086dc16d4f29984ad6bb"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0012_VM-3899_seg01.wav",
+        "size_bytes": 41842,
+        "sha256": "423e619925ef498c55bf180ed7ad2cf2870a2cc85309143edeb3fa562adc6947"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0013_VM-7787_seg01.wav",
+        "size_bytes": 89766,
+        "sha256": "9aa606e905e063bdcf144a525e94c5134d6180fbace702978314e04ed3987219"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0014_VM-5308_seg01.wav",
+        "size_bytes": 129890,
+        "sha256": "cdf690731f6f729ff23e3cd25a0f55be7e33afda568f3fc034191ab3fee8102e"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0015_VM-6546_seg01.wav",
+        "size_bytes": 196208,
+        "sha256": "ad3b3e9ca1fa0f6bba94d1f77f2ea0a18e19c760016c09f9cc2a0d2b92887d54"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0016_VM-1475_seg01.wav",
+        "size_bytes": 258066,
+        "sha256": "6d10bde0735a3af1c2db380762d52f82e05c85d64b0709612a717920496b996b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0017_VM-6816_seg01.wav",
+        "size_bytes": 95896,
+        "sha256": "18054e991285ab397a82a192727871222e054dbae8bba6016a1078eda30a3bad"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0018_VM-8630_seg01.wav",
+        "size_bytes": 113174,
+        "sha256": "3017af2d207f3c0996d2a089a1ab355d4cc24f41b6d6a677d6d8f4b6b613d90e"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0019_VM-7327_seg01.wav",
+        "size_bytes": 119302,
+        "sha256": "fb808ac9f2e76c4ca624770517b4fc282b4717d5c5ccdc16df09e59f75fa08fb"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0020_VM-1455_seg01.wav",
+        "size_bytes": 202340,
+        "sha256": "519f65d95ff82238303bc1ccc1fe5c08d7c57bbb16bc9c5d5d7c0cb69d379009"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0021_VM-2129_seg01.wav",
+        "size_bytes": 179488,
+        "sha256": "54af481f1f7f63043a3e11b031f72a0da4e3f0c14772c32540fa63a2640da6dc"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0022_VM-9841_seg01.wav",
+        "size_bytes": 83080,
+        "sha256": "e91e2d495dbaf0671c939578a360fd00f7fdc63e0a5356fde6fa6e2aba3a8805"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0023_VM-0383_seg01.wav",
+        "size_bytes": 348348,
+        "sha256": "f39bf6a080d44936df34364d3297e3ff977b50df54b02668d34e157fdb453502"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/output_audio/0024_VM-4761_seg01.wav",
+        "size_bytes": 74720,
+        "sha256": "c887a005487eaa9b8a839c4f3475cbb83f582dbfc0c44422ce1ca4adaaf143af"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/run_metadata.json",
+        "size_bytes": 16827,
+        "sha256": "9f912ec09709bf54c8c37b0369903e8cc6c6fcc432d11d3349845a8edb5fd8ea"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/session_03/utterance_timings.jsonl",
+        "size_bytes": 29847,
+        "sha256": "4a2a1756e294e6c33a7bb75d135c3190e6d04c69b50f365e0d2c4fb5dac99478"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/sizes/checksums.sha256",
+        "size_bytes": 257,
+        "sha256": "8499703d3e94f4e52406a116cf4ec6f2ff532ec8dfa009b9699e1736f09ef9b2"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/sizes/file_sizes.jsonl",
+        "size_bytes": 7109,
+        "sha256": "ea33b6559b37d75a332ed17722b185252da2d231c3bbdbb392d5e437fca873eb"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/sizes/model_sizes.json",
+        "size_bytes": 10111,
+        "sha256": "f23ac45fa3a85eb806342139c80b64d5a11dffba70c4dbb7cd441add857be258"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/sizes/model_sizes_report.md",
+        "size_bytes": 562,
+        "sha256": "05732f7a313982775fcadf7c844eee182a64741208954322c055c02e88163167"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/TABLE_3.md",
+        "size_bytes": 1574,
+        "sha256": "b14f24cb33bd4e41c5b18fea1a6b75a390b623b3126a6d7090da9cad48bf4f5b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/ux/device_operation_ux_report.md",
+        "size_bytes": 308,
+        "sha256": "63af81e464788163aa48d2b1d0fd496c166e35bfaf5c173085d9809ef1bda89e"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/ux/ux_events.jsonl",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/ux/ux_summary.json",
+        "size_bytes": 597,
+        "sha256": "fed12474b8209a8aea75e73c9920eac2b1663666d0aa699b5b0e986451b8a6f1"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/ux/video_index.csv",
+        "size_bytes": 49,
+        "sha256": "ffd5389696d66812ced6e6585f22a456470394e423196ba2dd5990e850343499"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/ux_live/device_operation_ux_report.md",
+        "size_bytes": 1891,
+        "sha256": "9f0c53d976b2ebf67527dff64ec24347d13e4a6564378f1e55bf332788c5dfea"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/ux_live/events.jsonl",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/ux_live/microphone_records.json",
+        "size_bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/ux_live/network_observation.json",
+        "size_bytes": 227,
+        "sha256": "22a577fb945049ffe619bcd1c0ce5844122ccf3a3094188f3299ed656aef8926"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/ux_live/network_samples.jsonl",
+        "size_bytes": 242282,
+        "sha256": "255a0ffe6cedbd64ffbbb5d5d643b591baf1b0efe7dc70fae52943cdeabdce10"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/ux_live/runtime.json",
+        "size_bytes": 1469,
+        "sha256": "3e0463b9f75ac189172134358fb7db2c3d76886fa78e70c7d257d49cb6ab5895"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/ux_live/utterance_timings.jsonl",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/ux_live/ux_events.jsonl",
+        "size_bytes": 1918,
+        "sha256": "f6d55b8827216f7379ef75755daa193367e61f9f7615013077f960ac7477d551"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/ux_live/ux_summary.json",
+        "size_bytes": 3763,
+        "sha256": "851b2aeb681144d67389eb80b74c15e9adf8b7c65e2b52d2dfead4f0ee19fcd0"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/ux_live/video_index.csv",
+        "size_bytes": 49,
+        "sha256": "ffd5389696d66812ced6e6585f22a456470394e423196ba2dd5990e850343499"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/evidence_20261112_155733/ux_selection.json",
+        "size_bytes": 33,
+        "sha256": "3919fd4d0ff48e3898e59b6a0733ee172f0ced1fcf77da9c699cad07386414e6"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/asr_encoder/measurement/measurement.json",
+        "size_bytes": 4102,
+        "sha256": "54b7ecc18ce3051b35bbee333820ae03bf6af601af7a349fb28b30b76ed5ee01"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/asr_encoder/measurement/stderr.log",
+        "size_bytes": 85,
+        "sha256": "ceb8189892b8e9525553b7f908dcffab426cffa6cdfbef574049b0be24716cb4"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/asr_encoder/measurement/stdout.log",
+        "size_bytes": 1004,
+        "sha256": "32f91c50a9ac45985920ccafca3816dd2e9e650921e42033c0c96af828360fa9"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/asr_encoder/native_outputs/Result_0/encoder_hidden_states.raw",
+        "size_bytes": 4608000,
+        "sha256": "fb88027f809cc6fdf51148eff6a4f4f52e13843dda28eaf1f0ea70debf7adc0a"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/asr_encoder/native_outputs/Result_1/encoder_hidden_states.raw",
+        "size_bytes": 4608000,
+        "sha256": "21c2198db572553746c5cdc1675aeb03e510c1a77c2f860cbf427cadeb86673d"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/asr_encoder/native_outputs/SNPEDiag.log",
+        "size_bytes": 109232,
+        "sha256": "6bb8a2a39382c7dc5cfe101083e48c44e11217f45de51bc62d937953a8794625"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/asr_encoder/native_outputs/SNPEDiag_0.log",
+        "size_bytes": 109232,
+        "sha256": "6bb8a2a39382c7dc5cfe101083e48c44e11217f45de51bc62d937953a8794625"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/asr_encoder/profile_00.csv",
+        "size_bytes": 54952,
+        "sha256": "e0efd92c9d0a7443ebce9734049e45758e5cd0e551b223410afef56269bd3d25"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/asr_encoder/profile_00.txt",
+        "size_bytes": 37956,
+        "sha256": "1c8f634b1477a300525dd617b6a12966d7aef2143b78b96b080db3324e4b9b9c"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/asr_encoder/profile_01.csv",
+        "size_bytes": 54952,
+        "sha256": "e0efd92c9d0a7443ebce9734049e45758e5cd0e551b223410afef56269bd3d25"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/asr_encoder/profile_01.txt",
+        "size_bytes": 37956,
+        "sha256": "1c8f634b1477a300525dd617b6a12966d7aef2143b78b96b080db3324e4b9b9c"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/native_summary.json",
+        "size_bytes": 13261,
+        "sha256": "edadf1da2c28478a3bfdb2ebd5f7de5ea93cb88a4d0a3efe504f567b617747f3"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/network_samples.jsonl",
+        "size_bytes": 9522,
+        "sha256": "2dfde56acf0a49a347462d7ab3f446f476f5bdac8a8a5d8f79bece41ab1518e2"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/piper_vi_vocoder/measurement/measurement.json",
+        "size_bytes": 4120,
+        "sha256": "29cd0c344705e56c07c99d73527559079cb75b68c4553c6072818b994c0b9c19"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/piper_vi_vocoder/measurement/stderr.log",
+        "size_bytes": 85,
+        "sha256": "9d10e84b76b6fbaf18d7f4d5abe1b387448902a19cb4187dbf48969ee80e1542"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/piper_vi_vocoder/measurement/stdout.log",
+        "size_bytes": 988,
+        "sha256": "c67a950b4510e6de7f0695de5aaece398f4dbd0283528d5095cda05dd00da222"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/piper_vi_vocoder/native_outputs/Result_0/output.raw",
+        "size_bytes": 131072,
+        "sha256": "969973d4a150c9a5847fc4e8268846f43d930c265b50c7e10df491260a11d6a8"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/piper_vi_vocoder/native_outputs/Result_1/output.raw",
+        "size_bytes": 131072,
+        "sha256": "08be648ad79c444d304fff5e04f65d03dcc92ff0704c49107c1a60b10ed27abd"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/piper_vi_vocoder/native_outputs/SNPEDiag.log",
+        "size_bytes": 41136,
+        "sha256": "ab57c7b19330746100c4221cf750a2c63accf51ca3d96b30e83e89a63222d277"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/piper_vi_vocoder/native_outputs/SNPEDiag_0.log",
+        "size_bytes": 41136,
+        "sha256": "ab57c7b19330746100c4221cf750a2c63accf51ca3d96b30e83e89a63222d277"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/piper_vi_vocoder/profile_00.csv",
+        "size_bytes": 21401,
+        "sha256": "c653bd0e487cabbe039ee037a246742d6ba5d7a49a3a8fec27f250208ab5d379"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/piper_vi_vocoder/profile_00.txt",
+        "size_bytes": 14037,
+        "sha256": "c5dd4e19f1e161acc561c88e7f5bc2a581905a852660f95af3fba13ad2474e1b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/piper_vi_vocoder/profile_01.csv",
+        "size_bytes": 21401,
+        "sha256": "c653bd0e487cabbe039ee037a246742d6ba5d7a49a3a8fec27f250208ab5d379"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/piper_vi_vocoder/profile_01.txt",
+        "size_bytes": 14037,
+        "sha256": "c5dd4e19f1e161acc561c88e7f5bc2a581905a852660f95af3fba13ad2474e1b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920/validator.log",
+        "size_bytes": 1792,
+        "sha256": "40c65db7abe7171462cc08df4e7709d1673c1f56eb81b0a44949e99b575f57aa"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920_reanalysis/native_summary_reanalyzed.json",
+        "size_bytes": 15033,
+        "sha256": "676d74cceac4884fcd8d904ed5defc447f3191c83c329d32ec1f61c0e443d17e"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920_reanalysis/parser_source.py",
+        "size_bytes": 7121,
+        "sha256": "93f49c5ad0789eb6b2c990de8a663d295f15b199e302fe8794eff2dab54b5baf"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/native_20261112_165920_reanalysis/README.md",
+        "size_bytes": 1567,
+        "sha256": "af26f08b61273b7d947313c87e7615cd5b87c259e8ee120fd284c1e646fb5914"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/network_preparation_20261112_085657/after.txt",
+        "size_bytes": 905,
+        "sha256": "04b192407a9c17b117571f9bc52b7e38ca904f1945f2dfa9a0cdc90a0b2a9b6c"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/network_preparation_20261112_085657/before.txt",
+        "size_bytes": 4706,
+        "sha256": "9fb70cc71c559037f0a643c010cc1b797ce658fb37e47136072ae082ea5a581b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/network_preparation_20261112_085657/offline_check.json",
+        "size_bytes": 1467,
+        "sha256": "65851f0c992b27ed44113bd92c7e718bfc1df3545d09b76cc926c6293a64627e"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/network_preparation_20261112_085657/restore_commands.txt",
+        "size_bytes": 2,
+        "sha256": "bb9af5d1915da1fbc132ced081325efcd2e63e4804f96890f42e9739677237a4"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/preflight_20261112_085159.json",
+        "size_bytes": 9843,
+        "sha256": "725ed90e5b0de10a932706669aa5e565bb09fdd5da4d4ee976a69c17fa5cdf83"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_01/bridge_context.json",
+        "size_bytes": 450,
+        "sha256": "9cb074113bfdba0474192e1b1bce4dce16d454f6c56f7e9ae2de921a7c739013"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_01/bridge_session.json",
+        "size_bytes": 138,
+        "sha256": "53248df772519985bc3c1c9d609ccd6f9aa82f7608e23aee6887d3dbbc1ec1f9"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_01/checksums.sha256",
+        "size_bytes": 430,
+        "sha256": "73c3294dc7bb7c5a6587bbf80daa1339a7c148f6a8d7a095e16d6fe861c7e626"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_01/network_observation.json",
+        "size_bytes": 226,
+        "sha256": "9772a72003e20b321ea3070e64928905bfb188fe941c25ec2576c72842b43c52"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_01/network_samples.jsonl",
+        "size_bytes": 102626,
+        "sha256": "65851fb7c48715b0a3640ea97d83459f87ecf4725d226241628ef97c683141ad"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_01/runtime.json",
+        "size_bytes": 1488,
+        "sha256": "b2fd6a68600298634527a649c20142025ff1d7c609b482935efaca1e8ec6e684"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_02/bridge_context.json",
+        "size_bytes": 450,
+        "sha256": "73091c2db19930b2b04d7638c0942b4071998add95b687730804552ff2b9b27b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_02/bridge_session.json",
+        "size_bytes": 137,
+        "sha256": "17a0bbed8992973d12cb999dd3db8bdfcffd0e991db43ff482ba7af2da651084"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_02/checksums.sha256",
+        "size_bytes": 833,
+        "sha256": "98f4d8f5e4f81513cba3d97aae3dcce6d1c880a4131acfbfbb36e6279dfd7782"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_02/input_0001.wav",
+        "size_bytes": 293164,
+        "sha256": "e6c18e303c0f55f0cd4efcd1d2e440e16acd1d8d2a24a9f039be08d320205cc1"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_02/input_0002.wav",
+        "size_bytes": 960044,
+        "sha256": "e72275e9630beec5aeea5a6ed0a606cb41b3c07adc9bc2a3ed501e40e93a60e4"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_02/input_0003.wav",
+        "size_bytes": 145004,
+        "sha256": "248fe13dd3685807f269b4ec241f7ab431bb634bc21ec1659ae38055e407d52b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_02/network_observation.json",
+        "size_bytes": 227,
+        "sha256": "9b2efec1ad2c2b0c144ec6671267f50aa508ed54a6adca615b6944eb5a34132a"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_02/network_samples.jsonl",
+        "size_bytes": 170338,
+        "sha256": "5c5e4ee17b5f0632a8ec7d29da50d592004f0548c12f7de80fb35379b4266e29"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_02/output_0003.wav",
+        "size_bytes": 112616,
+        "sha256": "4fecd19d29c193c2604c9e8d7f63b3a08f08570524c9acccfb251d4476a8ab6c"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_02/runtime.json",
+        "size_bytes": 1488,
+        "sha256": "b2fd6a68600298634527a649c20142025ff1d7c609b482935efaca1e8ec6e684"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_02/turns.jsonl",
+        "size_bytes": 1276,
+        "sha256": "33a089fb08ae7ed911135e1220165483a4760f00825cbf811398bda08783b422"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165202/evidence/bridge_context.json",
+        "size_bytes": 450,
+        "sha256": "5fe5b8b58202a93d006b28719b8717f0495723e266b38b12de9a36ee99b127df"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165202/evidence/bridge_session.json",
+        "size_bytes": 137,
+        "sha256": "59122a31fc63f22469ea1c2322ba67029ed3a4617885e6817637709bec99e4cb"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165202/evidence/checksums.sha256",
+        "size_bytes": 507,
+        "sha256": "8332b787d034210a4d7772213d070c8ce3f93ce0436918078f04ba31782c66ec"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165202/evidence/network_observation.json",
+        "size_bytes": 226,
+        "sha256": "b34d9a4d6b46385e18f1ee8d4aef468207ef27563b71d881d84abe8311377bb3"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165202/evidence/network_samples.jsonl",
+        "size_bytes": 20102,
+        "sha256": "d1551fe8e5af691c82bb19707a236191c5d180b3cd380c9f41dcf45e402c025a"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165202/evidence/ready.json",
+        "size_bytes": 62,
+        "sha256": "ffe7352d73309d11727ab2434741fca788e680a840a35f4a1f0b3bcfc5a0dafb"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165202/evidence/runtime.json",
+        "size_bytes": 1488,
+        "sha256": "b2fd6a68600298634527a649c20142025ff1d7c609b482935efaca1e8ec6e684"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165202/usb_audio_bridge.py",
+        "size_bytes": 15088,
+        "sha256": "6bf31c72598531a431a9eab8f450226a3bf2afb96425379cd62908d244eed3b1"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165450/evidence/bridge_session.json",
+        "size_bytes": 137,
+        "sha256": "4a272c8ae0542929f273921248a20649c3f8823334d40f9e0f6a3271f4e8c678"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165450/evidence/checksums.sha256",
+        "size_bytes": 265,
+        "sha256": "b6d68e5c45ec5f035321b17dcba813b13be4ab91826e5b5e6d0ca492f541ccf0"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165450/evidence/network_observation.json",
+        "size_bytes": 225,
+        "sha256": "a424458cd1293839091b66a9137fcdae1bbe3174a31114b4c6bb34314ed26402"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165450/evidence/network_samples.jsonl",
+        "size_bytes": 4232,
+        "sha256": "e210ac2302dc68b7219e3b1e7bf041a4ad93dde7d9a88dd5ab2851c07b7fcf49"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165450/server.pid",
+        "size_bytes": 6,
+        "sha256": "a9b0c0259f89d6204ac634259af3c6c71b998f5857ca279a7f4a784786963391"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165450/usb_audio_bridge.py",
+        "size_bytes": 15088,
+        "sha256": "6bf31c72598531a431a9eab8f450226a3bf2afb96425379cd62908d244eed3b1"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165645/evidence/bridge_context.json",
+        "size_bytes": 450,
+        "sha256": "5fe5b8b58202a93d006b28719b8717f0495723e266b38b12de9a36ee99b127df"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165645/evidence/bridge_session.json",
+        "size_bytes": 138,
+        "sha256": "c1c0e946d16d57a1e285ee598e9157e19d711e2c47c68546393e9a9f8d5e8ebf"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165645/evidence/checksums.sha256",
+        "size_bytes": 507,
+        "sha256": "64bfde9f90887b53631bcf73de44688b360722431a47ce3c8b9aeb5c3935c28e"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165645/evidence/network_observation.json",
+        "size_bytes": 226,
+        "sha256": "102d84237d39d49fd6af0ff8ca09e2fda5047166b8f50c9e7c83105acc3ea204"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165645/evidence/network_samples.jsonl",
+        "size_bytes": 59248,
+        "sha256": "72fa1aca06406d62c6e49334789f401780ac49f2d2ff81695225ed4099343e66"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165645/evidence/ready.json",
+        "size_bytes": 62,
+        "sha256": "1ca10ffdeb0fcbeeb9ee7a03de1bd49132979ec8fcdd82711e9fa8e284db44e3"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165645/evidence/runtime.json",
+        "size_bytes": 1488,
+        "sha256": "b2fd6a68600298634527a649c20142025ff1d7c609b482935efaca1e8ec6e684"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165645/server.pid",
+        "size_bytes": 6,
+        "sha256": "fa873bd980b213531813e3557922dcd6d22053b7dc3342e37be691c99f9ce019"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_165645/usb_audio_bridge.py",
+        "size_bytes": 15088,
+        "sha256": "6bf31c72598531a431a9eab8f450226a3bf2afb96425379cd62908d244eed3b1"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_170721/evidence/bridge_context.json",
+        "size_bytes": 450,
+        "sha256": "5fe5b8b58202a93d006b28719b8717f0495723e266b38b12de9a36ee99b127df"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_170721/evidence/bridge_session.json",
+        "size_bytes": 137,
+        "sha256": "0bd0dc3ec62246ae69b80df80cf734ea66e9a85d9717c074e82452abe6783597"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_170721/evidence/checksums.sha256",
+        "size_bytes": 507,
+        "sha256": "e37429729ba26ff6ec70d8dac3df83511ff74bf25d1ecfcf00963396bbd19c48"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_170721/evidence/network_observation.json",
+        "size_bytes": 227,
+        "sha256": "24d24c00d2492c031429ca7b2bf8f056ca6c9c0b86d09c501b9e04e988f03289"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_170721/evidence/network_samples.jsonl",
+        "size_bytes": 134366,
+        "sha256": "2f5b6f0f1b21c08e61dd8350841b6515dd64a377d764f6d670c99d641126a26b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_170721/evidence/ready.json",
+        "size_bytes": 62,
+        "sha256": "d3b53db92660076ebe6437649ba9c1d23996963136863a486caa43307b80b881"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_170721/evidence/runtime.json",
+        "size_bytes": 1488,
+        "sha256": "b2fd6a68600298634527a649c20142025ff1d7c609b482935efaca1e8ec6e684"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_170721/server.pid",
+        "size_bytes": 6,
+        "sha256": "9d47e4919b7c4baeca65f5818a3884e62112b781b547dde802d002a582760191"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_170721/usb_audio_bridge.py",
+        "size_bytes": 15088,
+        "sha256": "6bf31c72598531a431a9eab8f450226a3bf2afb96425379cd62908d244eed3b1"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171148/evidence/bridge_context.json",
+        "size_bytes": 450,
+        "sha256": "5fe5b8b58202a93d006b28719b8717f0495723e266b38b12de9a36ee99b127df"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171148/evidence/bridge_session.json",
+        "size_bytes": 138,
+        "sha256": "28dac0fff9c6fc80a205a99d293306eadf6b8d488980335f8cdc011d935f665c"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171148/evidence/checksums.sha256",
+        "size_bytes": 507,
+        "sha256": "d300120e9f61581697acf0b339d93c69f483e9101b275d825bce92802427b813"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171148/evidence/network_observation.json",
+        "size_bytes": 226,
+        "sha256": "38ddc597d2693dd77e36dfece7c4dd4a554a0984723276f08488bddc3239c729"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171148/evidence/network_samples.jsonl",
+        "size_bytes": 71944,
+        "sha256": "5261963c1f27c380e83afef1c719439a9040a06d4950e32177df94413d4890f1"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171148/evidence/ready.json",
+        "size_bytes": 62,
+        "sha256": "8c01deba9d44c930224ceb0f7b6cb7da4da1e44a382ba62ef354f64dda45f532"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171148/evidence/runtime.json",
+        "size_bytes": 1488,
+        "sha256": "b2fd6a68600298634527a649c20142025ff1d7c609b482935efaca1e8ec6e684"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171148/server.pid",
+        "size_bytes": 6,
+        "sha256": "fa0a6a720c5c83d58478431d0b9145c4923bfac8b9b910651f1d9f213cb753e9"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171148/usb_audio_bridge.py",
+        "size_bytes": 15088,
+        "sha256": "6bf31c72598531a431a9eab8f450226a3bf2afb96425379cd62908d244eed3b1"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171502/evidence/bridge_context.json",
+        "size_bytes": 450,
+        "sha256": "5fe5b8b58202a93d006b28719b8717f0495723e266b38b12de9a36ee99b127df"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171502/evidence/bridge_session.json",
+        "size_bytes": 138,
+        "sha256": "57ea1cb6327b32e851285b48f71570ca1de802efce2d3be49657c33b84da190f"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171502/evidence/checksums.sha256",
+        "size_bytes": 1073,
+        "sha256": "bdcff9fa313b97e757f201e46dbfef2a7f4aeb4aa2ba2026a86a50fca8b6602e"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171502/evidence/input_0001.wav",
+        "size_bytes": 159084,
+        "sha256": "c2a8a26351d756412c00dd7f231fde090a034a9f26f72277c6f43abf5ce7fa39"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171502/evidence/input_0002.wav",
+        "size_bytes": 147884,
+        "sha256": "9890388e4f71981dfcbb39dad55602494df13a657b2e78db335ca2f470fd98cd"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171502/evidence/input_0003.wav",
+        "size_bytes": 100524,
+        "sha256": "a03a2b624d9cbbdbed96f20ce80cc6133cfc39c11327eac4697582a30b50e79d"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171502/evidence/input_0004.wav",
+        "size_bytes": 60844,
+        "sha256": "d6618dab01d5f8f958d0f9ff0bb24df9c312d5160528a35e9015d0bf887dbffd"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171502/evidence/network_observation.json",
+        "size_bytes": 226,
+        "sha256": "18ab6e71bffb7d6778f2b8e14faf901a246aab6e5431bf8193664f622e3855ad"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171502/evidence/network_samples.jsonl",
+        "size_bytes": 99452,
+        "sha256": "41fc7a0431b6cc88285ca5d7ba06636f670295808a2ae6290dd527e88c446ccc"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171502/evidence/output_0003.wav",
+        "size_bytes": 76950,
+        "sha256": "b507554787ba39e43104e772e4bfae9c0f7154aaee24d14dd1bc92f143c7af5c"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171502/evidence/output_0004.wav",
+        "size_bytes": 70262,
+        "sha256": "39e14cd7a0484d6ec39e0e323bd63a5ce5d5179e6cfd4f4495256f361cd008cc"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171502/evidence/ready.json",
+        "size_bytes": 62,
+        "sha256": "11b31d3b0450d8c497c95bcce89e65fb33ae54101962bda2d3d62129ca499478"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171502/evidence/runtime.json",
+        "size_bytes": 1488,
+        "sha256": "b2fd6a68600298634527a649c20142025ff1d7c609b482935efaca1e8ec6e684"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171502/evidence/turns.jsonl",
+        "size_bytes": 2096,
+        "sha256": "72f8603a19394b705aa891defe1ccad2ec80b6f297bb64458bee7bfb86826a92"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171502/server.pid",
+        "size_bytes": 6,
+        "sha256": "58b775662a6e413de3b3ab7d7c7b10f1a6374b5a388c0936bd60365f7908673a"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_171502/usb_audio_bridge.py",
+        "size_bytes": 15088,
+        "sha256": "6bf31c72598531a431a9eab8f450226a3bf2afb96425379cd62908d244eed3b1"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/bridge_context.json",
+        "size_bytes": 450,
+        "sha256": "5fe5b8b58202a93d006b28719b8717f0495723e266b38b12de9a36ee99b127df"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/bridge_session.json",
+        "size_bytes": 138,
+        "sha256": "798f1896595df02352bac4417cc80b508e311b0780c448a616c06c4f07ca6c4f"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/checksums.sha256",
+        "size_bytes": 1488,
+        "sha256": "dac650036c109c42c54ec2f30d4335076619b01569d723e6d0e0a71722460321"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/input_0001.wav",
+        "size_bytes": 97324,
+        "sha256": "e271637779d937503b1a9cf7f2482908500b0531a2e1065db8ce3be9f456b290"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/input_0002.wav",
+        "size_bytes": 129324,
+        "sha256": "8c80571dde1ca8e3a739e6f8fbb5225ca27ec4d6b0407c11795006cfc8b17616"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/input_0003.wav",
+        "size_bytes": 112364,
+        "sha256": "4cf53c1e7ee18c7985286cc00ad83bbabc984939e39e7a985f0d83951525323e"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/input_0004.wav",
+        "size_bytes": 71084,
+        "sha256": "330f9930fddfd7b0ca6b545ee04ec54071a5c7dfa760a27ebd9cee1621818f3d"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/input_0005.wav",
+        "size_bytes": 231404,
+        "sha256": "36b054ad24519b341dc11729a49c1c4dd95b9c4848eaa1f15d5fc0d230c411cb"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/network_observation.json",
+        "size_bytes": 227,
+        "sha256": "9be2de14f3c5777b5ba3a67d1c4a6353d110ca5d8a56226ea8d6ba472bace8e9"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/network_samples.jsonl",
+        "size_bytes": 190440,
+        "sha256": "4d2e7b46bfdf83ea9e7a347954c2e560b858bbc0deca03b25534fc36b37b5064"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/operator_events.jsonl",
+        "size_bytes": 94,
+        "sha256": "a54fa1b7b31548029a21eb479995b95a8bc782035e7298fbd886dc9aa0b91de2"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/output_0001.wav",
+        "size_bytes": 83638,
+        "sha256": "a18265c338c55a60b21988b4b52def8a21cde137e3791031ad3fc94ac7a561d6"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/output_0002.wav",
+        "size_bytes": 72492,
+        "sha256": "89e27389a0ddca67818e45034104e4ba4f762ab1238fd3290a3e1d9f56227c61"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/output_0003.wav",
+        "size_bytes": 80294,
+        "sha256": "9a162608bbb28307a88de82288a4358773d538d80100d74079122ecaa7b7c9c4"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/output_0004.wav",
+        "size_bytes": 40726,
+        "sha256": "f8d17829d26aaf957e0cc986e483c015d3ebc508e412387a855bd5b514887a87"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/output_0005.wav",
+        "size_bytes": 166672,
+        "sha256": "9ac84fd4fcf5419ae550330b565d6949ec230983381ef0bafe5ddf83188bfdf9"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/ready.json",
+        "size_bytes": 62,
+        "sha256": "a57e4d19a700c06e00168e86141a26a19a18aeb56cb95f43997f16764d3d5eea"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/runtime.json",
+        "size_bytes": 1488,
+        "sha256": "b2fd6a68600298634527a649c20142025ff1d7c609b482935efaca1e8ec6e684"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/evidence/turns.jsonl",
+        "size_bytes": 4318,
+        "sha256": "b4a30687c94ec84333ad5d9b158e24fe77caf0735300cedd8bb1db390526f42b"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/server.pid",
+        "size_bytes": 6,
+        "sha256": "c6203181c47c9e6d36d08b55c2c578d1c80e2f14448b6428a8d73ea257d26d19"
+      },
+      {
+        "path": "evidence/20261112/AIBox_reviewed/results/usb_audio_laptop_20261112_172130/usb_audio_bridge.py",
+        "size_bytes": 15088,
+        "sha256": "6bf31c72598531a431a9eab8f450226a3bf2afb96425379cd62908d244eed3b1"
+      },
+      {
+        "path": "evidence/20261112/collection_source/CHAY_MIC_LAPTOP.bat",
+        "size_bytes": 197,
+        "sha256": "6787ce887275f8d409da58981ae04c6a749346a05f3888102d14daa695064a9e"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/bootstrap_sitecustomize.py",
+        "size_bytes": 518,
+        "sha256": "149a15964e79686f86bab4d0cd37f9fe65851d8580285ba5c945e047a03fd3c4"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/BTC_CHECKLIST_VI.md",
+        "size_bytes": 2537,
+        "sha256": "a05e241935d9910fb9fabb3f286d2cf8f4f3566aafe272a3342b639c839a0f40"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/campus.py",
+        "size_bytes": 17660,
+        "sha256": "6e73d71139fc2e05d35b31377d1cb57610c9d5c9973dad49bfe3322c8a91d04a"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/CHAY_CAMPUS.bat",
+        "size_bytes": 130,
+        "sha256": "5b7fa650dce6638ddec4f7d9c0d7ab9255fc4f33a89a406ac76610791ecfa3b4"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/collect.ps1",
+        "size_bytes": 1149,
+        "sha256": "f65536c2a9fc17b310965f7d62dcb3ae087fcc05154aa3e26c90a5cdd32f6707"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/component.py",
+        "size_bytes": 10578,
+        "sha256": "dee82dd2112ca472d636d2ceddf3f5a283972c71318beedf7d4cc82239303a75"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/dependencies.py",
+        "size_bytes": 5101,
+        "sha256": "1aadbd05c43723ee000ae75ee0954b7d29b1f9bd16947b1febf33dbc0d3ccd5a"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/DRIVE_REVIEW_20261112.json",
+        "size_bytes": 14364,
+        "sha256": "3beead3271bcc437a1fa2dcee53b9d77d12ff9105e26286ccb283d262e161e4d"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/evidence.py",
+        "size_bytes": 25572,
+        "sha256": "f1be8d24515a2c792e13d786cf7727db36405cd3ae38b65e96ed1891cd1c82c3"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/Finish-Evidence.ps1",
+        "size_bytes": 1978,
+        "sha256": "29522b57ca80b6504a4e6c8fabd781c78366f0d192842446457132841bb5e2ac"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/HOAN_THIEN_EVIDENCE.bat",
+        "size_bytes": 118,
+        "sha256": "61880f5d4fbd13e5fb61f837a7d3508d7566135230d9ce5af294bcb21aff521a"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/LAPTOP_AUDIO_VI.md",
+        "size_bytes": 3552,
+        "sha256": "8557766474ffa1c1ed18feb33db53235368e3cb8aa0e3f82e49e359846baf7cd"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/live_demo.py",
+        "size_bytes": 10082,
+        "sha256": "d52819c34ae24c549594c087fe1da694ea0ab2843691842978885aebf5ad7b03"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/native_benchmark.py",
+        "size_bytes": 7121,
+        "sha256": "93f49c5ad0789eb6b2c990de8a663d295f15b199e302fe8794eff2dab54b5baf"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/PHASE3_READY_VI.md",
+        "size_bytes": 8256,
+        "sha256": "2303067496643a8cc21b5832751733c1ad4b5a65450793580e818b0aca019154"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/README_VI.md",
+        "size_bytes": 14723,
+        "sha256": "53f6d0283ccdff49fe67f03b14a414cc49681706bd53ccaf6d53559aa1df7b67"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/run_box.sh",
+        "size_bytes": 1745,
+        "sha256": "740761ebfc1deaaccc84096bd44cffee5f898b141ed8ba0aea318bda7562cf30"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/SCENARIO_30_MIN_VI.md",
+        "size_bytes": 3615,
+        "sha256": "d2b2713faa84176b8c394c0110d4a1753d722d546c1dbd7d8049b25d667782c5"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/SDK_WORKFLOW_VI.md",
+        "size_bytes": 6017,
+        "sha256": "5a351af7dd5715f7d13dc21ac7797a1a80122e08d232a121a40401acb9c4b26d"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/setup_box.sh",
+        "size_bytes": 2155,
+        "sha256": "4b2899e6aa0ad1666548fbace3f51dc75bc26cba489fbe038f125d33ae1f5b09"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/Start-Campus.ps1",
+        "size_bytes": 8905,
+        "sha256": "05ce120f50961274bb7393abe2d01d018d631f33508bb5528396519af79886d7"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/TEMPLATE_REVIEW_VI.md",
+        "size_bytes": 9704,
+        "sha256": "2be28384a24e1053411fd54ed0f62c0c6ac3bc711320ba0e9f62e830b8dd485e"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/transfer.ps1",
+        "size_bytes": 1461,
+        "sha256": "4fcbae389758f8e8fd8a401e34e8d76e54f284fe73a1deed3d8b4ea4528a36e6"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/campus_8550/usb_audio_bridge.py",
+        "size_bytes": 15088,
+        "sha256": "6bf31c72598531a431a9eab8f450226a3bf2afb96425379cd62908d244eed3b1"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/tests/test_campus_8550.py",
+        "size_bytes": 11743,
+        "sha256": "6860668769d2c341390baf01859732b78c64f8d4d3472447e57b1a2626d6ccca"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/tests/test_campus_evidence.py",
+        "size_bytes": 14296,
+        "sha256": "c5933a55f3361eabb099e4cca0aad136528271c94bd6e2febcfd32850c00a58f"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/tests/test_submission_draft.py",
+        "size_bytes": 3295,
+        "sha256": "211a53f20f353210b483d65522ba9a5266ece65e501c89ea854c3bebd7304152"
+      },
+      {
+        "path": "evidence/20261112/collection_source/DuoVoice/tests/test_usb_audio_bridge.py",
+        "size_bytes": 4453,
+        "sha256": "43aaa1ca3443f610cc4638fdb2ca643c6488071b1422d1303f604fc8bcbb72d0"
+      },
+      {
+        "path": "evidence/20261112/collection_source/README.txt",
+        "size_bytes": 389,
+        "sha256": "9f40125846ce363409f66f2545a3ff1a1c326f8fb5502a196773a4af3d6fc8b5"
+      },
+      {
+        "path": "evidence/20261112/collection_source/Start-Laptop-Audio.ps1",
+        "size_bytes": 4411,
+        "sha256": "9a8966b7f8f39d67c754c35947e194e25e4c39fa8f3d97741c31c70778d8abd1"
+      },
+      {
+        "path": "evidence/20261113/pc_demo/benchmark_gui_1794549029.json",
+        "size_bytes": 123464,
+        "sha256": "e8cd30af79d395400e84c01763fe033e1a619213b98db61f81e739aca78eb179"
+      },
+      {
+        "path": "evidence/20261113/pc_demo/historical_review/REVIEW.json",
+        "size_bytes": 7328,
+        "sha256": "1cde08bb215a75513f4de0a2ef6071b20debade2cc328d4cb9466accfa41f610"
+      },
+      {
+        "path": "evidence/20261113/pc_demo/historical_review/REVIEW_VI.txt",
+        "size_bytes": 6428,
+        "sha256": "684431ce40bd0679875d2387dfe53e9831e8603780a68fc236c981be9a8e7727"
+      },
+      {
+        "path": "evidence/20261113/pc_demo/OPERATOR_CONFIRMATION.json",
+        "size_bytes": 633,
+        "sha256": "cd8391a78b6ad86b2f100f70750e4e60cd6c590a444092524d75fb572ce0351a"
+      },
+      {
+        "path": "evidence/20261113/pc_demo/VIDEO_REFERENCE.json",
+        "size_bytes": 511,
+        "sha256": "34bd14a9a95337f80bbd040ba7dfa9f6d9cde0088b3dae473f051c7da3dd280e"
       },
       {
         "path": "evidence/packaging_validation_20261109/package_verify.txt",
@@ -6182,6 +8007,26 @@
         "path": "evidence/packaging_validation_20261109/submission_tests.txt",
         "size_bytes": 47323,
         "sha256": "98b015feebb85cf245b9b456d5209ad5de55ea0c21d9f902b655b30f8e813236"
+      },
+      {
+        "path": "evidence/packaging_validation_finish_v1/payload_verification.log",
+        "size_bytes": 568,
+        "sha256": "262cf02544f49c887573bfbb02ced2fe01d6a7b4dae2546e0e9608155ccf559e"
+      },
+      {
+        "path": "evidence/packaging_validation_finish_v1/source_tests.log",
+        "size_bytes": 52587,
+        "sha256": "f9fc1d3659d405e37c27fc5ce6abee7d639caa259f4d66aeb9a90b6915c17a3b"
+      },
+      {
+        "path": "evidence/packaging_validation_finish_v1/submission_tests.log",
+        "size_bytes": 48886,
+        "sha256": "6e6dce3d86739d9b706aa9bdb24465088f345323cb787590ec0c4d574c8741fa"
+      },
+      {
+        "path": "evidence/README.md",
+        "size_bytes": 2456,
+        "sha256": "8342b9dd5d0843b9de27a53065745f17491bbb956a704e98c1de9b1dfd1e74ee"
       }
     ],
     "models": [
@@ -6483,8 +8328,8 @@
       },
       {
         "path": "tests/test_device_ux.py",
-        "size_bytes": 10487,
-        "sha256": "e3074f0f66fcf11526202a055c283bc2b429c108fe29448199e13c351c227aba"
+        "size_bytes": 11949,
+        "sha256": "96a230b5a4ebf8629925da0e2f63884626ace1fe00d70f2b3e95ccae8ac1a094"
       },
       {
         "path": "tests/test_encoder_decode.py",
@@ -6563,8 +8408,8 @@
       },
       {
         "path": "tests/test_package.py",
-        "size_bytes": 2782,
-        "sha256": "d17a854ff5ef097a982f372d96ea057060475affcccb61a660fda22cc963838e"
+        "size_bytes": 4634,
+        "sha256": "42db232f013a77fec4b847c617ef5bd91ad66ec5b4869560af11dc3dec674193"
       },
       {
         "path": "tests/test_pipeline_timing.py",
@@ -6650,8 +8495,8 @@
       },
       {
         "path": "tools/verify_package.py",
-        "size_bytes": 4679,
-        "sha256": "834f0501417db8e7414a0933cc59579079ba7528421a574934e31cd8f936c095"
+        "size_bytes": 4480,
+        "sha256": "dd61ad62e514c16e480291a4e7d8d33e5923c3fbcfdbf25b92de6f20b41d1ab1"
       }
     ],
     "tts": [
@@ -7044,5 +8889,6 @@
   "summary": {
     "total_files": 1401,
     "total_bytes": 4277097268
-  }
+  },
+  "package_release": "finish-v1"
 }

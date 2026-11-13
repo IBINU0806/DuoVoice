@@ -1,0 +1,14 @@
+[WhisperASR] [OK] Loaded CTranslate2 model from /data/duovoice_20261112_153747/source/DuoVoice/models/ct2/phowhisper-small-int8.
+[WhisperASR] Loading openai/whisper-small (language=zh) on cpu …
+[WhisperASR] Quantization notice: unknown architecure
+[WhisperASR] [OK] Loaded in 2.2s (torch.float32).
+[NLLB] Loading facebook/nllb-200-distilled-600M …
+[NLLB] ✓ Loaded on CPU.
+[NLLB] vie_Latn→zho_Hans in 2482ms: 热量要求模型
+[NLLB] zho_Hans→vie_Latn in 2372ms: Mô hình yêu cầu nóng trước
+USB_BRIDGE_READY
+[NLLB] vie_Latn→zho_Hans in 3538ms: 雨起,起了责任.
+[NLLB] vie_Latn→zho_Hans in 2652ms: 我昨天去过学校.
+[NLLB] vie_Latn→zho_Hans in 2957ms: 机器的设备坏了.
+[NLLB] zho_Hans→vie_Latn in 2083ms: Chúng ta đã đến.
+[NLLB] zho_Hans→vie_Latn in 5432ms: Vào lúc 9 giờ sáng, tất cả công nhân sẽ tập trung tại nhà máy.

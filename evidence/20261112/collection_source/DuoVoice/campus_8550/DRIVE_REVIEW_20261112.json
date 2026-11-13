@@ -1,0 +1,353 @@
+{
+  "reviewed_date": "2026-11-12",
+  "source_folder": "https://drive.google.com/drive/folders/1T3gATZM4R_zuMwJ2uCsuXLszh5It4sdg",
+  "root_files": [
+    {
+      "id": "1CV6lHJDo85X7ZQLVVFMjjasxjGozxHiW",
+      "name": "Install SNPE on QCS6490.docx",
+      "mime_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "url": "https://docs.google.com/document/d/1CV6lHJDo85X7ZQLVVFMjjasxjGozxHiW/edit?usp=drivesdk&ouid=114543704348899246997&rtpof=true&sd=true"
+    },
+    {
+      "id": "1akS2Lc7FF_dFtGyPYBKoyn9UzmqmvTC3",
+      "name": "9. Code Sample",
+      "mime_type": "application/vnd.google-apps.folder",
+      "url": "https://drive.google.com/drive/folders/1akS2Lc7FF_dFtGyPYBKoyn9UzmqmvTC3"
+    },
+    {
+      "id": "11QwiV2W-ZcmsidS1P1t8ygdRq7cqE8Jc",
+      "name": "7. Tài liệu KIMQ",
+      "mime_type": "application/vnd.google-apps.shortcut",
+      "url": "https://drive.google.com/file/d/11QwiV2W-ZcmsidS1P1t8ygdRq7cqE8Jc/view?usp=drivesdk"
+    },
+    {
+      "id": "1OLaGJUjT9gv9o8o3jmG6Oz4dUNH7j6u5",
+      "name": "4. Box user guide and source code",
+      "mime_type": "application/vnd.google-apps.folder",
+      "url": "https://drive.google.com/drive/folders/1OLaGJUjT9gv9o8o3jmG6Oz4dUNH7j6u5"
+    },
+    {
+      "id": "1P9W9RDPGf9nV12POWzjjgzsw3VT9OuD5",
+      "name": "8. OS Images",
+      "mime_type": "application/vnd.google-apps.folder",
+      "url": "https://drive.google.com/drive/folders/1P9W9RDPGf9nV12POWzjjgzsw3VT9OuD5"
+    },
+    {
+      "id": "1X8WzmYpRHn-n7vzCHXQU5RjNGN7F_nfi",
+      "name": "7. Qualcomm Documents",
+      "mime_type": "application/vnd.google-apps.folder",
+      "url": "https://drive.google.com/drive/folders/1X8WzmYpRHn-n7vzCHXQU5RjNGN7F_nfi"
+    },
+    {
+      "id": "1XbmmWpDEL0sy_miFyv45riHL2CKaRsEg",
+      "name": "6. QT & OpenCV support",
+      "mime_type": "application/vnd.google-apps.folder",
+      "url": "https://drive.google.com/drive/folders/1XbmmWpDEL0sy_miFyv45riHL2CKaRsEg"
+    },
+    {
+      "id": "13rVlmhy9TkxxsItR6Y4DehBHhe6bbYJS",
+      "name": "5. AIBox specs",
+      "mime_type": "application/vnd.google-apps.folder",
+      "url": "https://drive.google.com/drive/folders/13rVlmhy9TkxxsItR6Y4DehBHhe6bbYJS"
+    },
+    {
+      "id": "1kaEYbgyU-qoGlADpAYBPmjcS8gr91Vey",
+      "name": "1. Videos training",
+      "mime_type": "application/vnd.google-apps.folder",
+      "url": "https://drive.google.com/drive/folders/1kaEYbgyU-qoGlADpAYBPmjcS8gr91Vey"
+    },
+    {
+      "id": "1m1lgbKkxKCVpsQINSUqbYKMOlMsldz-1",
+      "name": "Readme .txt",
+      "mime_type": "text/plain",
+      "url": "https://drive.google.com/file/d/1m1lgbKkxKCVpsQINSUqbYKMOlMsldz-1/view?usp=drivesdk"
+    }
+  ],
+  "subfolders": [
+    {
+      "folder_id": "1akS2Lc7FF_dFtGyPYBKoyn9UzmqmvTC3",
+      "files": [
+        {
+          "id": "1UcYFF3aKHN3y2UBsqcy9LXGgGnhTdAbE",
+          "name": "yolonas_onbox_20241014-20241126T083443Z-001.zip",
+          "mime_type": "application/x-zip-compressed",
+          "bytes": "283260316",
+          "url": "https://drive.google.com/file/d/1UcYFF3aKHN3y2UBsqcy9LXGgGnhTdAbE/view?usp=drivesdk",
+          "modified": "2024-11-26T08:36:08.000Z"
+        },
+        {
+          "id": "1AThaL15JF48sOmr4ZMeGcTCU_Ds8UrAe",
+          "name": "anpr_yolonas-20241126T083448Z-001.zip",
+          "mime_type": "application/x-zip-compressed",
+          "bytes": "587713449",
+          "url": "https://drive.google.com/file/d/1AThaL15JF48sOmr4ZMeGcTCU_Ds8UrAe/view?usp=drivesdk",
+          "modified": "2024-11-26T08:36:04.000Z"
+        },
+        {
+          "id": "1pjPM7XV-UyLM5EW_ULnz40Qsa_R991jo",
+          "name": "FaceRecognation.zip",
+          "mime_type": "application/x-zip-compressed",
+          "bytes": "332266780",
+          "url": "https://drive.google.com/file/d/1pjPM7XV-UyLM5EW_ULnz40Qsa_R991jo/view?usp=drivesdk",
+          "modified": "2024-11-26T08:20:08.000Z"
+        },
+        {
+          "id": "18VRnMCYP-Bnfcd3T8iRMMx8c67ZhVbBK",
+          "name": "3. Yolonas-demo",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null,
+          "url": "https://drive.google.com/drive/folders/18VRnMCYP-Bnfcd3T8iRMMx8c67ZhVbBK",
+          "modified": "2024-03-19T06:24:03.749Z"
+        },
+        {
+          "id": "1EG41RYq6GOm4AZ_6CnuZL-0RCMJ_ch78",
+          "name": "2. Code sample FR",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null,
+          "url": "https://drive.google.com/drive/folders/1EG41RYq6GOm4AZ_6CnuZL-0RCMJ_ch78",
+          "modified": "2024-03-19T06:20:01.370Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1OLaGJUjT9gv9o8o3jmG6Oz4dUNH7j6u5",
+      "files": [
+        {
+          "id": "1RLC4NCfjTo2MDskPiRsJiyIyGLyx7sYL",
+          "name": "KIMQ6490/5430",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null,
+          "url": "https://drive.google.com/drive/folders/1RLC4NCfjTo2MDskPiRsJiyIyGLyx7sYL",
+          "modified": "2026-03-25T14:34:02.389Z"
+        },
+        {
+          "id": "1UueIklWk680PF2GUyjkIDnpn4W_kuX94",
+          "name": "KIMQ8550",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null,
+          "url": "https://drive.google.com/drive/folders/1UueIklWk680PF2GUyjkIDnpn4W_kuX94",
+          "modified": "2026-03-25T14:32:43.078Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1P9W9RDPGf9nV12POWzjjgzsw3VT9OuD5",
+      "files": [
+        {
+          "id": "15vjyHgJ8pI6TNj4QtXncgDoMTC3fiJ2T",
+          "name": "Ubuntu",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null,
+          "url": "https://drive.google.com/drive/folders/15vjyHgJ8pI6TNj4QtXncgDoMTC3fiJ2T",
+          "modified": "2024-11-21T04:09:36.186Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1X8WzmYpRHn-n7vzCHXQU5RjNGN7F_nfi",
+      "files": [
+        {
+          "id": "1sHk1md4CH1rHuBbiHJkir8jHCamGEZkM",
+          "name": "Qualcomm_DCN.txt",
+          "mime_type": "text/plain",
+          "bytes": "1485",
+          "url": "https://drive.google.com/file/d/1sHk1md4CH1rHuBbiHJkir8jHCamGEZkM/view?usp=drivesdk",
+          "modified": "2024-06-27T13:22:25.000Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1XbmmWpDEL0sy_miFyv45riHL2CKaRsEg",
+      "files": [
+        {
+          "id": "1GJ076p9cAyMJ1WfP7S3MONfbWcClskK9",
+          "name": "Install_QT_OpenCV_guide.txt",
+          "mime_type": "text/plain",
+          "bytes": "2730",
+          "url": "https://drive.google.com/file/d/1GJ076p9cAyMJ1WfP7S3MONfbWcClskK9/view?usp=drivesdk",
+          "modified": "2024-05-31T04:24:18.000Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "13rVlmhy9TkxxsItR6Y4DehBHhe6bbYJS",
+      "files": [
+        {
+          "id": "12nCf11LGE5_OwI_1CRlYQa1DaysbeO0P",
+          "name": "KIMQ PRODUCTS INTRODUCTION.pdf",
+          "mime_type": "application/pdf",
+          "bytes": "4176040",
+          "url": "https://drive.google.com/file/d/12nCf11LGE5_OwI_1CRlYQa1DaysbeO0P/view?usp=drivesdk",
+          "modified": "2024-01-15T04:03:01.000Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1kaEYbgyU-qoGlADpAYBPmjcS8gr91Vey",
+      "files": [
+        {
+          "id": "1ojypOlSL4dND48Lpfm_QXcN5DDG89j2V",
+          "name": "Trao đổi về nền tích hợp AI trên nền tảng Qualcomm-20240226_090400-Meeting Recording.mp4",
+          "mime_type": "video/mp4",
+          "bytes": "389086266",
+          "url": "https://drive.google.com/file/d/1ojypOlSL4dND48Lpfm_QXcN5DDG89j2V/view?usp=drivesdk",
+          "modified": "2024-02-29T03:52:06.802Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "18VRnMCYP-Bnfcd3T8iRMMx8c67ZhVbBK",
+      "files": [
+        {
+          "id": "1zePaGgcRM_FU2UyI1-tDeEdD277O-BNAMVx1zbVzbI0",
+          "name": "Readme",
+          "mime_type": "application/vnd.google-apps.document",
+          "bytes": "2993",
+          "url": "https://docs.google.com/document/d/1zePaGgcRM_FU2UyI1-tDeEdD277O-BNAMVx1zbVzbI0/edit?usp=drivesdk",
+          "modified": "2025-04-10T02:43:55.382Z"
+        },
+        {
+          "id": "1SSazCxZkzRtlDfUcTxZ98HRaE0p7Xy_a",
+          "name": "Readme.txt",
+          "mime_type": "text/plain",
+          "bytes": "22632",
+          "url": "https://drive.google.com/file/d/1SSazCxZkzRtlDfUcTxZ98HRaE0p7Xy_a/view?usp=drivesdk",
+          "modified": "2024-04-05T07:18:49.854Z"
+        },
+        {
+          "id": "1sShda5IVgr-YtnD2yVcXWLoflCU8xR-n",
+          "name": "yolonas-demo.zip",
+          "mime_type": "application/x-zip-compressed",
+          "bytes": "7830367",
+          "url": "https://drive.google.com/file/d/1sShda5IVgr-YtnD2yVcXWLoflCU8xR-n/view?usp=drivesdk",
+          "modified": "2024-03-04T08:04:36.000Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1EG41RYq6GOm4AZ_6CnuZL-0RCMJ_ch78",
+      "files": [
+        {
+          "id": "1fuppn0tVgd03m1cxeWfh2d8yEbaIDmun",
+          "name": "hsp-aidemo-2.zip",
+          "mime_type": "application/x-zip-compressed",
+          "bytes": "185018678",
+          "url": "https://drive.google.com/file/d/1fuppn0tVgd03m1cxeWfh2d8yEbaIDmun/view?usp=drivesdk",
+          "modified": "2024-03-18T23:19:26.000Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1RLC4NCfjTo2MDskPiRsJiyIyGLyx7sYL",
+      "files": [
+        {
+          "id": "1l1Ar4MU8ugo6KChC4wuVcCPvK_jDlqpq",
+          "name": "KIMQ6490_Ubuntu_24.04_Update_Guide_EN.html",
+          "mime_type": "text/html",
+          "bytes": "325932",
+          "url": "https://drive.google.com/file/d/1l1Ar4MU8ugo6KChC4wuVcCPvK_jDlqpq/view?usp=drivesdk",
+          "modified": "2026-09-29T09:07:47.468Z"
+        },
+        {
+          "id": "1SkEkTOe569PrCgWzbXHeK8S8ue0MM-DX",
+          "name": "HSPTek-KIMQ6490-Carrier-Board-UserGuide.pdf",
+          "mime_type": "application/pdf",
+          "bytes": "2372740",
+          "url": "https://drive.google.com/file/d/1SkEkTOe569PrCgWzbXHeK8S8ue0MM-DX/view?usp=drivesdk",
+          "modified": "2026-08-11T05:11:09.327Z"
+        },
+        {
+          "id": "1bHX_-NaraWM5oRiU82mvFp8MMfmrXPGa",
+          "name": "[KIMQ6490] Provision and flash OS guide.pdf",
+          "mime_type": "application/pdf",
+          "bytes": "7619085",
+          "url": "https://drive.google.com/file/d/1bHX_-NaraWM5oRiU82mvFp8MMfmrXPGa/view?usp=drivesdk",
+          "modified": "2026-05-23T14:22:48.000Z"
+        },
+        {
+          "id": "1Clc3keGAEMR28xC4yEbbCeDaNk5CW2nm",
+          "name": "KIMQ6490 Android source code build guide.pdf",
+          "mime_type": "application/pdf",
+          "bytes": "147884",
+          "url": "https://drive.google.com/file/d/1Clc3keGAEMR28xC4yEbbCeDaNk5CW2nm/view?usp=drivesdk",
+          "modified": "2026-03-25T14:30:15.973Z"
+        },
+        {
+          "id": "1fQytvtTB7z9Tt1NtzTmNSutaQzeLXjTH",
+          "name": "KIMQ6490 Ubuntu source code build guide.pdf",
+          "mime_type": "application/pdf",
+          "bytes": "568669",
+          "url": "https://drive.google.com/file/d/1fQytvtTB7z9Tt1NtzTmNSutaQzeLXjTH/view?usp=drivesdk",
+          "modified": "2026-03-19T12:04:10.143Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "1UueIklWk680PF2GUyjkIDnpn4W_kuX94",
+      "files": [
+        {
+          "id": "18Nmq-hGtEySJGCs5ht9394uBPNZT4e0x",
+          "name": "KIMQ8550 Ubuntu 22.04 OS Update Guide.pdf",
+          "mime_type": "application/pdf",
+          "bytes": "180441",
+          "url": "https://drive.google.com/file/d/18Nmq-hGtEySJGCs5ht9394uBPNZT4e0x/view?usp=drivesdk",
+          "modified": "2026-10-07T03:48:24.613Z"
+        },
+        {
+          "id": "1WWnapmoXo8myebtkOflyol7DK3WDXAgm",
+          "name": "HSPTek-KIMQ8550-Carrier-Board-UserGuide.pdf",
+          "mime_type": "application/pdf",
+          "bytes": "2608314",
+          "url": "https://drive.google.com/file/d/1WWnapmoXo8myebtkOflyol7DK3WDXAgm/view?usp=drivesdk",
+          "modified": "2026-08-11T05:06:59.132Z"
+        },
+        {
+          "id": "1yzXCeKBUMan-3YAwhV4FqDUq60ZtG7ia",
+          "name": "KIMQ8550 UPDATE OS BY FASTBOOT.pdf",
+          "mime_type": "application/pdf",
+          "bytes": "75395",
+          "url": "https://drive.google.com/file/d/1yzXCeKBUMan-3YAwhV4FqDUq60ZtG7ia/view?usp=drivesdk",
+          "modified": "2026-05-23T06:45:27.000Z"
+        },
+        {
+          "id": "1sq7Tap6df8ZOwmuyBgB2rmZrXRxTbe91",
+          "name": "KIMQ8550 Ubuntu source code build guide.pdf",
+          "mime_type": "application/pdf",
+          "bytes": "389888",
+          "url": "https://drive.google.com/file/d/1sq7Tap6df8ZOwmuyBgB2rmZrXRxTbe91/view?usp=drivesdk",
+          "modified": "2026-03-25T14:31:24.000Z"
+        }
+      ]
+    },
+    {
+      "folder_id": "15vjyHgJ8pI6TNj4QtXncgDoMTC3fiJ2T",
+      "files": [
+        {
+          "id": "1-8NP0sn_LSnTWUUKofw2yscwl9PvfJ5y",
+          "name": "1.0.1",
+          "mime_type": "application/vnd.google-apps.folder",
+          "bytes": null,
+          "url": "https://drive.google.com/drive/folders/1-8NP0sn_LSnTWUUKofw2yscwl9PvfJ5y",
+          "modified": "2024-11-21T04:09:42.544Z"
+        }
+      ]
+    }
+  ],
+  "empty_leaf": {
+    "id": "1-8NP0sn_LSnTWUUKofw2yscwl9PvfJ5y",
+    "path": "8. OS Images/Ubuntu/1.0.1",
+    "visible_children": 0
+  },
+  "limitations": [
+    "7. Tài liệu KIMQ is a shortcut; connector metadata did not expose target and content fetch returned HTTP 403.",
+    "Training MP4 and vision ZIPs inventoried; video not watched and full archive code not audited. Vision demos are not DuoVoice runtime dependencies.",
+    "KIMQ6490/5430 update/build documentation inventoried; not applied to QCS8550.",
+    "Drive title search did not find the template; recovered its native Docs URL from the Brief PDF hyperlink, read all tabs, and confirmed the same section 1-4 requirements: https://docs.google.com/document/d/1XIet4NzISCvfNRYsF06FWkEordVJetCbqiCZlrIRUtg/edit"
+  ],
+  "findings": {
+    "board_guide": "KIMQ8550: Ubuntu22.04,16GB RAM,128GB UFS,USB-C ADB/DP display,micro-USB console115200,ARM64/Hexagonv73",
+    "sdk_mismatch": "Root QCS6490 SNPE document/old Yolonas README use Hexagonv68; use KIMQ8550-specific guide v73. SDK version shown in PDF is an example, not confirmed runtime.",
+    "qt_opencv": "QT/OpenCV guide supports vision/GStreamer; not required by CLI speech translation.",
+    "os_images": "Do not flash/rebuild OS for application testing; October2026 QDL guide warns device data erased."
+  }
+}

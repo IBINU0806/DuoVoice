@@ -1,0 +1,9 @@
+{
+  "scope": "Laptop microphone/playback; ASR/NMT/Piper on box CPU",
+  "input": "manual utterance boundaries, mono float32 LE 16000 Hz",
+  "output_sample_rate": 24000,
+  "transport": "ADB USB forwarded localhost TCP",
+  "script_sha256": "1867ca9f81750b1d4963c7245819e3f62e026c383dfa4158681d4ccb00f014ed",
+  "pack_manifest_sha256": "9be308a8959444c8e03fa7ae24606b338df1f015802c8e525efb02a51b25427d",
+  "not_the_original_direct_box_audio_demo": true
+}

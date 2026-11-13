@@ -1,0 +1,51 @@
+KIỂM TRA VIDEO DRIVE VÀ BENCHMARK — 13/11/2026
+
+Kết luận: Đủ dữ liệu để bắt đầu điền Prototype. Chưa đủ cơ sở đánh dấu toàn bộ hồ sơ đã hoàn chỉnh để nộp.
+
+Nguồn:
+Video: https://drive.google.com/file/d/17NXBCjT43I7KOEQgWYObaI0dUttMX2ui/view
+Benchmark: https://drive.google.com/file/d/1GRKazAEtSHhFi9hmjMQZNA7yz0Hfxtg6/view
+Chi tiết, phép tính và SHA-256: REVIEW.json trong cùng thư mục.
+
+1. Video
+- Tên: Thiết kế chưa có tên.mp4. Dài 33 phút 04,81 giây; 1920x1080, 30 fps; có luồng âm thanh AAC stereo.
+- Đã kiểm tra khung hình theo các mốc xuyên suốt video, phần đầu/cuối dày hơn và các ảnh đầy đủ độ phân giải. Đã giải mã âm thanh và dùng ASR hỗ trợ trên ba đoạn tổng cộng 140 giây. Đây không phải chứng nhận đã nghe/chấm chất lượng toàn bộ video hay xác thực video nguyên bản không cắt dựng.
+- Khoảng 00:18: run_offline.bat khởi chạy từ D:/duovoice/OneVoice_New, ghi Local PC Runtime. Giao diện cũng hiển thị LOCAL PC RUNTIME. Đây là demo PC; chưa có bằng chứng AIBox thực hiện inference trong video này.
+- Khoảng 02:00: câu dịch khớp bản ghi số 4 trong JSON. Khoảng 32:58: câu cuối và ASR/NMT/TTS/total khớp bản ghi số 104. Đây là căn cứ liên kết hai file; chưa đối chiếu riêng từng bản ghi với timestamp video.
+- Có hoạt động dịch Việt–Trung hai chiều trong các mốc đã kiểm tra.
+- Khoảng 00:13: lệnh là ping 8888, Windows phân giải thành 0.0.34.184 và báo General failure. Không phải ping 8.8.8.8. Dù ping đúng địa chỉ mà lỗi cũng chưa chứng minh đã tắt kết nối mạng.
+- Trong phần mở đầu đã kiểm tra chưa thấy thao tác tắt Wi-Fi/Ethernet hoặc bật chế độ máy bay. Nhãn XỬ LÝ OFFLINE cũng không tự chứng minh mạng đã ngắt.
+- Brief mục 7.1 yêu cầu cảnh tắt kết nối ngay trước demo, trong video không cắt dựng. Cần có bản quay đáp ứng yêu cầu này trước khi khẳng định đủ evidence offline.
+
+2. Benchmark GUI mới
+- 104 bản ghi kết quả/đoạn dịch: 51 Việt→Trung, 53 Trung→Việt. Không tự suy ra 104 câu đầu vào độc lập hay tỷ lệ thành công 100% vì file xuất kết quả có thể không chứa lần lỗi.
+- Toàn bộ input_type=live_microphone, playback_started=true, physical_device_e2e=false.
+- Lưu ý: physical_device_e2e được đặt false trong pipeline hiện có, nên riêng cờ này không đủ kết luận thiết bị. Căn cứ PC là phần khởi chạy và nhãn giao diện trong video.
+- Ngắt lời theo VAD → tạo xong waveform: trung bình 8,556 giây; trung vị 8,563 giây; P95 12,162 giây; lớn nhất 13,875 giây.
+- Ngắt lời → bắt đầu playback theo ước tính driver: trung bình 8,261 giây; P95 11,155 giây. Không phải độ trễ đo âm thanh thực tế tại loa.
+- Có bật TTS cache; 5/104 bản ghi có chunk wav_cache. Không mô tả toàn bộ số liệu TTS là chạy không cache.
+- JSON không chứa phép đo peak RAM/VRAM, kích thước/hash model, thông số phần cứng, source commit hoặc log giám sát mạng.
+- File tải từ Drive giống hoàn toàn file Word/Phase 3/benchmark_gui_1794549029.json tại laptop (SHA-256 đã đối chiếu).
+
+3. Translation quality
+- Có transcript và bản dịch để kiểm tra, nhưng chưa có điểm đánh giá chất lượng được xác nhận.
+- Ví dụ bản ghi 2: “sổ bàn sao ca và bản theo dõi” bị dịch thành “星际表” (bảng liên sao), có sai lệch nghĩa rõ rệt ngay khi chỉ so văn bản đầu vào ASR với bản dịch.
+- Bản ghi 104: ý đánh dấu nguyên nhân chưa xác định bị dịch với cụm “我会毁原因” (tôi sẽ phá hủy nguyên nhân), sai nghĩa.
+- Đây là nhận xét đối chiếu văn bản ASR–bản dịch; chưa phải chấm ASR so với lời nói gốc hay điểm chất lượng voice-to-voice toàn bộ phiên.
+- Bộ quality_review.csv của AIBox đang có 20 mẫu chưa được đánh giá. Cần hoàn thành dựa trên lời nói/tham chiếu gốc; không lấy số lượt có output làm độ chính xác dịch.
+
+4. Bộ AIBox ngày 12/11 đã lưu
+- Ba phiên: 24/24, 23/24, 22/24; tổng 69/72 lượt đầu vào chạy thành công, gồm warm-up. Có 3 lỗi cần giữ nguyên trong hồ sơ.
+- Latency steady theo đoạn hợp lệ: 63 đoạn, trung bình 17,788 giây; P95 29,903 giây; mốc đo VAD end → full waveform. Không gộp với 104 bản ghi PC.
+- Tài nguyên model: 3.831.957.230 byte (~3,83 GB); peak RSS lấy mẫu cả cây tiến trình: 6.652.149.760 byte (~6,20 GiB); VRAM chưa đo.
+- Năm báo cáo JSON và Table 3 có sẵn tại campus_results_20261112_reviewed/results/evidence_20261112_155733.
+- DSP là profile thành phần riêng: Piper qua kiểm tra số học, ASR encoder không qua. Không mô tả pipeline đầy đủ chạy DSP/NPU.
+
+5. Dùng khi điền Prototype
+- Phần 1: ghi đúng bản demo PC và phần cứng PC thực tế; mã nguồn/commit, phiên bản cần khớp gói nộp. Đường dẫn OneVoice_New trong video chưa được đối chiếu với source hiện tại vì không có thư mục này trên máy đang kiểm tra.
+- Phần 2: điền link video, thời lượng và timestamp có căn cứ. Chưa ghi một timestamp “network disconnected” khi chưa có cảnh chứng minh.
+- Phần 3: khớp gói cài offline, model, dependencies, cấu hình và hướng dẫn với đúng bản PC; mô tả nhánh AIBox riêng. Brief cho phép phần cứng do đội tự chuẩn bị, không bắt buộc mọi demo phải dùng AIBox.
+- Phần 4: dùng số latency PC với định nghĩa mốc đo; model size và peak memory AIBox chỉ ghi dưới nhãn AIBox. Các số tương ứng PC còn cần evidence riêng nếu chọn PC làm bản nộp chính.
+- Hoàn thiện đánh giá chất lượng, phiên bản/gói offline và quyền truy cập bài nộp trước khi chốt hồ sơ. Giữ nguyên file gốc và các lỗi đo được.
+
+Không thay đổi video, JSON benchmark, báo cáo AIBox hay template gốc trong lần kiểm tra này.

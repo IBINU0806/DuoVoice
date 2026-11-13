@@ -1,0 +1,311 @@
+{
+  "requested_backend": "DSP",
+  "passed": false,
+  "components": {
+    "piper_vi_vocoder": {
+      "command": [
+        "/data/duovoice_20261112_153747/sdk/qairt/2.52.0.261104/bin/aarch64-oe-linux-gcc11.2/snpe-net-run",
+        "--container",
+        "/data/duovoice_20261112_153747/deployment/snpe/piper_vi_vocoder/model_int8_io.dlc",
+        "--input_list",
+        "eval.txt",
+        "--use_dsp",
+        "--profiling_level",
+        "detailed",
+        "--output_dir",
+        "/data/duovoice_20261112_153747/results/native_20261112_165920/piper_vi_vocoder/native_outputs"
+      ],
+      "measurement": {
+        "schema": 1,
+        "started_at_utc": "2026-11-12T09:59:35.836592+00:00",
+        "ended_at_utc": "2026-11-12T09:59:39.435999+00:00",
+        "duration_s": 3.598,
+        "command": [
+          "/data/duovoice_20261112_153747/sdk/qairt/2.52.0.261104/bin/aarch64-oe-linux-gcc11.2/snpe-net-run",
+          "--container",
+          "/data/duovoice_20261112_153747/deployment/snpe/piper_vi_vocoder/model_int8_io.dlc",
+          "--input_list",
+          "eval.txt",
+          "--use_dsp",
+          "--profiling_level",
+          "detailed",
+          "--output_dir",
+          "/data/duovoice_20261112_153747/results/native_20261112_165920/piper_vi_vocoder/native_outputs"
+        ],
+        "exit_code": 0,
+        "source_sha256_before": {
+          "command_script": {},
+          "runtime_modules": {
+            "pipeline.py": "b2d69c301fc026c6a481a9259c7dad417e78bf9ed783927dad61c280ad19988f",
+            "config.py": "55b53b40ada5a09c9c81425e5a9fb84c2255af16a57ba524e0d19f9870ec5d2d",
+            "asr/whisper.py": "a2e3f22e49f38ed0c411051ef051c757744302b3dfab52c0981625756303326b",
+            "asr/phowhisper.py": "764f0f71b3baabf597cfb71dba4f60025669f59068d694cdd58592687ae8046f",
+            "nmt/nllb.py": "fbeee63b8a61f62ca2905358ee39d8afd41beded5d1e6a5c7c125744cfa44f2a",
+            "tts/cosyvoice.py": "7326b0cad604caa4589047ea1d5eacdcf0179aebd80a60fa79d97afbacaa0bf1",
+            "audio/preprocess.py": "b8471837d703205307e25fa837343854bac7fd42967a1f7717309b37fb54cf43",
+            "audio/aec.py": "5c4795fe51187013c571d171a8e2853311980745967d427bd366f912d79ff893",
+            "audio/playback.py": "279ba6563a2f45ce65da3683fb85b6ab1c35c75c7b34dca68eb2fa5e203d5836"
+          }
+        },
+        "source_sha256_after": {
+          "command_script": {},
+          "runtime_modules": {
+            "pipeline.py": "b2d69c301fc026c6a481a9259c7dad417e78bf9ed783927dad61c280ad19988f",
+            "config.py": "55b53b40ada5a09c9c81425e5a9fb84c2255af16a57ba524e0d19f9870ec5d2d",
+            "asr/whisper.py": "a2e3f22e49f38ed0c411051ef051c757744302b3dfab52c0981625756303326b",
+            "asr/phowhisper.py": "764f0f71b3baabf597cfb71dba4f60025669f59068d694cdd58592687ae8046f",
+            "nmt/nllb.py": "fbeee63b8a61f62ca2905358ee39d8afd41beded5d1e6a5c7c125744cfa44f2a",
+            "tts/cosyvoice.py": "7326b0cad604caa4589047ea1d5eacdcf0179aebd80a60fa79d97afbacaa0bf1",
+            "audio/preprocess.py": "b8471837d703205307e25fa837343854bac7fd42967a1f7717309b37fb54cf43",
+            "audio/aec.py": "5c4795fe51187013c571d171a8e2853311980745967d427bd366f912d79ff893",
+            "audio/playback.py": "279ba6563a2f45ce65da3683fb85b6ab1c35c75c7b34dca68eb2fa5e203d5836"
+          }
+        },
+        "source_unchanged_during_run": true,
+        "process_tree_peak_rss_bytes": 158318592,
+        "sample_interval_ms": 100,
+        "rss_sample_count": 31,
+        "rss_measurement_caveat": "Sampled process and descendants RSS; brief peaks between samples may be missed.",
+        "nvidia_vram": {
+          "status": "unavailable: no valid process memory sample",
+          "requested": false,
+          "tool": "nvidia-smi --query-compute-apps=pid,used_gpu_memory --format=csv,noheader,nounits",
+          "sample_interval_ms": 1000,
+          "attempts": 0,
+          "valid_samples": 0,
+          "peak_process_tree_bytes": null,
+          "caveat": "Compute-process allocations only; WDDM or unsupported drivers may omit memory. Integrated/shared GPU memory not measured. Probe overhead may affect timing."
+        },
+        "minimum_system_available_ram_bytes": 14899105792,
+        "host": {
+          "os": "Linux-5.15.170-qki-consolidate+-aarch64-with-glibc2.35",
+          "python": "3.10.12 (main, Jun 22 2026, 18:55:27) [GCC 11.4.0]",
+          "cpu": "aarch64",
+          "logical_cpu_count": 6,
+          "total_ram_bytes": 15925981184,
+          "gpu": "unknown (not queried)"
+        },
+        "offline_environment_requested": true,
+        "python_network_guard_enabled": false,
+        "network_disconnected_verified": false,
+        "credential_env_vars_removed": [],
+        "network_guard_scope": "Child Python socket connect/connect_ex/sendto, sendmsg where supported, and getaddrinfo/gethostbyname/gethostbyname_ex; native libraries and spawned processes may bypass it.",
+        "stdout_file": "/data/duovoice_20261112_153747/results/native_20261112_165920/piper_vi_vocoder/measurement/stdout.log",
+        "stderr_file": "/data/duovoice_20261112_153747/results/native_20261112_165920/piper_vi_vocoder/measurement/stderr.log"
+      },
+      "passed": true,
+      "profiles": [
+        {
+          "runtimes": [
+            "DSP"
+          ],
+          "layer_count": 162,
+          "layer_timing_units": [
+            "cycles"
+          ],
+          "total_inference_us": 45400.0,
+          "exclusive_dsp_verified": true,
+          "scope": "SDK model component inference, not voice-to-voice pipeline latency",
+          "source_profile": "campus_results_20261112_native_original\\piper_vi_vocoder\\profile_00.txt",
+          "source_sha256": "c5dd4e19f1e161acc561c88e7f5bc2a581905a852660f95af3fba13ad2474e1b",
+          "diagview_exit_code": 0
+        },
+        {
+          "runtimes": [
+            "DSP"
+          ],
+          "layer_count": 162,
+          "layer_timing_units": [
+            "cycles"
+          ],
+          "total_inference_us": 45400.0,
+          "exclusive_dsp_verified": true,
+          "scope": "SDK model component inference, not voice-to-voice pipeline latency",
+          "source_profile": "campus_results_20261112_native_original\\piper_vi_vocoder\\profile_01.txt",
+          "source_sha256": "c5dd4e19f1e161acc561c88e7f5bc2a581905a852660f95af3fba13ad2474e1b",
+          "diagview_exit_code": 0
+        }
+      ],
+      "parity": {
+        "passed": true,
+        "relative_rmse_limit": 0.25,
+        "outputs": {
+          "output": [
+            {
+              "passed": true,
+              "relative_rmse": 0.11513219308863006,
+              "max_abs_error": 0.12832935899496078
+            },
+            {
+              "passed": true,
+              "relative_rmse": 0.10028085906669798,
+              "max_abs_error": 0.11065322812646627
+            }
+          ]
+        }
+      },
+      "parity_scope": "Element order preserved by converter --preserve_io; Piper DLC adds only singleton output axes. Numerical screen, not ASR/speech quality."
+    },
+    "asr_encoder": {
+      "command": [
+        "/data/duovoice_20261112_153747/sdk/qairt/2.52.0.261104/bin/aarch64-oe-linux-gcc11.2/snpe-net-run",
+        "--container",
+        "/data/duovoice_20261112_153747/deployment/snpe/asr_encoder/model_int8_io.dlc",
+        "--input_list",
+        "eval.txt",
+        "--use_dsp",
+        "--profiling_level",
+        "detailed",
+        "--output_dir",
+        "/data/duovoice_20261112_153747/results/native_20261112_165920/asr_encoder/native_outputs"
+      ],
+      "measurement": {
+        "schema": 1,
+        "started_at_utc": "2026-11-12T09:59:39.673571+00:00",
+        "ended_at_utc": "2026-11-12T09:59:51.688076+00:00",
+        "duration_s": 12.013,
+        "command": [
+          "/data/duovoice_20261112_153747/sdk/qairt/2.52.0.261104/bin/aarch64-oe-linux-gcc11.2/snpe-net-run",
+          "--container",
+          "/data/duovoice_20261112_153747/deployment/snpe/asr_encoder/model_int8_io.dlc",
+          "--input_list",
+          "eval.txt",
+          "--use_dsp",
+          "--profiling_level",
+          "detailed",
+          "--output_dir",
+          "/data/duovoice_20261112_153747/results/native_20261112_165920/asr_encoder/native_outputs"
+        ],
+        "exit_code": 0,
+        "source_sha256_before": {
+          "command_script": {},
+          "runtime_modules": {
+            "pipeline.py": "b2d69c301fc026c6a481a9259c7dad417e78bf9ed783927dad61c280ad19988f",
+            "config.py": "55b53b40ada5a09c9c81425e5a9fb84c2255af16a57ba524e0d19f9870ec5d2d",
+            "asr/whisper.py": "a2e3f22e49f38ed0c411051ef051c757744302b3dfab52c0981625756303326b",
+            "asr/phowhisper.py": "764f0f71b3baabf597cfb71dba4f60025669f59068d694cdd58592687ae8046f",
+            "nmt/nllb.py": "fbeee63b8a61f62ca2905358ee39d8afd41beded5d1e6a5c7c125744cfa44f2a",
+            "tts/cosyvoice.py": "7326b0cad604caa4589047ea1d5eacdcf0179aebd80a60fa79d97afbacaa0bf1",
+            "audio/preprocess.py": "b8471837d703205307e25fa837343854bac7fd42967a1f7717309b37fb54cf43",
+            "audio/aec.py": "5c4795fe51187013c571d171a8e2853311980745967d427bd366f912d79ff893",
+            "audio/playback.py": "279ba6563a2f45ce65da3683fb85b6ab1c35c75c7b34dca68eb2fa5e203d5836"
+          }
+        },
+        "source_sha256_after": {
+          "command_script": {},
+          "runtime_modules": {
+            "pipeline.py": "b2d69c301fc026c6a481a9259c7dad417e78bf9ed783927dad61c280ad19988f",
+            "config.py": "55b53b40ada5a09c9c81425e5a9fb84c2255af16a57ba524e0d19f9870ec5d2d",
+            "asr/whisper.py": "a2e3f22e49f38ed0c411051ef051c757744302b3dfab52c0981625756303326b",
+            "asr/phowhisper.py": "764f0f71b3baabf597cfb71dba4f60025669f59068d694cdd58592687ae8046f",
+            "nmt/nllb.py": "fbeee63b8a61f62ca2905358ee39d8afd41beded5d1e6a5c7c125744cfa44f2a",
+            "tts/cosyvoice.py": "7326b0cad604caa4589047ea1d5eacdcf0179aebd80a60fa79d97afbacaa0bf1",
+            "audio/preprocess.py": "b8471837d703205307e25fa837343854bac7fd42967a1f7717309b37fb54cf43",
+            "audio/aec.py": "5c4795fe51187013c571d171a8e2853311980745967d427bd366f912d79ff893",
+            "audio/playback.py": "279ba6563a2f45ce65da3683fb85b6ab1c35c75c7b34dca68eb2fa5e203d5836"
+          }
+        },
+        "source_unchanged_during_run": true,
+        "process_tree_peak_rss_bytes": 847384576,
+        "sample_interval_ms": 100,
+        "rss_sample_count": 105,
+        "rss_measurement_caveat": "Sampled process and descendants RSS; brief peaks between samples may be missed.",
+        "nvidia_vram": {
+          "status": "unavailable: no valid process memory sample",
+          "requested": false,
+          "tool": "nvidia-smi --query-compute-apps=pid,used_gpu_memory --format=csv,noheader,nounits",
+          "sample_interval_ms": 1000,
+          "attempts": 0,
+          "valid_samples": 0,
+          "peak_process_tree_bytes": null,
+          "caveat": "Compute-process allocations only; WDDM or unsupported drivers may omit memory. Integrated/shared GPU memory not measured. Probe overhead may affect timing."
+        },
+        "minimum_system_available_ram_bytes": 14142119936,
+        "host": {
+          "os": "Linux-5.15.170-qki-consolidate+-aarch64-with-glibc2.35",
+          "python": "3.10.12 (main, Jun 22 2026, 18:55:27) [GCC 11.4.0]",
+          "cpu": "aarch64",
+          "logical_cpu_count": 6,
+          "total_ram_bytes": 15925981184,
+          "gpu": "unknown (not queried)"
+        },
+        "offline_environment_requested": true,
+        "python_network_guard_enabled": false,
+        "network_disconnected_verified": false,
+        "credential_env_vars_removed": [],
+        "network_guard_scope": "Child Python socket connect/connect_ex/sendto, sendmsg where supported, and getaddrinfo/gethostbyname/gethostbyname_ex; native libraries and spawned processes may bypass it.",
+        "stdout_file": "/data/duovoice_20261112_153747/results/native_20261112_165920/asr_encoder/measurement/stdout.log",
+        "stderr_file": "/data/duovoice_20261112_153747/results/native_20261112_165920/asr_encoder/measurement/stderr.log"
+      },
+      "passed": false,
+      "profiles": [
+        {
+          "runtimes": [
+            "DSP"
+          ],
+          "layer_count": 425,
+          "layer_timing_units": [
+            "cycles"
+          ],
+          "total_inference_us": 252254.0,
+          "exclusive_dsp_verified": true,
+          "scope": "SDK model component inference, not voice-to-voice pipeline latency",
+          "source_profile": "campus_results_20261112_native_original\\asr_encoder\\profile_00.txt",
+          "source_sha256": "1c8f634b1477a300525dd617b6a12966d7aef2143b78b96b080db3324e4b9b9c",
+          "diagview_exit_code": 0
+        },
+        {
+          "runtimes": [
+            "DSP"
+          ],
+          "layer_count": 425,
+          "layer_timing_units": [
+            "cycles"
+          ],
+          "total_inference_us": 252254.0,
+          "exclusive_dsp_verified": true,
+          "scope": "SDK model component inference, not voice-to-voice pipeline latency",
+          "source_profile": "campus_results_20261112_native_original\\asr_encoder\\profile_01.txt",
+          "source_sha256": "1c8f634b1477a300525dd617b6a12966d7aef2143b78b96b080db3324e4b9b9c",
+          "diagview_exit_code": 0
+        }
+      ],
+      "parity": {
+        "passed": false,
+        "relative_rmse_limit": 0.25,
+        "outputs": {
+          "encoder_hidden_states": [
+            {
+              "passed": false,
+              "relative_rmse": 0.819968889285632,
+              "max_abs_error": 37.57584285736084
+            },
+            {
+              "passed": false,
+              "relative_rmse": 0.8193202418724003,
+              "max_abs_error": 51.122042655944824
+            }
+          ]
+        }
+      },
+      "parity_scope": "Element order preserved by converter --preserve_io; Piper DLC adds only singleton output axes. Numerical screen, not ASR/speech quality."
+    }
+  },
+  "pipeline_e2e": false,
+  "sdk": "2.52.0.261104",
+  "errors": [],
+  "network": {
+    "required": true,
+    "sample_interval_s": 2,
+    "samples": 9,
+    "failed_samples": 0,
+    "monitor_error": null,
+    "all_observed_disconnected": true,
+    "video_disconnection_proof": "pending separate operator-supplied video"
+  },
+  "analysis_provenance": {
+    "original_summary_sha256": "edadf1da2c28478a3bfdb2ebd5f7de5ea93cb88a4d0a3efe504f567b617747f3",
+    "parser_sha256": "93f49c5ad0789eb6b2c990de8a663d295f15b199e302fe8794eff2dab54b5baf",
+    "note": "Reparsed original layer cycle counters; total inference remains microseconds. Original raw logs/summary preserved. Model, outputs, parity and thresholds unchanged."
+  }
+}

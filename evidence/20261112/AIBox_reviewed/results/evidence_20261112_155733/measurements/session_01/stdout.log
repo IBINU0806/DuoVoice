@@ -1,0 +1,88 @@
+[WhisperASR] [OK] Loaded CTranslate2 model from /data/duovoice_20261112_153747/source/DuoVoice/models/ct2/phowhisper-small-int8.
+[WhisperASR] Loading openai/whisper-small (language=zh) on cpu …
+[WhisperASR] Quantization notice: unknown architecure
+[WhisperASR] [OK] Loaded in 2.0s (torch.float32).
+[NLLB] Loading facebook/nllb-200-distilled-600M …
+[NLLB] ✓ Loaded on CPU.
+[NLLB] vie_Latn→zho_Hans in 2738ms: 热量要求模型
+[NLLB] zho_Hans→vie_Latn in 2461ms: Mô hình yêu cầu nóng trước
+[ASR] buf=44160 samp (2.76s), rms=0.05623, floor=0.00160, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 3661ms: 你看过这些公寓的房子.
+0001 vi-zh/VM-0244: 1 segment(s), ok
+[ASR] buf=25003 samp (1.56s), rms=0.11255, floor=0.00076, speech=True, sil=0/7200
+[ASR] buf=63403 samp (3.96s), rms=0.05415, floor=0.00076, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 4358ms: Tôi thường uống cà phê hoặc ăn gì đó khi nghỉ ngơi.
+0002 zh-vi/VM-2129: 1 segment(s), ok
+[ASR] buf=36480 samp (2.28s), rms=0.01099, floor=0.00052, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 3557ms: 今晚吃完饭,我看电视.
+0003 vi-zh/VM-7843: 1 segment(s), ok
+[ASR] buf=10774 samp (0.67s), rms=0.02074, floor=0.00023, speech=True, sil=0/7200
+[ASR] buf=49174 samp (3.07s), rms=0.23163, floor=0.00023, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 4690ms: Tôi thường xem TV hoặc chơi máy tính trong thời gian rảnh.
+0004 zh-vi/VM-5573: 1 segment(s), ok
+[ASR] buf=33600 samp (2.10s), rms=0.06867, floor=0.00024, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 3859ms: 你看过这些公寓的房子.
+0005 vi-zh/VM-0244: 1 segment(s), ok
+[ASR] buf=14443 samp (0.90s), rms=0.09272, floor=0.00014, speech=True, sil=0/7200
+[ASR] buf=52843 samp (3.30s), rms=0.04481, floor=0.00014, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 4523ms: Tôi thường uống cà phê hoặc ăn gì đó khi nghỉ ngơi.
+0006 zh-vi/VM-2129: 1 segment(s), ok
+[ASR] buf=25920 samp (1.62s), rms=0.00599, floor=0.00040, speech=True, sil=0/7200
+[ASR] buf=64320 samp (4.02s), rms=0.00000, floor=0.00040, speech=True, sil=1920/7200
+[NLLB] vie_Latn→zho_Hans in 3661ms: 今晚吃完饭,我看电视.
+0007 vi-zh/VM-7843: 1 segment(s), ok
+[ASR] buf=38614 samp (2.41s), rms=0.02493, floor=0.00018, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 4782ms: Tôi thường xem TV hoặc chơi máy tính trong thời gian rảnh.
+0008 zh-vi/VM-5573: 1 segment(s), ok
+[ASR] buf=23040 samp (1.44s), rms=0.03067, floor=0.00029, speech=True, sil=0/7200
+[ASR] buf=14400 samp (0.90s), rms=0.00733, floor=0.00035, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 3654ms: 我吃完饭,我经常走路.
+[NLLB] vie_Latn→zho_Hans in 3930ms: 有时,我会想和朋友一起度过.
+0009 vi-zh/VM-0815: 2 segment(s), ok
+[ASR] buf=14955 samp (0.93s), rms=0.16471, floor=0.00012, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 3122ms: Anh học tiếng Trung trong bao nhiêu năm?
+0010 zh-vi/VM-9698: 1 segment(s), ok
+[ASR] buf=21184 samp (1.32s), rms=0.28926, floor=0.00013, speech=True, sil=0/7200
+[ASR] buf=59584 samp (3.72s), rms=0.00000, floor=0.00013, speech=True, sil=960/7200
+[NLLB] vie_Latn→zho_Hans in 4661ms: 我通常在休息时喝一杯咖啡或吃一些东西.
+0011 vi-zh/VM-2129: 1 segment(s), ok
+[ASR] buf=37920 samp (2.37s), rms=0.06450, floor=0.00009, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 5378ms: Ngày Chủ nhật, chúng ta sẽ đi xem quần áo của họ thế nào.
+0012 zh-vi/VM-7523: 1 segment(s), ok
+[ASR] buf=29280 samp (1.83s), rms=0.03424, floor=0.00039, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 2796ms: 这条河水很清洁.
+0013 vi-zh/VM-7703: 1 segment(s), ok
+[ASR] buf=25184 samp (1.57s), rms=0.07287, floor=0.00015, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 4019ms: Công ty của chúng tôi có khoảng 150 nhân viên.
+0014 zh-vi/VM-8608: 1 segment(s), ok
+[ASR] buf=17824 samp (1.11s), rms=0.10844, floor=0.00005, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 2006ms: 你还想要什么?
+0015 vi-zh/VM-0430: 1 segment(s), ok
+[ASR] buf=26400 samp (1.65s), rms=0.11454, floor=0.00003, speech=True, sil=0/7200
+[ASR] buf=64800 samp (4.05s), rms=0.11876, floor=0.00003, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 6065ms: Sau bữa ăn, tôi thường đi bộ và thỉnh thoảng trò chuyện với bạn bè.
+0016 zh-vi/VM-0815: 1 segment(s), ok
+[ASR] buf=35872 samp (2.24s), rms=0.25266, floor=0.00001, speech=True, sil=0/7200
+[ASR] buf=74272 samp (4.64s), rms=0.00000, floor=0.00001, speech=True, sil=7200/7200
+[NLLB] vie_Latn→zho_Hans in 4694ms: 我在工作的时候,她在家里和朋友一起聊.
+0017 vi-zh/VM-0571: 1 segment(s), ok
+[ASR] buf=43840 samp (2.74s), rms=0.00000, floor=0.00003, speech=True, sil=6720/7200
+[NLLB] zho_Hans→vie_Latn in 4497ms: Đưa nay, chúng tôi có lớp học tiếng Trung.
+0018 zh-vi/VM-4114: 1 segment(s), ok
+[NLLB] vie_Latn→zho_Hans in 2929ms: 你想喝一杯咖啡吗?
+0019 vi-zh/VM-5021: 1 segment(s), ok
+[ASR] buf=10434 samp (0.65s), rms=0.24083, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 2466ms: Khi nào anh sẽ trở lại?
+0020 zh-vi/VM-7195: 1 segment(s), ok
+[ASR] buf=22816 samp (1.43s), rms=0.22488, floor=0.00001, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 3050ms: 你的妹妹做什么工作.
+0021 vi-zh/VM-5074: 1 segment(s), ok
+[ASR] buf=30176 samp (1.89s), rms=0.00002, floor=0.00001, speech=True, sil=4800/7200
+[NLLB] zho_Hans→vie_Latn in 2380ms: Bạn đã xem phim chưa?
+0022 zh-vi/VM-6376: 1 segment(s), ok
+[ASR] buf=41760 samp (2.61s), rms=0.00581, floor=0.00009, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 5572ms: 学习中文语言是相对困难的,但令人兴奋的.
+0023 vi-zh/VM-5408: 1 segment(s), ok
+[NLLB] zho_Hans→vie_Latn in 2299ms: Anh muốn gì khác?
+0024 zh-vi/VM-0430: 1 segment(s), ok
+Benchmark complete; 24/24 inputs

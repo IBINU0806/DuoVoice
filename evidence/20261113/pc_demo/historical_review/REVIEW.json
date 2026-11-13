@@ -1,0 +1,181 @@
+{
+  "review_date": "2026-11-13",
+  "drive_folder": "https://drive.google.com/drive/folders/1pYAVts2yKUgb304f-d5lXDbTJ8Vq1-Gp",
+  "video": {
+    "url": "https://drive.google.com/file/d/17NXBCjT43I7KOEQgWYObaI0dUttMX2ui/view",
+    "name": "Thi?t k? ch?a c? t?n.mp4",
+    "size_bytes": 139241286,
+    "sha256": "4aaef51bc5a76c7eee00b319a7a81027e7d19ec407b545b0b52162814199b5c4",
+    "duration_seconds": 1984.81,
+    "dimensions": "1920x1080",
+    "fps": 30,
+    "audio": "AAC stereo 48000 Hz",
+    "inspection_scope": "Sampled frames across the timeline at 60-second intervals, opening 90 seconds and closing 35 seconds at 3-second intervals, selected full-resolution frames, decoded audio and automatic ASR on 140 seconds of audio. Not a full real-time listening review, an acoustic latency measurement or an authenticity certification.",
+    "observations": [
+      {
+        "time_seconds": 0,
+        "detail": "OBS display capture at Windows desktop."
+      },
+      {
+        "time_seconds": 13,
+        "detail": "Terminal command ping 8888 resolves to 0.0.34.184, reports General failure. This is not a ping of 8.8.8.8 and does not prove Wi-Fi/Ethernet disabled."
+      },
+      {
+        "time_seconds": 18,
+        "detail": "run_offline.bat displays Phase 3 Prototype Submission - Local PC Runtime, from D:/duovoice/OneVoice_New."
+      },
+      {
+        "time_seconds": 120,
+        "detail": "Vietnamese transcript and Chinese translation match GUI JSON row 4; visible ASR 3705ms/NMT 2289ms/TTS 354ms/total8297ms."
+      },
+      {
+        "time_seconds": 1978,
+        "detail": "GUI shows LOCAL PC RUNTIME; last transcript/translation and metrics ASR7115/NMT2639/TTS712/total12016 match JSON row104."
+      }
+    ],
+    "network_disable_action_verified": false,
+    "uncut_authenticity_verified": false,
+    "pc_gui_demo_supported": true,
+    "aibox_inference_during_this_video_verified": false,
+    "audio_sample_asr_is_quality_score": false
+  },
+  "benchmark": {
+    "url": "https://drive.google.com/file/d/1GRKazAEtSHhFi9hmjMQZNA7yz0Hfxtg6/view",
+    "name": "benchmark_gui_1794549029.json",
+    "size_bytes": 123464,
+    "sha256": "e8cd30af79d395400e84c01763fe033e1a619213b98db61f81e739aca78eb179",
+    "identical_to_local_word_copy": true,
+    "exported_segment_records": 104,
+    "pairs": {
+      "zh-vi": 53,
+      "vi-zh": 51
+    },
+    "all_input_type_live_microphone": true,
+    "all_physical_device_e2e_false": true,
+    "all_playback_started_true": true,
+    "all_playback_timing": "driver_clock_and_latency_estimate",
+    "rows_with_wav_cache": 5,
+    "all_tts_cache_enabled": true,
+    "queue_wait_positive_rows": 3,
+    "metrics": {
+      "asr_ms": {
+        "n": 104,
+        "mean_ms": 5152.493394230917,
+        "median_ms": 5676.600150000013,
+        "p95_linear_ms": 7182.9807549980615,
+        "min_ms": 2621.13749999844,
+        "max_ms": 7668.18819999753
+      },
+      "nmt_ms": {
+        "n": 104,
+        "mean_ms": 2044.1569740381824,
+        "median_ms": 2136.423249998188,
+        "p95_linear_ms": 2898.9090000035503,
+        "min_ms": 886.3978000008501,
+        "max_ms": 3276.5260000014678
+      },
+      "tts_ms": {
+        "n": 104,
+        "mean_ms": 431.59593942303985,
+        "median_ms": 423.02524999468005,
+        "p95_linear_ms": 710.2111299998795,
+        "min_ms": 43.60859999724198,
+        "max_ms": 781.8427000020165
+      },
+      "speech_end_to_waveform_ms": {
+        "n": 104,
+        "mean_ms": 8556.259615384219,
+        "median_ms": 8562.5,
+        "p95_linear_ms": 12162.200000001028,
+        "min_ms": 4421.999999998661,
+        "max_ms": 13875.0
+      },
+      "speech_end_to_playback_ms": {
+        "n": 104,
+        "mean_ms": 8261.490537242094,
+        "median_ms": 7922.31746032121,
+        "p95_linear_ms": 11155.01746031623,
+        "min_ms": 4492.317460317281,
+        "max_ms": 12602.317460317863
+      }
+    },
+    "per_direction": {
+      "vi-zh": {
+        "speech_end_to_waveform_ms": {
+          "n": 51,
+          "mean_ms": 9530.725490196275,
+          "median_ms": 10296.999999998661,
+          "p95_linear_ms": 12632.999999997992,
+          "min_ms": 6110.000000000582,
+          "max_ms": 13875.0
+        },
+        "speech_end_to_playback_ms": {
+          "n": 51,
+          "mean_ms": 8769.493930907343,
+          "median_ms": 9555.317460319202,
+          "p95_linear_ms": 11063.317460320832,
+          "min_ms": 6102.317460317863,
+          "max_ms": 11227.317460317863
+        }
+      },
+      "zh-vi": {
+        "speech_end_to_waveform_ms": {
+          "n": 53,
+          "mean_ms": 7618.566037734881,
+          "median_ms": 7469.000000004598,
+          "p95_linear_ms": 11259.199999997507,
+          "min_ms": 4421.999999998661,
+          "max_ms": 12390.999999995984
+        },
+        "speech_end_to_playback_ms": {
+          "n": 53,
+          "mean_ms": 7772.657082960442,
+          "median_ms": 7696.317460322462,
+          "p95_linear_ms": 11470.517460319386,
+          "min_ms": 4492.317460317281,
+          "max_ms": 12602.317460317863
+        }
+      }
+    },
+    "limitations": [
+      "Exported success records do not establish all attempted inputs succeeded. No original spoken references or quality scores in JSON.",
+      "No host hardware provenance, model weight hashes/size, sampled peak RAM/VRAM, network observations, session start/end timestamps or submitted source commit in this JSON.",
+      "physical_device_e2e is hardcoded false in current local pipeline; the explicit video Local PC Runtime launch and badge are the evidence of PC execution, not this flag alone.",
+      "First and last matched records support association with video; all 104 records were not individually mapped to timestamps.",
+      "Cache-enabled metrics include five cache-containing records; do not call all TTS measurements uncached."
+    ]
+  },
+  "previous_aibox_suite": {
+    "sessions": 3,
+    "total_input_attempts": 72,
+    "total_successful_input_attempts": 69,
+    "warmup_attempts": 12,
+    "warmup_errors": 1,
+    "steady_input_attempts": 60,
+    "steady_input_errors": 2,
+    "these_are_execution_counts_not_translation_accuracy": true,
+    "waveform_latency": {
+      "n_planned": 65,
+      "n_valid": 63,
+      "n_missing": 0,
+      "n_failed": 2,
+      "mean_ms": 17787.584428571423,
+      "median_ms": 16209.084,
+      "p95_ms": 29902.506,
+      "min_ms": 12588.272,
+      "max_ms": 38390.772,
+      "unit": "ms",
+      "count_unit": "utterance segments"
+    }
+  },
+  "readiness": {
+    "can_begin_prototype_document": true,
+    "can_claim_complete_submission_evidence": false,
+    "needed": [
+      "Show actual network-disconnection action immediately before the demo in an uncut recording, as required by the Brief. Failed ping is insufficient.",
+      "Keep PC video/latency separate from AIBox benchmark/resources and optional DSP components.",
+      "Complete quality review against original utterances/references; preserve translation errors.",
+      "Verify exact PC build, source commit, offline package and hardware/memory/model reports that correspond to the PC demo. Existing AIBox values must remain labeled AIBox."
+    ]
+  }
+}

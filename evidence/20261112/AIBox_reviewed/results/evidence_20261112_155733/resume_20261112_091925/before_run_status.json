@@ -1,0 +1,10 @@
+[
+  {
+    "session": "session_01",
+    "exit_code": 0
+  },
+  {
+    "session": "session_02",
+    "exit_code": 1
+  }
+]

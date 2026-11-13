@@ -1,16 +1,47 @@
 """Package verification must detect corruption before offline installation."""
 import hashlib
+import json
 import os
 import shutil
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from tools import verify_package
 
 
 class PackageVerificationTests(unittest.TestCase):
+    def test_manifest_complete_dataset_does_not_require_untracked_metadata(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            dataset = root / "data/Vie-Man dataset"
+            dataset.mkdir(parents=True)
+            payload = dataset / "sample.wav"
+            payload.write_bytes(b"sample audio")
+            entry = {"path": "data/Vie-Man dataset/sample.wav", "size_bytes": 12,
+                     "sha256": hashlib.sha256(payload.read_bytes()).hexdigest()}
+            (root / "docs").mkdir()
+            (root / "docs/PACKAGE_MANIFEST.json").write_text(
+                json.dumps({"categories": {"data": [entry]}}), encoding="utf-8")
+            (root / "docs/MODEL_MANIFEST.json").write_text(json.dumps({"models": [{
+                "relative_path": "data/Vie-Man dataset", "files": [{
+                    "filename": "sample.wav", "size_bytes": 12, "sha256": entry["sha256"]}]}]}),
+                encoding="utf-8")
+            for name in ["run_gui.bat", "run_cli.bat", "setup_offline.bat", "verify_submission.bat"]:
+                (root / name).touch()
+            (root / "wheelhouse").mkdir()
+            (root / "wheelhouse/fixture.whl").touch()
+            with patch.object(verify_package.platform, "system", return_value="Windows"), \
+                 patch.object(verify_package.platform, "architecture", return_value=("64bit", "")), \
+                 patch.object(verify_package.subprocess, "run", return_value=subprocess.CompletedProcess([], 0)):
+                self.assertTrue(verify_package.run_checks(root))
+                (dataset / ".DS_Store").touch()
+                self.assertTrue(verify_package.run_checks(root))
+                payload.unlink()
+                self.assertFalse(verify_package.run_checks(root))
+
     @unittest.skipUnless(os.name == "nt", "Windows offline installer")
     def test_setup_handles_missing_python_without_batch_syntax_errors(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,0 +1,65 @@
+{
+  "source_files": {
+    "Phase3_Brief.pdf": {
+      "source": "Word\\Phase 3\\1V_P3_Prototype_Brief.pdf",
+      "sha256": "aee602a6a8dadc3e583ccd4eaf3b6d897667aebae8c8625bc06174127248b77e"
+    },
+    "Phase3_Template_Reference.docx": {
+      "source": "Word\\Phase 3\\[MAKE A COPY TO USE] 1V_P3_Prototype Submission_Template.docx",
+      "sha256": "fd623a4de7c6cfd67f94070c69d4ce41e4a7339555434774ad9e4d18520d4d10"
+    },
+    "Phase3_Template_Original.docx": {
+      "source": "Word\\[MAKE A COPY TO USE] 1V_P3_Prototype Submission_Template.docx",
+      "sha256": "dfcaa9261489da1efd965a83861171f1ae1cc1292a1422c61a01b7d6a1743cdd"
+    }
+  },
+  "template_table3": [
+    [
+      "Area",
+      "Result and method",
+      "Evidence reference"
+    ],
+    [
+      "Translation quality",
+      "[Observed accuracy, clarity, and naturalness; representative input/output examples and failures. If using a score, name the metric, method, and test set.]",
+      "[File / timestamp]"
+    ],
+    [
+      "Inference / response time",
+      "[Value in ms or s; timing start/end points; number of runs and summary statistic. Identify component timing versus end-to-end response.]",
+      "[Log / screenshot]"
+    ],
+    [
+      "Model size",
+      "[MB/GB; models included; distinguish model files from total installation size.]",
+      "[File-size record]"
+    ],
+    [
+      "Peak memory",
+      "[Peak RAM and VRAM where applicable; MB/GB; measurement tool and run conditions.]",
+      "[Log / screenshot]"
+    ],
+    [
+      "Device operation & UX",
+      "[Whether the scenario completed; actual duration; interruptions, user controls, or recovery needed.]",
+      "[Video timestamp / log]"
+    ]
+  ],
+  "mandatory_from_brief": {
+    "real_hardware": true,
+    "on_device_inference_no_api_at_demo": true,
+    "minimal_interface": "app/CLI/physical button",
+    "prepared_dialogue_about_minutes": 30,
+    "uncut_real_demo_video": true,
+    "show_network_turned_off_immediately_before_demo": true,
+    "offline_install_package": true,
+    "benchmarks_measured_with_network_disconnected_and_raw_logs": true
+  },
+  "team_collection_conventions": {
+    "five_json_files": true,
+    "default_sessions": 3,
+    "default_limit_per_direction": 10,
+    "note": "These file names and repeat/subset counts are team choices, not organizer-prescribed formats. Report subset size and limits."
+  },
+  "historical_team_guidance": "Internal Qualcomm assignment/report files are historical; their latency/memory/NPU claims are not reused as current evidence."
+}

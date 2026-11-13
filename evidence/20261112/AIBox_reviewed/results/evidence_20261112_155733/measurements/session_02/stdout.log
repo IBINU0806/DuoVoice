@@ -1,0 +1,87 @@
+[WhisperASR] [OK] Loaded CTranslate2 model from /data/duovoice_20261112_153747/source/DuoVoice/models/ct2/phowhisper-small-int8.
+[WhisperASR] Loading openai/whisper-small (language=zh) on cpu …
+[WhisperASR] Quantization notice: unknown architecure
+[WhisperASR] [OK] Loaded in 2.0s (torch.float32).
+[NLLB] Loading facebook/nllb-200-distilled-600M …
+[NLLB] ✓ Loaded on CPU.
+[NLLB] vie_Latn→zho_Hans in 2583ms: 热量要求模型
+[NLLB] zho_Hans→vie_Latn in 2456ms: Mô hình yêu cầu nóng trước
+[NLLB] vie_Latn→zho_Hans in 3311ms: 你去学校的摩托车吗?
+0001 vi-zh/VM-1034: 1 segment(s), ok
+[ASR] buf=10048 samp (0.63s), rms=0.09157, floor=0.00053, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 4201ms: Đưa nay, chúng tôi có lớp học tiếng Trung.
+0002 zh-vi/VM-4114: 1 segment(s), ok
+[ASR] buf=9376 samp (0.59s), rms=0.23297, floor=0.00017, speech=True, sil=0/7200
+[ASR] buf=47776 samp (2.99s), rms=0.14716, floor=0.00017, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 5736ms: 每天六个半半,或者三十个,你醒来七个小时.
+0003 vi-zh/VM-7657: 1 segment(s), ok
+[ASR] buf=34080 samp (2.13s), rms=0.00001, floor=0.00010, speech=True, sil=2400/7200
+[NLLB] zho_Hans→vie_Latn in 2732ms: Chủ nhật, anh dậy sớm không?
+0004 zh-vi/VM-5351: 1 segment(s), ok
+[ASR] buf=39360 samp (2.46s), rms=0.00154, floor=0.00078, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 3187ms: 你去学校的摩托车吗?
+0005 vi-zh/VM-1034: 1 segment(s), ok
+[ASR] buf=31168 samp (1.95s), rms=0.13050, floor=0.00035, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 4000ms: Đưa nay, chúng tôi có lớp học tiếng Trung.
+0006 zh-vi/VM-4114: 1 segment(s), ok
+[ASR] buf=30496 samp (1.91s), rms=0.10861, floor=0.00012, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 5853ms: 每天六个半半,或者三十个,你醒来七个小时.
+0007 vi-zh/VM-7657: 1 segment(s), ok
+[ASR] buf=16800 samp (1.05s), rms=0.00230, floor=0.00007, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 3012ms: Chủ nhật, anh dậy sớm không?
+0008 zh-vi/VM-5351: 1 segment(s), ok
+[ASR] buf=22080 samp (1.38s), rms=0.02262, floor=0.00037, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 3357ms: 我在北极大学学习了两年.
+0009 vi-zh/VM-5274: 1 segment(s), ok
+[ASR] buf=6571 samp (0.41s), rms=0.08633, floor=0.00021, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 2856ms: Ông ấy đến lúc 10 giờ.
+0010 zh-vi/VM-7149: 1 segment(s), ok
+[ASR] buf=21120 samp (1.32s), rms=0.06226, floor=0.00026, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 2420ms: 我跳了两个小时.
+0011 vi-zh/VM-9540: 1 segment(s), ok
+[ASR] buf=27478 samp (1.72s), rms=0.15106, floor=0.00009, speech=True, sil=0/7200
+[ASR] buf=16320 samp (1.02s), rms=0.07985, floor=0.00009, speech=True, sil=0/7200
+[ASR] buf=26400 samp (1.65s), rms=0.05535, floor=0.00014, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 4097ms: Ngày mai, một người bạn của tôi đến thăm Việt Nam.
+[NLLB] zho_Hans→vie_Latn in 3363ms: Tôi phải đến sân bay đón anh ấy.
+[NLLB] zho_Hans→vie_Latn in 3474ms: Vì vậy, tôi không thể đi cùng bạn.
+0012 zh-vi/VM-1730: 3 segment(s), ok
+[ASR] buf=30720 samp (1.92s), rms=0.00476, floor=0.00028, speech=True, sil=0/7200
+[ASR] buf=69120 samp (4.32s), rms=0.00000, floor=0.00028, speech=True, sil=3360/7200
+[NLLB] vie_Latn→zho_Hans in 4690ms: 打开电脑,看看,然后你就可以买了.
+0013 vi-zh/VM-9894: 1 segment(s), ok
+[ASR] buf=40182 samp (2.51s), rms=0.10636, floor=0.00016, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 6053ms: Hôm nay, trong lớp, giáo viên hỏi mọi người sẽ làm gì sau khi tốt nghiệp?
+0014 zh-vi/VM-9568: 1 segment(s), ok
+[ASR] buf=6976 samp (0.44s), rms=0.00326, floor=0.00016, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 1977ms: 她说中文.
+0015 vi-zh/VM-7427: 1 segment(s), ok
+[ASR] buf=19360 samp (1.21s), rms=0.03205, floor=0.00007, speech=True, sil=0/7200
+[ASR] buf=57760 samp (3.61s), rms=0.11099, floor=0.00007, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 5171ms: Tôi có hai người, một là con gái, một là con trai.
+0016 zh-vi/VM-7870: 1 segment(s), ok
+[ASR] buf=35488 samp (2.22s), rms=0.11980, floor=0.00003, speech=True, sil=0/7200
+[NLLB] vie_Latn→zho_Hans in 4884ms: 我妹妹在医院工作,我妹妹在银行工作.
+0017 vi-zh/VM-8069: 1 segment(s), ok
+[ASR] buf=13261 samp (0.83s), rms=0.01090, floor=0.00002, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 3575ms: Công ty của chúng tôi có khoảng 150 nhân viên.
+0018 zh-vi/VM-8608: 1 segment(s), ok
+[ASR] buf=6240 samp (0.39s), rms=0.00419, floor=0.00041, speech=True, sil=0/7200
+[ASR] buf=44640 samp (2.79s), rms=0.00000, floor=0.00041, speech=True, sil=3360/7200
+[NLLB] vie_Latn→zho_Hans in 2818ms: 你做错了这个工作.
+0019 vi-zh/VM-7787: 1 segment(s), ok
+[ASR] buf=40288 samp (2.52s), rms=0.00002, floor=0.00020, speech=True, sil=1440/7200
+[NLLB] zho_Hans→vie_Latn in 3432ms: Giáo viên dạy chúng ta nghe và nói.
+0020 zh-vi/VM-9841: 1 segment(s), ok
+[NLLB] vie_Latn→zho_Hans in 2838ms: 你是否有任何治疗方法?
+0021 vi-zh/VM-7327: 1 segment(s), ok
+[ASR] buf=12495 samp (0.78s), rms=0.05901, floor=0.00003, speech=True, sil=0/7200
+[ASR] buf=50895 samp (3.18s), rms=0.21139, floor=0.00003, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 6482ms: Tôi cũng thường xuyên truy cập vào Internet để xem phim và truyền hình Trung Quốc cao cấp.
+0022 zh-vi/VM-0527: 1 segment(s), ok
+[ASR] buf=29440 samp (1.84s), rms=0.00000, floor=0.00002, speech=True, sil=6240/7200
+0023 vi-zh/VM-7195: 1 segment(s), error
+[ASR] buf=42880 samp (2.68s), rms=0.03822, floor=0.00001, speech=True, sil=0/7200
+[NLLB] zho_Hans→vie_Latn in 5835ms: Ngày mai tôi không đi mua sắm, tôi phải đến sân bay đón anh ấy.
+0024 zh-vi/VM-5294: 1 segment(s), ok
+Benchmark complete_with_errors; 24/24 inputs

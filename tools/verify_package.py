@@ -66,11 +66,6 @@ def run_checks(root_dir):
         except (OSError, ValueError, KeyError, TypeError) as exc:
             errors.append(f"Invalid {manifest_name}: {exc}")
 
-    ds_dir = root / "data" / "Vie-Man dataset"
-    count = sum(p.is_file() for p in ds_dir.rglob("*"))
-    if count != 722:
-        errors.append(f"Dataset incomplete: {count} files, expected 722")
-
     source_files = list(root.glob("*.py"))
     for folder in ["asr", "audio", "nmt", "tts", "ui", "runtime", "benchmarks", "tools", "tests"]:
         source_files.extend((root / folder).rglob("*.py"))

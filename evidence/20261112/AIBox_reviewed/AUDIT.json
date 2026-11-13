@@ -1,0 +1,141 @@
+{
+  "date": "2026-11-12",
+  "video_review": "Excluded at user request; no completeness claim about video",
+  "source_collection": "campus_results_20261112_172823",
+  "collected_file_count": 284,
+  "benchmarks": {
+    "sessions": 3,
+    "total_input_attempts": 72,
+    "total_successful_input_attempts": 69,
+    "warmup_attempts": 12,
+    "warmup_errors": 1,
+    "steady_input_attempts": 60,
+    "steady_input_errors": 2,
+    "these_are_execution_counts_not_translation_accuracy": true,
+    "waveform_latency": {
+      "n_planned": 65,
+      "n_valid": 63,
+      "n_missing": 0,
+      "n_failed": 2,
+      "mean_ms": 17787.584428571423,
+      "median_ms": 16209.084,
+      "p95_ms": 29902.506,
+      "min_ms": 12588.272,
+      "max_ms": 38390.772,
+      "unit": "ms",
+      "count_unit": "utterance segments"
+    }
+  },
+  "model_resources_bytes": 3831957230,
+  "peak_rss_bytes": 6652149760,
+  "vram_bytes": null,
+  "quality": {
+    "n_inputs": 20,
+    "n_reviewed": 0,
+    "n_unreviewed": 20,
+    "scores": null
+  },
+  "usb_audio": {
+    "status": "finished",
+    "operator_outcome": "finish",
+    "elapsed_s": 323.4530000000086,
+    "successful_logged_turns": 5,
+    "directions": {
+      "vi-zh": 3,
+      "zh-vi": 2
+    },
+    "playback_api_completed": 5,
+    "scope": "Laptop audio / AIBox CPU inference, manual recording boundaries; separate from original direct-box UX"
+  },
+  "dsp_components": {
+    "piper_vocoder": "DSP 162 layers and numerical screen passed",
+    "asr_encoder": "DSP 425 layers; numerical screen FAILED relative RMSE about0.82 vs limit0.25; not integrated into production pipeline"
+  },
+  "nested_size_checksum_correction": {
+    "cause": "Scope note added after original nested checksum generation",
+    "original_reconstructed_hash_matches": true,
+    "raw_model_size_record_unchanged": true,
+    "correction": "Regenerated nested and parent checksums only in reviewed copy; original collection preserved"
+  },
+  "reviewed_copy_checksums": [
+    {
+      "path": "completed_laptop_audio\\box\\evidence\\checksums.sha256",
+      "passed": true
+    },
+    {
+      "path": "results\\evidence_20261112_155733\\checksums.sha256",
+      "passed": true
+    },
+    {
+      "path": "results\\evidence_20261112_155733\\sizes\\checksums.sha256",
+      "passed": true
+    },
+    {
+      "path": "results\\usb_audio_laptop_01\\checksums.sha256",
+      "passed": true
+    },
+    {
+      "path": "results\\usb_audio_laptop_02\\checksums.sha256",
+      "passed": true
+    },
+    {
+      "path": "results\\usb_audio_laptop_20261112_165202\\evidence\\checksums.sha256",
+      "passed": true
+    },
+    {
+      "path": "results\\usb_audio_laptop_20261112_165450\\evidence\\checksums.sha256",
+      "passed": true
+    },
+    {
+      "path": "results\\usb_audio_laptop_20261112_165645\\evidence\\checksums.sha256",
+      "passed": true
+    },
+    {
+      "path": "results\\usb_audio_laptop_20261112_170721\\evidence\\checksums.sha256",
+      "passed": true
+    },
+    {
+      "path": "results\\usb_audio_laptop_20261112_171148\\evidence\\checksums.sha256",
+      "passed": true
+    },
+    {
+      "path": "results\\usb_audio_laptop_20261112_171502\\evidence\\checksums.sha256",
+      "passed": true
+    },
+    {
+      "path": "results\\usb_audio_laptop_20261112_172130\\evidence\\checksums.sha256",
+      "passed": true
+    }
+  ],
+  "source_delivery": "Latest bridge, stdin fix, native profile parser and size checksum fix still uncommitted/unpushed; current local source and original model bundle must be reconciled for submission",
+  "capture_backup_complete": true,
+  "ready_to_claim_all_submission_evidence_complete": false,
+  "remaining": [
+    "20 text/voice quality reviews not completed",
+    "Recorded USB session only5m23; it does not prove a full about30min conversation",
+    "Native ASR encoder parity failed; accelerator scope must remain component-only",
+    "Final template and source/package access/build consistency not finalized; video excluded from review"
+  ],
+  "verification_tests": {
+    "total": 237,
+    "failed": 0,
+    "skipped": 13,
+    "reason": "Windows Tk/sendmsg limitations",
+    "log": "audit_provenance/full_tests.log"
+  },
+  "template_current_fields": {
+    "build": "DuoVoice-P3-PC-v1.0 ? 2026-11-09",
+    "demo_device": "Acer Swift SFG14-73 / Intel Core Ultra7 / Windows11 CPU",
+    "matches_actual_box_usb_demo": false
+  },
+  "excluded_at_user_request": [
+    "Video inspection, content, duration and link access"
+  ],
+  "original_offline_model_bundle_verification": {
+    "pack": "campus_8550_ready",
+    "passed": true,
+    "errors": [],
+    "manifest_sha256": "9be308a8959444c8e03fa7ae24606b338df1f015802c8e525efb02a51b25427d",
+    "note": "Full verification executed against original sealed pack; new laptop helper/source fixes are separate local files."
+  }
+}

@@ -1,0 +1,198 @@
+Log File Created: Thu Nov 12 09:59:39 2026
+Time Scale: 1e-06
+Epoch Timestamp: 1794477579033586 Steady Clock Timestamp: 265923088505
+Software library version: 2.52.0.261104115025
+------------------------------------------------------------
+
+SNPE Create Statistics:
+----------------------------------------
+  Load: 1298 us
+  Deserialize: 3152 us
+  Create: 2927113 us
+  Init: 2934602 us
+
+  De-Init: 128100 us
+
+  Create Network(s): 2906452 us
+  RPC Init Time: 9673 us
+  Snpe Accelerator Init Time: 9151 us
+  Accelerator Init Time: 8989 us
+
+SNPE Execute Statistics (Averaged):
+----------------------------------------
+  Total Inference Time: 45400 us
+  Forward Propagate Time: 45188 us
+  RPC Execute Time: 37077 us
+  Snpe Accelerator Time: 36294 us
+  Num times yield occurred: 0
+  Accelerator Time: 25546 us
+
+  Per-Subnet Execution Times: 
+  ------------------------------
+    Subnet 0 (DSP) : 44324741 cycles
+
+  Per-Layer Execution Times: 
+  ------------------------------
+    0: Input OpId_2 (cycles) : 5796 cycles : DSP
+    1: /dec/conv_pre/Conv_reshape_to_2d:OpId_16 (cycles) : 0 cycles : DSP
+    2: /dec/conv_pre/Conv_reshape_to_2d.nhwc:OpId_18 (cycles) : 43690 cycles : DSP
+    3: /dec/conv_pre/Conv_2d:OpId_24 (cycles) : 8698 cycles : DSP
+    4: /dec/conv_pre/Conv_intermediate.nchw:OpId_28 (cycles) : 0 cycles : DSP
+    5: /dec/conv_pre/Conv_intermediate:OpId_29 (cycles) : 0 cycles : DSP
+    6: /dec/LeakyRelu:OpId_31 (cycles) : 48456 cycles : DSP
+    7: /dec/ups.0/ConvTranspose_reshape_to_2d:OpId_32 (cycles) : 0 cycles : DSP
+    8: /dec/ups.0/ConvTranspose_reshape_to_2d.nhwc:OpId_34 (cycles) : 0 cycles : DSP
+    9: /dec/ups.0/ConvTranspose_2d:OpId_40 (cycles) : 236078 cycles : DSP
+    10: /dec/ups.0/ConvTranspose_intermediate.nchw:OpId_43 (cycles) : 0 cycles : DSP
+    11: /dec/ups.0/ConvTranspose_intermediate:OpId_44 (cycles) : 0 cycles : DSP
+    12: /dec/resblocks.0/LeakyRelu:OpId_46 (cycles) : 146304 cycles : DSP
+    13: /dec/resblocks.0/convs.0/Conv_reshape_to_2d:OpId_47 (cycles) : 0 cycles : DSP
+    14: /dec/resblocks.0/convs.0/Conv_reshape_to_2d.nhwc:OpId_49 (cycles) : 0 cycles : DSP
+    15: /dec/resblocks.0/convs.0/Conv_2d:OpId_55 (cycles) : 77636 cycles : DSP
+    16: /dec/resblocks.0/convs.0/Conv_intermediate.nchw:OpId_59 (cycles) : 0 cycles : DSP
+    17: /dec/resblocks.0/convs.0/Conv_intermediate:OpId_60 (cycles) : 0 cycles : DSP
+    18: /dec/resblocks.0/Add:OpId_61 (cycles) : 9636 cycles : DSP
+    19: /dec/resblocks.0/LeakyRelu_1:OpId_64 (cycles) : 54181 cycles : DSP
+    20: /dec/resblocks.0/convs.1/Conv_reshape_to_2d:OpId_65 (cycles) : 0 cycles : DSP
+    21: /dec/resblocks.0/convs.1/Conv_reshape_to_2d.nhwc:OpId_67 (cycles) : 0 cycles : DSP
+    22: /dec/resblocks.0/convs.1/Conv_2d:OpId_73 (cycles) : 120129 cycles : DSP
+    23: /dec/resblocks.0/convs.1/Conv_intermediate.nchw:OpId_77 (cycles) : 0 cycles : DSP
+    24: /dec/resblocks.0/convs.1/Conv_intermediate:OpId_78 (cycles) : 143804 cycles : DSP
+    25: /dec/resblocks.0/Add_1:OpId_79 (cycles) : 12161 cycles : DSP
+    26: /dec/resblocks.1/convs.0/Conv_reshape_to_2d:OpId_81 (cycles) : 0 cycles : DSP
+    27: /dec/resblocks.1/convs.0/Conv_reshape_to_2d.nhwc:OpId_83 (cycles) : 0 cycles : DSP
+    28: /dec/resblocks.1/convs.0/Conv_2d:OpId_89 (cycles) : 142930 cycles : DSP
+    29: /dec/resblocks.1/convs.0/Conv_intermediate.nchw:OpId_93 (cycles) : 0 cycles : DSP
+    30: /dec/resblocks.1/convs.0/Conv_intermediate:OpId_94 (cycles) : 0 cycles : DSP
+    31: /dec/resblocks.1/Add:OpId_95 (cycles) : 9516 cycles : DSP
+    32: /dec/resblocks.1/LeakyRelu:OpId_98 (cycles) : 56314 cycles : DSP
+    33: /dec/resblocks.1/convs.1/Conv_reshape_to_2d:OpId_99 (cycles) : 0 cycles : DSP
+    34: /dec/resblocks.1/convs.1/Conv_reshape_to_2d.nhwc:OpId_101 (cycles) : 0 cycles : DSP
+    35: /dec/resblocks.1/convs.1/Conv_2d:OpId_107 (cycles) : 189241 cycles : DSP
+    36: /dec/resblocks.1/convs.1/Conv_intermediate.nchw:OpId_111 (cycles) : 0 cycles : DSP
+    37: /dec/resblocks.1/convs.1/Conv_intermediate:OpId_112 (cycles) : 0 cycles : DSP
+    38: /dec/resblocks.1/Add_1:OpId_113 (cycles) : 11277 cycles : DSP
+    39: /dec/Add:OpId_115 (cycles) : 10187 cycles : DSP
+    40: /dec/resblocks.2/convs.0/Conv_reshape_to_2d:OpId_117 (cycles) : 0 cycles : DSP
+    41: /dec/resblocks.2/convs.0/Conv_reshape_to_2d.nhwc:OpId_119 (cycles) : 0 cycles : DSP
+    42: /dec/resblocks.2/convs.0/Conv_2d:OpId_125 (cycles) : 194349 cycles : DSP
+    43: /dec/resblocks.2/convs.0/Conv_intermediate.nchw:OpId_129 (cycles) : 0 cycles : DSP
+    44: /dec/resblocks.2/convs.0/Conv_intermediate:OpId_130 (cycles) : 0 cycles : DSP
+    45: /dec/resblocks.2/Add:OpId_131 (cycles) : 32102 cycles : DSP
+    46: /dec/resblocks.2/LeakyRelu:OpId_134 (cycles) : 47553 cycles : DSP
+    47: /dec/resblocks.2/convs.1/Conv_reshape_to_2d:OpId_135 (cycles) : 0 cycles : DSP
+    48: /dec/resblocks.2/convs.1/Conv_reshape_to_2d.nhwc:OpId_137 (cycles) : 0 cycles : DSP
+    49: /dec/resblocks.2/convs.1/Conv_2d:OpId_143 (cycles) : 210420 cycles : DSP
+    50: /dec/resblocks.2/convs.1/Conv_intermediate.nchw:OpId_147 (cycles) : 0 cycles : DSP
+    51: /dec/resblocks.2/convs.1/Conv_intermediate:OpId_148 (cycles) : 0 cycles : DSP
+    52: /dec/resblocks.2/Add_1:OpId_149 (cycles) : 10341 cycles : DSP
+    53: /dec/Add_1:OpId_151 (cycles) : 20727 cycles : DSP
+    54: /dec/Div:OpId_154 (cycles) : 0 cycles : DSP
+    55: /dec/LeakyRelu_1:OpId_157 (cycles) : 27162 cycles : DSP
+    56: /dec/ups.1/ConvTranspose_reshape_to_2d:OpId_158 (cycles) : 0 cycles : DSP
+    57: /dec/ups.1/ConvTranspose_reshape_to_2d.nhwc:OpId_160 (cycles) : 68083 cycles : DSP
+    58: /dec/ups.1/ConvTranspose_2d:OpId_166 (cycles) : 577624 cycles : DSP
+    59: /dec/ups.1/ConvTranspose_intermediate.nchw:OpId_169 (cycles) : 0 cycles : DSP
+    60: /dec/ups.1/ConvTranspose_intermediate:OpId_170 (cycles) : 0 cycles : DSP
+    61: /dec/resblocks.3/LeakyRelu:OpId_172 (cycles) : 442848 cycles : DSP
+    62: /dec/resblocks.3/convs.0/Conv_reshape_to_2d:OpId_173 (cycles) : 0 cycles : DSP
+    63: /dec/resblocks.3/convs.0/Conv_reshape_to_2d.nhwc:OpId_175 (cycles) : 0 cycles : DSP
+    64: /dec/resblocks.3/convs.0/Conv_2d:OpId_181 (cycles) : 1168030 cycles : DSP
+    65: /dec/resblocks.3/convs.0/Conv_intermediate.nchw:OpId_185 (cycles) : 0 cycles : DSP
+    66: /dec/resblocks.3/convs.0/Conv_intermediate:OpId_186 (cycles) : 0 cycles : DSP
+    67: /dec/resblocks.3/Add:OpId_187 (cycles) : 54995 cycles : DSP
+    68: /dec/resblocks.3/LeakyRelu_1:OpId_190 (cycles) : 137101 cycles : DSP
+    69: /dec/resblocks.3/convs.1/Conv_reshape_to_2d:OpId_191 (cycles) : 0 cycles : DSP
+    70: /dec/resblocks.3/convs.1/Conv_reshape_to_2d.nhwc:OpId_193 (cycles) : 0 cycles : DSP
+    71: /dec/resblocks.3/convs.1/Conv_2d:OpId_199 (cycles) : 671996 cycles : DSP
+    72: /dec/resblocks.3/convs.1/Conv_intermediate.nchw:OpId_203 (cycles) : 0 cycles : DSP
+    73: /dec/resblocks.3/convs.1/Conv_intermediate:OpId_204 (cycles) : 266568 cycles : DSP
+    74: /dec/resblocks.3/Add_1:OpId_205 (cycles) : 59219 cycles : DSP
+    75: /dec/resblocks.4/convs.0/Conv_reshape_to_2d:OpId_207 (cycles) : 0 cycles : DSP
+    76: /dec/resblocks.4/convs.0/Conv_reshape_to_2d.nhwc:OpId_209 (cycles) : 0 cycles : DSP
+    77: /dec/resblocks.4/convs.0/Conv_2d:OpId_215 (cycles) : 494684 cycles : DSP
+    78: /dec/resblocks.4/convs.0/Conv_intermediate.nchw:OpId_219 (cycles) : 0 cycles : DSP
+    79: /dec/resblocks.4/convs.0/Conv_intermediate:OpId_220 (cycles) : 0 cycles : DSP
+    80: /dec/resblocks.4/Add:OpId_221 (cycles) : 55816 cycles : DSP
+    81: /dec/resblocks.4/LeakyRelu:OpId_224 (cycles) : 137137 cycles : DSP
+    82: /dec/resblocks.4/convs.1/Conv_reshape_to_2d:OpId_225 (cycles) : 0 cycles : DSP
+    83: /dec/resblocks.4/convs.1/Conv_reshape_to_2d.nhwc:OpId_227 (cycles) : 0 cycles : DSP
+    84: /dec/resblocks.4/convs.1/Conv_2d:OpId_233 (cycles) : 828135 cycles : DSP
+    85: /dec/resblocks.4/convs.1/Conv_intermediate.nchw:OpId_237 (cycles) : 0 cycles : DSP
+    86: /dec/resblocks.4/convs.1/Conv_intermediate:OpId_238 (cycles) : 0 cycles : DSP
+    87: /dec/resblocks.4/Add_1:OpId_239 (cycles) : 37564 cycles : DSP
+    88: /dec/Add_2:OpId_241 (cycles) : 35342 cycles : DSP
+    89: /dec/resblocks.5/convs.0/Conv_reshape_to_2d:OpId_243 (cycles) : 0 cycles : DSP
+    90: /dec/resblocks.5/convs.0/Conv_reshape_to_2d.nhwc:OpId_245 (cycles) : 0 cycles : DSP
+    91: /dec/resblocks.5/convs.0/Conv_2d:OpId_251 (cycles) : 746354 cycles : DSP
+    92: /dec/resblocks.5/convs.0/Conv_intermediate.nchw:OpId_255 (cycles) : 0 cycles : DSP
+    93: /dec/resblocks.5/convs.0/Conv_intermediate:OpId_256 (cycles) : 0 cycles : DSP
+    94: /dec/resblocks.5/Add:OpId_257 (cycles) : 65800 cycles : DSP
+    95: /dec/resblocks.5/LeakyRelu:OpId_260 (cycles) : 139737 cycles : DSP
+    96: /dec/resblocks.5/convs.1/Conv_reshape_to_2d:OpId_261 (cycles) : 0 cycles : DSP
+    97: /dec/resblocks.5/convs.1/Conv_reshape_to_2d.nhwc:OpId_263 (cycles) : 0 cycles : DSP
+    98: /dec/resblocks.5/convs.1/Conv_2d:OpId_269 (cycles) : 858795 cycles : DSP
+    99: /dec/resblocks.5/convs.1/Conv_intermediate.nchw:OpId_273 (cycles) : 0 cycles : DSP
+    100: /dec/resblocks.5/convs.1/Conv_intermediate:OpId_274 (cycles) : 0 cycles : DSP
+    101: /dec/resblocks.5/Add_1:OpId_275 (cycles) : 61667 cycles : DSP
+    102: /dec/Add_3:OpId_277 (cycles) : 58870 cycles : DSP
+    103: /dec/Div_1:OpId_279 (cycles) : 27093 cycles : DSP
+    104: /dec/LeakyRelu_2:OpId_282 (cycles) : 69362 cycles : DSP
+    105: /dec/ups.2/ConvTranspose_reshape_to_2d:OpId_283 (cycles) : 0 cycles : DSP
+    106: /dec/ups.2/ConvTranspose_reshape_to_2d.nhwc:OpId_285 (cycles) : 321702 cycles : DSP
+    107: /dec/ups.2/ConvTranspose_2d:OpId_291 (cycles) : 1695968 cycles : DSP
+    108: /dec/ups.2/ConvTranspose_intermediate.nchw:OpId_294 (cycles) : 0 cycles : DSP
+    109: /dec/ups.2/ConvTranspose_intermediate:OpId_295 (cycles) : 0 cycles : DSP
+    110: /dec/resblocks.6/LeakyRelu:OpId_297 (cycles) : 396927 cycles : DSP
+    111: /dec/resblocks.6/convs.0/Conv_reshape_to_2d:OpId_298 (cycles) : 0 cycles : DSP
+    112: /dec/resblocks.6/convs.0/Conv_reshape_to_2d.nhwc:OpId_300 (cycles) : 0 cycles : DSP
+    113: /dec/resblocks.6/convs.0/Conv_2d:OpId_306 (cycles) : 206937 cycles : DSP
+    114: /dec/resblocks.6/convs.0/Conv_intermediate.nchw:OpId_310 (cycles) : 0 cycles : DSP
+    115: /dec/resblocks.6/convs.0/Conv_intermediate:OpId_311 (cycles) : 0 cycles : DSP
+    116: /dec/resblocks.6/Add:OpId_312 (cycles) : 480571 cycles : DSP
+    117: /dec/resblocks.6/LeakyRelu_1:OpId_315 (cycles) : 1685631 cycles : DSP
+    118: /dec/resblocks.6/convs.1/Conv_reshape_to_2d:OpId_316 (cycles) : 0 cycles : DSP
+    119: /dec/resblocks.6/convs.1/Conv_reshape_to_2d.nhwc:OpId_318 (cycles) : 0 cycles : DSP
+    120: /dec/resblocks.6/convs.1/Conv_2d:OpId_324 (cycles) : 6801073 cycles : DSP
+    121: /dec/resblocks.6/convs.1/Conv_intermediate.nchw:OpId_328 (cycles) : 0 cycles : DSP
+    122: /dec/resblocks.6/convs.1/Conv_intermediate:OpId_329 (cycles) : 1020895 cycles : DSP
+    123: /dec/resblocks.6/Add_1:OpId_330 (cycles) : 402745 cycles : DSP
+    124: /dec/resblocks.7/convs.0/Conv_reshape_to_2d:OpId_332 (cycles) : 0 cycles : DSP
+    125: /dec/resblocks.7/convs.0/Conv_reshape_to_2d.nhwc:OpId_334 (cycles) : 0 cycles : DSP
+    126: /dec/resblocks.7/convs.0/Conv_2d:OpId_340 (cycles) : 413420 cycles : DSP
+    127: /dec/resblocks.7/convs.0/Conv_intermediate.nchw:OpId_344 (cycles) : 0 cycles : DSP
+    128: /dec/resblocks.7/convs.0/Conv_intermediate:OpId_345 (cycles) : 0 cycles : DSP
+    129: /dec/resblocks.7/Add:OpId_346 (cycles) : 280737 cycles : DSP
+    130: /dec/resblocks.7/LeakyRelu:OpId_349 (cycles) : 1408689 cycles : DSP
+    131: /dec/resblocks.7/convs.1/Conv_reshape_to_2d:OpId_350 (cycles) : 0 cycles : DSP
+    132: /dec/resblocks.7/convs.1/Conv_reshape_to_2d.nhwc:OpId_352 (cycles) : 0 cycles : DSP
+    133: /dec/resblocks.7/convs.1/Conv_2d:OpId_358 (cycles) : 7267712 cycles : DSP
+    134: /dec/resblocks.7/convs.1/Conv_intermediate.nchw:OpId_362 (cycles) : 0 cycles : DSP
+    135: /dec/resblocks.7/convs.1/Conv_intermediate:OpId_363 (cycles) : 0 cycles : DSP
+    136: /dec/resblocks.7/Add_1:OpId_364 (cycles) : 475872 cycles : DSP
+    137: /dec/Add_4:OpId_366 (cycles) : 103920 cycles : DSP
+    138: /dec/resblocks.8/convs.0/Conv_reshape_to_2d:OpId_368 (cycles) : 0 cycles : DSP
+    139: /dec/resblocks.8/convs.0/Conv_reshape_to_2d.nhwc:OpId_370 (cycles) : 0 cycles : DSP
+    140: /dec/resblocks.8/convs.0/Conv_2d:OpId_376 (cycles) : 658013 cycles : DSP
+    141: /dec/resblocks.8/convs.0/Conv_intermediate.nchw:OpId_380 (cycles) : 0 cycles : DSP
+    142: /dec/resblocks.8/convs.0/Conv_intermediate:OpId_381 (cycles) : 0 cycles : DSP
+    143: /dec/resblocks.8/Add:OpId_382 (cycles) : 279129 cycles : DSP
+    144: /dec/resblocks.8/LeakyRelu:OpId_385 (cycles) : 1685551 cycles : DSP
+    145: /dec/resblocks.8/convs.1/Conv_reshape_to_2d:OpId_386 (cycles) : 0 cycles : DSP
+    146: /dec/resblocks.8/convs.1/Conv_reshape_to_2d.nhwc:OpId_388 (cycles) : 0 cycles : DSP
+    147: /dec/resblocks.8/convs.1/Conv_2d:OpId_394 (cycles) : 7001949 cycles : DSP
+    148: /dec/resblocks.8/convs.1/Conv_intermediate.nchw:OpId_398 (cycles) : 0 cycles : DSP
+    149: /dec/resblocks.8/convs.1/Conv_intermediate:OpId_399 (cycles) : 0 cycles : DSP
+    150: /dec/resblocks.8/Add_1:OpId_400 (cycles) : 407643 cycles : DSP
+    151: /dec/Add_5:OpId_402 (cycles) : 126216 cycles : DSP
+    152: /dec/Div_2:OpId_404 (cycles) : 113778 cycles : DSP
+    153: /dec/LeakyRelu_3:OpId_407 (cycles) : 141315 cycles : DSP
+    154: /dec/conv_post/Conv_reshape_to_2d:OpId_408 (cycles) : 0 cycles : DSP
+    155: /dec/conv_post/Conv_reshape_to_2d.nhwc:OpId_410 (cycles) : 1485145 cycles : DSP
+    156: /dec/conv_post/Conv_2d:OpId_415 (cycles) : 375482 cycles : DSP
+    157: /dec/conv_post/Conv_intermediate.nchw:OpId_420 (cycles) : 0 cycles : DSP
+    158: /dec/conv_post/Conv_intermediate:OpId_421 (cycles) : 0 cycles : DSP
+    159: /dec/Tanh:OpId_422 (cycles) : 147187 cycles : DSP
+    160: /Unsqueeze_11:OpId_429 (cycles) : 0 cycles : DSP
+    161: Output OpId_3 (cycles) : 9010 cycles : DSP
+

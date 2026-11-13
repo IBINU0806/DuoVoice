@@ -1,0 +1,22 @@
+{
+  "scenario": "Prepared factory dialogue about 30 minutes",
+  "build": "see campus_context.json and source hashes",
+  "status": "incomplete",
+  "attempted": false,
+  "completed": false,
+  "actual_duration_s": null,
+  "expected_duration_s": 1800,
+  "started_at_local": null,
+  "ended_at_local": null,
+  "method": "Operator observations timestamped at entry with monotonic clock; not automatic UI verification.",
+  "event_counts": {
+    "scenario_end": 0,
+    "control": 0,
+    "interruption": 0,
+    "scenario_start": 0,
+    "note": 0,
+    "recovery": 0,
+    "video_sync": 0
+  },
+  "events": []
+}

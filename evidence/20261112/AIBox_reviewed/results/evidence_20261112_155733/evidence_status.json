@@ -1,0 +1,12 @@
+{
+  "submission_evidence_complete": false,
+  "pending": [
+    "quality_review",
+    "live_demo",
+    "video",
+    "benchmark_sessions"
+  ],
+  "five_json_reports_exported": true,
+  "context": "campus",
+  "note": "Complete means the local evidence checklist is filled; it is not organizer acceptance or translation-quality certification."
+}

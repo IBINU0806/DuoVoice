@@ -1,0 +1,25 @@
+snpe-platform-validator I 33007 33007 BufferAllocator.cpp:100] Using DMA-BUF heap named: system
+snpe-platform-validator I 33007 33007 BufferAllocator.cpp:100] Using DMA-BUF heap named: system
+PF_VALIDATOR: DEBUG: Calling PlatformValidator->setRuntime
+PF_VALIDATOR: DEBUG: Calling PlatformValidator->IsRuntimeAvailable
+PF_VALIDATOR: DEBUG: CPU side validation passed.
+
+PF_VALIDATOR: DEBUG: Checking if backend is available
+/local/mnt/workspace/mlg_user_admin/QAIRT/SRC/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:38:dummy call to rpcmem_init, rpcmem APIs will be used from libxdsprpc
+PF_VALIDATOR: DEBUG: Snpe-QNN HTP backend deviceId 0 initialization successful
+Runtime DSP Prerequisites: Present.
+snpe-platform-validator I 33007 33007 BufferAllocator.cpp:100] Using DMA-BUF heap named: system
+PF_VALIDATOR: DEBUG: Calling PlatformValidator->RuntimeCheck
+PF_VALIDATOR: DEBUG: CPU side validation passed.
+
+PF_VALIDATOR: DEBUG: Checking if backend is available
+PF_VALIDATOR: DEBUG: Snpe-QNN HTP backend deviceId 0 initialization successful
+PF_VALIDATOR: DEBUG: starting calculator test
+PF_VALIDATOR: DEBUG: Loading HTP stub: libSnpeHtpV73CalculatorStub.so
+PF_VALIDATOR: DEBUG: Successfully loaded DSP library - 'libSnpeHtpV73CalculatorStub.so'.  Setting up pointers.
+PF_VALIDATOR: DEBUG: Success in executing the sum function
+Unit Test on the runtime DSP: Passed.
+SNPE is supported for runtime DSP on the device.
+ <E> exits with 2147483647, undefined m_mutex handle object
+/local/mnt/workspace/mlg_user_admin/QAIRT/SRC/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:42:dummy call to rpcmem_deinit, rpcmem APIs will be used from libxdsprpc
+ <E> exits with 2147483647, undefined m_mutex handle object

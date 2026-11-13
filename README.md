@@ -1,5 +1,20 @@
 # DuoVoice — bản nộp OneVoice Phase 3
 
+Gói bàn giao **finish-v1 — 13/11/2026** giữ nguyên runtime build
+`duovoice-offline-20261109-0bed2653a`, model và cấu hình. Người vận hành xác nhận
+model/cấu hình ngày 09/11 được dùng cho demo PC ngày 13/11; xem
+[FINISH_V1.json](docs/FINISH_V1.json) và bản xác nhận trong evidence.
+
+ZIP bàn giao mới: **DuoVoice_PC_Offline_finish_v1.zip**. Gói bổ sung công cụ
+xuất báo cáo hiện hành, evidence AIBox ngày 12/11, benchmark/video reference PC
+ngày 13/11 và bản Word đang điền. Video được cung cấp riêng trên Drive, không
+chép vào Git. Bản Word `docs/Prototype_Submission_WORKING_20261113.docx` là bản
+nháp giữ nguyên nội dung, cần cập nhật link ZIP/commit cuối trước khi nộp.
+
+Evidence hiện hành: [evidence/README.md](evidence/README.md). Dữ liệu ngày 08/11
+bên dưới là lịch sử, không phải phiên đo ngày 12–13/11. Commit `finish v1`
+xác nhận gói bàn giao, không tự chứng nhận toàn bộ yêu cầu bài nộp đã hoàn tất.
+
 Dịch giọng nói **Việt ⇄ Trung tự động theo từng lượt nói**, chạy local trên
 Windows x64. Gói có model, dataset Việt–Trung và wheelhouse để cài dependency
 offline. **Đồng bộ source ngày 09/11/2026**, gồm pipeline, công cụ đo 5 tiêu chí,
@@ -93,9 +108,9 @@ Không cần CUDA, Qualcomm SDK, token hoặc ADB để chạy GUI.
 
 [BUILD_INFO](docs/BUILD_INFO.json) ghi commit source, ngày đồng bộ và hash runtime.
 [PACKAGE_MANIFEST](docs/PACKAGE_MANIFEST.json) liệt kê payload với SHA-256.
-[Báo cáo kiểm tra gói](docs/TEST_REPORT_2026_11_09.md) ghi kết quả kiểm tra local;
-[bằng chứng hiện hành](evidence/README.md) ghi một phiên corpus có lỗi và 7 lượt
-microphone xác minh UX một phần. Không chạy lại model khi đồng bộ gói này.
+[Báo cáo kiểm tra ngày 09/11](docs/TEST_REPORT_2026_11_09.md) là dữ liệu lịch sử.
+[Evidence index](evidence/README.md) phân biệt các phiên 08/11, AIBox 12/11 và
+PC 13/11. Không chạy lại model khi đồng bộ gói này.
 
 ## 5. Khi gặp lỗi
 
@@ -112,9 +127,10 @@ microphone xác minh UX một phần. Không chạy lại model khi đồng bộ
 
 ## 6. Phạm vi và giới hạn
 
-ASR chờ ngắt câu; NMT dịch đoạn rồi Piper phát từng cụm. Không phải dịch đồng
-thời từng từ. Chưa xác nhận acoustic full-duplex, hội thoại 30 phút hoặc toàn
-app E2E trên Snapdragon. Không có voice cloning. ASR/dịch vẫn có thể sai nội dung.
+ASR chờ ngắt câu; NMT dịch đoạn rồi Piper phát từng cụm. Video PC ngày 13/11 dài
+33:04,81; việc rà soát theo các mốc chưa xác nhận cảnh ngắt mạng bắt buộc.
+Chưa xác nhận acoustic full-duplex hoặc toàn app E2E trên Snapdragon. Không có
+voice cloning. ASR/dịch vẫn có thể sai nội dung.
 
 Cải thiện nền quạt mới được thử trên noise mô phỏng vừa, chưa phải khử nhiễu
 mạnh hoặc bảo đảm chất lượng mic thật. Corpus 08/11 có 349/360 input steady-state

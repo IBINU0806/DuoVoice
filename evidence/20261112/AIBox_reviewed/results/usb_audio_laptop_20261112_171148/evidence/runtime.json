@@ -1,0 +1,59 @@
+{
+  "asr_vi": {
+    "model_id": "vinai/PhoWhisper-small",
+    "backend": "faster-whisper",
+    "device": "cpu",
+    "model_class": "faster_whisper.transcribe.WhisperModel",
+    "parameter_dtypes": null,
+    "quantized_module_classes": [],
+    "ct2_compute_type": "int8"
+  },
+  "asr_zh": {
+    "model_id": "openai/whisper-small",
+    "backend": "transformers",
+    "device": "cpu",
+    "model_class": "transformers.models.whisper.modeling_whisper.WhisperForConditionalGeneration",
+    "parameter_dtypes": [
+      "torch.float32"
+    ],
+    "quantized_module_classes": [],
+    "ct2_compute_type": null
+  },
+  "nmt": {
+    "backend": "nllb_pytorch",
+    "device": "cpu",
+    "model_class": "transformers.models.m2m_100.modeling_m2m_100.M2M100ForConditionalGeneration",
+    "parameter_dtypes": [
+      "torch.float32"
+    ],
+    "quantized_module_classes": []
+  },
+  "tts": {
+    "backend": "piper_zh_offline",
+    "cache_enabled": false,
+    "loaded_voices": [
+      "vi",
+      "zh"
+    ]
+  },
+  "torch_threads": 6,
+  "config": {
+    "active_lang_pair": [
+      "vi",
+      "zh"
+    ],
+    "auto_detect_language": true,
+    "preload_on_start": true,
+    "use_qnn": false,
+    "enable_vad": false,
+    "enable_deepfilternet": false,
+    "target_platform": "AIBox CPU | laptop audio via USB ADB",
+    "max_pending_utterances": 16,
+    "enable_aec": true,
+    "enable_beamforming": false,
+    "aec_delay_ms": 0.0,
+    "enable_barge_in": false,
+    "src_lang": "vi",
+    "tgt_lang": "zh"
+  }
+}

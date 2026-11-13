@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "sample_interval_s": 2,
+  "samples": 180,
+  "failed_samples": 0,
+  "monitor_error": null,
+  "all_observed_disconnected": true,
+  "video_disconnection_proof": "pending separate operator-supplied video"
+}

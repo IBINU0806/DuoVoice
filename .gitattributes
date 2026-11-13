@@ -11,3 +11,6 @@ wheelhouse/*.whl filter=lfs diff=lfs merge=lfs -text
 *.dlc filter=lfs diff=lfs merge=lfs -text
 *.npz filter=lfs diff=lfs merge=lfs -text
 
+# Preserve raw evidence and acquisition-source bytes, including archived .bat files.
+evidence/** -text
+

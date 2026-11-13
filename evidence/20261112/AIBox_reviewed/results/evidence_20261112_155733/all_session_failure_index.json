@@ -1,0 +1,71 @@
+{
+  "scope": "All attempted inputs across three sessions, warm-up identified separately",
+  "failures": [
+    {
+      "session": "session_02",
+      "session_id": "session_02",
+      "input_attempt_id": "0023",
+      "sample_id": "VM-7195",
+      "source_pair": "vi-zh",
+      "warmup": false,
+      "status": "error",
+      "errors": [
+        "error: Inference failed: Could not confidently recognize Vietnamese or Chinese; please speak a complete phrase",
+        "one or more utterance segments failed"
+      ],
+      "segment_count": 1,
+      "frame_drops": 0,
+      "utterance_rejections": 0,
+      "feed_lateness_ms": {
+        "max": 3.863,
+        "mean": 0.677
+      },
+      "started_at_utc": "2026-11-12T09:14:42.145716+00:00",
+      "completed_at_utc": "2026-11-12T09:14:48.651659+00:00"
+    },
+    {
+      "session": "session_03",
+      "session_id": "session_03",
+      "input_attempt_id": "0001",
+      "sample_id": "VM-8036",
+      "source_pair": "vi-zh",
+      "warmup": true,
+      "status": "error",
+      "errors": [
+        "error: Inference failed: Could not confidently recognize Vietnamese or Chinese; please speak a complete phrase",
+        "one or more utterance segments failed"
+      ],
+      "segment_count": 2,
+      "frame_drops": 0,
+      "utterance_rejections": 0,
+      "feed_lateness_ms": {
+        "max": 3.333,
+        "mean": 0.465
+      },
+      "started_at_utc": "2026-11-12T09:20:09.034268+00:00",
+      "completed_at_utc": "2026-11-12T09:20:29.609808+00:00"
+    },
+    {
+      "session": "session_03",
+      "session_id": "session_03",
+      "input_attempt_id": "0005",
+      "sample_id": "VM-8036",
+      "source_pair": "vi-zh",
+      "warmup": false,
+      "status": "error",
+      "errors": [
+        "error: Inference failed: Could not confidently recognize Vietnamese or Chinese; please speak a complete phrase",
+        "one or more utterance segments failed"
+      ],
+      "segment_count": 2,
+      "frame_drops": 0,
+      "utterance_rejections": 0,
+      "feed_lateness_ms": {
+        "max": 5.085,
+        "mean": 0.568
+      },
+      "started_at_utc": "2026-11-12T09:21:18.431040+00:00",
+      "completed_at_utc": "2026-11-12T09:21:39.505603+00:00"
+    }
+  ]
+}

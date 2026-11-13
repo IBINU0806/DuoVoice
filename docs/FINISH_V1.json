@@ -1,0 +1,40 @@
+{
+  "package_release": "finish-v1",
+  "date_asia_saigon": "2026-11-13",
+  "runtime_build_id": "duovoice-offline-20261109-0bed2653a",
+  "base_package_commit": "3bb8c3d19cb5d92352d5a6a30c28eee94de02973",
+  "working_source_head": "d6d4c03f5630f30433d5ba0a1a8b514bea80ac57",
+  "models_and_config_unchanged": true,
+  "config_sha256": "55b53b40ada5a09c9c81425e5a9fb84c2255af16a57ba524e0d19f9870ec5d2d",
+  "model_manifest_sha256": "f67dfdf93d5e1c37f6160e55d9552a80bdd25849b6858619f9cd9d5948fbcb07",
+  "operator_confirmation": {
+    "date_asia_saigon": "2026-11-13",
+    "source": "User confirmation in task conversation",
+    "statement_original": "mô hình cấu hình này 9/11 đều giống 13/11",
+    "scope": "User confirms that model assets and configuration in the 9 November package are the same as those used for the 13 November PC demonstration.",
+    "verification_type": "Operator confirmation; no direct filesystem inspection of D:/duovoice/OneVoice_New was performed.",
+    "does_not_certify": [
+      "translation quality",
+      "network-disconnection video requirement",
+      "reviewer access",
+      "a clean install on another computer"
+    ]
+  },
+  "changed_shared_source_files": [
+    "benchmarks/record_device_ux.py",
+    "tests/test_device_ux.py"
+  ],
+  "prototype_document": "docs/Prototype_Submission_WORKING_20261113.docx",
+  "prototype_document_status": "Working snapshot copied without editing; not certified complete",
+  "submission_folder": "https://drive.google.com/drive/folders/1FCYt78CEJ56uDNZszR_KCqrok6NdJKjG",
+  "drive_access_verified": false,
+  "complete_submission_evidence": false,
+  "validation": {
+    "submission_tests": 212,
+    "source_tests": 238,
+    "skipped_per_suite": 13,
+    "failed": 0,
+    "inference_benchmark_rerun": false,
+    "clean_install_on_second_computer": false
+  }
+}

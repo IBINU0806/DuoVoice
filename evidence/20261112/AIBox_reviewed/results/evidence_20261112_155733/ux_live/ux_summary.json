@@ -1,0 +1,109 @@
+{
+  "scenario": "Live Vietnamese-Chinese factory dialogue",
+  "build": "see source hashes/runtime.json",
+  "status": "partial_verification",
+  "attempted": true,
+  "completed": false,
+  "actual_duration_s": 427.907908803958,
+  "expected_duration_s": 1800.0,
+  "started_at_local": "2026-11-12T16:30:55.793386+07:00",
+  "ended_at_local": "2026-11-12T16:38:03.701297+07:00",
+  "method": "Timestamped live microphone scenario, hashed raw output records and explicit operator observations; driver onset is not acoustic hearing.",
+  "event_counts": {
+    "scenario_start": 1,
+    "recovery": 0,
+    "note": 6,
+    "scenario_end": 1,
+    "video_sync": 0,
+    "control": 1,
+    "interruption": 0
+  },
+  "events": [
+    {
+      "event": "note",
+      "note": "pipeline initializing: vi ASR model",
+      "elapsed_s": 0.3532101919990964,
+      "timestamp_utc": "2026-11-12T09:30:19.732348+00:00",
+      "timestamp_local": "2026-11-12T16:30:19.732348+07:00"
+    },
+    {
+      "event": "note",
+      "note": "pipeline initializing: zh ASR model",
+      "elapsed_s": 13.118261128023732,
+      "timestamp_utc": "2026-11-12T09:30:32.497400+00:00",
+      "timestamp_local": "2026-11-12T16:30:32.497400+07:00"
+    },
+    {
+      "event": "note",
+      "note": "pipeline initializing: NLLB translation model",
+      "elapsed_s": 27.255989751021843,
+      "timestamp_utc": "2026-11-12T09:30:46.635121+00:00",
+      "timestamp_local": "2026-11-12T16:30:46.635121+07:00"
+    },
+    {
+      "event": "note",
+      "note": "pipeline initializing: vi TTS voice",
+      "elapsed_s": 34.33236093301093,
+      "timestamp_utc": "2026-11-12T09:30:53.711500+00:00",
+      "timestamp_local": "2026-11-12T16:30:53.711500+07:00"
+    },
+    {
+      "event": "note",
+      "note": "pipeline initializing: zh TTS voice",
+      "elapsed_s": 35.3993269019993,
+      "timestamp_utc": "2026-11-12T09:30:54.778468+00:00",
+      "timestamp_local": "2026-11-12T16:30:54.778468+07:00"
+    },
+    {
+      "event": "note",
+      "note": "pipeline ready",
+      "elapsed_s": 36.27233032201184,
+      "timestamp_utc": "2026-11-12T09:30:55.651470+00:00",
+      "timestamp_local": "2026-11-12T16:30:55.651470+07:00"
+    },
+    {
+      "event": "scenario_start",
+      "note": "Microphone stream active; two people begin the prepared factory dialogue",
+      "elapsed_s": 36.41425691603217,
+      "timestamp_utc": "2026-11-12T09:30:55.793386+00:00",
+      "timestamp_local": "2026-11-12T16:30:55.793386+07:00"
+    },
+    {
+      "event": "control",
+      "note": "stop; ",
+      "elapsed_s": 464.2703782960307,
+      "timestamp_utc": "2026-11-12T09:38:03.649478+00:00",
+      "timestamp_local": "2026-11-12T16:38:03.649478+07:00"
+    },
+    {
+      "event": "scenario_end",
+      "note": "Operator dialogue stopped; duration excludes startup",
+      "elapsed_s": 464.32216571999015,
+      "timestamp_utc": "2026-11-12T09:38:03.701297+00:00",
+      "timestamp_local": "2026-11-12T16:38:03.701297+07:00",
+      "outcome": "partial_verification"
+    }
+  ],
+  "evidence_source": {
+    "microphone_records_file": "microphone_records.json",
+    "microphone_records_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "trace_file": "events.jsonl",
+    "network_file": "network_observation.json"
+  },
+  "application_lifecycle": {
+    "elapsed_s": 464.32515763503034,
+    "active_dialogue_s": 427.90678603498964,
+    "paused_microphone_s": 0.0
+  },
+  "operator_retrospective_confirmation": {
+    "heard_pairs": [],
+    "finished": false
+  },
+  "records": [],
+  "records_summary": {
+    "total_records": 0,
+    "pairs": {},
+    "all_records_live_microphone": false
+  },
+  "tts_cache_notes": "Live microphone observations; see raw per-record backend/cache fields. Replay results are separate."
+}

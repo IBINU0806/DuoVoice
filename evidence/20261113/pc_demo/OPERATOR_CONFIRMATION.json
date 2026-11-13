@@ -1,0 +1,13 @@
+{
+  "date_asia_saigon": "2026-11-13",
+  "source": "User confirmation in task conversation",
+  "statement_original": "mô hình cấu hình này 9/11 đều giống 13/11",
+  "scope": "User confirms that model assets and configuration in the 9 November package are the same as those used for the 13 November PC demonstration.",
+  "verification_type": "Operator confirmation; no direct filesystem inspection of D:/duovoice/OneVoice_New was performed.",
+  "does_not_certify": [
+    "translation quality",
+    "network-disconnection video requirement",
+    "reviewer access",
+    "a clean install on another computer"
+  ]
+}

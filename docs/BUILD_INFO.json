@@ -124,7 +124,12 @@
       "tts/hifigan.py": "97b81c81c458f7bb7a11167d47f23d8d398320a9b2e9af6156e9fd5f2cb81ae5",
       "ui/app_gui.py": "a8cdc5849eff26b844cf467a9c4b5f02645a92497a04f96ea3d316e99a5ebaae",
       "docs/RELEASE_2026_11_09.md": "e54f561fc786c7cc796bfe1cb498fa2c976cf5f4b36a632d97bbc82769fc24c0"
-    }
+    },
+    "finish_v1_shared_file_sync": {
+      "benchmarks/record_device_ux.py": "a2cccd7d9da84727f3c9471ae5e4911b4430e68d1d8731d108ac3e572938b458",
+      "tests/test_device_ux.py": "96a230b5a4ebf8629925da0e2f63884626ace1fe00d70f2b3e95ccae8ac1a094"
+    },
+    "finish_v1_source_commit": "d6d4c03f5630f30433d5ba0a1a8b514bea80ac57"
   },
   "models_summary": {
     "total_main_weights_bytes": 3802059392,
@@ -183,27 +188,54 @@
   "cleanup_date_asia_saigon": "2026-11-09",
   "validation_date_asia_saigon": "2026-11-09",
   "validation": {
-    "source_tests": 206,
-    "submission_tests": 210,
+    "date_asia_saigon": "2026-11-13",
+    "status": "passed",
+    "submission_tests": 212,
     "skipped_per_suite": 13,
-    "skip_reasons": "12 GUI tests: Tcl/Tk unavailable in the verification environment; 1 socket.sendmsg test unsupported on Windows.",
-    "offline_hash_locked_dry_run": true,
-    "clean_offline_install": null,
-    "clean_offline_install_note": "Not performed during this synchronization; existing environment is checked without running model inference.",
-    "package_verification_passed": true,
+    "failed": 0,
+    "skip_reasons": "Tcl/Tk tests unavailable in verification environment and Windows socket.sendmsg limitation",
     "benchmark_rerun_during_packaging": false,
-    "benchmark_evidence": "evidence/20261108",
-    "benchmark_session_count": 1,
-    "benchmark_exit_code": 1,
-    "steady_state_inputs": 360,
-    "successful_steady_state_inputs": 349,
-    "failed_steady_state_inputs": 11,
-    "ux_status": "partial_verification",
-    "network_disconnected_verified": false,
+    "clean_offline_install": null,
+    "clean_offline_install_note": "Not performed on a second clean computer during this synchronization.",
+    "model_config_operator_confirmation": "evidence/20261113/pc_demo/OPERATOR_CONFIRMATION.json",
+    "packaging_evidence": "evidence/packaging_validation_finish_v1",
+    "inference_runtime_changed": false,
+    "source_tests": 238,
+    "package_verification_passed": true,
+    "offline_hash_locked_dry_run": true,
     "existing_offline_environment_tested": true,
-    "package_syntax_files": 103,
-    "packaging_evidence": "evidence/packaging_validation_20261109"
+    "package_syntax_files": 103
   },
-  "validation_history": [],
-  "build_id": "duovoice-offline-20261109-0bed2653a"
+  "validation_history": [
+    {
+      "date": "2026-11-09",
+      "validation": {
+        "source_tests": 206,
+        "submission_tests": 210,
+        "skipped_per_suite": 13,
+        "skip_reasons": "12 GUI tests: Tcl/Tk unavailable in the verification environment; 1 socket.sendmsg test unsupported on Windows.",
+        "offline_hash_locked_dry_run": true,
+        "clean_offline_install": null,
+        "clean_offline_install_note": "Not performed during this synchronization; existing environment is checked without running model inference.",
+        "package_verification_passed": true,
+        "benchmark_rerun_during_packaging": false,
+        "benchmark_evidence": "evidence/20261108",
+        "benchmark_session_count": 1,
+        "benchmark_exit_code": 1,
+        "steady_state_inputs": 360,
+        "successful_steady_state_inputs": 349,
+        "failed_steady_state_inputs": 11,
+        "ux_status": "partial_verification",
+        "network_disconnected_verified": false,
+        "existing_offline_environment_tested": true,
+        "package_syntax_files": 103,
+        "packaging_evidence": "evidence/packaging_validation_20261109"
+      }
+    }
+  ],
+  "build_id": "duovoice-offline-20261109-0bed2653a",
+  "package_release": "finish-v1",
+  "package_updated_at": "2026-11-13T19:55:53.907014+07:00",
+  "runtime_build_id": "duovoice-offline-20261109-0bed2653a",
+  "release_notes": "docs/FINISH_V1.json"
 }

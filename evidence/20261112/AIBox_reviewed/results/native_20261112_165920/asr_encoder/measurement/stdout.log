@@ -1,0 +1,15 @@
+Logging level is : SNPE_LOG_LEVEL_ERROR
+/local/mnt/workspace/mlg_user_admin/QAIRT/SRC/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:38:dummy call to rpcmem_init, rpcmem APIs will be used from libxdsprpc
+ # LIBNATIVE: No alternate configuration present in libnative_tls.conf or from LIBNATIVE_CONFIG environment variable - using default thread-local behavior.
+-------------------------------------------------------------------------------
+Model String: N/A
+SNPE v2.52.0.261104115025
+-------------------------------------------------------------------------------
+
+Processing graph : model_fp32_io
+Processing DNN input(s):
+eval_000_input_features.raw
+Processing DNN input(s):
+eval_001_input_features.raw
+Successfully executed graph model_fp32_io
+/local/mnt/workspace/mlg_user_admin/QAIRT/SRC/SNPE_SRC/avante-tools/prebuilt/dsp/hexagon-sdk-5.5.5/ipc/fastrpc/rpcmem/src/rpcmem_android.c:42:dummy call to rpcmem_deinit, rpcmem APIs will be used from libxdsprpc
