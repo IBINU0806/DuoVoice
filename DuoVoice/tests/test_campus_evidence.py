@@ -114,6 +114,26 @@ class CampusEvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             module.validate_plan(runs=3,limit=0)
 
+    def test_preparation_model_size_checksum_includes_final_scope_note(self):
+        module=self.module()
+        from campus_8550.campus import seal
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory); pack=root/'pack'; project=root/'project'; pack.mkdir()
+            data=pack/'testdata'; data.mkdir()
+            (data/'audio.wav').write_bytes(b'fixture-audio')
+            (data/'dataset.jsonl').write_text(json.dumps({'sample_id':'one','pair':'vi-zh',
+                'source_audio':'audio.wav','source_audio_sha256':hashlib.sha256(b'fixture-audio').hexdigest(),
+                'source_reference':'xin chao','target_reference':'ni hao'})+'\n',encoding='utf-8')
+            for group in ['ct2/phowhisper-small-int8','hf/whisper-small','hf/nllb-200-distilled-600M','tts']:
+                folder=project/'models'/group; folder.mkdir(parents=True)
+                (folder/'model.bin').write_bytes(b'weights')
+            seal(pack,{'build_id':'fixture'})
+            with patch.object(module,'ROOT',project),patch.object(module,'probe',return_value={'platform':'fixture'}):
+                suite=module.prepare(pack,root/'suite','pc')
+            sizes=json.loads((suite/'sizes/model_sizes.json').read_text(encoding='utf-8'))
+            self.assertIn('scope_note',sizes['installation'])
+            self.assertEqual(module.verify_checksums(suite/'sizes'),[])
+
     def test_live_demo_does_not_pass_from_timer_alone_or_cached_playback(self):
         path=ROOT/'campus_8550/live_demo.py'
         self.assertTrue(path.is_file(),'Live Phase 3 demo recorder is missing')
@@ -144,6 +164,14 @@ class CampusEvidenceTests(unittest.TestCase):
         self.assertTrue(module.parse_profile(dsp)['exclusive_dsp_verified'])
         self.assertFalse(module.parse_profile(dsp+' 1: fallback : 10 us : CPU\n')['exclusive_dsp_verified'])
         self.assertFalse(module.parse_profile('Successfully executed graph')['exclusive_dsp_verified'])
+        cycles='Total Inference Time: 45400 us\nSubnet 0 (DSP) : 36000 us\n 0: /conv:OpId_1 (cycles) : 126216 cycles : DSP\n 1: Output OpId_3 (cycles) : 9010 cycles : DSP\n'
+        parsed=module.parse_profile(cycles)
+        self.assertEqual(parsed['layer_count'],2)
+        self.assertEqual(parsed['total_inference_us'],45400)
+        self.assertTrue(parsed['exclusive_dsp_verified'])
+        self.assertFalse(module.parse_profile(cycles+' 2: fallback : 12 cycles : CPU\n')['exclusive_dsp_verified'])
+        self.assertFalse(module.parse_profile(cycles+' 2: fallback : 1e3 cycles : CPU\n')['exclusive_dsp_verified'])
+        self.assertFalse(module.parse_profile(cycles+' 2: other : 12 ms : DSP\n')['exclusive_dsp_verified'])
 
     def test_live_summary_checks_raw_records_without_losing_monotonic_duration(self):
         from benchmarks.record_device_ux import summarize_session

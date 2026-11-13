@@ -120,6 +120,8 @@ def prepare(pack, suite, context):
         raise FileNotFoundError('Missing runtime model group')
     sizes['installation']['scope_note'] = 'Application source/model/corpus tree only; sibling .venv, wheelhouse, SDK and test results excluded.'
     save(suite / 'sizes/model_sizes.json', sizes)
+    from benchmarks.evidence_suite import refresh_checksums
+    refresh_checksums(suite / 'sizes')
     if (pack / 'protocol').is_dir():
         shutil.copytree(pack / 'protocol', suite / 'protocol')
     return suite

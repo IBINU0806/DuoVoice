@@ -118,11 +118,14 @@ def export_session(source, output):
     summary = summarize_session(source)
     output.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(source / 'ux_events.jsonl', output / 'ux_events.jsonl')
-    if summary.get('evidence_source', {}).get('raw_log_file'):
-        name = summary['evidence_source']['raw_log_file']
-        destination = output / name
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source / name, destination)
+    for field in ('raw_log_file', 'microphone_records_file'):
+        name = summary.get('evidence_source', {}).get(field)
+        if name:
+            relative = (source / name).resolve().relative_to(source.resolve())
+            destination = output / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source / relative, destination)
+            summary['evidence_source'][field] = relative.as_posix()
     diagnostic = summary.get('evidence_source', {}).get('gui_diagnostic_log')
     if diagnostic and (source / diagnostic).is_file() and (source / diagnostic).resolve().is_relative_to(source.resolve()):
         destination = output / diagnostic

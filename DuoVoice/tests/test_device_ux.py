@@ -1,4 +1,5 @@
 import io
+import hashlib
 import json
 import tempfile
 import unittest
@@ -8,6 +9,27 @@ from benchmarks.record_device_ux import export_session, record_session, summariz
 
 
 class DeviceUxTests(unittest.TestCase):
+    def test_export_keeps_hashed_live_records_readable_and_detects_tampering(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source, target = Path(temp) / 'source', Path(temp) / 'exported'
+            record_session(source, 'live', 'build', io.StringIO('scenario_start\nscenario_end completed observed\n'))
+            raw = json.dumps([{'pair': 'vi-zh', 'input_type': 'live_microphone'}]).encode()
+            records = source / 'capture/records.json'
+            records.parent.mkdir()
+            records.write_bytes(raw)
+            meta_path = source / 'ux_summary.json'
+            meta = json.loads(meta_path.read_text(encoding='utf-8'))
+            meta['evidence_source'] = {'microphone_records_file': 'capture/records.json',
+                                      'microphone_records_sha256': hashlib.sha256(raw).hexdigest()}
+            meta_path.write_text(json.dumps(meta), encoding='utf-8')
+            exported = export_session(source, target)
+            self.assertTrue((target / 'capture/records.json').is_file(), 'Export lost its hashed microphone records')
+            self.assertEqual((target / 'capture/records.json').read_bytes(), raw)
+            self.assertEqual(summarize_session(target)['records'], exported['records'])
+            (target / 'capture/records.json').write_bytes(b'[]')
+            with self.assertRaisesRegex(ValueError, 'evidence hash'):
+                summarize_session(target)
+
     def test_metadata_cannot_turn_aborted_events_into_completed_session(self):
         with tempfile.TemporaryDirectory() as temp:
             source = Path(temp) / 'session'

@@ -15,13 +15,15 @@ from campus_8550.evidence import NetworkMonitor, require_target
 
 
 def parse_profile(text):
-    layer = re.findall(r'^\s*\d+: .+ : [\d.]+ us : ([^\r\n]+)', text, re.MULTILINE)
+    layer = re.findall(r'^\s*\d+: .+ : [\d.]+ (\w+) : ([^\r\n]+)', text, re.MULTILINE)
     subnet = re.findall(r'Subnet \d+ \(([^)]+)\)', text)
-    runtimes = sorted(set(value.strip() for value in layer + subnet))
+    runtimes = sorted(set(value.strip() for value in [runtime for _, runtime in layer] + subnet))
+    units = sorted(set(unit for unit, _ in layer))
+    numbered_rows = re.findall(r'^\s*\d+:.*$', text, re.MULTILINE)
     total = re.search(r'Total Inference Time:\s*([\d.]+) us', text)
-    return {'runtimes': runtimes, 'layer_count': len(layer),
+    return {'runtimes': runtimes, 'layer_count': len(layer), 'layer_timing_units': units,
             'total_inference_us': float(total.group(1)) if total else None,
-            'exclusive_dsp_verified': bool(layer) and bool(total) and
+            'exclusive_dsp_verified': bool(layer) and len(layer) == len(numbered_rows) and bool(total) and set(units).issubset({'us', 'cycles'}) and
                 all(re.fullmatch(r'(?:DSP|HTP)(?:_[A-Z0-9]+)?', value) for value in runtimes),
             'scope': 'SDK model component inference, not voice-to-voice pipeline latency'}
 
