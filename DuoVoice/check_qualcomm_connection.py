@@ -9,16 +9,16 @@ from pathlib import Path
 import subprocess
 import sys
 
+from qualcomm_auth import create_ai_hub_client
+
 DUOVOICE_DIR = Path(__file__).resolve().parent
 ADB_PATH = DUOVOICE_DIR / "adb.exe"
-TOKEN = "qczkbeuqet60lr9rv7niik9oydrgjb2sb8d0zbvu"
 
 
 def check_ai_hub():
     print("\n[1/2] KIỂM TRA KẾT NỐI QUALCOMM AI HUB...")
     try:
-        import qai_hub as hub
-        client = hub.Client(config=hub.ClientConfig(TOKEN, verbose=False))
+        client = create_ai_hub_client()
         devices = client.get_devices(name="Samsung Galaxy S23")
         if devices:
             dev = devices[0]
