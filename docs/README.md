@@ -1,11 +1,11 @@
-# Tài liệu gói nộp — đồng bộ 09/11/2026
+# Tài liệu DuoVoice - Phase 3
 
-- [Cài đặt offline](INSTALL_OFFLINE_VI.md).
-- [Ứng dụng và chạy GUI/CLI](../README.md).
-- [Bằng chứng 08/11 và giới hạn](../evidence/README.md).
-- [Hướng dẫn đo 5 tiêu chí](EVIDENCE_RUNBOOK_VI.md). Các lệnh thực hiện tại root gói này; thay đường dẫn source ví dụ bằng đường dẫn gói trên máy bạn.
-- [Kết quả kiểm tra gói](TEST_REPORT_2026_11_09.md).
-- [Build và hash source](BUILD_INFO.json), [inventory gói](PACKAGE_MANIFEST.json), [manifest model](MODEL_MANIFEST.json).
-- [Giới hạn](LIMITATIONS.md), [nguồn/giấy phép](THIRD_PARTY_NOTICES.md), [checklist Git](SUBMISSION_CHECKLIST.md).
+- [Prototype Submission V3](C.T.L.B.T_Prototype%20Submission_V3.docx) — tài liệu hoàn thành của nhóm C.T.L.B.T.
+- [Cài đặt offline](INSTALL_OFFLINE_VI.md) và [sử dụng ứng dụng](../README.md).
+- [Danh mục bằng chứng PC và AIBox](../evidence/README.md).
+- [Hướng dẫn đo hiệu năng](EVIDENCE_RUNBOOK_VI.md).
+- [Kết quả kiểm tra ngày 14/11/2026](TEST_REPORT_2026_11_14.md).
+- [Thông tin build](BUILD_INFO.json), [inventory gói](PACKAGE_MANIFEST.json), [manifest model](MODEL_MANIFEST.json).
+- [Phạm vi và giới hạn](LIMITATIONS.md), [nguồn và giấy phép](THIRD_PARTY_NOTICES.md).
 
-Báo cáo và artifact build cũ đã đưa vào kho local được Git ignore. Model, dataset Việt–Trung, wheelhouse, lock và launcher offline được giữ nguyên. Bộ bằng chứng đã chốt được sao chép nguyên byte; đồng bộ gói không phải lần đo model mới.
+Bản Word `Prototype_Submission_WORKING_20261113.docx`, ghi chú release và báo cáo kiểm tra ngày 09–13/11 là hồ sơ lịch sử. Bản V3 là tài liệu hiện hành. Log đo gốc, model, dataset và wheelhouse được giữ nguyên; lần rà soát ngày 14/11 không tạo ra phép đo benchmark mới.

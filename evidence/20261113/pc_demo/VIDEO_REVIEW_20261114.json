@@ -1,0 +1,37 @@
+{
+  "review_date_asia_saigon": "2026-11-14",
+  "video_file": "DuoVoice_PC_Demo_20261113.mp4",
+  "video_sha256": "4aaef51bc5a76c7eee00b319a7a81027e7d19ec407b545b0b52162814199b5c4",
+  "duration_seconds": 1984.81,
+  "method": "Visual review of original video frames; timing derived from displayed UI transitions and exported GUI records.",
+  "observations": {
+    "wifi_off_action_seconds_approx": 6,
+    "network_status_icon_offline_seconds_approx": 7,
+    "conversation_start_seconds_approx": 77.4,
+    "conversation_stop_seconds_approx": 1984.2,
+    "conversation_window_seconds_approx": 1906.8,
+    "conversation_window_includes": [
+      "pauses",
+      "inference",
+      "playback"
+    ],
+    "gui_record_displayed_at_120_seconds": 2,
+    "exported_records": 104,
+    "vi_to_zh_records": 51,
+    "zh_to_vi_records": 53,
+    "tts_cached_record_indices": [
+      1,
+      2,
+      4,
+      5,
+      63
+    ]
+  },
+  "limits": [
+    "No continuous monitoring of all network interfaces was recorded.",
+    "Software playback callbacks are not acoustic measurements.",
+    "The conversation-mode window does not represent continuous speech.",
+    "Source directory and exact runtime Python patch version on the demo computer were not independently inspected."
+  ],
+  "supersedes": "Earlier sampled-review statements that the Wi-Fi-off action had not been verified; original historical review files remain unchanged."
+}

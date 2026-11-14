@@ -11,9 +11,9 @@
   },
   "source_provenance": {
     "repository": "https://github.com/IBINU0806/OneVoice",
-    "git_head_commit": "0bed2653a394ab4c5fe370b35302c09ed4d501e0",
-    "git_dirty_state": false,
-    "notes": "Shared runtime, tests and benchmark tools copied byte-identically from source working files. Submission-specific offline launchers, installer, tools, tests and model/data/wheel payload retained. Benchmark evidence was collected on 2026-11-08, not rerun during packaging.",
+    "git_head_commit": "d14d6eeafa3a26dc47905deeac03725c106fc138",
+    "git_dirty_state": true,
+    "notes": "Shared PC runtime, tests and benchmark tools match the working-source files. The source repository has separate uncommitted Word/upload artifacts outside DuoVoice. Submission-specific offline launchers, documentation, installer and tools are retained. Models, configuration and original measurement evidence are unchanged. The 14 November change removes an embedded credential from the optional connection utility; the speech inference runtime is unchanged.",
     "synced_files_sha256": {
       "PIPELINE_ASSESSMENT.md": "62ae289e1415a62f9b1e114b28784ee85562e6daec4b144e0881b00aa68e2ed7",
       "app.py": "c7df0bd6022218a05fdd1b1e3506166e5066f86223df023a07e01bce4cc6044a",
@@ -33,15 +33,15 @@
       "benchmarks/analyze_response_time.py": "7dc48c304eff918b6e27ea2b9c2385999b28c29c779d437f1c637dc03278f96c",
       "benchmarks/evidence_suite.py": "6abb7af3fb3c78048afc760173dcb4a7d6051dca9db0b2df5365ac638a93383a",
       "benchmarks/measure_run.py": "6a978c7708a6b6ad919061ce9fa1c3850598e57995cb999b34fda83f0de15ee3",
-      "benchmarks/record_device_ux.py": "a75df0464b7e613e384f7359eecad0ca8a7536e4389f083be8c0fb6d6395fe46",
+      "benchmarks/record_device_ux.py": "a2cccd7d9da84727f3c9471ae5e4911b4430e68d1d8731d108ac3e572938b458",
       "benchmarks/record_model_sizes.py": "17309bdcf5580ee38aff8fdcc45d46eff13959195b66654e081e6f045b1f5087",
       "benchmarks/run_audio_e2e_benchmark.py": "6f88af76121d28f4e217ff2ef0d5a51e60ae8529582388f6871dfd71dd01d469",
       "benchmarks/run_pipeline_replay.py": "1f73c44ef60ae6216b7a182949f75df26684156e360fa14e548d8feea8deff4d",
       "benchmarks/run_response_time_benchmark.py": "5f9f9cfda001b70eaa9e4cdb46379ffc46f91d5e1e789d51d1ef95d1fa60fd03",
-      "check_qualcomm_connection.py": "1cf46efa8e77a26091b752a46e6d36322d420b3c518e40d227d8b9e9bca5f193",
+      "check_qualcomm_connection.py": "95de4f25c1dc1c1e4798aee27cc54d96665b21093d77c00645def1ad57660206",
       "config.py": "55b53b40ada5a09c9c81425e5a9fb84c2255af16a57ba524e0d19f9870ec5d2d",
       "dataset_loader.py": "8dd26a033910a45e26466b89a27c77e2c0debc3bdc2fa77b21a8763e834a423e",
-      "docs/EVIDENCE_RUNBOOK_VI.md": "bd2511635ada011268ed8d3c1eb1ec07a4afec2c2d68409fb52aa2633cb5c63f",
+      "docs/RELEASE_2026_11_09.md": "e54f561fc786c7cc796bfe1cb498fa2c976cf5f4b36a632d97bbc82769fc24c0",
       "language_manager.py": "10fb1ed2d2b9160ba2446b05ceaafbf49b6b428d6e82a68003256d3f7b1d008b",
       "models/README.md": "b16c8e6d26e3ffffd796e5a6bfc7fe0b5889a2ebf0e6592e1dd2b68915dcdaf9",
       "nmt/__init__.py": "5fe4c55c79e2fdacb8932b1ef9885088e4d5989b5f247f6ee14d01e5e612d057",
@@ -76,7 +76,7 @@
       "test_system.py": "ee671a9c6c500d75ec7c53129349617da2fbce44cfc31087a8e3b6fae29f30ce",
       "tests/__init__.py": "467968938aded2020db4b0dd48f881192acb39e17a4cc4cece63a89181dcf911",
       "tests/test_aihub_artifacts.py": "222d102641ec9314b7325896a19bf0e41a9cdc77fa765c587cdad7b5e076f3af",
-      "tests/test_aihub_entrypoints.py": "b553ebcb2d5ed1f98b73b4ec2da4cf4531296ce604e1b73b6bffb453fd70deb5",
+      "tests/test_aihub_entrypoints.py": "eb3950dd63882131e8cf1c17daf2ddf0195bb321aea93a6accfdab4a77aec1b2",
       "tests/test_aihub_workflow.py": "36225b066cd05f6fd57fbecbfb4457256ef94120ab16413b667b5d1e4ac0c28f",
       "tests/test_analyze_replay.py": "27c1e1ec299ca3303bea1d4fa25770cb80b4a7fcd0162e7f895090fb61563d00",
       "tests/test_audio_benchmark_validation.py": "43b8d8d5fabc6a343be76570054a797336dffb6ca3c83c738338286535bea601",
@@ -86,7 +86,7 @@
       "tests/test_conversation_gui.py": "b7c0c2de9e21e6087e1b57fc208bc598188260939ec24ed4b6488ebc0fc5874e",
       "tests/test_dataset.py": "ae05213cc682c35706767a71112d9fd9c842c0401677aeb1fbf8c3153e780230",
       "tests/test_deployment_validation.py": "4b977b355a87aa79c6928c84ac2ec21b69dd6bb9a67435fd5fb56ed7991a2eba",
-      "tests/test_device_ux.py": "e3074f0f66fcf11526202a055c283bc2b429c108fe29448199e13c351c227aba",
+      "tests/test_device_ux.py": "96a230b5a4ebf8629925da0e2f63884626ace1fe00d70f2b3e95ccae8ac1a094",
       "tests/test_encoder_decode.py": "cca49fe524da7f16637bc5d8e99e90576ff8151237453b077eacdfc176bdfc2e",
       "tests/test_encoder_export.py": "92c4b72452f47b6baf78b392956746188c5e893f6c025517afa8bbcc0f1ed826",
       "tests/test_evidence_suite.py": "b29d75b7a59bd0928365669b8bdde827d8d6ab851de580f120fb95d308966320",
@@ -122,14 +122,20 @@
       "tts/cosyvoice.py": "7326b0cad604caa4589047ea1d5eacdcf0179aebd80a60fa79d97afbacaa0bf1",
       "tts/emergency_audio.py": "0203aea7381cb274c54060b0839e591f3009f94ee7b0f5d3a9a94edbb1236eaf",
       "tts/hifigan.py": "97b81c81c458f7bb7a11167d47f23d8d398320a9b2e9af6156e9fd5f2cb81ae5",
-      "ui/app_gui.py": "a8cdc5849eff26b844cf467a9c4b5f02645a92497a04f96ea3d316e99a5ebaae",
-      "docs/RELEASE_2026_11_09.md": "e54f561fc786c7cc796bfe1cb498fa2c976cf5f4b36a632d97bbc82769fc24c0"
+      "ui/app_gui.py": "a8cdc5849eff26b844cf467a9c4b5f02645a92497a04f96ea3d316e99a5ebaae"
     },
     "finish_v1_shared_file_sync": {
       "benchmarks/record_device_ux.py": "a2cccd7d9da84727f3c9471ae5e4911b4430e68d1d8731d108ac3e572938b458",
       "tests/test_device_ux.py": "96a230b5a4ebf8629925da0e2f63884626ace1fe00d70f2b3e95ccae8ac1a094"
     },
-    "finish_v1_source_commit": "d6d4c03f5630f30433d5ba0a1a8b514bea80ac57"
+    "finish_v1_source_commit": "d6d4c03f5630f30433d5ba0a1a8b514bea80ac57",
+    "base_runtime_source_commit": "0bed2653a394ab4c5fe370b35302c09ed4d501e0",
+    "shared_source_matches_git_head": true,
+    "submission_adaptations": {
+      "run_cli.bat": "Requires package-local myenv and enforces offline operation.",
+      "run_gui.bat": "Requires package-local myenv and enforces offline operation.",
+      "docs/EVIDENCE_RUNBOOK_VI.md": "Commands adapted to the package-root layout."
+    }
   },
   "models_summary": {
     "total_main_weights_bytes": 3802059392,
@@ -186,25 +192,27 @@
     "offline_installer": "setup_offline.bat"
   },
   "cleanup_date_asia_saigon": "2026-11-09",
-  "validation_date_asia_saigon": "2026-11-09",
+  "validation_date_asia_saigon": "2026-11-14",
   "validation": {
-    "date_asia_saigon": "2026-11-13",
+    "date_asia_saigon": "2026-11-14",
     "status": "passed",
-    "submission_tests": 212,
+    "source_tests": 239,
+    "submission_tests": 213,
     "skipped_per_suite": 13,
     "failed": 0,
-    "skip_reasons": "Tcl/Tk tests unavailable in verification environment and Windows socket.sendmsg limitation",
+    "skip_reasons": "12 GUI tests: unavailable Tcl/Tk runtime; 1 socket.sendmsg test unsupported on Windows.",
     "benchmark_rerun_during_packaging": false,
     "clean_offline_install": null,
-    "clean_offline_install_note": "Not performed on a second clean computer during this synchronization.",
-    "model_config_operator_confirmation": "evidence/20261113/pc_demo/OPERATOR_CONFIRMATION.json",
-    "packaging_evidence": "evidence/packaging_validation_finish_v1",
+    "clean_offline_install_note": "No clean installation on a second computer was performed.",
     "inference_runtime_changed": false,
-    "source_tests": 238,
+    "models_and_config_unchanged": true,
+    "packaging_evidence": "evidence/packaging_validation_20261114",
     "package_verification_passed": true,
+    "package_manifest_files": 1776,
+    "model_manifest_files": 27,
+    "package_syntax_files": 103,
     "offline_hash_locked_dry_run": true,
-    "existing_offline_environment_tested": true,
-    "package_syntax_files": 103
+    "existing_offline_environment_tested": true
   },
   "validation_history": [
     {
@@ -231,11 +239,39 @@
         "package_syntax_files": 103,
         "packaging_evidence": "evidence/packaging_validation_20261109"
       }
+    },
+    {
+      "date": "2026-11-13",
+      "validation": {
+        "date_asia_saigon": "2026-11-13",
+        "status": "passed",
+        "submission_tests": 212,
+        "skipped_per_suite": 13,
+        "failed": 0,
+        "skip_reasons": "Tcl/Tk tests unavailable in verification environment and Windows socket.sendmsg limitation",
+        "benchmark_rerun_during_packaging": false,
+        "clean_offline_install": null,
+        "clean_offline_install_note": "Not performed on a second clean computer during this synchronization.",
+        "model_config_operator_confirmation": "evidence/20261113/pc_demo/OPERATOR_CONFIRMATION.json",
+        "packaging_evidence": "evidence/packaging_validation_finish_v1",
+        "inference_runtime_changed": false,
+        "source_tests": 238,
+        "package_verification_passed": true,
+        "offline_hash_locked_dry_run": true,
+        "existing_offline_environment_tested": true,
+        "package_syntax_files": 103
+      }
     }
   ],
   "build_id": "duovoice-offline-20261109-0bed2653a",
-  "package_release": "finish-v1",
-  "package_updated_at": "2026-11-13T19:55:53.907014+07:00",
+  "package_release": "phase3-20261114",
+  "package_updated_at": "2026-11-14T20:56:05.542619+07:00",
   "runtime_build_id": "duovoice-offline-20261109-0bed2653a",
-  "release_notes": "docs/FINISH_V1.json"
+  "release_notes": "docs/RELEASE_2026_11_14.md",
+  "prototype_document": {
+    "path": "docs/C.T.L.B.T_Prototype Submission_V3.docx",
+    "status": "complete",
+    "sha256": "ec12b6acb69c0bbcab727ebc20d91d0e67ee1327fadc4d947dee52897dc03ab6",
+    "content_edited_during_sync": false
+  }
 }

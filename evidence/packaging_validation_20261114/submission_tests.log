@@ -1,0 +1,643 @@
+.\myenv\Scripts\python.exe : test_external_filename_model_cannot_overwrite_graph_identity 
+(test_aihub_artifacts.ArtifactBoundaryTests.test_external_filename_model_cannot_overwrite_graph_identity) ... ok
+At line:2 char:99
++ ... ' -Tail 12; .\myenv\Scripts\python.exe -X utf8 -B test_system.py *> . ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_external_f...dentity) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_external_weights_cannot_escape_artifact_directory 
+(test_aihub_artifacts.ArtifactBoundaryTests.test_external_weights_cannot_escape_artifact_directory) ... ok
+test_missing_external_weights_are_rejected 
+(test_aihub_artifacts.ArtifactBoundaryTests.test_missing_external_weights_are_rejected) ... ok
+test_piper_input_overflow_is_reported_instead_of_truncating_text 
+(test_aihub_artifacts.ArtifactBoundaryTests.test_piper_input_overflow_is_reported_instead_of_truncating_text) ... ok
+test_structurally_invalid_large_graph_is_rejected 
+(test_aihub_artifacts.ArtifactBoundaryTests.test_structurally_invalid_large_graph_is_rejected) ... ok
+test_truncated_external_weights_are_rejected 
+(test_aihub_artifacts.ArtifactBoundaryTests.test_truncated_external_weights_are_rejected) ... ok
+test_upload_package_contains_weights_but_no_unrelated_files 
+(test_aihub_artifacts.ArtifactBoundaryTests.test_upload_package_contains_weights_but_no_unrelated_files) ... ok
+test_valid_external_weight_change_changes_artifact_identity 
+(test_aihub_artifacts.ArtifactBoundaryTests.test_valid_external_weight_change_changes_artifact_identity) ... ok
+test_connection_uses_environment_or_sdk_credentials 
+(test_aihub_entrypoints.LegacyEntrypointTests.test_connection_uses_environment_or_sdk_credentials) ... ok
+test_export_only_script_cannot_bypass_verified_submission 
+(test_aihub_entrypoints.LegacyEntrypointTests.test_export_only_script_cannot_bypass_verified_submission) ... ok
+test_legacy_quantize_api_requires_the_verified_workflow 
+(test_aihub_entrypoints.LegacyEntrypointTests.test_legacy_quantize_api_requires_the_verified_workflow) ... ok
+test_root_runners_delegate_without_untrained_models_or_cloud_import_side_effects (test_aihub_entrypoints.LegacyEntrypoi
+ntTests.test_root_runners_delegate_without_untrained_models_or_cloud_import_side_effects) ... ok
+test_calibration_and_heldout_ids_must_not_overlap 
+(test_aihub_workflow.HubWorkflowTests.test_calibration_and_heldout_ids_must_not_overlap) ... ok
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_1
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_2
+profile: https://workbench.aihub.qualcomm.com/jobs/profile_3
+Finished C:\Users\Admin\AppData\Local\Temp\tmp36ow201s\run: passed=True
+test_cpu_target_explicitly_selects_cpu_at_compile_and_execution 
+(test_aihub_workflow.HubWorkflowTests.test_cpu_target_explicitly_selects_cpu_at_compile_and_execution) ... ok
+test_default_output_names_map_by_documented_onnx_output_order 
+(test_aihub_workflow.HubWorkflowTests.test_default_output_names_map_by_documented_onnx_output_order) ... ok
+test_execution_order_and_dtype_follow_compiled_model_io_metadata 
+(test_aihub_workflow.HubWorkflowTests.test_execution_order_and_dtype_follow_compiled_model_io_metadata) ... ok
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_1
+Finished C:\Users\Admin\AppData\Local\Temp\tmpcg_z4a28\run: passed=False
+test_failed_compile_is_persisted_and_never_profiles_or_infers 
+(test_aihub_workflow.HubWorkflowTests.test_failed_compile_is_persisted_and_never_profiles_or_infers) ... ok
+prepare_onnx: https://workbench.aihub.qualcomm.com/jobs/compile_1
+quantize: https://workbench.aihub.qualcomm.com/jobs/quantize_2
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_3
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_4
+profile: https://workbench.aihub.qualcomm.com/jobs/profile_5
+Finished C:\Users\Admin\AppData\Local\Temp\tmp5atwusui\run: passed=True
+test_int8_workflow_really_quantizes_then_compiles_and_checks_outputs 
+(test_aihub_workflow.HubWorkflowTests.test_int8_workflow_really_quantizes_then_compiles_and_checks_outputs) ... ok
+test_missing_optional_sdk_does_not_invent_a_version 
+(test_aihub_workflow.HubWorkflowTests.test_missing_optional_sdk_does_not_invent_a_version) ... ok
+test_nonfinite_or_wrong_shaped_outputs_do_not_pass 
+(test_aihub_workflow.HubWorkflowTests.test_nonfinite_or_wrong_shaped_outputs_do_not_pass) ... ok
+test_qnn_int64_io_is_safely_cast_to_match_truncate_compile_flag 
+(test_aihub_workflow.HubWorkflowTests.test_qnn_int64_io_is_safely_cast_to_match_truncate_compile_flag) ... ok
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_1
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_2
+profile: https://workbench.aihub.qualcomm.com/jobs/profile_3
+Finished C:\Users\Admin\AppData\Local\Temp\tmpjhet5o88\run: passed=True
+Finished C:\Users\Admin\AppData\Local\Temp\tmpjhet5o88\run: passed=True
+test_resume_recovers_deleted_download_instead_of_claiming_missing_evidence 
+(test_aihub_workflow.HubWorkflowTests.test_resume_recovers_deleted_download_instead_of_claiming_missing_evidence) ... 
+ok
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_1
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_2
+profile: https://workbench.aihub.qualcomm.com/jobs/profile_3
+Finished C:\Users\Admin\AppData\Local\Temp\tmpprfh94ll\run: passed=True
+test_resume_rejects_different_source_instead_of_reusing_stale_jobs 
+(test_aihub_workflow.HubWorkflowTests.test_resume_rejects_different_source_instead_of_reusing_stale_jobs) ... ok
+compile: https://workbench.aihub.qualcomm.com/jobs/compile_1
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_2
+profile: https://workbench.aihub.qualcomm.com/jobs/profile_3
+Finished C:\Users\Admin\AppData\Local\Temp\tmp9xngn6hs\run: passed=True
+inference: https://workbench.aihub.qualcomm.com/jobs/inference_4
+Finished C:\Users\Admin\AppData\Local\Temp\tmp9xngn6hs\run: passed=False
+test_retry_can_be_limited_to_a_stage_without_resubmitting_other_failures 
+(test_aihub_workflow.HubWorkflowTests.test_retry_can_be_limited_to_a_stage_without_resubmitting_other_failures) ... ok
+test_alignment_warning_is_only_heuristic_when_rate_exceeds_one 
+(test_analyze_replay.AnalyzeReplayTests.test_alignment_warning_is_only_heuristic_when_rate_exceeds_one) ... ok
+test_cli_hashes_exact_input_bytes_it_parses 
+(test_analyze_replay.AnalyzeReplayTests.test_cli_hashes_exact_input_bytes_it_parses) ... ok
+test_cli_refuses_existing_output (test_analyze_replay.AnalyzeReplayTests.test_cli_refuses_existing_output) ... ok
+test_keeps_zero_segment_input_and_alignment_warning 
+(test_analyze_replay.AnalyzeReplayTests.test_keeps_zero_segment_input_and_alignment_warning) ... ok
+test_maps_multiple_results_to_each_input_sequentially 
+(test_analyze_replay.AnalyzeReplayTests.test_maps_multiple_results_to_each_input_sequentially) ... ok
+test_rejects_generated_count_result_mismatch 
+(test_analyze_replay.AnalyzeReplayTests.test_rejects_generated_count_result_mismatch) ... ok
+test_rejects_nonfinite_timing (test_analyze_replay.AnalyzeReplayTests.test_rejects_nonfinite_timing) ... ok
+test_rejects_result_pair_mismatch (test_analyze_replay.AnalyzeReplayTests.test_rejects_result_pair_mismatch) ... ok
+test_rejects_started_playback_without_numeric_latency 
+(test_analyze_replay.AnalyzeReplayTests.test_rejects_started_playback_without_numeric_latency) ... ok
+test_reports_weighted_wer_and_nearest_rank_p95 
+(test_analyze_replay.AnalyzeReplayTests.test_reports_weighted_wer_and_nearest_rank_p95) ... ok
+test_cli_preserves_existing_evidence_before_loading_models (test_audio_benchmark_validation.AudioBenchmarkValidationTes
+ts.test_cli_preserves_existing_evidence_before_loading_models) ... ok
+test_empty_transcript_cannot_complete_text_only_benchmark (test_audio_benchmark_validation.AudioBenchmarkValidationTest
+s.test_empty_transcript_cannot_complete_text_only_benchmark) ... ok
+test_empty_translation_cannot_complete_text_only_benchmark (test_audio_benchmark_validation.AudioBenchmarkValidationTes
+ts.test_empty_translation_cannot_complete_text_only_benchmark) ... ok
+test_invalid_waveform_cannot_count_as_successful_speech (test_audio_benchmark_validation.AudioBenchmarkValidationTests.
+test_invalid_waveform_cannot_count_as_successful_speech) ... ok
+test_valid_speech_is_counted_and_cache_stays_disabled 
+(test_audio_benchmark_validation.AudioBenchmarkValidationTests.test_valid_speech_is_counted_and_cache_stays_disabled) 
+... ok
+test_language_probability_compares_all_languages_and_ignores_non_language_tokens (test_auto_conversation.AudioLanguageT
+ests.test_language_probability_compares_all_languages_and_ignores_non_language_tokens) ... ok
+test_silence_does_not_run_language_inference 
+(test_auto_conversation.AudioLanguageTests.test_silence_does_not_run_language_inference) ... ok
+test_unknown_and_ambiguous_audio_never_forces_vietnamese_or_chinese 
+(test_auto_conversation.AudioLanguageTests.test_unknown_and_ambiguous_audio_never_forces_vietnamese_or_chinese) ... ok
+test_alternating_languages_route_correct_asr_nmt_and_tts 
+(test_auto_conversation.AutoConversationTests.test_alternating_languages_route_correct_asr_nmt_and_tts) ... ok
+test_cancel_during_language_detection_skips_remaining_model_work 
+(test_auto_conversation.AutoConversationTests.test_cancel_during_language_detection_skips_remaining_model_work) ... ok
+test_capture_mode_boundary_flushes_old_segment_with_its_original_mode 
+(test_auto_conversation.AutoConversationTests.test_capture_mode_boundary_flushes_old_segment_with_its_original_mode) 
+... ok
+test_queued_mode_survives_toggle_and_explicit_pair_bypasses_auto 
+(test_auto_conversation.AutoConversationTests.test_queued_mode_survives_toggle_and_explicit_pair_bypasses_auto) ... ok
+test_unsupported_language_never_reaches_translation 
+(test_auto_conversation.AutoConversationTests.test_unsupported_language_never_reaches_translation) ... ok
+test_continuous_speech_flushes_at_the_exact_decoder_window 
+(test_capture_buffer.CaptureBufferTests.test_continuous_speech_flushes_at_the_exact_decoder_window) ... ok
+test_failed_direct_decode_releases_full_capture_window 
+(test_capture_buffer.CaptureBufferTests.test_failed_direct_decode_releases_full_capture_window) ... ok
+test_irregular_frames_keep_every_sample_across_window_and_reset 
+(test_capture_buffer.CaptureBufferTests.test_irregular_frames_keep_every_sample_across_window_and_reset) ... ok
+test_large_capture_block_is_processed_without_exceeding_window 
+(test_capture_buffer.CaptureBufferTests.test_large_capture_block_is_processed_without_exceeding_window) ... ok
+test_ctrl_c_exits_successfully_and_closes_stream 
+(test_cli_startup.CLIStartupTests.test_ctrl_c_exits_successfully_and_closes_stream) ... ok
+test_default_and_explicit_auto_enable_bidirectional_live_conversation 
+(test_cli_startup.CLIStartupTests.test_default_and_explicit_auto_enable_bidirectional_live_conversation) ... ok
+test_entrypoint_propagates_microphone_failure_status 
+(test_cli_startup.CLIStartupTests.test_entrypoint_propagates_microphone_failure_status) ... ok
+test_list_devices_without_sounddevice_returns_failure 
+(test_cli_startup.CLIStartupTests.test_list_devices_without_sounddevice_returns_failure) ... ok
+test_microphone_open_failure_returns_failure_and_stops_workers 
+(test_cli_startup.CLIStartupTests.test_microphone_open_failure_returns_failure_and_stops_workers) ... ok
+test_missing_sounddevice_returns_failure_and_closes_pipeline 
+(test_cli_startup.CLIStartupTests.test_missing_sounddevice_returns_failure_and_closes_pipeline) ... ok
+test_model_initialization_failure_also_closes_pipeline 
+(test_cli_startup.CLIStartupTests.test_model_initialization_failure_also_closes_pipeline) ... ok
+test_pair_is_applied_before_pipeline_creation_and_changes_prompt 
+(test_cli_startup.CLIStartupTests.test_pair_is_applied_before_pipeline_creation_and_changes_prompt) ... ok
+test_stream_start_failure_still_closes_stream_when_stop_fails 
+(test_cli_startup.CLIStartupTests.test_stream_start_failure_still_closes_stream_when_stop_fails) ... ok
+test_unsupported_pair_is_rejected_before_pipeline_creation 
+(test_cli_startup.CLIStartupTests.test_unsupported_pair_is_rejected_before_pipeline_creation) ... ok
+test_auto_toggle_restores_manual_direction_without_relabeling_presets 
+(test_conversation_gui.ConversationGUITests.test_auto_toggle_restores_manual_direction_without_relabeling_presets) ... 
+skipped "Tk desktop runtime unavailable: Can't find a usable init.tcl in the following directories: \n    
+{C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\tcl\\tcl8.6}\n\n\n\nThis probably means that Tcl 
+wasn't installed properly.\n"
+test_conversation_is_the_initial_tab_and_quick_tests_remain_accessible 
+(test_conversation_gui.ConversationGUITests.test_conversation_is_the_initial_tab_and_quick_tests_remain_accessible) 
+... skipped "Tk desktop runtime unavailable: Can't find a usable init.tcl in the following directories: \n    
+{C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\tcl\\tcl8.6}\n\n\n\nThis probably means that Tcl 
+wasn't installed properly.\n"
+test_failed_microphone_start_is_closed_before_fallback 
+(test_conversation_gui.ConversationGUITests.test_failed_microphone_start_is_closed_before_fallback) ... skipped "Tk 
+desktop runtime unavailable: Can't find a usable init.tcl in the following directories: \n    
+{C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\tcl\\tcl8.6}\n\n\n\nThis probably means that Tcl 
+wasn't installed properly.\n"
+test_live_conversation_starts_with_language_detection_enabled 
+(test_conversation_gui.ConversationGUITests.test_live_conversation_starts_with_language_detection_enabled) ... skipped 
+"Tk desktop runtime unavailable: Can't find a usable init.tcl in the following directories: \n    
+{C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\tcl\\tcl8.6}\n\n\n\nThis probably means that Tcl 
+wasn't installed properly.\n"
+test_long_turn_keeps_history_visible_and_full_text_available 
+(test_conversation_gui.ConversationGUITests.test_long_turn_keeps_history_visible_and_full_text_available) ... skipped 
+"Tk desktop runtime unavailable: Can't find a usable init.tcl in the following directories: \n    
+{C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\tcl\\tcl8.6}\n\n\n\nThis probably means that Tcl 
+wasn't installed properly.\n"
+test_manual_mode_change_keeps_inflight_translation_language 
+(test_conversation_gui.ConversationGUITests.test_manual_mode_change_keeps_inflight_translation_language) ... skipped 
+"Tk desktop runtime unavailable: Can't find a usable init.tcl in the following directories: \n    
+{C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\tcl\\tcl8.6}\n\n\n\nThis probably means that Tcl 
+wasn't installed properly.\n"
+test_minimum_window_keeps_device_and_utility_controls_visible 
+(test_conversation_gui.ConversationGUITests.test_minimum_window_keeps_device_and_utility_controls_visible) ... skipped 
+"Tk desktop runtime unavailable: Can't find a usable init.tcl in the following directories: \n    
+{C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\tcl\\tcl8.6}\n\n\n\nThis probably means that Tcl 
+wasn't installed properly.\n"
+test_recognized_language_labels_follow_each_utterance 
+(test_conversation_gui.ConversationGUITests.test_recognized_language_labels_follow_each_utterance) ... skipped "Tk 
+desktop runtime unavailable: Can't find a usable init.tcl in the following directories: \n    
+{C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\tcl\\tcl8.6}\n\n\n\nThis probably means that Tcl 
+wasn't installed properly.\n"
+test_stopping_a_disconnected_microphone_still_closes_its_stream 
+(test_conversation_gui.ConversationGUITests.test_stopping_a_disconnected_microphone_still_closes_its_stream) ... 
+skipped "Tk desktop runtime unavailable: Can't find a usable init.tcl in the following directories: \n    
+{C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python312\\tcl\\tcl8.6}\n\n\n\nThis probably means that Tcl 
+wasn't installed properly.\n"
+test_omitted_excel_cell_does_not_shift_target_into_source 
+(test_dataset.DatasetAlignmentTests.test_omitted_excel_cell_does_not_shift_target_into_source) ... ok
+test_unknown_dataset_pair_is_not_silently_vietnamese_chinese 
+(test_dataset.DatasetAlignmentTests.test_unknown_dataset_pair_is_not_silently_vietnamese_chinese) ... ok
+test_export_validation_returns_failure_for_invalid_artifact 
+(test_deployment_validation.DeploymentValidationTests.test_export_validation_returns_failure_for_invalid_artifact) ... 
+ok
+test_external_low_precision_uses_stored_bytes_including_packed_nibbles (test_deployment_validation.DeploymentValidation
+Tests.test_external_low_precision_uses_stored_bytes_including_packed_nibbles) ... ok
+test_external_offset_and_scalar_use_the_complete_payload 
+(test_deployment_validation.DeploymentValidationTests.test_external_offset_and_scalar_use_the_complete_payload) ... ok
+test_external_payload_must_match_tensor_size_even_without_length (test_deployment_validation.DeploymentValidationTests.
+test_external_payload_must_match_tensor_size_even_without_length) ... ok
+test_completed_scenario_uses_observed_markers_and_keeps_annotations 
+(test_device_ux.DeviceUxTests.test_completed_scenario_uses_observed_markers_and_keeps_annotations) ... ok
+test_eof_preserves_incomplete_attempt_without_inventing_end 
+(test_device_ux.DeviceUxTests.test_eof_preserves_incomplete_attempt_without_inventing_end) ... ok
+test_existing_output_is_never_overwritten (test_device_ux.DeviceUxTests.test_existing_output_is_never_overwritten) ... 
+ok
+test_explicit_abort_is_separate_from_completion 
+(test_device_ux.DeviceUxTests.test_explicit_abort_is_separate_from_completion) ... ok
+test_export_keeps_hashed_live_records_readable_and_detects_tampering 
+(test_device_ux.DeviceUxTests.test_export_keeps_hashed_live_records_readable_and_detects_tampering) ... ok
+test_export_recomputes_summary_to_new_directory 
+(test_device_ux.DeviceUxTests.test_export_recomputes_summary_to_new_directory) ... ok
+test_invalid_video_anchor_is_not_recorded (test_device_ux.DeviceUxTests.test_invalid_video_anchor_is_not_recorded) ... 
+ok
+test_metadata_cannot_turn_aborted_events_into_completed_session 
+(test_device_ux.DeviceUxTests.test_metadata_cannot_turn_aborted_events_into_completed_session) ... ok
+test_microphone_report_recomputes_ranges_cache_and_ignores_stale_metadata 
+(test_device_ux.DeviceUxTests.test_microphone_report_recomputes_ranges_cache_and_ignores_stale_metadata) ... ok
+test_missing_start_cannot_yield_duration_or_completion 
+(test_device_ux.DeviceUxTests.test_missing_start_cannot_yield_duration_or_completion) ... ok
+test_reversed_markers_cannot_complete_session 
+(test_device_ux.DeviceUxTests.test_reversed_markers_cannot_complete_session) ... ok
+test_invalid_hidden_states_never_reach_decoder 
+(test_encoder_decode.DecoderContractTests.test_invalid_hidden_states_never_reach_decoder) ... ok
+test_nmt_body_diagnostic_uses_original_attention_mask 
+(test_encoder_decode.DecoderContractTests.test_nmt_body_diagnostic_uses_original_attention_mask) ... ok
+test_nmt_uses_cloud_hidden_states_and_correct_target_language 
+(test_encoder_decode.DecoderContractTests.test_nmt_uses_cloud_hidden_states_and_correct_target_language) ... ok
+test_reordered_ids_cannot_attach_hidden_states_to_different_samples 
+(test_encoder_decode.DecoderContractTests.test_reordered_ids_cannot_attach_hidden_states_to_different_samples) ... ok
+test_whisper_requests_raw_sequences_so_eos_is_not_stripped 
+(test_encoder_decode.DecoderContractTests.test_whisper_requests_raw_sequences_so_eos_is_not_stripped) ... ok
+test_nmt_export_uses_eager_attention_to_avoid_sdpa_isnan_on_qnn 
+(test_encoder_export.EncoderExportTests.test_nmt_export_uses_eager_attention_to_avoid_sdpa_isnan_on_qnn) ... ok
+test_manifest_missing_audio_fails_instead_of_dropping_sample 
+(test_evidence_suite.EvidenceSuiteTests.test_manifest_missing_audio_fails_instead_of_dropping_sample) ... ok
+test_memory_missing_gpu_is_unknown_never_zero 
+(test_evidence_suite.EvidenceSuiteTests.test_memory_missing_gpu_is_unknown_never_zero) ... ok
+test_quality_keeps_failed_inputs_and_does_not_invent_scores 
+(test_evidence_suite.EvidenceSuiteTests.test_quality_keeps_failed_inputs_and_does_not_invent_scores) ... ok
+test_gui_export_keeps_mixed_cached_and_generated_phrase_backends 
+(test_gui_evidence.GUIEvidenceTests.test_gui_export_keeps_mixed_cached_and_generated_phrase_backends) ... ok
+test_live_waveform_record_reports_disabled_cache 
+(test_gui_evidence.GUIEvidenceTests.test_live_waveform_record_reports_disabled_cache) ... ok
+test_text_and_audio_exports_distinguish_fresh_speech_from_a_cache_hit 
+(test_gui_evidence.GUIEvidenceTests.test_text_and_audio_exports_distinguish_fresh_speech_from_a_cache_hit) ... ok
+test_close_returns_without_waiting_for_native_inference 
+(test_gui_responsiveness.GUIResponsivenessTests.test_close_returns_without_waiting_for_native_inference) ... skipped 
+'Tk desktop runtime unavailable'
+test_language_toggle_does_not_deadlock_with_capture_meter_callback 
+(test_gui_responsiveness.GUIResponsivenessTests.test_language_toggle_does_not_deadlock_with_capture_meter_callback) 
+... skipped 'Tk desktop runtime unavailable'
+test_meter_burst_is_coalesced_and_worker_status_reaches_the_ui 
+(test_gui_responsiveness.GUIResponsivenessTests.test_meter_burst_is_coalesced_and_worker_status_reaches_the_ui) ... 
+skipped 'Tk desktop runtime unavailable'
+test_ble_without_physical_transport_never_reports_sent 
+(test_integrity.ArtifactIntegrityTests.test_ble_without_physical_transport_never_reports_sent) ... ok
+test_exporter_never_invents_profile_numbers_when_hub_is_unavailable 
+(test_integrity.ArtifactIntegrityTests.test_exporter_never_invents_profile_numbers_when_hub_is_unavailable) ... ok
+test_missing_language_assets_are_not_created_as_dummy_models 
+(test_integrity.ArtifactIntegrityTests.test_missing_language_assets_are_not_created_as_dummy_models) ... ok
+test_untrained_vocoder_cannot_generate_fake_speech 
+(test_integrity.ArtifactIntegrityTests.test_untrained_vocoder_cannot_generate_fake_speech) ... ok
+test_cli_argument_error_reaches_the_caller (test_launchers.LauncherTests.test_cli_argument_error_reaches_the_caller) 
+... ok
+test_cli_help_runs_through_batch_launcher (test_launchers.LauncherTests.test_cli_help_runs_through_batch_launcher) ... 
+ok
+test_low_energy_background_peaks_do_not_delay_the_endpoint 
+(test_live_asr_quality.LiveASRQualityTests.test_low_energy_background_peaks_do_not_delay_the_endpoint) ... ok
+test_soft_ending_with_sustained_energy_is_retained 
+(test_live_asr_quality.LiveASRQualityTests.test_soft_ending_with_sustained_energy_is_retained) ... ok
+test_first_playback_timestamp_is_not_overwritten_by_later_phrases 
+(test_long_speech.LongSpeechTests.test_first_playback_timestamp_is_not_overwritten_by_later_phrases) ... ok
+test_gui_interrupt_between_synthesis_and_enqueue_does_not_restart_audio 
+(test_long_speech.LongSpeechTests.test_gui_interrupt_between_synthesis_and_enqueue_does_not_restart_audio) ... ok
+test_interrupt_stops_generation_of_remaining_phrases 
+(test_long_speech.LongSpeechTests.test_interrupt_stops_generation_of_remaining_phrases) ... ok
+test_live_playback_starts_before_last_phrase_is_generated 
+(test_long_speech.LongSpeechTests.test_live_playback_starts_before_last_phrase_is_generated) ... ok
+test_numeric_token_is_not_split_at_a_character_limit 
+(test_long_speech.LongSpeechTests.test_numeric_token_is_not_split_at_a_character_limit) ... ok
+test_playback_backpressure_can_be_interrupted 
+(test_long_speech.LongSpeechTests.test_playback_backpressure_can_be_interrupted) ... ok
+test_tts_chunks_keep_decimal_numbers_and_bound_unpunctuated_text 
+(test_long_speech.LongSpeechTests.test_tts_chunks_keep_decimal_numbers_and_bound_unpunctuated_text) ... ok
+Saved C:\Users\Admin\AppData\Local\Temp\tmpjxego0fi\summary.json
+[ASR] buf=38880 samp (2.43s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=77280 samp (4.83s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=115680 samp (7.23s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=154080 samp (9.63s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=192480 samp (12.03s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=230880 samp (14.43s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=269280 samp (16.83s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=307680 samp (19.23s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=346080 samp (21.63s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=384480 samp (24.03s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=422880 samp (26.43s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=461280 samp (28.83s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=38880 samp (2.43s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=77280 samp (4.83s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=115680 samp (7.23s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=154080 samp (9.63s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=192480 samp (12.03s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=230880 samp (14.43s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=269280 samp (16.83s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=307680 samp (19.23s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=346080 samp (21.63s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=384480 samp (24.03s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=422880 samp (26.43s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=461280 samp (28.83s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] ▶ Finalizing sentence: 480000 samples (30.00s, trigger=max-utterance, peak=0.100)…
+[ASR] buf=38799 samp (2.42s), rms=0.07068, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=77119 samp (4.82s), rms=0.07073, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=115439 samp (7.21s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=153759 samp (9.61s), rms=0.07070, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=192079 samp (12.00s), rms=0.07074, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=230399 samp (14.40s), rms=0.07068, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=268719 samp (16.79s), rms=0.07075, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=307039 samp (19.19s), rms=0.07068, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=345359 samp (21.58s), rms=0.07073, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=383679 samp (23.98s), rms=0.07071, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=421999 samp (26.37s), rms=0.07070, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=460319 samp (28.77s), rms=0.07074, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=18639 samp (1.16s), rms=0.07068, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=38880 samp (2.43s), rms=0.07074, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=77280 samp (4.83s), rms=0.07070, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=115680 samp (7.23s), rms=0.07070, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=154080 samp (9.63s), rms=0.07074, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=192480 samp (12.03s), rms=0.07067, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=230880 samp (14.43s), rms=0.07074, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=269280 samp (16.83s), rms=0.07070, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=307680 samp (19.23s), rms=0.07070, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=346080 samp (21.63s), rms=0.07074, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=384480 samp (24.03s), rms=0.07067, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=422880 samp (26.43s), rms=0.07074, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=461280 samp (28.83s), rms=0.07070, floor=0.00210, speech=True, sil=0/7200
+[ASR] buf=20160 samp (1.26s), rms=0.07070, floor=0.00210, speech=True, sil=0/7200
+Enter observed events: scenario_start; control NOTE; interruption NOTE; recovery NOTE; note TEXT;
+scenario_end completed|aborted NOTE; optional video_sync SECONDS NOTE. Enter quit to save.
+Recorded scenario_start at 2026-11-14T20:51:37.722696+07:00
+Recorded control at 2026-11-14T20:51:37.722696+07:00
+Recorded interruption at 2026-11-14T20:51:37.722696+07:00
+Recorded recovery at 2026-11-14T20:51:37.722696+07:00
+Recorded video_sync at 2026-11-14T20:51:37.723696+07:00
+Recorded scenario_end at 2026-11-14T20:51:37.723696+07:00
+Enter observed events: scenario_start; control NOTE; interruption NOTE; recovery NOTE; note TEXT;
+scenario_end completed|aborted NOTE; optional video_sync SECONDS NOTE. Enter quit to save.
+Recorded scenario_start at 2026-11-14T20:51:37.743556+07:00
+Recorded control at 2026-11-14T20:51:37.743556+07:00
+Enter observed events: scenario_start; control NOTE; interruption NOTE; recovery NOTE; note TEXT;
+scenario_end completed|aborted NOTE; optional video_sync SECONDS NOTE. Enter quit to save.
+Recorded scenario_start at 2026-11-14T20:51:37.754220+07:00
+Recorded scenario_end at 2026-11-14T20:51:37.754220+07:00
+Enter observed events: scenario_start; control NOTE; interruption NOTE; recovery NOTE; note TEXT;
+scenario_end completed|aborted NOTE; optional video_sync SECONDS NOTE. Enter quit to save.
+Recorded scenario_start at 2026-11-14T20:51:37.760621+07:00
+Recorded scenario_end at 2026-11-14T20:51:37.762133+07:00
+Enter observed events: scenario_start; control NOTE; interruption NOTE; recovery NOTE; note TEXT;
+scenario_end completed|aborted NOTE; optional video_sync SECONDS NOTE. Enter quit to save.
+Recorded scenario_start at 2026-11-14T20:51:37.844017+07:00
+Recorded scenario_end at 2026-11-14T20:51:37.844017+07:00
+Enter observed events: scenario_start; control NOTE; interruption NOTE; recovery NOTE; note TEXT;
+scenario_end completed|aborted NOTE; optional video_sync SECONDS NOTE. Enter quit to save.
+video_sync requires non-negative seconds
+Enter observed events: scenario_start; control NOTE; interruption NOTE; recovery NOTE; note TEXT;
+scenario_end completed|aborted NOTE; optional video_sync SECONDS NOTE. Enter quit to save.
+Recorded scenario_start at 2026-11-14T20:51:37.883252+07:00
+Recorded scenario_end at 2026-11-14T20:51:37.883252+07:00
+Enter observed events: scenario_start; control NOTE; interruption NOTE; recovery NOTE; note TEXT;
+scenario_end completed|aborted NOTE; optional video_sync SECONDS NOTE. Enter quit to save.
+Recorded scenario_start at 2026-11-14T20:51:37.931338+07:00
+Recorded scenario_end at 2026-11-14T20:51:37.931338+07:00
+Enter observed events: scenario_start; control NOTE; interruption NOTE; recovery NOTE; note TEXT;
+scenario_end completed|aborted NOTE; optional video_sync SECONDS NOTE. Enter quit to save.
+Recorded scenario_end at 2026-11-14T20:51:38.066350+07:00
+Enter observed events: scenario_start; control NOTE; interruption NOTE; recovery NOTE; note TEXT;
+scenario_end completed|aborted NOTE; optional video_sync SECONDS NOTE. Enter quit to save.
+Recorded scenario_start at 2026-11-14T20:51:38.070878+07:00
+Recorded scenario_end at 2026-11-14T20:51:38.070878+07:00
+Enter observed events: scenario_start; control NOTE; interruption NOTE; recovery NOTE; note TEXT;
+scenario_end completed|aborted NOTE; optional video_sync SECONDS NOTE. Enter quit to save.
+Recorded scenario_start at 2026-11-14T20:52:06.599000+07:00
+Recorded scenario_end at 2026-11-14T20:52:06.599000+07:00
+[BLE Audio] ⚠ Transmission failed: Headset disconnected.
+[LanguageManager] Warning: assets missing for vi->zh, skipping.
+test_long_instruction_keeps_its_final_clause 
+(test_long_translation.LongTranslationTests.test_long_instruction_keeps_its_final_clause) ... ok
+test_source_over_model_limit_is_not_silently_truncated 
+(test_long_translation.LongTranslationTests.test_source_over_model_limit_is_not_silently_truncated) ... ok
+test_unfinished_decoder_output_is_not_returned_as_a_complete_translation 
+(test_long_translation.LongTranslationTests.test_unfinished_decoder_output_is_not_returned_as_a_complete_translation) 
+... ok
+[NLLB] vie_Latn→zho_Hans in 6ms: Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Kiểm tra thiết bị. Không mở nắp máy khi đang chạy.progress
+test_captures_nonzero_exit_and_process_metrics 
+(test_measure_run.MeasureRunTests.test_captures_nonzero_exit_and_process_metrics) ... ok
+test_closes_child_output_pipes (test_measure_run.MeasureRunTests.test_closes_child_output_pipes) ... ok
+test_gpu_process_rows_keep_unknown_memory_unavailable 
+(test_measure_run.MeasureRunTests.test_gpu_process_rows_keep_unknown_memory_unavailable) ... ok
+test_guard_denies_dns_lookup_and_strips_credential_environment 
+(test_measure_run.MeasureRunTests.test_guard_denies_dns_lookup_and_strips_credential_environment) ... Traceback (most 
+recent call last):
+  File "<string>", line 32, in <module>
+  File "<string>", line 1, in <module>
+  File "<string>", line 25, in <lambda>
+  File "<string>", line 24, in _deny_name
+  File "<string>", line 15, in _deny
+OSError: Python network access denied by measurement wrapper
+None
+ok
+test_guard_denies_sendmsg_when_supported (test_measure_run.MeasureRunTests.test_guard_denies_sendmsg_when_supported) 
+... skipped 'socket.sendmsg is unavailable'
+test_instant_exit_reports_peak_rss_or_unavailable 
+(test_measure_run.MeasureRunTests.test_instant_exit_reports_peak_rss_or_unavailable) ... ok
+test_python_bootstrap_preserves_requested_interpreter 
+(test_measure_run.MeasureRunTests.test_python_bootstrap_preserves_requested_interpreter) ... ok
+test_python_network_guard_denies_and_records_connect 
+(test_measure_run.MeasureRunTests.test_python_network_guard_denies_and_records_connect) ... Traceback (most recent 
+call last):
+  File "<string>", line 32, in <module>
+  File "<string>", line 1, in <module>
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\socket.py", line 841, in create_connection
+    for res in getaddrinfo(host, port, 0, SOCK_STREAM):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 25, in <lambda>
+  File "<string>", line 24, in _deny_name
+  File "<string>", line 15, in _deny
+OSError: Python network access denied by measurement wrapper
+ok
+test_records_script_mutation_and_before_after_hashes 
+(test_measure_run.MeasureRunTests.test_records_script_mutation_and_before_after_hashes) ... ok
+test_redacts_paired_hf_token_flags (test_measure_run.MeasureRunTests.test_redacts_paired_hf_token_flags) ... ok
+test_refuses_nonempty_output_directory (test_measure_run.MeasureRunTests.test_refuses_nonempty_output_directory) ... ok
+test_rejects_python_interpreter_options_other_than_c 
+(test_measure_run.MeasureRunTests.test_rejects_python_interpreter_options_other_than_c) ... ok
+test_default_groups_count_weight_and_all_resource_bytes 
+(test_model_sizes.ModelSizeTests.test_default_groups_count_weight_and_all_resource_bytes) ... ok
+test_output_dir_rejects_existing_unrelated_files 
+(test_model_sizes.ModelSizeTests.test_output_dir_rejects_existing_unrelated_files) ... ok
+test_outputs_are_metadata_only_and_include_checksums 
+(test_model_sizes.ModelSizeTests.test_outputs_are_metadata_only_and_include_checksums) ... ok
+test_overlapping_manifest_groups_do_not_double_count_global_resources 
+(test_model_sizes.ModelSizeTests.test_overlapping_manifest_groups_do_not_double_count_global_resources) ... ok
+
+Exported encoder body: 1114594 bytes; host embedding [5000, 128]
+test_embedding_is_moved_to_host_without_changing_encoder_output 
+(test_nmt_encoder_body.NMTBodyExportTests.test_embedding_is_moved_to_host_without_changing_encoder_output) ... ok
+test_known_unsupported_sdpa_isnan_requires_fresh_eager_export 
+(test_nmt_encoder_body.NMTBodyExportTests.test_known_unsupported_sdpa_isnan_requires_fresh_eager_export) ... ok
+test_calibrated_room_noise_allows_sentence_to_finish 
+(test_noise_robustness.StationaryNoiseTests.test_calibrated_room_noise_allows_sentence_to_finish) ... ok
+test_quiet_voiced_ending_over_room_noise_remains_in_the_utterance 
+(test_noise_robustness.StationaryNoiseTests.test_quiet_voiced_ending_over_room_noise_remains_in_the_utterance) ... ok
+test_offline_wrapper_overrides_inherited_online_setting_and_preserves_status (test_offline_launcher.OfflineLauncherTest
+s.test_offline_wrapper_overrides_inherited_online_setting_and_preserves_status) ... ok
+test_lfs_pointer_is_rejected_even_when_its_hash_matches 
+(test_package.PackageVerificationTests.test_lfs_pointer_is_rejected_even_when_its_hash_matches) ... ok
+DuoVoice offline verification: C:\Users\Admin\AppData\Local\Temp\tmp5xdu__rk
+PACKAGE_MANIFEST.json: 1 files, 0 errors
+MODEL_MANIFEST.json: 1 files, 0 errors
+Python syntax: 0 files
+Dependency check OK: check
+Dependency check OK: install --dry-run
+PASS
+DuoVoice offline verification: C:\Users\Admin\AppData\Local\Temp\tmp5xdu__rk
+PACKAGE_MANIFEST.json: 1 files, 0 errors
+MODEL_MANIFEST.json: 1 files, 0 errors
+Python syntax: 0 files
+Dependency check OK: check
+Dependency check OK: install --dry-run
+PASS
+DuoVoice offline verification: C:\Users\Admin\AppData\Local\Temp\tmp5xdu__rk
+PACKAGE_MANIFEST.json: 1 files, 1 errors
+MODEL_MANIFEST.json: 1 files, 1 errors
+Python syntax: 0 files
+Dependency check OK: check
+Dependency check OK: install --dry-run
+[FAIL] Missing file: data/Vie-Man dataset/sample.wav
+[FAIL] Missing file: data/Vie-Man dataset/sample.wav
+FAIL (2 errors)
+test_manifest_complete_dataset_does_not_require_untracked_metadata 
+(test_package.PackageVerificationTests.test_manifest_complete_dataset_does_not_require_untracked_metadata) ... ok
+test_missing_files_and_paths_outside_package_are_rejected 
+(test_package.PackageVerificationTests.test_missing_files_and_paths_outside_package_are_rejected) ... ok
+test_same_size_corruption_is_rejected (test_package.PackageVerificationTests.test_same_size_corruption_is_rejected) 
+... ok
+test_setup_handles_missing_python_without_batch_syntax_errors 
+(test_package.PackageVerificationTests.test_setup_handles_missing_python_without_batch_syntax_errors) ... ok
+test_job_invalidated_during_asr_has_a_terminal_cancel_marker 
+(test_pipeline_timing.PipelineTimingTests.test_job_invalidated_during_asr_has_a_terminal_cancel_marker) ... ok
+test_playback_trace_preserves_driver_estimate_separately_from_callback_time 
+(test_pipeline_timing.PipelineTimingTests.test_playback_trace_preserves_driver_estimate_separately_from_callback_time) 
+... ok
+test_rejected_jobs_have_a_terminal_trace 
+(test_pipeline_timing.PipelineTimingTests.test_rejected_jobs_have_a_terminal_trace) ... ok
+test_stage_markers_enclose_model_calls_and_waveforms_keep_their_job 
+(test_pipeline_timing.PipelineTimingTests.test_stage_markers_enclose_model_calls_and_waveforms_keep_their_job) ... ok
+test_tts_end_follows_assembly_of_all_chunks 
+(test_pipeline_timing.PipelineTimingTests.test_tts_end_follows_assembly_of_all_chunks) ... ok
+Exported trained vocoder: C:\Users\Admin\AppData\Local\Temp\tmp_1mojuk6\vocoder.onnx, 1327808 bytes, input [1,192,128]
+test_segment_reference_timings_are_measured_for_segment_not_inherited 
+(test_piper_vocoder_export.VocoderExportTests.test_segment_reference_timings_are_measured_for_segment_not_inherited) 
+... ok
+test_interrupt_aborts_active_audio_and_cancels_queued_audio 
+(test_playback.PlaybackTests.test_interrupt_aborts_active_audio_and_cancels_queued_audio) ... ok
+test_interrupt_revokes_future_echo_reference_for_unplayed_audio 
+(test_playback.PlaybackTests.test_interrupt_revokes_future_echo_reference_for_unplayed_audio) ... ok
+test_late_reference_feed_cannot_repopulate_after_interrupt 
+(test_playback.PlaybackTests.test_late_reference_feed_cannot_repopulate_after_interrupt) ... ok
+test_native_writer_does_not_require_python_device_callbacks 
+(test_playback.PlaybackTests.test_native_writer_does_not_require_python_device_callbacks) ... ok
+test_native_writer_underflow_is_still_an_error 
+(test_playback.PlaybackTests.test_native_writer_underflow_is_still_an_error) ... ok
+test_native_writes_are_bounded_for_driver_interruptibility 
+(test_playback.PlaybackTests.test_native_writes_are_bounded_for_driver_interruptibility) ... ok
+test_render_reference_matches_actual_device_samples 
+(test_playback.PlaybackTests.test_render_reference_matches_actual_device_samples) ... ok
+test_slow_reference_processing_cannot_block_device_callback 
+(test_playback.PlaybackTests.test_slow_reference_processing_cannot_block_device_callback) ... ok
+test_asr_processing_does_not_depend_on_capture_frame_boundaries 
+(test_preprocess.CaptureFilterTests.test_asr_processing_does_not_depend_on_capture_frame_boundaries) ... ok
+test_empty_filter_frame_does_not_reset_streaming_history 
+(test_preprocess.CaptureFilterTests.test_empty_filter_frame_does_not_reset_streaming_history) ... ok
+test_highpass_matches_two_biquads_across_irregular_frame_sizes 
+(test_preprocess.CaptureFilterTests.test_highpass_matches_two_biquads_across_irregular_frame_sizes) ... ok
+test_aec_learns_echo_delay_within_its_filter 
+(test_regressions.RuntimeRegressions.test_aec_learns_echo_delay_within_its_filter) ... ok
+test_capture_keeps_next_utterance_while_inference_is_busy 
+(test_regressions.RuntimeRegressions.test_capture_keeps_next_utterance_while_inference_is_busy) ... ok
+test_fed_playback_reference_is_consumed_not_ignored 
+(test_regressions.RuntimeRegressions.test_fed_playback_reference_is_consumed_not_ignored) ... ok
+test_language_switch_does_not_change_inflight_tts_language 
+(test_regressions.RuntimeRegressions.test_language_switch_does_not_change_inflight_tts_language) ... ok
+test_missing_emergency_recording_does_not_masquerade_as_speech 
+(test_regressions.RuntimeRegressions.test_missing_emergency_recording_does_not_masquerade_as_speech) ... ok
+test_missing_output_device_is_error_not_simulated_success 
+(test_regressions.RuntimeRegressions.test_missing_output_device_is_error_not_simulated_success) ... ok
+test_model_load_failure_never_signals_ready 
+(test_regressions.RuntimeRegressions.test_model_load_failure_never_signals_ready) ... ok
+test_nmt_uses_requested_flores_language (test_regressions.RuntimeRegressions.test_nmt_uses_requested_flores_language) 
+... ok
+test_repeated_start_keeps_one_capture_worker 
+(test_regressions.RuntimeRegressions.test_repeated_start_keeps_one_capture_worker) ... ok
+test_short_noise_does_not_hold_speech_buffer_across_long_silence 
+(test_regressions.RuntimeRegressions.test_short_noise_does_not_hold_speech_buffer_across_long_silence) ... ok
+test_stereo_resampling_preserves_channels 
+(test_regressions.RuntimeRegressions.test_stereo_resampling_preserves_channels) ... ok
+test_stop_waits_for_worker_before_restart 
+(test_regressions.RuntimeRegressions.test_stop_waits_for_worker_before_restart) ... ok
+test_audio_output_callback_can_interrupt_without_deadlocking 
+(test_request_cancellation.RequestCancellationTests.test_audio_output_callback_can_interrupt_without_deadlocking) ... 
+ok
+test_gui_cancel_between_single_phrase_synthesis_and_enqueue_prevents_speech (test_request_cancellation.RequestCancellat
+ionTests.test_gui_cancel_between_single_phrase_synthesis_and_enqueue_prevents_speech) ... ok
+test_gui_cancel_during_native_work_prevents_speech_and_success_record (test_request_cancellation.RequestCancellationTes
+ts.test_gui_cancel_during_native_work_prevents_speech_and_success_record) ... ok
+test_single_phrase_synthesis_observes_interruption_without_a_gui 
+(test_request_cancellation.RequestCancellationTests.test_single_phrase_synthesis_observes_interruption_without_a_gui) 
+... ok
+test_analyzer_groups_counts_and_excludes_warmups_and_errors 
+(test_response_time_analysis.ResponseTimeAnalysisTests.test_analyzer_groups_counts_and_excludes_warmups_and_errors) 
+... ok
+test_cli_writes_report_csv_and_evidence_index 
+(test_response_time_analysis.ResponseTimeAnalysisTests.test_cli_writes_report_csv_and_evidence_index) ... ok
+test_nearest_rank_p95_uses_ceiling_rank 
+(test_response_time_analysis.ResponseTimeAnalysisTests.test_nearest_rank_p95_uses_ceiling_rank) ... ok
+test_asr_span_includes_detection (test_response_time_runner.ResponseTimeRunnerTests.test_asr_span_includes_detection) 
+... ok
+test_execution_interleaves_directions_and_separates_warmup 
+(test_response_time_runner.ResponseTimeRunnerTests.test_execution_interleaves_directions_and_separates_warmup) ... ok
+test_manifest_rejects_changed_audio 
+(test_response_time_runner.ResponseTimeRunnerTests.test_manifest_rejects_changed_audio) ... ok
+test_missing_markers_remain_null (test_response_time_runner.ResponseTimeRunnerTests.test_missing_markers_remain_null) 
+... ok
+test_runtime_snapshot_reads_actual_nmt_instance 
+(test_response_time_runner.ResponseTimeRunnerTests.test_runtime_snapshot_reads_actual_nmt_instance) ... ok
+test_trace_maps_two_segments_and_their_distinct_waveforms 
+(test_response_time_runner.ResponseTimeRunnerTests.test_trace_maps_two_segments_and_their_distinct_waveforms) ... ok
+test_zero_vad_segments_do_not_create_utterance_record 
+(test_response_time_runner.ResponseTimeRunnerTests.test_zero_vad_segments_do_not_create_utterance_record) ... ok
+test_late_cancelled_tts_preserves_current_context_playback 
+(test_stale_tts_cleanup.StaleTTSCleanupTests.test_late_cancelled_tts_preserves_current_context_playback) ... ok
+test_emergency_text_uses_speech_backend_when_no_recording 
+(test_tts.SpeechBackendTests.test_emergency_text_uses_speech_backend_when_no_recording) ... ok
+test_legacy_speaker_id_does_not_claim_voice_cloning 
+(test_tts.SpeechBackendTests.test_legacy_speaker_id_does_not_claim_voice_cloning) ... ok
+test_missing_or_fake_onnx_session_is_not_accepted 
+(test_tts.SpeechBackendTests.test_missing_or_fake_onnx_session_is_not_accepted) ... ok
+test_no_backend_is_explicit_failure (test_tts.SpeechBackendTests.test_no_backend_is_explicit_failure) ... ok
+test_two_real_voices_do_not_create_unbounded_audio_competing_threads 
+(test_tts.SpeechBackendTests.test_two_real_voices_do_not_create_unbounded_audio_competing_threads) ... ok
+test_cached_live_speech_is_measured_below_windows_clock_tick 
+(test_tts_latency.TTSLatencyTests.test_cached_live_speech_is_measured_below_windows_clock_tick) ... ok
+test_live_tts_card_and_log_do_not_round_fast_speech_to_zero 
+(test_tts_latency.TTSLatencyTests.test_live_tts_card_and_log_do_not_round_fast_speech_to_zero) ... ok
+test_chinese_quotes_do_not_produce_punctuation_only_audio 
+(test_tts_quality.SpeechQualityTests.test_chinese_quotes_do_not_produce_punctuation_only_audio) ... ok
+test_cjk_closing_quotes_stay_with_the_sentence 
+(test_tts_quality.SpeechQualityTests.test_cjk_closing_quotes_stay_with_the_sentence) ... ok
+test_closing_quote_stays_with_its_sentence 
+(test_tts_quality.SpeechQualityTests.test_closing_quote_stays_with_its_sentence) ... ok
+test_full_scale_speech_is_attenuated_without_flattening_peaks 
+(test_tts_quality.SpeechQualityTests.test_full_scale_speech_is_attenuated_without_flattening_peaks) ... ok
+test_hard_limit_keeps_speech_with_trailing_punctuation 
+(test_tts_quality.SpeechQualityTests.test_hard_limit_keeps_speech_with_trailing_punctuation) ... ok
+test_leading_punctuation_is_preserved_with_speech 
+(test_tts_quality.SpeechQualityTests.test_leading_punctuation_is_preserved_with_speech) ... ok
+test_punctuation_alone_does_not_become_a_speech_phrase 
+(test_tts_quality.SpeechQualityTests.test_punctuation_alone_does_not_become_a_speech_phrase) ... ok
+test_quiet_speech_is_not_amplified (test_tts_quality.SpeechQualityTests.test_quiet_speech_is_not_amplified) ... ok
+test_technical_names_keep_internal_periods 
+(test_tts_quality.SpeechQualityTests.test_technical_names_keep_internal_periods) ... ok
+test_missing_voice_does_not_report_ready (test_tts_warmup.SpeechWarmupTests.test_missing_voice_does_not_report_ready) 
+... ok
+test_warmup_does_not_write_audio_into_the_user_cache 
+(test_tts_warmup.SpeechWarmupTests.test_warmup_does_not_write_audio_into_the_user_cache) ... ok
+test_heartbeats_and_shutdown_cancel_false_hang_reports 
+(test_ui_watchdog.UIWatchdogTests.test_heartbeats_and_shutdown_cancel_false_hang_reports) ... ok
+test_stalled_main_thread_leaves_a_stack_trace 
+(test_ui_watchdog.UIWatchdogTests.test_stalled_main_thread_leaves_a_stack_trace) ... ok
+test_direct_resampling_rejects_out_of_band_audio_before_decoding 
+(test_whisper_audio.WhisperAudioTests.test_direct_resampling_rejects_out_of_band_audio_before_decoding) ... ok
+test_later_window_failure_never_returns_a_successful_prefix 
+(test_whisper_audio.WhisperAudioTests.test_later_window_failure_never_returns_a_successful_prefix) ... ok
+test_long_transformers_audio_preserves_tail_language_and_global_gain 
+(test_whisper_audio.WhisperAudioTests.test_long_transformers_audio_preserves_tail_language_and_global_gain) ... ok
+
+----------------------------------------------------------------------
+Ran 213 tests in 48.568s
+
+OK (skipped=13)

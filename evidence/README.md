@@ -1,10 +1,10 @@
-# Evidence index -- finish-v1
+# DuoVoice evidence
 
 ## PC, 13 November 2026
 
 `20261113/pc_demo/benchmark_gui_1794549029.json` contains 104 exported microphone translation segments (51 VI-to-ZH, 53 ZH-to-VI). Mean VAD-end-to-complete-waveform latency is 8.556 seconds; P95 is 12.162 seconds. Playback-driver timing is a software estimate, not an acoustic measurement. Five records contain cached TTS chunks. Exported records do not establish all attempted inputs succeeded or translation accuracy.
 
-`VIDEO_REFERENCE.json` identifies the separately supplied 33:04.81 PC video by URL and SHA-256. `OPERATOR_CONFIRMATION.json` records the user's confirmation that the 9 November model/configuration match the 13 November demonstration. Historical review files are retained unchanged; they predate that confirmation. No network-disconnection action has been verified by the sampled review.
+`VIDEO_REFERENCE.json` identifies the separately supplied 33:04.81 PC video by URL and SHA-256. `OPERATOR_CONFIRMATION.json` records the user's confirmation that the 9 November model/configuration match the 13 November demonstration. Historical review files are retained unchanged; they predate that confirmation. The 14 November video review confirms Windows Quick Settings shows Wi-Fi switched off at approximately 00:06, before application launch. The conversation-mode window is approximately 31:46.8 within the 33:04.81 recording, including pauses, inference and playback. Continuous monitoring of all network interfaces was not recorded. See `20261113/pc_demo/VIDEO_REVIEW_20261114.json`; earlier review files remain historical.
 
 ## AIBox, 12 November 2026
 
@@ -18,6 +18,6 @@ The reviewed bundle preserves original raw data and the audit trail for a nested
 
 `20261108/` and `packaging_validation_20261109/` retain the earlier evidence and its limitations. Do not describe those logs as the newer PC or AIBox sessions.
 
-## Working document and validation
+## Prototype document and package validation
 
-`docs/Prototype_Submission_WORKING_20261113.docx` is an unchanged snapshot of the document being edited, not a final submission. Package validation logs are stored under `packaging_validation_finish_v1/`. No inference benchmark is rerun during packaging.
+[`C.T.L.B.T_Prototype Submission_V3.docx`](../docs/C.T.L.B.T_Prototype%20Submission_V3.docx) is the completed current document. `docs/Prototype_Submission_WORKING_20261113.docx` is retained as a historical snapshot. Original release validation logs remain under `packaging_validation_finish_v1/`; the 14 November review is reported in [`docs/TEST_REPORT_2026_11_14.md`](../docs/TEST_REPORT_2026_11_14.md). No inference benchmark was rerun during source synchronization.
