@@ -54,6 +54,14 @@ Giao diện dòng lệnh:
 .\run_cli.bat --pair zh-vi
 ```
 
+Chế độ chấm tự động OVAC (Bước 1 Giai đoạn 3, đọc thư mục WAV input và ghi WAV đầu ra theo `manifest.csv` ở chế độ offline):
+
+```powershell
+.\run_eval.bat "C:\OVAC\input" "C:\OVAC\output"
+```
+
+Xem chi tiết khai báo và bản tự kiểm thử `360/360` mẫu tại [README_EVAL.md](README_EVAL.md), [bằng chứng eval 26/11](evidence/eval_20261126/README.md) và [ghi chú 26/11](docs/RELEASE_2026_11_26.md).
+
 ## Kiến trúc
 
 | Thành phần | Công nghệ | Vai trò |

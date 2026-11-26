@@ -11,9 +11,9 @@
   },
   "source_provenance": {
     "repository": "https://github.com/IBINU0806/OneVoice",
-    "git_head_commit": "d14d6eeafa3a26dc47905deeac03725c106fc138",
-    "git_dirty_state": true,
-    "notes": "Shared PC runtime, tests and benchmark tools match the working-source files. The source repository has separate uncommitted Word/upload artifacts outside DuoVoice. Submission-specific offline launchers, documentation, installer and tools are retained. Models, configuration and original measurement evidence are unchanged. The 14 November change removes an embedded credential from the optional connection utility; the speech inference runtime is unchanged.",
+    "git_head_commit": "118b12102845cdf5f3c3d10ddb5fd80c5ebd3fb9",
+    "git_dirty_state": false,
+    "notes": "Shared PC runtime, tests, benchmark tools and OVAC CLI eval entrypoint match working-source commit 118b12102845cdf5f3c3d10ddb5fd80c5ebd3fb9. Models, configuration, demo inference pipeline and historical evidence remain unchanged. The working repository retains unrelated uncommitted Word artifacts and Step 2 Round 3 Excel form outside DuoVoice.",
     "synced_files_sha256": {
       "PIPELINE_ASSESSMENT.md": "62ae289e1415a62f9b1e114b28784ee85562e6daec4b144e0881b00aa68e2ed7",
       "app.py": "c7df0bd6022218a05fdd1b1e3506166e5066f86223df023a07e01bce4cc6044a",
@@ -42,6 +42,7 @@
       "config.py": "55b53b40ada5a09c9c81425e5a9fb84c2255af16a57ba524e0d19f9870ec5d2d",
       "dataset_loader.py": "8dd26a033910a45e26466b89a27c77e2c0debc3bdc2fa77b21a8763e834a423e",
       "docs/RELEASE_2026_11_09.md": "e54f561fc786c7cc796bfe1cb498fa2c976cf5f4b36a632d97bbc82769fc24c0",
+      "eval_mode.py": "8af81411a99145e3c5a4b8060f4e9f5ae1a504d1ed77a8e11f6923b585c7cec1",
       "language_manager.py": "10fb1ed2d2b9160ba2446b05ceaafbf49b6b428d6e82a68003256d3f7b1d008b",
       "models/README.md": "b16c8e6d26e3ffffd796e5a6bfc7fe0b5889a2ebf0e6592e1dd2b68915dcdaf9",
       "nmt/__init__.py": "5fe4c55c79e2fdacb8932b1ef9885088e4d5989b5f247f6ee14d01e5e612d057",
@@ -51,6 +52,7 @@
       "qualcomm_auth.py": "39c77dc8657be6f78df495b5177a4cca28acc4845d20a83755be0883cd605f54",
       "requirements-qualcomm.txt": "8fb50bb94a510bb86d3d382bd2a3bf4676b4d9ca7cba88407db52b378b9ae578",
       "requirements.txt": "c4db011e9c40646cbbda4a3fa115d41b4a05ff9b57c999c7253e14ea3f574f7b",
+      "run_eval.bat": "0dee979be3c2498e9f08c0a23a0069952bce9ee7a6d82a04a8180b53b461629d",
       "run_multidevice_benchmark.py": "5409b0a420a66626f46412440370107283ae64f7675c14eccb9e41f6c8538193",
       "run_offline.bat": "1842c0fb30dc0abc0e335ed9537956386886555dbe83498bce4c8edadfe77e1e",
       "run_qdc_benchmark.py": "24030902a3c37b4019d095f844efa20ebd26a33892cf8dcef7ac0c999d291df7",
@@ -89,6 +91,7 @@
       "tests/test_device_ux.py": "96a230b5a4ebf8629925da0e2f63884626ace1fe00d70f2b3e95ccae8ac1a094",
       "tests/test_encoder_decode.py": "cca49fe524da7f16637bc5d8e99e90576ff8151237453b077eacdfc176bdfc2e",
       "tests/test_encoder_export.py": "92c4b72452f47b6baf78b392956746188c5e893f6c025517afa8bbcc0f1ed826",
+      "tests/test_eval_cli.py": "bcf665c6e7a4742fada0050a6c27115142ee1f18c93d8f8869a721ac4907ff82",
       "tests/test_evidence_suite.py": "b29d75b7a59bd0928365669b8bdde827d8d6ab851de580f120fb95d308966320",
       "tests/test_gui_evidence.py": "26495ec6b81e051703573907f8c63ed06d2472690b0bb5f570b654a2ac877746",
       "tests/test_gui_responsiveness.py": "e64eb1e9702cdd0c479112e4b6ad8916a858a6b690fed5d68010f3391d949af5",
@@ -134,7 +137,8 @@
     "submission_adaptations": {
       "run_cli.bat": "Requires package-local myenv and enforces offline operation.",
       "run_gui.bat": "Requires package-local myenv and enforces offline operation.",
-      "docs/EVIDENCE_RUNBOOK_VI.md": "Commands adapted to the package-root layout."
+      "docs/EVIDENCE_RUNBOOK_VI.md": "Commands adapted to the package-root layout.",
+      "run_eval.bat": "Offline OVAC batch CLI entrypoint invoking eval_mode.py with input and dedicated output directories."
     }
   },
   "models_summary": {
@@ -192,25 +196,31 @@
     "offline_installer": "setup_offline.bat"
   },
   "cleanup_date_asia_saigon": "2026-11-09",
-  "validation_date_asia_saigon": "2026-11-14",
+  "validation_date_asia_saigon": "2026-11-26",
   "validation": {
-    "date_asia_saigon": "2026-11-14",
+    "date_asia_saigon": "2026-11-26",
     "status": "passed",
     "source_tests": 239,
     "submission_tests": 213,
-    "skipped_per_suite": 13,
+    "eval_cli_pytest_tests": 3,
+    "skipped_per_suite": 1,
     "failed": 0,
-    "skip_reasons": "12 GUI tests: unavailable Tcl/Tk runtime; 1 socket.sendmsg test unsupported on Windows.",
+    "skip_reasons": "1 socket.sendmsg test unsupported on Windows; GUI Tcl/Tk tests ran and passed.",
     "benchmark_rerun_during_packaging": false,
+    "eval_selftest_rows": 360,
+    "eval_selftest_ok": 360,
+    "eval_selftest_elapsed_s": 1561.27,
+    "eval_selftest_duration_ms": 1431690,
     "clean_offline_install": null,
-    "clean_offline_install_note": "No clean installation on a second computer was performed.",
+    "clean_offline_install_note": "Self-test ran from extracted Eval ZIP on development PC with offline env flags; no second clean offline PC run performed.",
     "inference_runtime_changed": false,
     "models_and_config_unchanged": true,
-    "packaging_evidence": "evidence/packaging_validation_20261114",
+    "packaging_evidence": "evidence/packaging_validation_20261126",
+    "eval_evidence": "evidence/eval_20261126",
     "package_verification_passed": true,
-    "package_manifest_files": 1776,
+    "package_manifest_files": 1794,
     "model_manifest_files": 27,
-    "package_syntax_files": 103,
+    "package_syntax_files": 105,
     "offline_hash_locked_dry_run": true,
     "existing_offline_environment_tested": true
   },
@@ -261,13 +271,37 @@
         "existing_offline_environment_tested": true,
         "package_syntax_files": 103
       }
+    },
+    {
+      "date": "2026-11-14",
+      "validation": {
+        "date_asia_saigon": "2026-11-14",
+        "status": "passed",
+        "source_tests": 239,
+        "submission_tests": 213,
+        "skipped_per_suite": 13,
+        "failed": 0,
+        "skip_reasons": "12 GUI tests: unavailable Tcl/Tk runtime; 1 socket.sendmsg test unsupported on Windows.",
+        "benchmark_rerun_during_packaging": false,
+        "clean_offline_install": null,
+        "clean_offline_install_note": "No clean installation on a second computer was performed.",
+        "inference_runtime_changed": false,
+        "models_and_config_unchanged": true,
+        "packaging_evidence": "evidence/packaging_validation_20261114",
+        "package_verification_passed": true,
+        "package_manifest_files": 1776,
+        "model_manifest_files": 27,
+        "package_syntax_files": 103,
+        "offline_hash_locked_dry_run": true,
+        "existing_offline_environment_tested": true
+      }
     }
   ],
   "build_id": "duovoice-offline-20261109-0bed2653a",
-  "package_release": "phase3-20261114",
-  "package_updated_at": "2026-11-14T20:56:05.542619+07:00",
+  "package_release": "phase3-eval-20261126",
+  "package_updated_at": "2026-11-26T21:39:03.760898+07:00",
   "runtime_build_id": "duovoice-offline-20261109-0bed2653a",
-  "release_notes": "docs/RELEASE_2026_11_14.md",
+  "release_notes": "docs/RELEASE_2026_11_26.md",
   "prototype_document": {
     "path": "docs/C.T.L.B.T_Prototype Submission_V3.docx",
     "status": "complete",

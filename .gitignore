@@ -43,4 +43,6 @@ client.ini
 # Raw logs belong to immutable measurement evidence.
 !evidence/**/*.log
 /benchmark_gui_*.json
+*.zip
+/NOP_EVAL_*/
 

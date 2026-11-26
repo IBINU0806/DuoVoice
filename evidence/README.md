@@ -21,3 +21,7 @@ The reviewed bundle preserves original raw data and the audit trail for a nested
 ## Prototype document and package validation
 
 [`C.T.L.B.T_Prototype Submission_V3.docx`](../docs/C.T.L.B.T_Prototype%20Submission_V3.docx) is the completed current document. `docs/Prototype_Submission_WORKING_20261113.docx` is retained as a historical snapshot. Original release validation logs remain under `packaging_validation_finish_v1/`; the 14 November review is reported in [`docs/TEST_REPORT_2026_11_14.md`](../docs/TEST_REPORT_2026_11_14.md). No inference benchmark was rerun during source synchronization.
+
+## OVAC Eval Mode Self-Test, 26 November 2026
+
+`eval_20261126/` preserves the text-only self-test records (`README_EVAL.md`, `checksums.txt`, `manifest.csv`, `selftest_output/{STARTED,DONE,log.txt,result.csv}`, and verification receipts) for the 360-utterance offline CLI self-test (`360/360 ok`, `elapsed_s=1561.27`, `duration_ms=1431690`). The full `2.918 GB` CLI ZIP (`DuoVoice_CTLBT_Eval_Windows_x64.zip`) and the `360` output WAV files are distributed via the submission Google Drive folder under `NOP_EVAL_ONEVOICE_20261126/`. Package validation logs for this update are recorded under `packaging_validation_20261126/` and [`docs/TEST_REPORT_2026_11_26.md`](../docs/TEST_REPORT_2026_11_26.md).

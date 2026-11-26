@@ -4,7 +4,8 @@
 - [Cài đặt offline](INSTALL_OFFLINE_VI.md) và [sử dụng ứng dụng](../README.md).
 - [Danh mục bằng chứng PC và AIBox](../evidence/README.md).
 - [Hướng dẫn đo hiệu năng](EVIDENCE_RUNBOOK_VI.md).
-- [Kết quả kiểm tra ngày 14/11/2026](TEST_REPORT_2026_11_14.md).
+- [Kết quả kiểm tra ngày 14/11/2026](TEST_REPORT_2026_11_14.md) và [báo cáo bổ sung Eval Mode 26/11/2026](TEST_REPORT_2026_11_26.md).
+- [Ghi chú phát hành 26/11/2026 (OVAC Eval Mode CLI)](RELEASE_2026_11_26.md) và [README_EVAL.md](../README_EVAL.md).
 - [Thông tin build](BUILD_INFO.json), [inventory gói](PACKAGE_MANIFEST.json), [manifest model](MODEL_MANIFEST.json).
 - [Phạm vi và giới hạn](LIMITATIONS.md), [nguồn và giấy phép](THIRD_PARTY_NOTICES.md).
 
