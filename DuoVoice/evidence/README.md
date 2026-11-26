@@ -24,3 +24,11 @@ chung được so hash khi đồng bộ; công cụ tổng hợp báo cáo đã 
 Không gọi toàn bộ năm tiêu chí là PASS hoặc khẳng định hội thoại 30 phút.
 
 Hướng dẫn tái lập: [runbook](../docs/EVIDENCE_RUNBOOK_VI.md).
+
+## Tự kiểm thử OVAC Eval Mode — 26/11/2026
+
+Bộ [eval_20261126](eval_20261126/README.md) lưu bản khai `README_EVAL.md`, `checksums.txt`,
+`manifest.csv` và các bản ghi text từ lượt chạy tự kiểm thử `360/360 ok` (`STARTED`,
+`DONE`, `result.csv`, `log.txt`, báo cáo kiểm tra âm lượng/WhisperASR). Gói ZIP cài đặt
+`DuoVoice_CTLBT_Eval_Windows_x64.zip` (`2,918 GB`) và `360` tệp WAV đầu ra không đẩy lên GitHub;
+toàn bộ bản đầy đủ được lưu trong `NOP_EVAL_ONEVOICE_20261126/` để nộp lên Google Drive.

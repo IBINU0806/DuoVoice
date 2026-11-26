@@ -86,6 +86,15 @@ CLI tùy chọn:
 21 chỉ là ví dụ. Ctrl+C dừng CLI. Beamforming, --aec-delay-ms và --barge-in là
 tùy chọn cho fixture đã đo/hiệu chuẩn; không cần bật với mic laptop thông thường.
 
+CLI chế độ chấm tự động OVAC (Bước 1 Giai đoạn 3, chạy hoàn toàn offline trên CPU):
+
+~~~powershell
+.\run_eval.bat "<thu_muc_input>" "<thu_muc_output_rieng>"
+~~~
+
+Xem chi tiết khai báo, hash đối chiếu và kết quả tự kiểm thử 360 mẫu tại
+[eval_20261126](evidence/eval_20261126/README.md) và [ghi chú 26/11](docs/RELEASE_2026_11_26.md).
+
 ## 5. Offline
 
 Sau khi có dependency và model, dùng run_offline.bat: launcher đặt

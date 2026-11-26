@@ -6,6 +6,7 @@
 - [Công cụ benchmark](../benchmarks/README.md).
 - [Kiến trúc và giới hạn](../PIPELINE_ASSESSMENT.md).
 - [Đồng bộ source/gói nộp 09/11](RELEASE_2026_11_09.md).
+- [Bổ sung OVAC Eval Mode CLI 26/11](RELEASE_2026_11_26.md) và [hồ sơ tự kiểm thử 360 mẫu](../evidence/eval_20261126/README.md).
 - [Chuẩn bị kiểm thử tại campus với AIBOX 8550](../campus_8550/README_VI.md): gói offline, SSH/ADB, CPU, component DSP/NPU và thu bằng chứng.
 
 Báo cáo kết quả build cũ, handoff trùng lặp, kịch bản/lời dẫn quay video và
