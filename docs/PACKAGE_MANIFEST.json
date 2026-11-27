@@ -7,7 +7,7 @@
   "scope_notes": "Excludes itself, ignored venv/cache/.git, assembled NLLB and separately supplied video. MODEL_MANIFEST covers assembled weights. Historical and 12/13 November evidence remain labeled separately. Untracked OS metadata is not required.",
   "summary": {
     "total_files": 1794,
-    "total_bytes": 4325496911
+    "total_bytes": 4325496810
   },
   "categories": {
     "root_files": [
@@ -28,13 +28,13 @@
       },
       {
         "path": "README.md",
-        "size_bytes": 6922,
-        "sha256": "d3d2a1883883f325accbb62c32b31277fac7ec26bb923065f985d2730e3dc270"
+        "size_bytes": 7140,
+        "sha256": "76b6b200a2783762ae7f6b0b8c12dacc4f4aadda8584712c5ccb5b9f598f297b"
       },
       {
         "path": "README_EVAL.md",
-        "size_bytes": 8561,
-        "sha256": "6172e639f0e890bbc528c5ab1a608825006b6152dbe70060a99a028603858759"
+        "size_bytes": 8365,
+        "sha256": "92d10c29f036f4f311d6fa8193ca6149127236c1440be7a21169738d116e2062"
       },
       {
         "path": "app.py",
@@ -8050,18 +8050,18 @@
       },
       {
         "path": "evidence/eval_20261126/README.md",
-        "size_bytes": 1752,
-        "sha256": "0a20a4ff5dc142c921ee9cfe8ed8796aeea13801bbef842df738ec170a791872"
+        "size_bytes": 1825,
+        "sha256": "baaf0be161318aa0118fe66692c16a08b0375370f66b60004a6aad79603c9432"
       },
       {
         "path": "evidence/eval_20261126/README_EVAL.md",
-        "size_bytes": 8561,
-        "sha256": "6172e639f0e890bbc528c5ab1a608825006b6152dbe70060a99a028603858759"
+        "size_bytes": 8365,
+        "sha256": "92d10c29f036f4f311d6fa8193ca6149127236c1440be7a21169738d116e2062"
       },
       {
         "path": "evidence/eval_20261126/checksums.txt",
         "size_bytes": 38782,
-        "sha256": "e269121afe3e074cfbe8e3a92ef2166dba8b3999f32847fdaa4987a8b83fc64d"
+        "sha256": "1b12ef0a7facbd3639cb05b7e2578b5203f603d6bd4bd669dcb2e976cab9c5dc"
       },
       {
         "path": "evidence/eval_20261126/manifest.csv",

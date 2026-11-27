@@ -60,6 +60,8 @@ Chế độ chấm tự động OVAC (Bước 1 Giai đoạn 3, đọc thư mụ
 .\run_eval.bat "C:\OVAC\input" "C:\OVAC\output"
 ```
 
+Tải ZIP CLI Windows x64 và kết quả tự kiểm thử từ [thư mục DuoVoice Eval Mode](https://drive.google.com/drive/folders/1t0t1pmDu4cSGglwddtvNajY2YVN3WLGL). Giải nén ZIP rồi chạy lệnh trên.
+
 Xem chi tiết khai báo và bản tự kiểm thử `360/360` mẫu tại [README_EVAL.md](README_EVAL.md), [bằng chứng eval 26/11](evidence/eval_20261126/README.md) và [ghi chú 26/11](docs/RELEASE_2026_11_26.md).
 
 ## Kiến trúc
