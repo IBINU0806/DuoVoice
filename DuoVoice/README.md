@@ -92,6 +92,8 @@ CLI chế độ chấm tự động OVAC (Bước 1 Giai đoạn 3, chạy hoàn
 .\run_eval.bat "<thu_muc_input>" "<thu_muc_output_rieng>"
 ~~~
 
+Tải ZIP CLI Windows x64 và kết quả tự kiểm thử từ [thư mục DuoVoice Eval Mode](https://drive.google.com/drive/folders/1t0t1pmDu4cSGglwddtvNajY2YVN3WLGL). Giải nén ZIP rồi chạy lệnh trên.
+
 Xem chi tiết khai báo, hash đối chiếu và kết quả tự kiểm thử 360 mẫu tại
 [eval_20261126](evidence/eval_20261126/README.md) và [ghi chú 26/11](docs/RELEASE_2026_11_26.md).
 

@@ -36,9 +36,9 @@ Dù cửa sổ chat ChatGPT bị `usage_limit_exceeded` ở lúc hiển thị `2
 
 ### A. Sửa chuẩn hóa `README_EVAL.md` theo hướng dẫn BTC (EN + VI)
 - Bản `README_EVAL.md` ChatGPT tạo trước đó viết thuần tiếng Việt, chưa có tên các trường bắt buộc theo template BTC (`Phase 3: Eval Mode Packaging Guide for Teams` / Google Doc `1E6L3Tt5b1hBmSCF874awEpDDcnjKPk2U`) và chưa ghi cụ thể model máy demo + phiên bản build Windows.
-- Đã cập nhật `.system_generated\eval_20261126\verify_submission.py` và tái tạo `NOP_EVAL_ONEVOICE_20261126\README_EVAL.md` (`8.561` byte, UTF-8 không BOM, `LF`) gồm:
+- Đã cập nhật `.system_generated\eval_20261126\verify_submission.py` và tái tạo `NOP_EVAL_ONEVOICE_20261126\README_EVAL.md` (`8.365` byte, UTF-8 không BOM, `LF`) gồm:
   - Chuẩn `# README_EVAL`, 5 trường đầu (`Team name`, `Registered language pair`, `Packaging format: cli`, `Device and operating system used in the demo video`, `Total time to process the full observe dataset (minutes), for judging schedule planning`), mục `## For CLI packages only` và mục `## Additional notes`.
-  - Thông tin thiết bị & hệ điều hành chính xác từ hệ thống: `Acer Swift SFG14-73`, `Intel(R) Core(TM) Ultra 7 155H`, `16 GB RAM`, `Microsoft Windows 11 Home Single Language 26H2 (Build 26300.9974, 64-bit)`.
+  - Thông tin thiết bị và hệ điều hành của lượt self-test: `Acer Swift SFG14-73`, `Intel(R) Core(TM) Ultra 7 155H`, `16 GB RAM`, `Microsoft Windows 11 Home Single Language 26H2 (Build 26300.9974, 64-bit)`.
   - Bổ sung mục `### Bản khai theo mẫu tiếng Việt (Riêng cho gói CLI)` ngay dưới `## Additional notes` để đối chiếu trực tiếp với bản hướng dẫn tiếng Việt `1E6L3Tt5b1hBmSCF874awEpDDcnjKPk2U`.
 
 ### B. Đối chiếu toàn bộ định dạng kỹ thuật theo hướng dẫn BTC (`1E6L3Tt5b1hBmSCF874awEpDDcnjKPk2U`)
@@ -47,7 +47,7 @@ Dù cửa sổ chat ChatGPT bị `usage_limit_exceeded` ở lúc hiển thị `2
 - Kiểm tra độc lập toàn bộ `NOP_EVAL_ONEVOICE_20261126\checksums.txt`:
   - `367/367` dòng khớp SHA-256 với `367/367` file trong `NOP_EVAL_ONEVOICE_20261126\` (`0` thiếu, `0` thừa, `0` sai lệch, không BOM).
   - SHA-256 `DuoVoice_CTLBT_Eval_Windows_x64.zip`: `131a1da2acd8bd38f40c60892950c0c117af5a768ea4e4f3b228b478ce5fe863`
-  - SHA-256 `README_EVAL.md`: `6172e639f0e890bbc528c5ab1a608825006b6152dbe70060a99a028603858759`
+  - SHA-256 `README_EVAL.md`: `92d10c29f036f4f311d6fa8193ca6149127236c1440be7a21169738d116e2062`
 - Kiểm tra định dạng file trong `NOP_EVAL_ONEVOICE_20261126\`:
   - `manifest.csv`: UTF-8 không BOM, `LF`, header `id,audio,direction`, `360` dòng, `bad_cells=[]`, `bad_id_chars=[]`.
   - `selftest_output/result.csv`: UTF-8 không BOM, `LF`, header `id,status,output_text,message,duration_ms`, `360` dòng khớp đúng thứ tự `id` của `manifest.csv`, `bad_cells=[]`, `max_msg_len=0`, mọi `duration_ms` là số nguyên, `0` WAV thừa/thiếu.
