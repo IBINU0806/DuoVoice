@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OneVoice · Thử hội thoại</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf3f6;color:#132d40;font:16px/1.5 system-ui,sans-serif}
+main{max-width:990px;padding:40px 24px;margin:auto;display:grid;grid-template-columns:1fr minmax(340px,420px);gap:56px;align-items:center}
+small,.eyebrow{font-size:12px;letter-spacing:.09em;font-weight:750;text-transform:uppercase;color:#07675f}
+h1{font-size:clamp(32px,4vw,46px);line-height:1.13;letter-spacing:-1.6px;margin:16px 0}
+h2{font-size:25px;letter-spacing:-.6px;line-height:1.24;margin:14px 0}
+p{margin:10px 0 18px}
+aside p,li,.muted{color:#4e6878;font-size:15px}
+ol{padding:0;list-style:none;counter-reset:n}
+li{counter-increment:n;border-top:1px solid #cddbe2;padding:14px 0 14px 44px;position:relative}
+li:before{content:"0" counter(n);position:absolute;left:0;color:#097064;font-weight:750}
+.frame{background:#fff;border:7px solid #16374a;border-radius:36px;box-shadow:0 24px 70px #0a364227;padding:22px;min-height:660px;display:flex;flex-direction:column;gap:12px}
+header,footer,.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+header{padding-bottom:15px;border-bottom:1px solid #dce6eb}
+.brand{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;letter-spacing:-.7px}
+svg{color:#007768;width:30px;height:30px}
+.pill{background:#e2f5ee;color:#006451;font-size:12px;font-weight:700;padding:5px 10px;border-radius:16px}
+button,select,textarea{font:inherit;border-radius:13px;border:1px solid #c5d6df;padding:12px;color:inherit;background:white;min-height:48px;width:100%}
+button{cursor:pointer;font-size:15px;font-weight:650}
+button:hover{filter:brightness(.94)}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ed9b38}
+button:disabled{opacity:.55;cursor:default}
+.primary{color:white;background:#006e61;border-color:#006e61}
+.navy{color:white;background:#163c5a;border-color:#163c5a}
+.text{border:0;color:#04685c;background:transparent;width:auto;padding:4px}
+label{display:block;font-size:14px;font-weight:650;margin:12px 0}
+select{font-size:17px;margin-top:5px}
+.box{background:#f0f5f9;padding:16px;border-radius:16px;margin:12px 0;overflow-wrap:anywhere}
+.answer{background:#e4f6f0}
+.box p{font-size:20px;margin:6px 0}
+#screen{flex:1}
+#status{font-size:14px;min-height:24px;color:#654712}
+footer{border-top:1px solid #e2eaed;padding-top:8px;font-size:13px;color:#54687b}
+progress{width:100%;accent-color:#00806a}
+textarea{resize:vertical;min-height:104px}
+@media(max-width:790px){main{display:flex;flex-direction:column-reverse;padding:14px;gap:16px;max-width:480px}.frame{width:100%;padding:17px;min-height:620px}aside{padding:10px}h1{font-size:30px}}
+</style>
+<main>
+<aside>
+<div class="eyebrow">OneVoice Mobile / G0</div>
+<h1>Hai người, một chiếc điện thoại.</h1>
+<p>Bản mẫu thử thao tác. Mọi lượt nói, tải gói và phát âm đều được mô phỏng. Trang này không truy cập mic, không lưu hội thoại và không gọi máy chủ.</p>
+<ol>
+<li><b>Chuẩn bị khi có mạng.</b><br>Chọn một cặp, chuẩn bị gói rồi chuyển sang ngoại tuyến.</li>
+<li><b>Hỏi giá vé.</b><br>Thử nói bằng ngôn ngữ thứ nhất, sau đó trả lời bằng ngôn ngữ thứ hai.</li>
+<li><b>Sửa nhầm giá.</b><br>Giá đúng là 80.000 đồng. Sửa số tiền rồi nghe lại chậm. Thử tiếp khi từ chối dùng mic.</li>
+</ol>
+<button id="restart">Bắt đầu lại bài thử</button>
+</aside>
+<div class="frame">
+<header><div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M3 15v6M10 9v18M17 4v28M24 11v14M31 15v6"/></svg>OneVoice</div><span class="pill" id="badge"></span></header>
+<div id="screen"></div>
+<div role="status" id="status"></div>
+<footer><span>Bản mẫu · G0</span><button class="text" id="network"></button></footer>
+</div>
+</main>
+<script>
+const names={vi:'Tiếng Việt',en:'English',ko:'한국어',zh:'简体中文'};
+const lines=[
+ {vi:'Hai vé hết 80.000 đồng phải không?',en:'Is it 80,000 dong for two tickets?',ko:'표 두 장에 80,000동 맞나요?',zh:'两张票一共是80,000越南盾，对吗？'},
+ {vi:'Đúng rồi, hai vé hết 80.000 đồng.',en:'Yes, two tickets cost 80,000 dong.',ko:'네, 표 두 장에 80,000동이에요.',zh:'对，两张票一共80,000越南盾。'}
+];
+const el=id=>document.getElementById(id);
+let pair,online,packs,mode,mic,index,wrong,timer;
+function reset(){
+ pair=['vi','en'];online=true;packs=new Set();mic=null;index=0;wrong=false;show('setup')
+}
+function key(){return [...pair].sort().join('-')}
+function options(lang,langs=Object.keys(names)){return langs.map(k=>`<option value="${k}" ${lang===k?'selected':''}>${names[k]}</option>`).join('')}
+function say(msg){el('status').textContent=msg}
+function show(next,msg=''){
+ clearTimeout(timer);mode=next;say(msg);
+ el('badge').textContent=online?'Có mạng':'Ngoại tuyến';
+ el('network').textContent=online?'Tắt mạng':'Bật mạng';
+ const [a,b]=pair,src=pair[index],dst=pair[1-index],ready=packs.has(key());
+ const button=(action,title,css='')=>`<button data-act="${action}" class="${css}">${title}</button>`;
+ const back=button('setup','‹ Chọn cặp khác','text');
+ const controls=`<div class="row">${button('first','Nói · '+names[a],'primary')}${button('second','Nói · '+names[b],'navy')}</div>`;
+ let body='';
+ if(next==='setup'){
+  body=`<h2>Chọn hai ngôn ngữ</h2><p class="muted">Chuẩn bị gói một lần để dùng khi mất mạng.</p>
+  <label>Người thứ nhất<select id="a">${options(a)}</select></label>
+  <label>Người thứ hai<select id="b">${options(b)}</select></label>
+  <div class="box"><b>${ready?'Đã có gói trên máy':'Cần tải gói ngôn ngữ'}</b><p class="muted" style="font-size:14px">${ready?'Có thể dùng ngoại tuyến.':'Dung lượng thực sẽ được đo ở G1.'}</p></div>`+
+  button(ready?'talk':'load',ready?'Vào hội thoại':'Tải gói mô phỏng','primary');
+ }else if(next==='loading'){
+  body='<h2>Đang chuẩn bị gói</h2><progress aria-label="Đang tải"></progress>'+button('setup','Hủy tải');
+  timer=setTimeout(()=>{packs.add(key());show('setup','Gói đã sẵn sàng.')},900);
+ }else if(next==='talk'){
+  body=back+'<h2>Bắt đầu hội thoại</h2><div class="box">Chạm vào ngôn ngữ của người đang nói. Chạm dừng để xem bản dịch.</div>'+controls+button('type','Nhập bằng bàn phím','text');
+  if(mic===false)body+=button('allow','Cho phép lại mic mô phỏng');
+ }else if(next==='permission'){
+  body='<h2>Cho phép dùng mic?</h2><p>Trong ứng dụng, mic chỉ bật khi bạn bắt đầu nói. Bài thử này không ghi âm.</p>'+button('allow','Cho phép','primary')+button('deny','Dùng bàn phím','text');
+ }else if(next==='listen'){
+  body=`<h2>Đang nghe · ${names[src]}</h2><div class="box"><small>Lời thoại mẫu</small><p>${lines[index][src]}</p></div>`+button('finish','Dừng và dịch','primary')+button('talk','Hủy lượt nói','text');
+ }else if(next==='result'){
+  body=back+`<div class="box"><small>${names[src]}</small><p>${phrase(src)}</p></div><div class="box answer"><small>${names[dst]}</small><p>${phrase(dst)}</p></div>`+
+   '<div class="row">'+button('edit','Sửa câu')+button('replay','Nghe chậm')+'</div><p class="muted">Lượt tiếp theo</p>'+controls+button('talk','Kết thúc phiên','text');
+ }else if(next==='edit'||next==='type'){
+  body='<h2>'+(next==='edit'?'Sửa câu gốc':'Nhập bằng bàn phím')+'</h2>'+
+  `<label>Ngôn ngữ nguồn<select id="src">${options(src,pair)}</select></label>
+  <label>Câu mẫu<textarea id="input">${next==='edit'?phrase(src):lines[index][src]}</textarea></label><p class="muted">Bản mẫu chỉ dịch câu có sẵn. Có thể sửa số tiền thành 80.000 hoặc 80,000.</p>`+
+  button('submit','Dịch câu','primary')+button(next==='edit'?'result':'talk','Quay lại','text');
+ }
+ el('screen').innerHTML=body;
+}
+function phrase(lang){const s=lines[index][lang];return wrong?s.replace('80','18'):s}
+el('screen').onchange=e=>{
+ const id=e.target.id;
+ if(id==='a'||id==='b'){
+  const pos=id==='a'?0:1;
+  if(e.target.value===pair[1-pos])pair.reverse();else pair[pos]=e.target.value;
+  index=0;show('setup')
+ }else if(id==='src'){
+  index=pair.indexOf(e.target.value);wrong=false;show('type')
+ }
+};
+el('screen').onclick=e=>{
+ const action=e.target.dataset.act;
+ if(!action)return;
+ switch(action){
+ case 'load':return online?show('loading'):say('Hãy bật mạng để tải gói lần đầu.');
+ case 'first':case 'second':
+  index=action==='first'?0:1;wrong=false;
+  return show(mic===null?'permission':mic?'listen':'type');
+ case 'allow':mic=true;return show(mode==='talk'?'talk':'listen');
+ case 'deny':mic=false;return show('type','Mic đang tắt. Bạn vẫn có thể nhập chữ.');
+ case 'finish':wrong=index===0;return show('result','Đã mô phỏng phát bản dịch.');
+ case 'replay':return say('Đọc chậm · '+phrase(pair[1-index]));
+ case 'submit':{
+  const clean=s=>s.trim().replace(/[.,，]/g,'');
+  if(clean(el('input').value)!==clean(lines[index][pair[index]]))return say('Hãy giữ câu mẫu và kiểm tra lại số tiền.');
+  wrong=false;return show('result','Đã cập nhật bản dịch.');
+ }
+ default:return show(action)
+ }
+};
+el('network').onclick=()=>{
+ online=!online;
+ if(mode==='loading')return show('setup','Tải bị ngắt. Bật mạng để thử lại.');
+ el('badge').textContent=online?'Có mạng':'Ngoại tuyến';
+ el('network').textContent=online?'Tắt mạng':'Bật mạng';
+ say(online?'Đã bật mạng.':packs.has(key())?'Có thể tiếp tục với gói đã tải.':'Chưa có gói cho cặp này.');
+};
+el('restart').onclick=reset;
+reset();
+</script>
+</html>

@@ -1,0 +1,11 @@
+**/build/
+**/.gradle/
+**/local.properties
+**/Pods/
+*.xcworkspace/
+*.xcodeproj/
+*.keystore
+*.jks
+*.apk
+*.ipa
+*.p12
