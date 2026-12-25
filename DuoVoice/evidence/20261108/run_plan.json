@@ -1,8 +1,0 @@
-{
-  "requested_sessions": 3,
-  "limit_per_pair": null,
-  "mode": "auto",
-  "playback_requested": true,
-  "speaker_device": null,
-  "sample_nvidia_vram": false
-}

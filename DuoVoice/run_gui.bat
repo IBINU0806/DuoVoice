@@ -8,7 +8,7 @@ cd /d "%~dp0"
 
 echo ================================================================
 echo   DUOVOICE - REAL-TIME SPEECH TRANSLATION SYSTEM
-echo   Phase 3 Prototype Submission - Local PC Runtime
+echo   OneVoice - Local PC Runtime
 echo ================================================================
 
 :: Check and activate project virtual environment if available

@@ -61,7 +61,7 @@ def benchmark(pair: str, limit: int, include_tts: bool, warmup: bool) -> dict:
     nmt = StreamingNMT()
     tts = StreamingTTS() if include_tts else None
     if tts is not None:
-        tts.tts.cache_enabled = False  # Measure synthesis, never a stored BTC recording.
+        tts.tts.cache_enabled = False  # Measure synthesis, never a stored reference recording.
 
     asr_warmup_ms = None
     nmt_warmup_ms = None
@@ -189,7 +189,7 @@ def benchmark(pair: str, limit: int, include_tts: bool, warmup: bool) -> dict:
         "mean_post_speech_e2e_ms": round(statistics.mean(latencies), 2),
         "p50_post_speech_e2e_ms": round(statistics.median(latencies), 2),
         "p95_post_speech_e2e_ms": round(percentile(latencies, 0.95), 2),
-        "measurement_note": "Real BTC WAV input on the local PC; not Qualcomm physical-device E2E evidence.",
+        "measurement_note": "Local WAV input on the PC.",
     }
     return {"metrics": metrics, "samples": rows}
 

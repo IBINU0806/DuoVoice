@@ -1,6 +1,5 @@
 """
-BTC Dataset Loader — reads and parses official OneVoice Phase 3 competition datasets.
-Guaranteed to be READ-ONLY on data/ directory. Zero modification of BTC files.
+Read local speech datasets without modifying the originals.
 Works with 100% standard library (zipfile + xml.etree.ElementTree), zero external Excel dependencies.
 """
 
@@ -272,7 +271,7 @@ class BTCDatasetLoader:
             src = s["source"].strip()
             s_id = s["id"]
             if src:
-                presets.append((src, f"BTC {s_id}"))
+                presets.append((src, s_id))
         return presets
 
 

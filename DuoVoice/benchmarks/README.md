@@ -1,9 +1,6 @@
-# Công cụ đo cho build hiện tại
+# Đo hiệu năng
 
-Đọc [hướng dẫn chạy tuần tự lấy 5 log](../docs/EVIDENCE_RUNBOOK_VI.md).
-Bộ bằng chứng [08/11/2026](../evidence/README.md) ghi một phiên corpus có lỗi,
-đánh giá AI trên văn bản và 7 lượt microphone xác minh UX một phần. Các kết quả
-build cũ đã được dọn khỏi source; không gộp chúng vào phép đo hiện tại.
+Xem [hướng dẫn chạy benchmark](../docs/BENCHMARKS.md).
 
 | Script | Chức năng |
 |---|---|

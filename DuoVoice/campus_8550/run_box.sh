@@ -21,7 +21,7 @@ if [[ "$ACTION" == prepare ]]; then
     STAMP="$(date +%Y%m%d_%H%M%S)"
     "$PACK/.venv/bin/python" "$PACK/source/DuoVoice/campus_8550/campus.py" probe --validate-dsp --output "$PACK/results/preflight_$STAMP.json"
     "$PACK/.venv/bin/python" -c 'import sounddevice as sd; print(sd.query_devices())'
-    echo 'Prepared. Start an uncut recording, disconnect BOX Ethernet/Wi-Fi, retain USB ADB, then choose Benchmark.'
+    echo 'Prepared. Disconnect BOX Ethernet/Wi-Fi, retain USB ADB, then choose Benchmark.'
     exit 0
 fi
 test -x "$PACK/.venv/bin/python"

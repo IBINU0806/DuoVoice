@@ -3,7 +3,7 @@ Lightweight HiFi-GAN Neural Vocoder
 CosyVoice2 Acoustic-to-Waveform Synthesis Stage
 Designed for Edge AI inference on Qualcomm Snapdragon (Hexagon NPU / CPU fallback).
 
-Specifications from Phase 2:
+Specifications
 - Multi-Receptive Field Fusion (MRF)
 - Transposed convolution upsamplers: [8, 8, 2, 2] (upsample factor 256x for 24kHz/16kHz)
 - Lightweight parameter count (~3.2M params)

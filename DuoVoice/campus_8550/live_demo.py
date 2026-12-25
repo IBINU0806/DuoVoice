@@ -33,7 +33,7 @@ def run(suite, context='campus', minutes=30, mic=None, speaker=None):
     output = suite / name
     output.mkdir()
     print('START AN UNCUT VIDEO NOW. Show the box and disconnect its Ethernet/Wi-Fi before continuing.', flush=True)
-    input('Keep USB ADB connected. Press Enter after the video is recording and the box network is disconnected: ')
+    input('Keep USB ADB connected. Press Enter after disconnecting the box from the network: ')
     os.environ.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', HF_DATASETS_OFFLINE='1',
                       DUOVOICE_ALLOW_ONLINE_TTS='0', CUDA_VISIBLE_DEVICES='')
     monitor = NetworkMonitor(output / 'network_samples.jsonl', context == 'campus')
@@ -131,7 +131,7 @@ def run(suite, context='campus', minutes=30, mic=None, speaker=None):
                     save(output / 'runtime.json', runtime_snapshot(app.pipeline))
                 if dialogue_start is not None and not ready_printed and time.monotonic() - dialogue_start >= minutes * 60:
                     ready_printed = True
-                    print('Target dialogue duration reached. Finish the scenario, then type finish. Keep the video uncut.', flush=True)
+                    print('Target dialogue duration reached. Type finish when done.', flush=True)
                 if dialogue_start is None and time.monotonic() - lifecycle_start > 360:
                     event('interruption', 'Microphone/model startup exceeded 360 s')
                     app.is_running = False

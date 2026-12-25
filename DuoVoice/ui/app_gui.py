@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-DuoVoice Industrial Speech Translation GUI — Phase 3 Submission Prototype
+DuoVoice Industrial Speech Translation GUI
 OneVoice AI Challenge 2026
 
 Windows reference UI for real Vietnamese/Chinese ASR, NLLB and Piper speech.
@@ -408,7 +408,7 @@ class DuoVoiceGUI:
         notebook.add(test_tab, text="Thử câu & dữ liệu")
 
         # ══════════════════════════════════════════════════════════════════
-        # 4. Quick Test Industrial Sentences & Official BTC Dataset
+        # 4. Quick Test Industrial Sentences & Local Dataset
         # ══════════════════════════════════════════════════════════════════
         test_frame = tk.LabelFrame(
             test_tab,
@@ -517,7 +517,7 @@ class DuoVoiceGUI:
 
         self.lbl_count = tk.Label(
             filter_row,
-            text="Tổng cộng: 187 câu (180 BTC Vie-Man + 7 EHS)",
+            text="Đang tải câu mẫu…",
             font=("Segoe UI", 8, "bold"),
             fg="#38bdf8",
             bg="#0f172a"
@@ -569,7 +569,7 @@ class DuoVoiceGUI:
         )
         self.btn_run_test.pack(side=tk.RIGHT)
 
-        # Row 3: Custom Text Input (Cho phép BGK tự gõ câu bất kỳ ngoài danh sách)
+        # Row 3: Custom Text Input
         custom_row = tk.Frame(test_frame, bg="#0f172a")
         # Quick testing is intentionally preset-only; do not expose arbitrary text input.
         custom_row.pack_forget()
@@ -1129,7 +1129,7 @@ class DuoVoiceGUI:
             self.combo_presets.current(0)
             if hasattr(self, "lbl_count"):
                 self.lbl_count.configure(
-                    text=f"Hiển thị {len(filtered)} / {len(self._all_presets_cache)} câu chuẩn BTC & Nhà máy",
+                    text=f"Hiển thị {len(filtered)} / {len(self._all_presets_cache)} câu mẫu",
                     fg="#38bdf8"
                 )
         else:
@@ -1267,7 +1267,7 @@ class DuoVoiceGUI:
         wav_path = None
         sample_id = desc
 
-        # 1. Check if it's an official BTC dataset sample (e.g. contains VM-0237, VM-0244, etc.)
+        # 1. Check if it's an available dataset sample (e.g. contains VM-0237, VM-0244, etc.)
         import re
         m = re.search(r'VM-\d+', desc)
         if m:
@@ -1289,7 +1289,7 @@ class DuoVoiceGUI:
                         sample_id = f"Factory-{idx+1} ({f_desc})"
                         break
 
-        # 3. Fallback search by exact text in BTC samples
+        # 3. Fallback search by exact text in local samples
         if not wav_path and btc_data is not None:
             pair_code = f"{self.current_src}-{self.current_tgt}"
             samples = btc_data.load_samples(pair_code)
@@ -1298,7 +1298,7 @@ class DuoVoiceGUI:
                     p = Path(s.get("source_audio", ""))
                     if p.exists():
                         wav_path = p
-                        sample_id = s.get("id", "BTC")
+                        sample_id = s.get("id", "Dataset")
                         break
 
         return wav_path, sample_id, text

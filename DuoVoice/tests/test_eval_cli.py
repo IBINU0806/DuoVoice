@@ -25,7 +25,7 @@ def test_unsupported_run_is_durable_and_resumable(tmp_path):
     (output / "DONE").unlink()
     assert subprocess.run(command).returncode == 0
     assert result.read_bytes() == original
-    assert (output / "DONE").read_text().startswith("team=C.T.L.B.T total=1 ok=0 elapsed_s=")
+    assert (output / "DONE").read_text().startswith("team=OneVoice total=1 ok=0 elapsed_s=")
 
 
 def test_cli_refuses_output_above_input(tmp_path):

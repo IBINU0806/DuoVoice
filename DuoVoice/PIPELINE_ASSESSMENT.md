@@ -16,9 +16,7 @@ mic/loa thật. Barge-in là tùy chọn. Không coi endpoint + utterance infere
 simultaneous interpretation hoặc token-streaming. TTS chunk playback không làm
 ASR/NMT thành streaming.
 
-Có [bộ bằng chứng 08/11/2026](evidence/README.md): một phiên corpus có lỗi và
-7 lượt microphone xác minh UX một phần. Làm theo
-[runbook 5 log](docs/EVIDENCE_RUNBOOK_VI.md) để tạo phép đo độc lập tiếp theo.
+Xem [hướng dẫn benchmark](docs/BENCHMARKS.md) để đo hiệu năng.
 Unit test chỉ kiểm tra logic với fixture;
 WAV replay không thay thế mic thật; driver onset không phải acoustic onset.
 Không cộng các profile graph Qualcomm thành response time toàn ứng dụng.

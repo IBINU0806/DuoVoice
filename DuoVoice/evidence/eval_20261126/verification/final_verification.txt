@@ -1,1 +1,0 @@
-{"rows": 360, "statuses": {"ok": 360}, "by_direction": {"vi2zh": {"ok": 180}, "zh2vi": {"ok": 180}}, "elapsed_s": 1561.27, "duration_ms": 1431690, "peak": 18599, "models": 27, "checksums": 367}

@@ -7,8 +7,8 @@ $env:PYTHONUTF8='1'; $env:PYTHONIOENCODING='utf-8'
 $root=$PSScriptRoot
 $python=Join-Path $root 'DuoVoice\myenv\Scripts\python.exe'
 $bridge=Join-Path $root 'DuoVoice\campus_8550\usb_audio_bridge.py'
-$adb=Join-Path $root 'campus_8550_ready_20261112\bootstrap\windows\adb.exe'
-foreach($candidate in @('campus_8550_ready\results\operator_connection.json','campus_8550_ready_20261112\results\operator_connection.json')) {
+$adb=Join-Path $root 'DuoVoice\adb.exe'
+foreach($candidate in @('campus_8550_ready\results\operator_connection.json')) {
     $path=Join-Path $root $candidate
     if(Test-Path -LiteralPath $path) {
         $saved=Get-Content -Raw -Encoding UTF8 -LiteralPath $path | ConvertFrom-Json

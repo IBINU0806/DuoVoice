@@ -1,4 +1,4 @@
-"""OVAC Windows CLI for the submitted DuoVoice utterance pipeline."""
+"""Offline Windows batch translation for DuoVoice."""
 import argparse
 import contextlib
 import csv
@@ -20,7 +20,7 @@ from datetime import datetime
 
 HEADER = ["id", "status", "output_text", "message", "duration_ms"]
 PAIRS = {"vi2zh": ("vi", "zh"), "zh2vi": ("zh", "vi")}
-TEAM = "C.T.L.B.T"
+TEAM = "OneVoice"
 
 
 def single_line(value):

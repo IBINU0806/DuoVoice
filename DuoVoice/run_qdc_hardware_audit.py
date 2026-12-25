@@ -3,7 +3,7 @@
 
 Validates physical Snapdragon 8 Gen 2 hardware (SM8550 / kalama) via ADB,
 probes Hexagon NPU (cDSP) & Audio DSP (aDSP) device nodes, checks system memory,
-and exports timestamped evidence for Phase 3 submission.
+and exports a local diagnostic report.
 """
 from datetime import datetime, timezone
 import json

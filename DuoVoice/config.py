@@ -196,7 +196,7 @@ FLORES_CODES: Dict[str, str] = {
     "es": "spa_Latn",
 }
 
-# Supported language pairs aligned with BTC Phase 3 datasets
+# Supported language pairs aligned with local datasets
 DEFAULT_LANGUAGE_PAIRS = [
     ("vi", "zh"), ("zh", "vi"),
     ("vi", "en"), ("en", "vi"),

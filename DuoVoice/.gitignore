@@ -20,7 +20,6 @@ __pycache__/
 *.data
 *.npy
 benchmarks/aihub_runs/**/device_outputs.npz
-models/ct2/
 !models/nmt/spm.*.model
 
 # Database & Cache
@@ -44,11 +43,14 @@ cache/speech_v2/
 *.exe
 *.dll
 *.safetensors
-models/hf/
 models/deployment/
 benchmarks/aihub_runs/**/*.zip
 benchmarks/aihub_runs/**/*.npz
-# Fresh benchmark evidence belongs in the ignored .system_generated/ directory.
-# The reviewed, immutable release evidence is versioned separately.
-!evidence/**/*.log
 /benchmark_gui_*.json
+# Only the split weights are versioned for NLLB.
+/models/hf/*/pytorch_model.bin
+/models/**/.cache/
+!/models/ct2/phowhisper-small-int8/model.bin
+!/models/hf/whisper-small/model.safetensors
+!/models/tts/vi_VN-vais1000-medium.onnx
+!/models/tts/zh_CN-huayan-medium.onnx

@@ -1,8 +1,8 @@
-# Model thật và tài nguyên offline
+# Model ngoại tuyến
 
-Repo nhóm không lưu weights tải về, compiled model hoặc bộ model của submission.
-Hai sidecar Piper `.onnx.json` có trong source; vẫn cần tải ONNX thật. Các model
-stub, vocab rỗng và SentencePiece placeholder cũ đã được loại khỏi repository.
+Git LFS lưu trọng số ASR, hai giọng Piper và ba phần NLLB. Chạy `git lfs pull` ở thư mục gốc rồi dùng `setup_offline.bat` trong DuoVoice để ghép NLLB. File `pytorch_model.bin` đầy đủ chỉ nằm trên máy.
+
+Khi đã có môi trường Python, có thể kiểm tra và ghép lại bằng `.\myenv\Scripts\python.exe tools\prepare_models.py`.
 
 ## Cấu trúc runtime
 
@@ -22,9 +22,9 @@ Whisper/NLLB có thể dùng cache Hugging Face đã preload nếu thư mục `m
 chưa có. Nếu đã có thư mục local nhưng thiếu file, hoàn thành việc tải trước khi chạy.
 CT2 và Piper dùng các path trên. Đường dẫn khai báo trong `config.py`.
 
-## Tải một lần khi có mạng
+## Tự chuẩn bị model thay thế
 
-Các lệnh sau chạy từ `DuoVoice/` sau khi cài `requirements.txt`. Trong terminal tải
+Chỉ dùng các lệnh này trong một bản phát triển riêng nếu muốn thay model. Phiên bản khác có thể không khớp SHA-256 trong manifest và có thể ghi đè tệp đã tải bằng LFS. Chạy từ `DuoVoice/` sau khi cài `requirements.txt`. Trong terminal tải
 model, bỏ offline flags nếu trước đó đã đặt:
 
 ```powershell
@@ -42,7 +42,7 @@ curl.exe -L --fail -o models\tts\zh_CN-huayan-medium.onnx.json https://huggingfa
 
 NLLB weights hiện dùng khoảng 2,46 GB; Whisper khoảng 967 MB, PhoWhisper CT2 khoảng
 248 MB, mỗi Piper voice khoảng 63 MB. Chuẩn bị thêm chỗ cho cache/conversion và
-Python environment. Không commit thư mục model tải về bằng `git add -f`.
+Python environment. Kiểm tra thay đổi bằng `git status` trước khi commit.
 
 ## Kiểm tra sau tải
 

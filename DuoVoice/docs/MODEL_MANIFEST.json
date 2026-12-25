@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0.0",
+  "description": "DuoVoice offline model inventory for Windows x64",
+  "models": [
+    {
+      "name": "PhoWhisper-small INT8 (CTranslate2)",
+      "role": "Vietnamese Speech Recognition (ASR)",
+      "logical_id": "vinai/PhoWhisper-small",
+      "backend": "CTranslate2",
+      "precision": "int8",
+      "license": "BSD-3-Clause",
+      "url": "https://huggingface.co/vinai/PhoWhisper-small",
+      "relative_path": "models/ct2/phowhisper-small-int8",
+      "files": [
+        {
+          "filename": "config.json",
+          "size_bytes": 2609,
+          "sha256": "364e66f09ce360358f61e549786419eedc8e6ab709186304dc77f84a3c4966c8"
+        },
+        {
+          "filename": "model.bin",
+          "size_bytes": 248203797,
+          "sha256": "25c9e77010ce22372d6c12831d2f33fb1a86bdceb9fa9cd41f4596fd37b71db1"
+        },
+        {
+          "filename": "preprocessor_config.json",
+          "size_bytes": 339,
+          "sha256": "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d"
+        },
+        {
+          "filename": "tokenizer.json",
+          "size_bytes": 2204003,
+          "sha256": "c218b12acbc2168cad951ae8a8c8d345df09dfa63b787214d4ac27762170fd7b"
+        },
+        {
+          "filename": "vocabulary.json",
+          "size_bytes": 1119969,
+          "sha256": "aa4e6188766a36f6a7f3e44db3f74823c6fee0bf33a9559247e18fedb3bc8d55"
+        }
+      ]
+    },
+    {
+      "name": "Whisper-small (Transformers)",
+      "role": "Mandarin Speech Recognition (ASR)",
+      "logical_id": "openai/whisper-small",
+      "backend": "PyTorch / Transformers",
+      "precision": "fp32 / dynamic int8",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/openai/whisper-small",
+      "relative_path": "models/hf/whisper-small",
+      "files": [
+        {
+          "filename": "added_tokens.json",
+          "size_bytes": 34604,
+          "sha256": "9715fd2243b6f06a5858b5e32950d2853f73dd5bc201aafcf76f5082a2d8acd1"
+        },
+        {
+          "filename": "config.json",
+          "size_bytes": 1967,
+          "sha256": "e6a2b489da1b5aed65a8eb8d1e7466fa867ad5643a8bc138ba708bd56b2875c4"
+        },
+        {
+          "filename": "generation_config.json",
+          "size_bytes": 3868,
+          "sha256": "71565b8ef50d0bf7a1193ed4bbed195b94e70c18894d81bba2f1233dcec3ab53"
+        },
+        {
+          "filename": "merges.txt",
+          "size_bytes": 493869,
+          "sha256": "2df2990a395e35e8dfbc7511e08c12d56018d8d04691e0133e5d63b21e154dc6"
+        },
+        {
+          "filename": "model.safetensors",
+          "size_bytes": 966995080,
+          "sha256": "1d7734884874f1a1513ed9aa760a4f8e97aaa02fd6d93a3a85d27b2ae9ca596b"
+        },
+        {
+          "filename": "normalizer.json",
+          "size_bytes": 52666,
+          "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd"
+        },
+        {
+          "filename": "preprocessor_config.json",
+          "size_bytes": 184990,
+          "sha256": "9b5cd03a36fbb8a627c64d98a5b5b126ead95a77720723944487311f0110b666"
+        },
+        {
+          "filename": "special_tokens_map.json",
+          "size_bytes": 2194,
+          "sha256": "e67ae3a0aaa99abcd9f187138e12db1f65c16a14761c50ef10eef2c174a7a691"
+        },
+        {
+          "filename": "tokenizer.json",
+          "size_bytes": 2480466,
+          "sha256": "27fc476bfe7f17299480be2273fc0608e4d5a99aba2ab5dec5374b4482d1a566"
+        },
+        {
+          "filename": "tokenizer_config.json",
+          "size_bytes": 282683,
+          "sha256": "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce"
+        },
+        {
+          "filename": "vocab.json",
+          "size_bytes": 835550,
+          "sha256": "8f680bba319e01a653d2e8a5dbc17a9157179e0576e6ce74ce0c06356c6e24f9"
+        }
+      ]
+    },
+    {
+      "name": "NLLB-200-distilled-600M",
+      "role": "Neural Machine Translation (NMT)",
+      "logical_id": "facebook/nllb-200-distilled-600M",
+      "backend": "PyTorch Seq2SeqLM",
+      "precision": "fp32",
+      "license": "CC-BY-NC-4.0",
+      "url": "https://huggingface.co/facebook/nllb-200-distilled-600M",
+      "relative_path": "models/hf/nllb-200-distilled-600M",
+      "transport_parts_path": "models/transport/nllb",
+      "files": [
+        {
+          "filename": "config.json",
+          "size_bytes": 846,
+          "sha256": "f9b4081d3d108e9d06532ea8d92b932c04ed3a15ff2f87e6982f8e14db51fbc5"
+        },
+        {
+          "filename": "generation_config.json",
+          "size_bytes": 189,
+          "sha256": "0bb604cdb8392649176935a447ce994128f170a6908c135a17d0e3dfb8113cb2"
+        },
+        {
+          "filename": "pytorch_model.bin",
+          "size_bytes": 2460457927,
+          "sha256": "c266c2cfd19758b6d09c1fc31ecdf1e485509035f6b51dfe84f1ada83eefcc42"
+        },
+        {
+          "filename": "sentencepiece.bpe.model",
+          "size_bytes": 4852054,
+          "sha256": "14bb8dfb35c0ffdea7bc01e56cea38b9e3d5efcdcb9c251d6b40538e1aab555a"
+        },
+        {
+          "filename": "special_tokens_map.json",
+          "size_bytes": 3548,
+          "sha256": "992bd4ed610d644d6823081937bcc91bb8878dd556cea4ae5327f2480361330e"
+        },
+        {
+          "filename": "tokenizer.json",
+          "size_bytes": 17331176,
+          "sha256": "e316b82de11d0f951f370943b3c438311629547285129b0b81dadabd01bca665"
+        },
+        {
+          "filename": "tokenizer_config.json",
+          "size_bytes": 564,
+          "sha256": "d1aa8c3697d3e35674f97b5b7e9c99d22b010f528e80140257d97316be90d044"
+        }
+      ]
+    },
+    {
+      "name": "Piper TTS vi_VN-vais1000-medium",
+      "role": "Vietnamese Speech Synthesis (TTS)",
+      "logical_id": "rhasspy/piper-voices/vi_VN-vais1000-medium",
+      "backend": "ONNX Runtime CPU",
+      "precision": "fp32",
+      "license": "Code: MIT; Dataset: CC-BY-4.0",
+      "url": "https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD",
+      "relative_path": "models/tts",
+      "files": [
+        {
+          "filename": "vi_VN-vais1000-medium.onnx",
+          "size_bytes": 63201294,
+          "sha256": "ec7c89e2c85f4d1edc24b6120c18aaf1bda614f06b511567eb9c7c0de15e2dab"
+        },
+        {
+          "filename": "vi_VN-vais1000-medium.onnx.json",
+          "size_bytes": 4860,
+          "sha256": "fafb9da1354ed4b77c31af228ed41fb41cd825c14cffa105454b25e6ae751ee0"
+        }
+      ]
+    },
+    {
+      "name": "Piper TTS zh_CN-huayan-medium",
+      "role": "Mandarin Speech Synthesis (TTS)",
+      "logical_id": "rhasspy/piper-voices/zh_CN-huayan-medium",
+      "backend": "ONNX Runtime CPU",
+      "precision": "fp32",
+      "license": "Code: MIT; Dataset: Unknown",
+      "url": "https://huggingface.co/rhasspy/piper-voices/blob/main/zh/zh_CN/huayan/medium/MODEL_CARD",
+      "relative_path": "models/tts",
+      "files": [
+        {
+          "filename": "zh_CN-huayan-medium.onnx",
+          "size_bytes": 63201294,
+          "sha256": "9929917bf8cabb26fd528ea44d3a6699c11e87317a14765312420be230be0f3d"
+        },
+        {
+          "filename": "zh_CN-huayan-medium.onnx.json",
+          "size_bytes": 4822,
+          "sha256": "d521dc45504a8ccc99e325822b35946dd701840bfb07e3dbb31a40929ed6a82b"
+        }
+      ]
+    }
+  ]
+}

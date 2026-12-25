@@ -151,7 +151,7 @@ def probe(validate_dsp=False):
             'expected_from_hsptek': {'os': 'Ubuntu 22.04', 'architecture': 'aarch64',
                                      'ram_gb': 16, 'ufs_gb': 128, 'dsp': 'hexagon-v73'},
             'physical_qcs8550_verified': False,
-            'note': 'Record box identity with BTC. Host architecture or validator alone does not verify DuoVoice NPU execution.'}
+            'note': 'Host architecture or validator alone does not verify DuoVoice NPU execution.'}
 
 
 def build(output, assets=None):
@@ -207,7 +207,7 @@ def build(output, assets=None):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / 'models/tts' / (name + suffix), target)
     shutil.copy2(ROOT / 'models/README.md', source / 'models/README.md')
-    # Only the project's Vietnamese/Mandarin corpus is needed. Never alter BTC originals.
+    # Only the project's Vietnamese/Mandarin corpus is needed. Keep the original files intact.
     shutil.copytree(ROOT / 'data/Vie-Man dataset', source / 'data/Vie-Man dataset',
                     ignore=shutil.ignore_patterns('.DS_Store', '__MACOSX'))
     from dataset_loader import BTCDatasetLoader
@@ -240,15 +240,14 @@ def build(output, assets=None):
         write_raw_inputs(target, entry['metadata'], target / 'raw')
     if assets:
         assets = Path(assets).resolve()
-        for name in ('documents', 'dependencies', 'sdk', 'bootstrap', 'protocol'):
+        for name in ('documents', 'dependencies', 'sdk', 'bootstrap'):
             if (assets / name).is_dir():
                 shutil.copytree(assets / name, output / name)
         if (assets / 'native').is_dir():
             shutil.copytree(assets / 'native', output / 'deployment/snpe')
     shutil.copy2(ROOT / 'campus_8550/README_VI.md', output / 'README_VI.md')
     for filename in ('transfer.ps1', 'collect.ps1', 'setup_box.sh', 'run_box.sh', 'Start-Campus.ps1', 'CHAY_CAMPUS.bat',
-                     'PHASE3_READY_VI.md', 'SCENARIO_30_MIN_VI.md', 'Finish-Evidence.ps1',
-                     'HOAN_THIEN_EVIDENCE.bat', 'TEMPLATE_REVIEW_VI.md', 'DRIVE_REVIEW_20261112.json'):
+                     'Finish-Evidence.ps1', 'HOAN_THIEN_EVIDENCE.bat', 'LAPTOP_AUDIO_VI.md', 'SDK_WORKFLOW_VI.md'):
         shutil.copy2(ROOT / 'campus_8550' / filename, output / filename)
     if (output / 'bootstrap').is_dir():
         shutil.copy2(ROOT / 'campus_8550/bootstrap_sitecustomize.py', output / 'bootstrap/sitecustomize.py')

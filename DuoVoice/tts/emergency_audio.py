@@ -1,6 +1,5 @@
 """
 Emergency Audio Fallback System
-DuoVoice Phase 2 Architecture (Table 15 & Section 4.4.3)
 Provides immediate, zero-latency audio playback for 50 critical industrial safety phrases
 when TTS initialization fails, under Eco Mode (Battery < 20%), or in emergency stop situations.
 """

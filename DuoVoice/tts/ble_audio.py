@@ -1,6 +1,6 @@
 """
 Bluetooth LE Audio & Bone-Conduction Output Manager
-DuoVoice Wearable Acoustic Subsystem (Phase 2 Section 3.1, 5.2 & Table 17)
+DuoVoice Wearable Acoustic Subsystem
 
 Specifications:
 - Bluetooth 5.4 with LE Audio (LC3 Codec streaming at 24kHz / 32kHz, 10ms frame intervals)

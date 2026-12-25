@@ -1,3 +1,11 @@
 *.bat text eol=crlf
 *.sh text eol=lf
-evidence/** -text -whitespace
+models/ct2/** -text -diff
+models/hf/** -text -diff
+models/tts/** -text
+models/ct2/phowhisper-small-int8/model.bin filter=lfs diff=lfs merge=lfs -text
+models/hf/whisper-small/model.safetensors filter=lfs diff=lfs merge=lfs -text
+models/transport/nllb/pytorch_model.bin.part_* filter=lfs diff=lfs merge=lfs -text
+models/tts/*.onnx filter=lfs diff=lfs merge=lfs -text
+wheelhouse/*.whl filter=lfs diff=lfs merge=lfs -text
+docs/licenses/** -text -diff

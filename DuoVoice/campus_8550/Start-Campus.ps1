@@ -129,17 +129,17 @@ function Run-Action([string]$Selected) {
                     if ($LASTEXITCODE -ne 0) { throw 'Copied evidence failed checksum verification; keep the box copy.' }
                 }
             }
-            Write-Host 'Keep the entire suite. Review quality_review.csv and attach the actual uncut video before submission.'
+            Write-Host 'Keep the entire suite. Review quality_review.csv and BENCHMARK.md.'
         }
     }
 }
 
 if ($Action -ne 'Menu') { Run-Action $Action; exit 0 }
 while ($true) {
-    Write-Host "`nOneVoice Phase 3 | USB ADB | $RemoteDirectory"
+    Write-Host "`nOneVoice | USB ADB | $RemoteDirectory"
     Write-Host '1 Prepare/copy/install offline'
-    Write-Host '2 Benchmark -> five JSON reports + Table 3'
-    Write-Host '3 Live dialogue/video (~30 min)'
+    Write-Host '2 Benchmark -> five JSON reports + summary'
+    Write-Host '3 Live dialogue (~30 min)'
     Write-Host '4 DSP component profiles (separate from pipeline)'
     Write-Host '5 Refresh evidence reports'
     Write-Host '6 Collect to laptop'

@@ -38,23 +38,19 @@ Thumbs.db
 ~$*
 .~lock.*
 
-# Standalone submission: publish from its own directory/repository.
-/OneVoice_Submission_2026_11_02/
-/OneVoice_Submission*/
-/OneVoice_DuoVoice_C.T.L.B.T_Submission/
+# Private configuration and local runs
 **/.venv/
 *.pem
 *.key
 **/client.ini
 .env.*
 !.env.example
-
-# Local campus pack contains models, wheels and private test evidence.
+.system_generated/
 /campus_8550_ready*/
 /campus_results*/
-
-# Local staging, Drive upload bundles, and large eval ZIP/WAV artifacts (hosted on Drive).
-.system_generated/
-/NOP_DRIVE_ONEVOICE_*/
-/NOP_EVAL_ONEVOICE_*/
-/submission_upload_*/
+/DuoVoice/evidence/
+/DuoVoice/benchmarks/aihub_runs/
+/DuoVoice/benchmarks/benchmark_gui_*.json
+/DuoVoice/benchmarks/QDC_HARDWARE_AUDIT_EVIDENCE.json
+/DuoVoice/outputs/
+/.local/

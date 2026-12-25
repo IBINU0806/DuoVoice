@@ -158,7 +158,7 @@ class WhisperASR:
         if not np.isfinite(audio).all():
             raise ValueError("ASR audio must contain finite samples")
 
-        # Automatic resampling to 16kHz if audio has different sample rate (e.g. 48kHz from BTC)
+        # Automatic resampling to 16kHz if audio has different sample rate (e.g. 48kHz recordings)
         if sample_rate != 16000:
             from audio.preprocess import AudioPreprocessor
             audio = AudioPreprocessor().resample(audio, sample_rate, 16000)

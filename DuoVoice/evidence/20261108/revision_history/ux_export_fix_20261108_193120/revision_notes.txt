@@ -1,2 +1,0 @@
-Saved pre-fix derived reports and checksum before recomputation. Raw benchmark, microphone JSON and event logs are preserved.
-Correction: derive UX metrics/cache from original microphone JSON; derive status/event counts from raw events; regenerate Markdown from the same values; package diagnostic log.

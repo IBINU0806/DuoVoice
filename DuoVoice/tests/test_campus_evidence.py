@@ -1,4 +1,4 @@
-"""Phase 3 contracts: offline gating, genuine evidence and missing human review."""
+"""Local contracts: offline gating, genuine evidence and missing human review."""
 import importlib.util
 import json
 from pathlib import Path
@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 class CampusEvidenceTests(unittest.TestCase):
     def module(self):
         path = ROOT / 'campus_8550/evidence.py'
-        self.assertTrue(path.is_file(), 'Phase 3 evidence workflow is missing')
+        self.assertTrue(path.is_file(), 'Local evidence workflow is missing')
         spec = importlib.util.spec_from_file_location('campus_evidence', path)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
@@ -70,14 +70,14 @@ class CampusEvidenceTests(unittest.TestCase):
             self.assertEqual(quality['n_unreviewed'],1)
             ux=json.loads((suite/'05_device_operation_ux.json').read_text(encoding='utf-8'))
             self.assertFalse(ux['completed'])
-            self.assertFalse(report['submission_evidence_complete'])
+            self.assertFalse(report['benchmark_complete'])
             self.assertIn('quality_review',report['pending'])
             self.assertIn('live_demo',report['pending'])
-            self.assertIn('video',report['pending'])
-            table=(suite/'TABLE_3.md').read_text(encoding='utf-8')
+            self.assertNotIn('video',report['pending'])
+            table=(suite/'BENCHMARK.md').read_text(encoding='utf-8')
             self.assertIn('900',table)
             self.assertIn('01_translation_quality.json',table)
-            self.assertTrue((suite/'SUBMISSION_DRAFT.md').is_file())
+            self.assertFalse((suite/'SUBMISSION_DRAFT.md').exists())
             self.assertTrue((suite/'checksums.sha256').is_file())
             finish = ROOT/'campus_8550/Finish-Evidence.ps1'
             self.assertTrue(finish.is_file(), 'Laptop evidence finalizer is missing')
@@ -136,7 +136,7 @@ class CampusEvidenceTests(unittest.TestCase):
 
     def test_live_demo_does_not_pass_from_timer_alone_or_cached_playback(self):
         path=ROOT/'campus_8550/live_demo.py'
-        self.assertTrue(path.is_file(),'Live Phase 3 demo recorder is missing')
+        self.assertTrue(path.is_file(),'Live Local demo recorder is missing')
         spec=importlib.util.spec_from_file_location('campus_live',path)
         module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
         records=[{'pair':pair,'tts_backend':'piper','playback_started':True} for pair in ['vi-zh']*3+['zh-vi']*3]

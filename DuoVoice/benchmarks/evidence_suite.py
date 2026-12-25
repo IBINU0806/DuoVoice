@@ -235,7 +235,7 @@ def main():
         if missing:
             raise FileNotFoundError(f'Missing model groups: {missing}')
         prepare_manifest(suite / 'dataset_manifest.jsonl')
-        shutil.copyfile(ROOT / 'docs/EVIDENCE_RUNBOOK_VI.md', suite / 'protocol.md')
+        shutil.copyfile(ROOT / 'docs/BENCHMARKS.md', suite / 'protocol.md')
         print(f'Prepared {suite}; no inference has run.')
     elif args.action == 'run':
         raise SystemExit(run_sessions(suite, args.runs, args.limit, args.no_playback, args.speaker_device, args.mode, args.sample_nvidia_vram))
