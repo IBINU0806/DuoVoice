@@ -1,0 +1,289 @@
+import UIKit
+import WebKit
+import AVFoundation
+import Speech
+import CoreLocation
+import NearbyConnections
+import MLKitTranslate
+import MLKitCommon
+
+@main
+final class App: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options:
+                     [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let w = UIWindow(frame: UIScreen.main.bounds)
+        w.rootViewController = WorkController()
+        window = w
+        w.makeKeyAndVisible()
+        return true
+    }
+}
+
+final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate,
+    AdvertiserDelegate, DiscovererDelegate, ConnectionManagerDelegate {
+    let page = WKWebView()
+    let speaker = AVSpeechSynthesizer()
+    let location = CLLocationManager()
+    var hub: ConnectionManager?
+    var advertiser: Advertiser?
+    var finder: Discoverer?
+    var requestID: String?
+    var pending = [String: (Bool) -> Void]()
+    var approved = Set<String>()
+    var peers = Set<String>()
+    var limit = 1
+    var speech: SFSpeechRecognitionTask?
+    var audio: AVAudioEngine?
+    var generation = 0
+    var engines = [String: Translator]()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .systemBackground
+        page.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(page)
+        let bounds = view.safeAreaLayoutGuide
+        NSLayoutConstraint.activate([page.topAnchor.constraint(equalTo: bounds.topAnchor),
+            page.bottomAnchor.constraint(equalTo: bounds.bottomAnchor),
+            page.leadingAnchor.constraint(equalTo: bounds.leadingAnchor),
+            page.trailingAnchor.constraint(equalTo: bounds.trailingAnchor)])
+        page.navigationDelegate = self
+        page.configuration.userContentController.add(self, name: "bridge")
+        if let url = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "web") {
+            page.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+        }
+        NotificationCenter.default.addObserver(self, selector: #selector(background),
+            name: UIApplication.didEnterBackgroundNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(interrupted),
+            name: AVAudioSession.interruptionNotification, object: nil)
+    }
+    func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
+                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        decisionHandler(action.request.url?.isFileURL == true ? .allow : .cancel)
+    }
+    func emit(_ kind: String, _ id: String = "", _ value: String = "") {
+        DispatchQueue.main.async {
+            self.page.callAsyncJavaScript("if(window.ov){window.ov(kind,id,value)}",
+                arguments: ["kind":kind,"id":id,"value":value], in: nil, in: .page, completionHandler: nil)
+        }
+    }
+    func fail(_ code: String) { emit("error","",code) }
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard message.frameInfo.isMainFrame, let m = message.body as? [String:String],
+              let id = m["id"], let v = m["value"] else { return }
+        switch m["op"] {
+        case "start": start(v)
+        case "connect":
+            guard requestID == nil else { return }
+            requestID = id
+            finder?.requestConnection(to: id, using: Data("OV1".utf8)) { [weak self] e in
+                if e != nil { self?.fail("radio") }
+            }
+        case "accept":
+            if let complete = pending.removeValue(forKey: id) {
+                approved.insert(id)
+                complete(true)
+            }
+        case "reject":
+            pending.removeValue(forKey: id)?(false)
+            emit("gone",id)
+        case "send":
+            guard peers.contains(id), v.utf8.count <= 4096 else { return }
+            _ = hub?.send(Data(v.utf8), to: [id]) { [weak self] e in
+                if e != nil { self?.fail("send") }
+            }
+        case "stop": closeRoom()
+        case "speak":
+            guard audio == nil, let voice = AVSpeechSynthesisVoice(language: id) else { fail("voice"); return }
+            let line = AVSpeechUtterance(string: v)
+            line.voice = voice
+            speaker.speak(line)
+        case "quiet": speaker.stopSpeaking(at: .immediate)
+        case "mic": listen(id)
+        case "cancel": stopMic()
+        case "translate":
+            guard let src = m["src"], let dst = m["dst"] else { return }
+            let key = src + dst
+            let options = TranslatorOptions(sourceLanguage: TranslateLanguage(rawValue: src),
+                                            targetLanguage: TranslateLanguage(rawValue: dst))
+            let engine = engines[key] ?? Translator.translator(options: options)
+            engines[key] = engine
+            let conditions = ModelDownloadConditions(allowsCellularAccess: false, allowsBackgroundDownloading: false)
+            engine.translate(v) { [weak self] first, _ in
+                if let text = first { self?.emit("translated",id,text); return }
+                engine.downloadModelIfNeeded(with: conditions) { error in
+                    guard error == nil else { self?.emit("unavailable",id); return }
+                    engine.translate(v) { text, _ in
+                        if let text = text { self?.emit("translated",id,text) }
+                        else { self?.emit("unavailable",id) }
+                    }
+                }
+            }
+        default: break
+        }
+    }
+    func start(_ name: String) {
+        closeRoom()
+        UIApplication.shared.isIdleTimerDisabled = true
+        location.requestWhenInUseAuthorization()
+        let manager = ConnectionManager(serviceID: "app.onevoice.work", strategy: .star)
+        manager.delegate = self
+        hub = manager
+        let report: (Error?) -> Void = { [weak self] error in
+            if error != nil { self?.fail("radio") }
+        }
+        if name.isEmpty {
+            finder = Discoverer(connectionManager: manager)
+            finder?.delegate = self
+            finder?.startDiscovery(completionHandler: report)
+        } else {
+            limit = name.hasPrefix("OV1-P-") ? 1 : 30
+            advertiser = Advertiser(connectionManager: manager)
+            advertiser?.delegate = self
+            advertiser?.startAdvertising(using: Data(name.utf8), completionHandler: report)
+        }
+    }
+    @objc func background() {
+        if hub != nil { emit("closed") }
+        closeRoom()
+        emit("cancelled")
+    }
+    @objc func interrupted() {
+        DispatchQueue.main.async { self.stopMic(); self.emit("cancelled") }
+    }
+    func closeRoom() {
+        stopMic()
+        speaker.stopSpeaking(at: .immediate)
+        advertiser?.stopAdvertising()
+        finder?.stopDiscovery()
+        for action in pending.values { action(false) }
+        for id in approved.union(peers) { hub?.disconnect(from: id) }
+        pending.removeAll()
+        approved.removeAll()
+        peers.removeAll()
+        hub = nil
+        finder = nil
+        advertiser = nil
+        requestID = nil
+        UIApplication.shared.isIdleTimerDisabled = false
+    }
+    func discoverer(_ d: Discoverer, didFind id: EndpointID, with context: Data) {
+        if finder === d, let name = String(data: context, encoding: .utf8) { emit("found",id,name) }
+    }
+    func discoverer(_ d: Discoverer, didLose id: EndpointID) {
+        if finder === d { emit("lost",id) }
+    }
+    func advertiser(_ a: Advertiser, didReceiveConnectionRequestFrom id: EndpointID,
+                    with context: Data, connectionRequestHandler: @escaping (Bool) -> Void) {
+        connectionRequestHandler(a === advertiser && context == Data("OV1".utf8)
+            && peers.count + pending.count + approved.count < limit)
+    }
+    func connectionManager(_ manager: ConnectionManager, didReceive code: String,
+                           from id: EndpointID, verificationHandler: @escaping (Bool) -> Void) {
+        guard manager === hub, !code.isEmpty, finder == nil || requestID == id
+            else { verificationHandler(false); return }
+        pending[id] = verificationHandler
+        emit("verify",id,code)
+    }
+    func connectionManager(_ manager: ConnectionManager, didChangeTo state: ConnectionState,
+                           for id: EndpointID) {
+        guard manager === hub else { return }
+        switch state {
+        case .connecting: break
+        case .connected:
+            guard approved.remove(id) != nil, peers.count < limit else { manager.disconnect(from:id); return }
+            finder?.stopDiscovery()
+            peers.insert(id)
+            emit("connected",id)
+        case .disconnected, .rejected:
+            peers.remove(id)
+            pending.removeValue(forKey:id)
+            approved.remove(id)
+            emit("gone",id)
+        @unknown default: break
+        }
+    }
+    func connectionManager(_ manager: ConnectionManager, didReceive data: Data,
+                           withID payload: PayloadID, from id: EndpointID) {
+        if manager === hub, peers.contains(id), data.count <= 4096, let v = String(data:data,encoding:.utf8) {
+            emit("packet",id,v)
+        }
+    }
+    func connectionManager(_ manager: ConnectionManager, didReceive stream: InputStream,
+                           withID payload: PayloadID, from id: EndpointID, cancellationToken token: CancellationToken) {
+        token.cancel()
+    }
+    func connectionManager(_ manager: ConnectionManager, didStartReceivingResourceWithID payload: PayloadID,
+                           from id: EndpointID, at localURL: URL, withName name: String, cancellationToken token: CancellationToken) {
+        token.cancel()
+    }
+    func connectionManager(_ manager: ConnectionManager, didReceiveTransferUpdate update: TransferUpdate,
+                           from id: EndpointID, forPayload payload: PayloadID) {}
+
+    func stopMic() {
+        generation += 1
+        speech?.cancel()
+        speech = nil
+        if let engine = audio {
+            engine.stop()
+            engine.inputNode.removeTap(onBus:0)
+            audio = nil
+            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        }
+    }
+    func listen(_ lang: String) {
+        stopMic()
+        speaker.stopSpeaking(at:.immediate)
+        let ticket = generation
+        SFSpeechRecognizer.requestAuthorization { status in
+            guard status == .authorized else { self.fail("permission"); return }
+            AVAudioSession.sharedInstance().requestRecordPermission { ok in
+                DispatchQueue.main.async {
+                    guard ticket == self.generation else { return }
+                    guard ok else { self.fail("permission"); return }
+                    self.capture(lang, ticket)
+                }
+            }
+        }
+    }
+    func capture(_ lang: String, _ ticket: Int) {
+        guard let r = SFSpeechRecognizer(locale: Locale(identifier:lang)),
+              r.isAvailable, r.supportsOnDeviceRecognition else { fail("speech"); return }
+        let input = SFSpeechAudioBufferRecognitionRequest()
+        input.requiresOnDeviceRecognition = true
+        input.shouldReportPartialResults = false
+        let engine = AVAudioEngine()
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playAndRecord, mode:.default, options:.defaultToSpeaker)
+            try session.setActive(true)
+            let node = engine.inputNode
+            let format = node.outputFormat(forBus:0)
+            guard format.channelCount > 0, format.sampleRate > 0 else {
+                try? session.setActive(false)
+                fail("speech");return
+            }
+            node.installTap(onBus:0, bufferSize:1024, format:format) { buf,_ in input.append(buf) }
+            audio = engine
+            try engine.start()
+            speech = r.recognitionTask(with:input) { result,error in
+                DispatchQueue.main.async {
+                    guard self.generation == ticket else { return }
+                    if let result = result, result.isFinal {
+                        self.emit("heard","",result.bestTranscription.formattedString)
+                        self.stopMic()
+                    } else if error != nil { self.stopMic(); self.fail("speech") }
+                }
+            }
+            DispatchQueue.main.asyncAfter(deadline:.now()+8) {
+                guard self.generation == ticket else { return }
+                self.audio?.stop()
+                input.endAudio()
+            }
+            DispatchQueue.main.asyncAfter(deadline:.now()+14) {
+                if self.generation == ticket { self.stopMic(); self.fail("speech") }
+            }
+        } catch { stopMic(); fail("speech") }
+    }
+}

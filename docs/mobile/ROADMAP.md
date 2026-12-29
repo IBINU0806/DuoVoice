@@ -1,10 +1,10 @@
 # OneVoice Mobile · Kế hoạch phát triển Android và iOS
 
-Bản kế hoạch 1.0 · 25/12/2026 · Mốc mã nguồn PC [aa92ad30](https://github.com/IBINU0806/OneVoice/commit/aa92ad30ca1eb245e10150eeb304c106fab9d77d)
+Bản kế hoạch 1.0 · 25/12/2026 · Mốc mã nguồn PC [aa92ad30](https://github.com/IBINU0806/DuoVoice/commit/aa92ad30ca1eb245e10150eeb304c106fab9d77d)
 
-**Phạm vi cập nhật.** OneVoice Work ưu tiên nhà máy, xưởng, kho và công trường. Ba chế độ gồm dùng chung máy, ghép hai điện thoại và quản lý phát một chiều cho nhóm mục tiêu 11–30 người nghe. Mỗi máy chọn tiếng Việt, Anh, Hàn hoặc Trung phổ thông. Thử trước trên Xiaomi 17T. Đánh giá từng cặp Android và iOS thực, không suy rộng khả năng kết nối từ giả lập.
+**Phạm vi cập nhật.** [OneVoice Work](../../mobile/README.md) ưu tiên nhà máy, xưởng, kho và công trường. Ba chế độ gồm dùng chung máy, ghép hai điện thoại và quản lý phát một chiều cho nhóm mục tiêu 11–30 người nghe. Mỗi máy chọn tiếng Việt, Anh, Hàn hoặc Trung phổ thông. Thử trước trên Xiaomi 17T. Đánh giá từng cặp Android và iOS thực, không suy rộng khả năng kết nối từ giả lập.
 
-**Mốc G1 bổ sung.** Bản thử Android và mã iOS đang được phát triển riêng ở G1. Cần build trên Mac, kiểm tra ghép chéo, thử ở mức 2/5/11/20/30 người, đo mất gói, thời gian tới lúc nghe, xác nhận hiểu và khả năng kết nối lại. Dùng [bộ câu công việc](../../mobile/data/README.md) làm chính. Bản thử nhóm yêu cầu mở app và đối chiếu mã từng cặp. Chưa phê duyệt triển khai thực địa. Lịch 36 tuần ban đầu chưa tính phần mở rộng nhóm, cần ước tính lại sau thử tải.
+**Mốc G1 bổ sung.** Đã có bản thử Android và nguồn iOS. Cần build trên Mac, kiểm tra ghép chéo, thử ở mức 2/5/11/20/30 người, đo mất gói, thời gian tới lúc nghe, xác nhận hiểu và khả năng kết nối lại. Dùng [bộ câu công việc](../../mobile/data/README.md) làm chính. Bản thử nhóm yêu cầu mở app và đối chiếu mã từng cặp. Chưa phê duyệt triển khai thực địa. Lịch 36 tuần ban đầu chưa tính phần mở rộng nhóm, cần ước tính lại sau thử tải.
 
 **Quyết định quan trọng nhất trong 5 tuần đầu** là kiểm chứng khả năng dịch và phát âm ngoại tuyến trên hai điện thoại thật. Chỉ đầu tư giao diện hoàn chỉnh sau khi đã đo được chất lượng, độ trễ và dung lượng của một lượt dịch.
 

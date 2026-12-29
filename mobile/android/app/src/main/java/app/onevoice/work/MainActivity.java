@@ -1,0 +1,311 @@
+package app.onevoice.work;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.media.*;
+import android.net.ConnectivityManager;
+import android.net.NetworkCapabilities;
+import android.os.*;
+import android.speech.*;
+import android.speech.tts.*;
+import android.webkit.*;
+import android.view.*;
+import android.widget.FrameLayout;
+import com.google.android.gms.common.GoogleApiAvailability;
+import com.google.android.gms.nearby.Nearby;
+import com.google.android.gms.nearby.connection.*;
+import com.google.mlkit.common.model.DownloadConditions;
+import com.google.mlkit.nl.translate.*;
+import org.json.*;
+import java.util.*;
+import static java.nio.charset.StandardCharsets.UTF_8;
+
+public final class MainActivity extends Activity implements RecognitionListener {
+    private static final String SERVICE = "app.onevoice.work";
+    private final Set<String> verified = new HashSet<>(), pending = new HashSet<>();
+    private ConnectionsClient radio;
+    private WebView page;
+    private TextToSpeech voice;
+    private SpeechRecognizer mic;
+    private boolean ready, active, busy;
+    private int generation, limit;
+    private volatile int audioTicket;
+    private boolean testing,background;
+    private String requestedName, commandAfterPermission, requesting;
+    private final Map<String,Translator> engines = new HashMap<>();
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        radio = Nearby.getConnectionsClient(this);
+        page = new WebView(this);
+        FrameLayout safe = new FrameLayout(this);
+        safe.setBackgroundColor(0xff10324a);
+        safe.addView(page);
+        safe.setOnApplyWindowInsetsListener((v,w) -> {
+            v.setPadding(w.getSystemWindowInsetLeft(),w.getSystemWindowInsetTop(),
+                         w.getSystemWindowInsetRight(),w.getSystemWindowInsetBottom());
+            return w;
+        });
+        page.getSettings().setJavaScriptEnabled(true);
+        page.getSettings().setAllowContentAccess(false);
+        page.getSettings().setAllowFileAccess(false);
+        page.getSettings().setBlockNetworkLoads(true);
+        page.setWebViewClient(new WebViewClient(){
+            @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}
+        });
+        page.addJavascriptInterface(new Object(){
+            @JavascriptInterface public void post(String s) {
+                if(s.length()<8192) runOnUiThread(()->handle(s));
+            }
+        },"OneVoice");
+        setContentView(safe);
+        voice = new TextToSpeech(this,status->ready=status==TextToSpeech.SUCCESS);
+        page.loadUrl("file:///android_asset/index.html");
+    }
+    private void event(String type,String id,String value){
+        if(isDestroyed()) return;
+        page.evaluateJavascript("window.ov&&ov("+JSONObject.quote(type)+","+JSONObject.quote(id)+","+JSONObject.quote(value)+")",null);
+    }
+    private void error(String key){event("error","",key);}
+    private void closeRoom(){
+        generation++;
+        active=false;
+        requestedName=null;
+        requesting=null;
+        pending.clear(); verified.clear();
+        if (nearbyAvailable()) {
+            radio.stopAdvertising();radio.stopDiscovery();radio.stopAllEndpoints();
+        }
+        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    }
+    private boolean nearbyAvailable(){
+        return GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(this)==0;
+    }
+    private boolean authorize(String raw,boolean speech){
+        int api=Build.VERSION.SDK_INT;
+        List<String> need=new ArrayList<>();
+        if(speech)need.add("RECORD_AUDIO");
+        else{
+            if(api>=31)Collections.addAll(need,"BLUETOOTH_SCAN","BLUETOOTH_CONNECT","BLUETOOTH_ADVERTISE");
+            if(api<=32)Collections.addAll(need,"ACCESS_FINE_LOCATION","ACCESS_COARSE_LOCATION");
+            if(api>=33)need.add("NEARBY_WIFI_DEVICES");
+        }
+        need.replaceAll(x->"android.permission."+x);
+        need.removeIf(x->checkSelfPermission(x)==PackageManager.PERMISSION_GRANTED);
+        if(need.isEmpty())return true;
+        if(commandAfterPermission==null){
+            commandAfterPermission=raw;
+            requestPermissions(need.toArray(new String[0]),10);
+        }
+        return false;
+    }
+    @Override public void onRequestPermissionsResult(int code,String[] p,int[] result){
+        String raw=commandAfterPermission;commandAfterPermission=null;
+        if(code!=10||raw==null)return;
+        for(int x:result)if(x!=PackageManager.PERMISSION_GRANTED){error("permission");return;}
+        if(result.length==0)error("permission");else handle(raw);
+    }
+    private void start(String name){
+        closeRoom(); active=true;requestedName=name;
+        int epoch=generation;
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if(name.isEmpty()){
+            radio.startDiscovery(SERVICE,new EndpointDiscoveryCallback(){
+                public void onEndpointFound(String id,DiscoveredEndpointInfo info){
+                    if(epoch==generation)event("found",id,info.getEndpointName());
+                }
+                public void onEndpointLost(String id){if(epoch==generation)event("lost",id,"");}
+            },new DiscoveryOptions.Builder().setStrategy(Strategy.P2P_STAR).build())
+              .addOnFailureListener(e->failedStart(epoch));
+        }else{
+            limit=name.startsWith("OV1-P-")?1:30;
+            radio.startAdvertising(name,SERVICE,callbacks(epoch),
+                new AdvertisingOptions.Builder().setStrategy(Strategy.P2P_STAR).build())
+                .addOnFailureListener(e->failedStart(epoch));
+        }
+    }
+    private void failedStart(int epoch){
+        if(epoch==generation){closeRoom();error("radio");}
+    }
+    private ConnectionLifecycleCallback callbacks(int epoch){
+        return new ConnectionLifecycleCallback(){
+            public void onConnectionInitiated(String id,ConnectionInfo info){
+                if(epoch!=generation)return;
+                if(requestedName.isEmpty()? !id.equals(requesting):
+                    (verified.size()+pending.size()>=limit||!"OV1".equals(info.getEndpointName()))){
+                    radio.rejectConnection(id);return;
+                }
+                String digits=info.getAuthenticationDigits();
+                if(digits==null||digits.isEmpty()){radio.rejectConnection(id);return;}
+                pending.add(id);event("verify",id,digits);
+            }
+            public void onConnectionResult(String id,ConnectionResolution result){
+                if(epoch!=generation)return;
+                if(!result.getStatus().isSuccess()){drop(id);return;}
+                if(!pending.remove(id)){radio.disconnectFromEndpoint(id);return;}
+                verified.add(id);
+                if(requestedName.isEmpty())radio.stopDiscovery();
+                event("connected",id,"");
+            }
+            public void onDisconnected(String id){if(epoch==generation)drop(id);}
+        };
+    }
+    private void drop(String id){
+        verified.remove(id);pending.remove(id);
+        if(id.equals(requesting))requesting=null;
+        event("gone",id,"");
+    }
+    private final PayloadCallback payloads=new PayloadCallback(){
+        public void onPayloadReceived(String id,Payload p){
+            if(!verified.contains(id)||p.getType()!=Payload.Type.BYTES)return;
+            byte[] raw=p.asBytes();
+            if(raw!=null&&raw.length<=4096)event("packet",id,new String(raw,UTF_8));
+        }
+        public void onPayloadTransferUpdate(String id,PayloadTransferUpdate u){
+            if(u.getStatus()==PayloadTransferUpdate.Status.FAILURE&&verified.contains(id))error("send");
+        }
+    };
+    private void handle(String raw){
+        if(isDestroyed()||background)return;
+        try{
+            JSONObject m=new JSONObject(raw);
+            String id=m.optString("id"),v=m.optString("value");
+            int epoch=generation;
+            switch(m.getString("op")){
+                case "start":
+                    if(!nearbyAvailable()){error("playServices");break;}
+                    if(authorize(raw,false))start(v);
+                    break;
+                case "connect":
+                    if(!active||!requestedName.isEmpty()||requesting!=null)break;
+                    requesting=id;
+                    radio.requestConnection("OV1",id,callbacks(epoch)).addOnFailureListener(e->{
+                        if(epoch==generation){drop(id);error("radio");}
+                    });break;
+                case "accept":
+                    if(pending.contains(id))radio.acceptConnection(id,payloads).addOnFailureListener(e->{
+                        if(epoch==generation)drop(id);
+                    });break;
+                case "reject":if(pending.remove(id)){radio.rejectConnection(id);drop(id);}break;
+                case "send":
+                    if(verified.contains(id))radio.sendPayload(id,Payload.fromBytes(v.getBytes(UTF_8)))
+                        .addOnFailureListener(e->{if(epoch==generation)error("send");});
+                    break;
+                case "stop":commandAfterPermission=null;closeRoom();stopMic();voice.stop();break;
+                case "speak":
+                    if(!ready||busy||testing){error("voice");break;}
+                    Locale locale=Locale.forLanguageTag(id);
+                    if(!offlineVoice(locale)){
+                        error("voice");break;
+                    }
+                    if(voice.speak(v,TextToSpeech.QUEUE_ADD,null,UUID.randomUUID().toString())==TextToSpeech.ERROR)error("voice");
+                    break;
+                case "quiet":voice.stop();break;
+                case "mic":if(authorize(raw,true))listen(id);break;
+                case "testMic":if(authorize(raw,true))testMic();break;
+                case "cancel":commandAfterPermission=null;stopMic();break;
+                case "translate":
+                    String src=m.getString("src"),dst=m.getString("dst");
+                    String k=src+dst;
+                    boolean probe=id.startsWith("pack-");
+                    Translator engine=probe?null:engines.get(k);
+                    if(engine==null){
+                        engine=Translation.getClient(new TranslatorOptions.Builder()
+                            .setSourceLanguage(src).setTargetLanguage(dst).build());
+                        if(!probe)engines.put(k,engine);
+                    }
+                    Translator t=engine;
+                    // Use installed models before consulting the network. Download requests
+                    // may otherwise remain queued indefinitely with Wi-Fi turned off.
+                    t.translate(v).continueWithTask(first->{
+                            if(first.isSuccessful()||isDestroyed())return first;
+                            ConnectivityManager cm=getSystemService(ConnectivityManager.class);
+                            NetworkCapabilities net=cm.getNetworkCapabilities(cm.getActiveNetwork());
+                            if(net==null||!net.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
+                                    ||!net.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET))return first;
+                            return t.downloadModelIfNeeded(new DownloadConditions.Builder().requireWifi().build())
+                                .onSuccessTask(n->t.translate(v));
+                        })
+                        .addOnSuccessListener(result->event("translated",id,result))
+                        .addOnFailureListener(e->event("unavailable",id,""))
+                        .addOnCompleteListener(task->{if(probe)t.close();});
+                    break;
+            }
+        }catch(Exception e){error("failed");}
+    }
+    private boolean offlineVoice(Locale locale){
+        int availability=voice.setLanguage(locale);
+        Voice current=voice.getVoice();
+        if(availability>=0&&current!=null&&!current.isNetworkConnectionRequired()
+                &&current.getLocale().getLanguage().equals(locale.getLanguage()))return true;
+        Set<Voice> installed=voice.getVoices();
+        if(installed!=null)for(Voice candidate:installed){
+            if(!candidate.isNetworkConnectionRequired()
+                &&candidate.getLocale().getLanguage().equals(locale.getLanguage())
+                &&voice.setVoice(candidate)==TextToSpeech.SUCCESS)return true;
+        }
+        return false;
+    }
+    // Activated only by the explicit five-second test. Keep PCM only in RAM.
+    private void testMic(){
+        stopMic();voice.stop();
+        testing=true;
+        int ticket=audioTicket;
+        event("micTest","","recording");
+        new Thread(()->{
+            String status="failed";
+            try{status=MicCheck.run(()->ticket==audioTicket,()->
+                runOnUiThread(()->{if(ticket==audioTicket)event("micTest","","playing");}));}
+            catch(Exception ignored){}
+            String end=status;
+            runOnUiThread(()->{if(ticket==audioTicket){testing=false;event("micTest","",end);}});
+        },"OneVoice-MicCheck").start();
+    }
+    private void listen(String lang){
+        if(Build.VERSION.SDK_INT<31||!SpeechRecognizer.isOnDeviceRecognitionAvailable(this)){
+            error("speech");return;
+        }
+        stopMic();voice.stop();
+        mic=SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
+        mic.setRecognitionListener(this);busy=true;
+        Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE,lang)
+            .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true);
+        mic.startListening(i);
+    }
+    private void stopMic(){
+        audioTicket++;testing=false;
+        busy=false;
+        if(mic!=null){mic.cancel();mic.destroy();mic=null;}
+    }
+    public void onResults(Bundle b){
+        if(!busy)return;
+        ArrayList<String> rows=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+        stopMic();
+        if(rows!=null&&!rows.isEmpty())event("heard","",rows.get(0));else error("speech");
+    }
+    public void onError(int n){if(busy){stopMic();error("speech");}}
+    public void onReadyForSpeech(Bundle b){}
+    public void onBeginningOfSpeech(){}
+    public void onRmsChanged(float x){}
+    public void onBufferReceived(byte[] data){}
+    public void onEndOfSpeech(){}
+    public void onPartialResults(Bundle b){}
+    public void onEvent(int n,Bundle b){}
+    @Override protected void onStart(){super.onStart();background=false;}
+    @Override protected void onStop(){
+        super.onStop();
+        background=true;commandAfterPermission=null;
+        if(testing){stopMic();event("micTest","","cancel");}
+        if(busy){stopMic();event("cancelled","","");}
+        voice.stop();
+        if(active){closeRoom();event("closed","","");}
+    }
+    @Override protected void onDestroy(){
+        closeRoom();stopMic();voice.shutdown();
+        for(Translator t:engines.values())t.close();
+        page.destroy();super.onDestroy();
+    }
+}

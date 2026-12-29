@@ -1,0 +1,67 @@
+package app.onevoice.work;
+
+import android.app.*;
+import android.content.Intent;
+import android.os.*;
+import android.view.*;
+import android.webkit.WebView;
+import org.json.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicReference;
+
+final class UiProbe {
+    private final Instrumentation driver;
+    private final WebView page;
+    private UiProbe(Instrumentation driver,WebView page){this.driver=driver;this.page=page;}
+    static WebView find(View v){
+        if(v instanceof WebView)return (WebView)v;
+        if(v instanceof ViewGroup)for(int i=0;i<((ViewGroup)v).getChildCount();i++){
+            WebView w=find(((ViewGroup)v).getChildAt(i));if(w!=null)return w;
+        }
+        return null;
+    }
+    String js(String expression) throws Exception {
+        CountDownLatch done=new CountDownLatch(1);
+        AtomicReference<String> ref=new AtomicReference<>();
+        driver.runOnMainSync(()->page.evaluateJavascript(expression,v->{ref.set(v);done.countDown();}));
+        if(!done.await(5,TimeUnit.SECONDS))throw new TimeoutException(expression);
+        return ref.get();
+    }
+    void until(String expression,long timeout) throws Exception {
+        long end=SystemClock.elapsedRealtime()+timeout;
+        do{
+            if("true".equals(js(expression)))return;
+            SystemClock.sleep(120);
+        }while(SystemClock.elapsedRealtime()<end);
+        throw new AssertionError("Timeout: "+expression+" "+js("document.body.innerText.slice(0,240)"));
+    }
+    static void test(Instrumentation driver,JSONObject report) throws Exception {
+        if(!Build.PRODUCT.startsWith("sdk_"))throw new IllegalStateException("Emulator only");
+        Intent launch=new Intent(driver.getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Activity activity=driver.startActivitySync(launch);
+        try{
+            AtomicReference<WebView> ref=new AtomicReference<>();
+            driver.runOnMainSync(()->ref.set(find(activity.getWindow().getDecorView())));
+            UiProbe p=new UiProbe(driver,ref.get());
+            p.until("typeof ov==='function' && document.getElementById('lang').value==='vi'",20000);
+            p.js("$('readiness').open=true;$('prepare').click()");
+            p.until("!$('prepare').disabled && packStatus.size===12",90000);
+            report.put("packs",p.js("Array.from(packStatus.values()).filter(s=>s==='✓').length"));
+            p.js("$('micCheck').click()");
+            p.until("!$('micCheck').disabled",16000);
+            report.put("mic",p.js("$('micStatus').textContent"));
+            p.js("begin('local');$('auto').checked=false;$('draft').value='Tôi làm việc ở đây.';$('send').click()");
+            p.until("jobs.size===0 && !!document.querySelector('.card b')",15000);
+            report.put("free",p.js("document.querySelector('.card b').textContent"));
+            p.js("$('draft').value='Thùng số 3 thuộc đơn nào?';$('dst').value='ko';$('send').click()");
+            p.until("jobs.size===0",15000);
+            report.put("flagged",p.js("!!document.querySelector('.card .attention')"));
+            p.js("$('leave').click()");
+            p.until("!role && !$('conversation').childElementCount",5000);
+            report.put("loops",p.js("(()=>{for(let i=0;i<50;i++){begin('local');leave()}return document.querySelectorAll('.card').length===0 && !role})()"));
+            p.js("begin('cast')");
+            p.until("$('notice').textContent.includes('Google Play')",10000);
+            report.put("missingGmsFallback",true);
+        }finally{driver.runOnMainSync(activity::finish);}
+    }
+}

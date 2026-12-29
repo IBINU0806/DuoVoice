@@ -1,0 +1,42 @@
+name: OneVoice
+options:
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  NearbyConnections:
+    url: https://github.com/google/nearby.git
+    revision: 57d15d4a602de38c0394baa936f1ed33c1cb240f
+targets:
+  OneVoice:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: ../web
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: NearbyConnections
+        product: NearbyConnections
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.onevoice.work
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 0.1.0
+    info:
+      path: Generated/Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSMicrophoneUsageDescription: OneVoice dùng mic khi bạn chạm Nói để tạo câu nháp.
+        NSSpeechRecognitionUsageDescription: Chuyển lời nói thành chữ trên thiết bị.
+        NSBluetoothAlwaysUsageDescription: Tìm phòng OneVoice và ghép máy ở gần.
+        NSLocationWhenInUseUsageDescription: Hỗ trợ kết nối các thiết bị OneVoice qua Wi-Fi khi mở phòng.
+        NSLocalNetworkUsageDescription: Gửi và nhận câu hội thoại với thiết bị trong phòng.
+        NSBonjourServices: ["_FE06CB781C9D._tcp"]
+    entitlements:
+      path: Generated/OneVoice.entitlements
+      properties:
+        com.apple.developer.networking.wifi-info: true
+        com.apple.developer.networking.HotspotConfiguration: true

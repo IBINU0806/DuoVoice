@@ -1,0 +1,57 @@
+# OneVoice Work · bản thử 0.1.0
+
+Dành cho người lao động, tổ trưởng và quản lý tại nhà máy, xưởng, kho và công trường. Bản thử dùng khi tất cả thiết bị mở ứng dụng ở tiền cảnh. Xiaomi 17T là máy chính do chủ dự án chọn. Chưa xác nhận phiên bản HyperOS, Android, dung lượng trống hay gói giọng của máy này.
+
+## Dùng thử
+
+1. Chọn ngôn ngữ của bạn ở góc phải trên mỗi máy. Ngôn ngữ này dùng cho giao diện, giọng nhập và bản dịch nhận về.
+2. **Dùng chung máy** khi chỉ có một điện thoại. Chọn tiếng đích và chọn câu mẫu hoặc nhập chữ. Nhấn Dịch. Dùng nút ⇄ cho lượt đáp.
+3. **Tạo phòng đôi** trên máy thứ nhất. Máy thứ hai chọn **Tìm phòng gần đây** và đúng tên OV1-P. Bật Bluetooth, Wi-Fi và các quyền hệ thống theo yêu cầu. So mã xác nhận trực tiếp trên hai màn hình. Chỉ khi trùng mới chấp nhận ở cả hai máy. Mỗi bên có thể gửi câu và nghe bằng tiếng mình.
+4. **Quản lý phát nhóm** mở phòng OV1-C. Người nghe chọn phòng và xác minh từng cặp với quản lý. Người nghe chỉ có thể xác nhận đã hiểu. Quản lý xem số kết nối, máy đã nhận gói và số người đã bấm hiểu cho thông báo mới nhất. Máy nhận gói chưa chắc đã dịch hoặc phát thành công. Chờ xác nhận rồi mới gửi thông báo tiếp theo.
+5. Chạm **Nói**, đọc một câu ngắn, chờ chuyển thành chữ. Kiểm tra số, đơn vị, phủ định và người nhận trước khi bấm gửi. Nếu nhận giọng ngoại tuyến không khả dụng, dùng bàn phím hoặc chọn câu mẫu. Mỗi lượt tối đa 420 ký tự. Tắt tự đọc nếu không muốn phát loa.
+6. Thoát phòng trước khi rời vị trí. Khi app vào nền hoặc hệ điều hành đóng phiên, cần ghép lại. Không có khôi phục nội dung cũ. Trong bản thử hãy dùng cùng phiên bản app.
+
+**Giới hạn quan trọng.** Dùng thử với nội dung giả, ở nơi an toàn, có sự cho phép. Đây là bản dịch theo lượt, không truyền âm thanh trực tiếp. Bản dịch và câu soạn sẵn chưa được người song ngữ chứng nhận. Không dùng cho báo động, điều khiển máy, chỉ dẫn khẩn cấp hoặc phê duyệt an toàn. Đối chiếu với người có trách nhiệm tại chỗ.
+
+## Kiến trúc và yêu cầu
+
+- Giao diện HTML/CSS/JS đóng gói trong app, dùng chung bốn tiếng. Lớp Java trên Android và Swift trên iOS tích hợp SDK thiết bị. Đây là lựa chọn thử nghiệm thay cho kế hoạch Flutter ban đầu để có thể thử giao thức và APK trên Windows. Không mở nội dung web bên ngoài qua cầu nối.
+- [Nearby Connections](https://developers.google.com/nearby/connections/overview) dùng kết hợp Bluetooth, BLE và Wi-Fi. [Star](https://developers.google.com/nearby/connections/strategies) cho phép một máy trung tâm với nhiều máy nhận. Không có cam kết 30 máy, khoảng cách, kết nối chỉ qua Bluetooth hoặc hoạt động xuyên vách. Giới hạn trong mã là 1 máy khách cho phòng đôi và 30 cho phòng nhóm. Thực tế phụ thuộc thiết bị và môi trường.
+- Giao thức OV1 dùng văn bản UTF-8, phiên qua mã xác minh của SDK và số thứ tự từng kết nối. Chặn tin ứng dụng từ người nghe trong phòng nhóm, bỏ bản trùng và tin sai định dạng. Mã phòng chỉ giúp tìm máy. Bất cứ ai cũng có thể mở phòng, chưa có tài khoản hoặc phân quyền quản lý doanh nghiệp. Chỉ xác nhận máy của đúng người. Không có bảo đảm giao tin, lưu hàng đợi bền vững hoặc gửi bù cho người đến sau.
+- [60 câu mẫu](web/phrases.js) có sẵn, không tải model. Câu nhập tự do dùng [ML Kit Translation](https://developers.google.com/ml-kit/language/translation) trên máy nhận. Cần chuẩn bị trước bằng cách nhập một câu bất kỳ theo từng chiều trên Wi-Fi có Internet. Chờ kết quả, thử lại khi tắt Internet. Với các cặp không có tiếng Anh, ML Kit dịch qua tiếng Anh. Đối chiếu [yêu cầu ghi công](https://developers.google.com/ml-kit/language/translation/translation-terms) trước khi phát hành.
+- Android dùng nhận dạng trên thiết bị từ API 31 khi dịch vụ và gói giọng hỗ trợ. iOS yêu cầu hỗ trợ nhận dạng cục bộ theo ngôn ngữ. Giọng đọc do hệ điều hành cung cấp, cần thử từng giọng khi mất mạng. Không tải giọng trong app. Khi lỗi, đọc chữ trên màn hình.
+- Mic chỉ mở khi chủ động nhấn. App không ghi audio ra tệp hoặc gửi audio cho thiết bị khác. SDK có thể truyền số liệu sử dụng khi có mạng. Đọc [ML Kit](https://developers.google.com/ml-kit/terms) và [Nearby](https://developers.google.com/nearby/connections/overview) trước khi triển khai nội bộ. Chưa kiểm toán lưu lượng, lưu tạm hệ thống hoặc chính sách doanh nghiệp.
+
+## Build từ mã nguồn
+
+**Android.** Dùng Java 17, Android SDK 35, Gradle wrapper trong `mobile/android`. Trong PowerShell từ gốc repo, nếu đã chuẩn bị SDK như máy phát triển hiện tại, chạy như dưới đây.
+
+~~~powershell
+$env:ANDROID_HOME = "$PWD\.local\g1tools\sdk"
+$env:ANDROID_USER_HOME = "$PWD\.local\g1tools\android-user"
+$env:GRADLE_USER_HOME = "$PWD\.local\g1tools\gradle-cache"
+$env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
+.\mobile\android\gradlew.bat -p mobile/android :app:assembleDebug
+~~~
+
+APK thử ở `mobile/android/app/build/outputs/apk/debug/app-debug.apk`. Chỉ cài bản debug cho thử nghiệm có kiểm soát. Tránh chia sẻ khóa ký debug hoặc đưa SDK và cache vào Git.
+
+**iOS.** Trên Mac có Xcode, XcodeGen và CocoaPods, chạy `cd mobile/ios`, `xcodegen generate`, `pod install`, mở `OneVoice.xcworkspace`. Cấu hình Team, Bundle ID khả dụng, quyền Hotspot Configuration và Access Wi-Fi Information theo [hướng dẫn Nearby](https://developers.google.com/nearby/connections/swift/get-started). Giữ service ID của hai nền tảng đồng nhất. Nếu đổi service ID, cập nhật cả Bonjour. Dùng thiết bị thật để build, ký và ghép thử. Chưa có IPA hoặc xác nhận biên dịch từ macOS.
+
+**Kiểm tra từ gốc repo.** Chạy `node mobile/tests/protocol.test.js` và `python -B mobile/data/generate.py`. Để chạy `node mobile/tests/web.test.js`, cần playwright-core và Chrome, truyền đường dẫn tệp thực thi qua CHROME_PATH và đặt NODE_PATH tới node_modules nếu cài riêng. Bài kiểm tra trình duyệt mô phỏng cầu nối native.
+
+## Mục tiêu thử thiết bị
+
+**Đã kiểm tra cục bộ ngày 25/12/2026.** Build APK debug, kiểm tra chữ ký v2 và căn chỉnh ZIP 16 KB. Cài và chạy trên Android 15 AOSP x86-64 giả lập. Đã hiển thị câu mẫu Việt → Anh, tải gói và dịch câu tự do Anh → Việt khi bật chế độ máy bay và tắt Wi-Fi. Thử nhận thấy “shift” trong câu giao ca bị dịch sai nghĩa. Đã bổ sung quy tắc hẹp cho “next / morning / night shift starts / begins at …” khi giờ là số nguyên hoặc từ tiếng Anh one đến twelve. Thử lại “The next shift starts at six” cho kết quả “Ca tiếp theo bắt đầu lúc 6 giờ.” Các biến thể ngoài quy tắc vẫn cần kiểm tra.
+
+Kiểm tra trình duyệt với cầu nối giả đã qua 12 chiều câu mẫu. Kiểm tra giao thức trong bộ nhớ đã qua 100 lượt ở mỗi mức 1, 11, 20 và 30 máy khách. Chưa xác minh tải thực tế, giọng nói, Google Play services trên máy thật, bản iOS hoặc kết nối chéo thiết bị.
+
+| Máy | Điều kiện cần thử |
+| --- | --- |
+| Xiaomi 17T | Đúng bản Android và HyperOS thực tế, quyền máy gần, gói giọng, mic, thông báo khi app chuyển nền, tiết kiệm pin |
+| Android 8–11 | Cài và mở bản thử, văn bản, câu mẫu, giọng đọc, Nearby khi có Google Play services. Không bật nhận dạng cục bộ của bản thử |
+| Android 12 trở lên | Kiểm tra bổ sung nhận dạng tại máy, quyền Bluetooth và Wi-Fi. Thử riêng máy RAM thấp, ROM hãng khác và máy không có Google Play services |
+| iOS 16 trở lên | Build và ký thử trên Mac, thử iPhone đời cũ và mới, đối chiếu mã xác nhận Android ⇄ iPhone và iPhone ⇄ iPhone |
+| Nhóm thực địa | Thử 2, 5, 11, 20, 30 người nghe. Đo tỷ lệ vào phòng, nhận đủ, p50/p95 đến lúc hiển thị và phát tiếng, lỗi khi có nhiễu, vách kim loại, người rời và tham gia lại |
+
+Nếu một phòng không đủ 30 máy, chia tổ nhỏ với người phụ trách riêng. Bước kỹ thuật tiếp theo là thử máy chủ nội bộ qua Wi-Fi LAN với quyền vào phòng và xác thực riêng. Chưa có đường truyền dự phòng này trong bản hiện tại.

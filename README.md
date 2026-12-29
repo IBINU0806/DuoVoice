@@ -2,7 +2,7 @@
 
 OneVoice là dự án dịch giọng nói Việt ⇄ Trung chạy trên máy cá nhân. Ứng dụng DuoVoice nhận diện ngôn ngữ theo từng lượt nói, dịch câu và đọc bản dịch bằng Piper. Bạn cũng có thể chọn chiều dịch hoặc xử lý hàng loạt tệp WAV.
 
-[Bộ câu giao tiếp OneVoice Work](mobile/data/README.md) dành cho nhà máy, kho, xưởng và công trường.
+[OneVoice Work · bản thử Android và mã nguồn iOS](mobile/README.md) dành cho nhà máy, kho, xưởng và công trường. Có chế độ dùng chung máy, phòng đôi và phát thông báo nhóm.
 
 Xem [kế hoạch phát triển OneVoice cho Android và iOS](docs/mobile/ROADMAP.md) với tiếng Việt, Anh, Hàn và Trung.
 Giai đoạn chuẩn bị có [hồ sơ G0](docs/mobile/g0/README.md) và [bản mẫu hội thoại để thử trên trình duyệt](docs/mobile/g0/prototype.html).
@@ -13,8 +13,8 @@ Cần Windows x64, Python 3.12 x64 có Tcl/Tk và Git LFS. Các model và thư v
 
 ```powershell
 git lfs install
-git clone https://github.com/IBINU0806/OneVoice.git
-cd OneVoice
+git clone https://github.com/IBINU0806/DuoVoice.git
+cd DuoVoice
 git lfs pull
 cd DuoVoice
 .\setup_offline.bat

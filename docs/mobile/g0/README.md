@@ -1,6 +1,6 @@
 # OneVoice Mobile · G0
 
-> **Phạm vi thử nghiệm.** Phạm vi chính đã chuyển sang OneVoice Work cho nhà máy, xưởng và công trường. Android chuẩn là Xiaomi 17T, chưa đo trên máy thật. Mục tiêu nhóm là 11–30 người nghe. Máy phát triển đã có Android SDK 35 cục bộ. Dữ liệu và ví dụ mua vé bên dưới được giữ để đối chiếu G0. Khi khảo sát, ưu tiên giao ca, đối chiếu 18 và 20 thùng, hỏi lại số lượng và thử xác nhận đã hiểu trong phòng nhóm. Dùng [bộ câu công việc](../../../mobile/data/README.md) cho thử nghiệm mới.
+> **Cập nhật G1.** Phạm vi chính đã chuyển sang [OneVoice Work](../../../mobile/README.md) cho nhà máy, xưởng và công trường. Android chuẩn là Xiaomi 17T, chưa đo trên máy thật. Mục tiêu nhóm là 11–30 người nghe. Máy phát triển đã có Android SDK 35 cục bộ. Dữ liệu và ví dụ mua vé bên dưới được giữ để đối chiếu G0. Khi khảo sát, ưu tiên giao ca, đối chiếu 18 và 20 thùng, hỏi lại số lượng và thử xác nhận đã hiểu trong phòng nhóm. Dùng [bộ câu công việc](../../../mobile/data/README.md) cho thử nghiệm mới.
 
 Ngày khởi động 25/12/2026 · [Lộ trình](../ROADMAP.md) · [Bản mẫu bấm thử](prototype.html) · [40 câu thử](quick40.csv) · [Kịch bản khảo sát](FIELDWORK.md) · [Kiểm kê kỹ thuật](TECHNICAL.md)
 

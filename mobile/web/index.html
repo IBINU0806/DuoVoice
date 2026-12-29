@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; frame-src 'none'; connect-src 'none'; base-uri 'none'">
+<title>OneVoice</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="line"><strong><i>❙❚❙</i> OneVoice</strong><select aria-label="Language" id="lang"></select></div>
+<div class="line"><span id="room"></span><button id="leave" hidden></button></div></header>
+<main>
+<div id="notice" role="status"></div>
+<section id="modes"><h1 data-t="how"></h1>
+<div class="grid"><button data-mode="local"><b>⇄</b><span data-t="local"></span></button><button data-mode="pair"><b>1 : 1</b><span data-t="pair"></span></button><button data-mode="cast"><b>1 → N</b><span data-t="cast"></span></button><button data-mode="join"><b>＋</b><span data-t="join"></span></button></div>
+<p data-t="near"></p>
+<details id="readiness">
+<summary data-t="readyTitle"></summary>
+<p data-t="readyInfo"></p>
+<button class="go" id="prepare" data-t="prepare"></button>
+<div id="voiceList" aria-live="polite"></div>
+<button id="micCheck" hidden data-t="testMic"></button>
+<p id="micStatus" role="status"></p>
+</details></section>
+<section id="connection" hidden><div id="devices"></div>
+<div id="verify" hidden><b data-t="check"></b><h1 id="code"></h1><div class="line"><button id="no" data-t="no"></button><button id="yes" data-t="yes" class="go"></button></div></div></section>
+<section id="workspace" hidden>
+<div class="line"><label><input type="checkbox" id="auto" checked> <span data-t="read"></span></label><button id="quiet" data-t="quiet"></button></div>
+<div id="conversation" aria-live="polite"></div>
+<button id="ack" class="go" hidden data-t="ack"></button>
+<div id="compose">
+<div class="line" id="target"><label for="dst" id="to"></label><button id="swap">⇄</button><select id="dst"></select></div>
+<textarea maxlength="420" rows="2" id="draft"></textarea>
+<div class="line"><button id="mic"></button><button class="go" id="send"></button></div>
+<div class="line"><h2 data-t="book"></h2><select id="group" aria-label="Category"></select></div>
+<div id="phrases"></div>
+</div></section>
+<p id="warn" data-t="warn"></p>
+<details><summary data-t="about"></summary><p data-t="info"></p></details>
+</main><script src="phrases.js"></script><script src="protocol.js"></script><script src="app.js"></script></body></html>
