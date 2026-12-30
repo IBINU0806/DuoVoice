@@ -1,6 +1,12 @@
-# OneVoice Work · bản thử 0.1.0
+# OneVoice Work · bản thử 0.2.0-pilot
 
 Dành cho người lao động, tổ trưởng và quản lý tại nhà máy, xưởng, kho và công trường. Bản thử dùng khi tất cả thiết bị mở ứng dụng ở tiền cảnh. Xiaomi 17T là máy chính do chủ dự án chọn. Chưa xác nhận phiên bản HyperOS, Android, dung lượng trống hay gói giọng của máy này.
+
+## Thử Android trên một máy
+
+Bản debug cục bộ là `.local/OneVoice-Work-0.2.0-debug.apk`. Chỉ cài APK ứng dụng. Gói androidTest dùng riêng cho máy ảo. Sau khi cài, chọn **Chuẩn bị ngoại tuyến** trên Wi-Fi, bấm **Tải và thử 12 chiều**, đợi 12/12 rồi ngắt mạng và thử lại. Thử nghe từng giọng và kiểm tra mic 5 giây. Gói giọng đọc và nhận dạng phụ thuộc hệ điều hành. Câu mẫu dùng được ngay. Chỉ bật Bluetooth và Wi-Fi cho thử phòng gần khi có đủ máy.
+
+Khi số hoặc dấu hiệu phủ định thay đổi trong bản dịch tự do, app tạm chặn nghe và nút xác nhận đã hiểu. Đối chiếu với người nói trước khi mở lại. Nếu sai, yêu cầu người gửi sửa và gửi lại. Quy tắc này có thể bỏ sót lỗi hoặc cảnh báo thừa. Người vào phòng muộn không nhận tin cũ.
 
 ## Dùng thử
 
@@ -42,9 +48,7 @@ APK thử ở `mobile/android/app/build/outputs/apk/debug/app-debug.apk`. Chỉ 
 
 ## Mục tiêu thử thiết bị
 
-**Đã kiểm tra cục bộ ngày 25/12/2026.** Build APK debug, kiểm tra chữ ký v2 và căn chỉnh ZIP 16 KB. Cài và chạy trên Android 15 AOSP x86-64 giả lập. Đã hiển thị câu mẫu Việt → Anh, tải gói và dịch câu tự do Anh → Việt khi bật chế độ máy bay và tắt Wi-Fi. Thử nhận thấy “shift” trong câu giao ca bị dịch sai nghĩa. Đã bổ sung quy tắc hẹp cho “next / morning / night shift starts / begins at …” khi giờ là số nguyên hoặc từ tiếng Anh one đến twelve. Thử lại “The next shift starts at six” cho kết quả “Ca tiếp theo bắt đầu lúc 6 giờ.” Các biến thể ngoài quy tắc vẫn cần kiểm tra.
-
-Kiểm tra trình duyệt với cầu nối giả đã qua 12 chiều câu mẫu. Kiểm tra giao thức trong bộ nhớ đã qua 100 lượt ở mỗi mức 1, 11, 20 và 30 máy khách. Chưa xác minh tải thực tế, giọng nói, Google Play services trên máy thật, bản iOS hoặc kết nối chéo thiết bị.
+**Ngày 29/12/2026** · [Kết quả và giới hạn G0–G1](../docs/mobile/g1/RESULTS.md) · [Cách chạy lại](../docs/mobile/g1/TESTING.md). APK debug đã thử trên Android 15 giả lập AOSP x86-64. Chưa chạy trên Xiaomi 17T hoặc iPhone. Không đóng gói Whisper và eSpeak trong ứng dụng. Cầu nối giả dùng để kiểm tra giao diện, chưa xác nhận được sóng vô tuyến hoặc chất lượng giọng.
 
 | Máy | Điều kiện cần thử |
 | --- | --- |

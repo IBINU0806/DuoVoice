@@ -119,15 +119,15 @@ Mỗi ô là một đầu việc có thể đưa vào GitHub Issues. Chỉ đán
 
 ### G0 · Tuần 1–2 · Chốt sản phẩm và điều kiện thử
 
-Xem [hồ sơ G0](g0/README.md), [bản mẫu hội thoại](g0/prototype.html) và [bộ 40 câu thử](g0/quick40.csv). Đã soạn đủ văn bản P05. Các bản dịch còn chờ duyệt song ngữ và thu âm.
+Xem [hồ sơ G0](g0/README.md), [bản mẫu hội thoại](g0/prototype.html) và [bộ câu công việc](../../mobile/data/README.md) và [kết quả G1](g1/RESULTS.md). Đã soạn đủ văn bản P05. Các bản dịch còn chờ duyệt song ngữ và thu âm.
 
 **40 giờ · Phụ thuộc** vào khả năng dùng điện thoại thật và tiếp cận máy Mac.
 
-- [ ] P01 · Phỏng vấn 5–8 người có nhu cầu khác nhau. Quan sát họ dùng công cụ hiện tại để hỏi giá, xác nhận ngày và xử lý một câu bị dịch sai.
+- [ ] P01 · Phỏng vấn 5–8 người có nhu cầu khác nhau. Quan sát họ dùng công cụ hiện tại để kiểm tra số thùng, xác nhận ca và xử lý một câu bị dịch sai.
 - [ ] P02 · Vẽ ba luồng chính trên giấy hoặc Figma. Thử với ít nhất ba người từ lúc chọn cặp tới nghe kết quả và sửa câu.
 - [ ] P03 · Chọn một Android tầm trung và một iPhone làm máy chuẩn. Ghi model, RAM, hệ điều hành, dung lượng trống và các giọng có sẵn. Đặt lịch dùng Mac ngay tuần đầu.
 - [ ] P04 · Kiểm kê bản quyền, chuẩn hóa dữ liệu thử và lập danh mục mẫu. Tách dữ liệu tinh chỉnh và dữ liệu đánh giá theo người nói và nội dung.
-- [x] P05 · Tạo danh sách 40 câu thử nhanh, 10 câu gốc mỗi tiếng, có địa chỉ, giá tiền, thời gian, phủ định và câu rất ngắn. Ghi trước bản dịch mong đợi.
+- [x] P05 · Tạo danh sách 40 câu thử nhanh, 10 câu gốc mỗi tiếng, có các tình huống giao ca, kho hàng, xác nhận và hỏi lại. Ghi trước bản dịch mong đợi.
 
 **Qua giai đoạn khi** có bản mô tả một trang, ba luồng sử dụng, hai thiết bị thật, kế hoạch build iOS và bộ mẫu được phép sử dụng. Nếu chưa có Mac, tiếp tục thử Android và đánh dấu lịch iOS đang phụ thuộc thiết bị.
 
@@ -309,14 +309,14 @@ Giả định 4 giờ/ngày, 5 ngày/tuần. Có thể đổi thứ tự nếu c
 | Ngày | Công việc trong 4 giờ | Kết quả có thể kiểm tra |
 | ---: | --- | --- |
 | 1 | Viết mục tiêu một trang, chọn ba kịch bản, mời người phỏng vấn và đặt lịch dùng Mac, Android, iPhone | Danh sách thiết bị, người tham gia và lịch xác nhận |
-| 2 | Phỏng vấn nhóm đầu, quan sát họ dịch một câu hỏi giá và sửa số tiền | Ghi chú ẩn danh và ba điểm vướng lớn |
+| 2 | Phỏng vấn nhóm đầu, quan sát họ dịch một câu hỏi số thùng và sửa số lượng | Ghi chú ẩn danh và ba điểm vướng lớn |
 | 3 | Hoàn thành 5–8 cuộc phỏng vấn, chốt người dùng chính, ưu tiên tình huống mất mạng | Phạm vi 1.0 và những tính năng hoãn |
 | 4 | Vẽ luồng chọn cặp và tải gói, hai nút hội thoại, sửa và phát lại. Thêm trạng thái thiếu quyền mic | Bản mẫu bấm thử hoặc sơ đồ giấy |
 | 5 | Cho ba người thử, chỉnh luồng. Ghi thông số máy và kiểm tra công cụ build | Danh sách lỗi trải nghiệm, thiết bị nào còn thiếu |
 | 6 | Lập bảng quyền sử dụng cho model, giọng và dữ liệu. Hẹn người song ngữ kiểm tra từng cặp | Bảng thành phần được phép thử, cần làm rõ hoặc loại |
 | 7 | Kiểm tra ID và định dạng dữ liệu. Cách ly 100 câu chưa ghép. Tạo thử bản PCM từ mẫu được phép dùng | Danh mục nguồn, codec thực, tệp chuẩn và nhận xét sau khi nghe |
 | 8 | Soạn 40 câu thử nhanh, chia đều bốn tiếng. Nhờ kiểm tra ba bản dịch đích mỗi câu | Bảng 40 câu và 120 ô dịch tham chiếu, ghi ô chưa xác nhận |
-| 9 | Thu và nghe lại mẫu đã được đồng ý. Đánh dấu số tiền, thời gian, đơn vị và phủ định cần giữ | Bộ thử nhanh tách khỏi bộ đánh giá độc lập |
+| 9 | Thu và nghe lại mẫu đã được đồng ý. Đánh dấu số lượng, thời gian, đơn vị và phủ định cần giữ | Bộ thử nhanh tách khỏi bộ đánh giá độc lập |
 | 10 | Rà P01–P05, chốt tiêu chí thử G1, ghi rủi ro và lên lịch đo trên hai máy | Quyết định bắt đầu G1 hoặc danh sách phụ thuộc còn thiếu kèm ngày xử lý |
 
 **Kết quả cần xem đầu tiên khi bắt đầu viết code** là một video hoặc buổi trình diễn trực tiếp trên hai máy thật. Mở ứng dụng khi đã tải gói, bật chế độ máy bay, nói một câu, nghe bản dịch, đổi chiều, dừng giữa lượt và thử lại. Ghi cả điểm chưa đạt để quyết định có tiếp tục với bộ công nghệ đã chọn hay không.

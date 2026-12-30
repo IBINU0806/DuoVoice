@@ -3,7 +3,7 @@
 // Extra words (including negation, minutes or AM/PM) must not be dropped.
 function workTranslation(text,src,dst,words) {
   function normalize(s) {
-    return s.normalize('NFC').trim().toLowerCase().replace(/[.!?。！？]+$/u,'').replace(/\s+/g,' ');
+    return s.normalize('NFC').trim().toLowerCase().replace(/？/g,'?').replace(/[.!。！]+$/u,'').replace(/\s+/g,' ');
   }
   const clean=normalize(text);
   const entry=words.find(w=>normalize(w[src])===clean);
@@ -26,14 +26,17 @@ function workTranslation(text,src,dst,words) {
 function reviewFlags(source,src,translated,dst) {
   const flags=[];
   const numbers=s=>(s.normalize('NFKC').match(/[0-9]+(?:[.,:/-][0-9]+)*%?/g)||[]).join('|');
-  if(numbers(source)!==numbers(translated))flags.push('number');
+  const dozen={vi:/(?:^|\s)một tá(?=$|[\s.,!?])/iu,en:/\bdozen\b/i,ko:/한\s*다스/,zh:/一打/};
+  if(numbers(source)!==numbers(translated)||
+     dozen[src].test(source.normalize('NFC'))!==dozen[dst].test(translated.normalize('NFC')))flags.push('number');
   const polarity={
     vi: /(^|[\s.,!?])(không|chưa|đừng|chẳng|cấm)(?=$|[\s.,!?])/i,
     en: /\b(no|not|never|none|without|nobody|nothing|cannot)\b|n['’]t\b/i,
     zh: /不|没|无|禁止|未|勿|别再/,
     ko: /않|없|못|아니|금지|마세요|안\s/
   };
-  if(polarity[src].test(source.normalize('NFC'))!==polarity[dst].test(translated.normalize('NFC')))
+  const negatives=(s,k)=>(s.normalize('NFC').match(new RegExp(polarity[k],'gi'))||[]).length;
+  if(negatives(source,src)!==negatives(translated,dst))
     flags.push('negation');
   return flags;
 }
@@ -47,7 +50,10 @@ function session(role, words, send, show, changed) {
     if(peers.size>=limit||peers.has(id))return false;
     peers.add(id);changed(state());return true;
   }
-  function drop(id){peers.delete(id);recipients.delete(id);last.delete(id);received.delete(id);understood.delete(id);changed(state());}
+  function drop(id){
+    if(role==='listen'&&peers.has(id))read=0;
+    peers.delete(id);recipients.delete(id);last.delete(id);received.delete(id);understood.delete(id);changed(state());
+  }
   function emit(text,src,index){
     if(role==='listen'||!peers.size||!text.trim()||text.length>420)return false;
     recent={v:1,op:'msg',seq:++seq,src,text,index};

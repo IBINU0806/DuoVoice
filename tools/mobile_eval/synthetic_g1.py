@@ -5,7 +5,7 @@ import ctypes as ct
 import json
 import sys
 import time
-import unicodedata as ud
+from metrics_g1 import distance, units
 
 import numpy as np
 import psutil
@@ -51,23 +51,6 @@ def synth(rows):
         sf.write(AUDIO / (key+".wav"), np.clip(audio,-1,0.9999), 16000, subtype="PCM_16")
     dll.espeak_Terminate()
     print("eSpeak",rate,len(rows),flush=True)
-
-
-def units(text, lang):
-    normalized = ''.join(c if c.isalnum() else ' ' for c in ud.normalize("NFC",text).lower())
-    if lang in ("zh","ko"):
-        return list("".join(normalized.split()))
-    return normalized.split()
-
-
-def distance(a, b):
-    prev = list(range(len(b)+1))
-    for i, x in enumerate(a, 1):
-        row = [i]
-        for j, y in enumerate(b, 1):
-            row.append(min(prev[j]+1, row[-1]+1, prev[j-1]+(x!=y)))
-        prev = row
-    return prev[-1]
 
 
 def run(name, rows):
