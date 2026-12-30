@@ -145,6 +145,8 @@ Xem [hồ sơ G0](g0/README.md), [bản mẫu hội thoại](g0/prototype.html) 
 
 ### G2 · Tuần 6–9 · Xây nền tảng di động
 
+Xem [bản thử G2 và các điều kiện còn mở](g2/README.md).
+
 **80 giờ · Phụ thuộc** quyết định công nghệ của G1.
 
 - [ ] P11 · Tạo `mobile/`, cấu hình môi trường phát triển và phát hành riêng, khóa phiên bản SDK, chuẩn hóa định danh ứng dụng, CI Android và build iOS trên macOS.

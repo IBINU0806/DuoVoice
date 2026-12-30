@@ -37,6 +37,8 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
     var audio: AVAudioEngine?
     var generation = 0
     var engines = [String: Translator]()
+    var removingModel = false
+    var translationsInFlight = 0
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -55,6 +57,8 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
         }
         NotificationCenter.default.addObserver(self, selector: #selector(background),
             name: UIApplication.didEnterBackgroundNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(routeChanged(_:)),
+            name: AVAudioSession.routeChangeNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(interrupted),
             name: AVAudioSession.interruptionNotification, object: nil)
     }
@@ -102,22 +106,46 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
         case "quiet": speaker.stopSpeaking(at: .immediate)
         case "mic": listen(id)
         case "cancel": stopMic()
+        case "models":
+            let stored = ModelManager.modelManager().downloadedTranslateModels
+            let installed = ["vi","ko","zh"].filter { code in
+                stored.contains(TranslateRemoteModel.translateRemoteModel(language: TranslateLanguage(rawValue: code)))
+            }
+            emit("models",id,installed.joined(separator: ","))
+        case "removeModel":
+            guard !removingModel, translationsInFlight == 0, ["vi","ko","zh"].contains(id)
+                else { emit("removed",id,"failed"); return }
+            removingModel = true
+            engines.removeAll()
+            let model = TranslateRemoteModel.translateRemoteModel(language: TranslateLanguage(rawValue: id))
+            ModelManager.modelManager().deleteDownloadedModel(model) { [weak self] error in
+                DispatchQueue.main.async {
+                    self?.removingModel = false
+                    self?.emit("removed",id,error == nil ? "ok" : "failed")
+                }
+            }
         case "translate":
+            guard !removingModel else { emit("unavailable",id); return }
             guard let src = m["src"], let dst = m["dst"] else { return }
             let key = src + dst
             let options = TranslatorOptions(sourceLanguage: TranslateLanguage(rawValue: src),
                                             targetLanguage: TranslateLanguage(rawValue: dst))
             let engine = engines[key] ?? Translator.translator(options: options)
-            engines[key] = engine
+            if !id.hasPrefix("pack-") { engines[key] = engine }
+            translationsInFlight += 1
+            let finish: (String?) -> Void = { [weak self] value in
+                DispatchQueue.main.async {
+                    self?.translationsInFlight -= 1
+                    if let text = value, !text.isEmpty { self?.emit("translated",id,text) }
+                    else { self?.emit("unavailable",id) }
+                }
+            }
             let conditions = ModelDownloadConditions(allowsCellularAccess: false, allowsBackgroundDownloading: false)
-            engine.translate(v) { [weak self] first, _ in
-                if let text = first { self?.emit("translated",id,text); return }
+            engine.translate(v) { first, _ in
+                guard first == nil, id.hasPrefix("pack-") else { finish(first); return }
                 engine.downloadModelIfNeeded(with: conditions) { error in
-                    guard error == nil else { self?.emit("unavailable",id); return }
-                    engine.translate(v) { text, _ in
-                        if let text = text { self?.emit("translated",id,text) }
-                        else { self?.emit("unavailable",id) }
-                    }
+                    guard error == nil else { finish(nil); return }
+                    engine.translate(v) { text, _ in finish(text) }
                 }
             }
         default: break
@@ -147,10 +175,21 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
     @objc func background() {
         if hub != nil { emit("closed") }
         closeRoom()
-        emit("cancelled")
+        emit("suspended")
+    }
+    @objc func routeChanged(_ note: Notification) {
+        guard let value = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
+              let reason = AVAudioSession.RouteChangeReason(rawValue: value),
+              reason == .oldDeviceUnavailable || reason == .newDeviceAvailable ||
+              reason == .routeConfigurationChange else { return }
+        interrupted()
     }
     @objc func interrupted() {
-        DispatchQueue.main.async { self.stopMic(); self.emit("cancelled") }
+        DispatchQueue.main.async {
+            self.stopMic()
+            self.speaker.stopSpeaking(at: .immediate)
+            self.emit("interrupted")
+        }
     }
     func closeRoom() {
         stopMic()

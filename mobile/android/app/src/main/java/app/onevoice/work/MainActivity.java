@@ -16,12 +16,13 @@ import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.nearby.Nearby;
 import com.google.android.gms.nearby.connection.*;
 import com.google.mlkit.common.model.DownloadConditions;
+import com.google.mlkit.common.model.RemoteModelManager;
 import com.google.mlkit.nl.translate.*;
 import org.json.*;
 import java.util.*;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
-public final class MainActivity extends Activity implements RecognitionListener {
+public final class MainActivity extends Activity {
     private static final String SERVICE = "app.onevoice.work";
     private final Set<String> verified = new HashSet<>(), pending = new HashSet<>();
     private ConnectionsClient radio;
@@ -32,6 +33,22 @@ public final class MainActivity extends Activity implements RecognitionListener 
     private int generation, limit;
     private volatile int audioTicket;
     private boolean testing,background;
+    private final Handler main=new Handler(Looper.getMainLooper());
+    private int translating;
+    private boolean removing,speaking;
+    private final AudioDeviceCallback audioRoute=new AudioDeviceCallback(){
+        private boolean initialized;
+        @Override public void onAudioDevicesAdded(AudioDeviceInfo[] devices){
+            if(initialized)interruptAudio();
+            initialized=true;
+        }
+        @Override public void onAudioDevicesRemoved(AudioDeviceInfo[] devices){interruptAudio();}
+    };
+    private void interruptAudio(){
+        if(busy||testing||speaking||voice.isSpeaking()){
+            stopMic();voice.stop();speaking=false;event("interrupted","","");
+        }
+    }
     private String requestedName, commandAfterPermission, requesting;
     private final Map<String,Translator> engines = new HashMap<>();
 
@@ -61,6 +78,7 @@ public final class MainActivity extends Activity implements RecognitionListener 
         },"OneVoice");
         setContentView(safe);
         voice = new TextToSpeech(this,status->ready=status==TextToSpeech.SUCCESS);
+        getSystemService(AudioManager.class).registerAudioDeviceCallback(audioRoute,main);
         page.loadUrl("file:///android_asset/index.html");
     }
     private void event(String type,String id,String value){
@@ -205,7 +223,28 @@ public final class MainActivity extends Activity implements RecognitionListener 
                 case "mic":if(authorize(raw,true))listen(id);break;
                 case "testMic":if(authorize(raw,true))testMic();break;
                 case "cancel":commandAfterPermission=null;stopMic();break;
+                case "models":
+                    RemoteModelManager.getInstance().getDownloadedModels(TranslateRemoteModel.class)
+                        .addOnSuccessListener(models->{
+                            List<String> installed=new ArrayList<>();
+                            for(TranslateRemoteModel model:models)installed.add(model.getLanguage());
+                            event("models",id,String.join(",",installed));
+                        }).addOnFailureListener(e->event("models",id,""));
+                    break;
+                case "removeModel":
+                    if(removing||translating!=0||!Arrays.asList("vi","ko","zh").contains(id)){
+                        event("removed",id,"failed");break;
+                    }
+                    removing=true;
+                    for(Translator cached:engines.values())cached.close();
+                    engines.clear();
+                    RemoteModelManager.getInstance().deleteDownloadedModel(new TranslateRemoteModel.Builder(id).build())
+                        .addOnCompleteListener(task->{
+                            removing=false;event("removed",id,task.isSuccessful()?"ok":"failed");
+                        });
+                    break;
                 case "translate":
+                    if(removing){event("unavailable",id,"");break;}
                     String src=m.getString("src"),dst=m.getString("dst");
                     String k=src+dst;
                     boolean probe=id.startsWith("pack-");
@@ -218,8 +257,12 @@ public final class MainActivity extends Activity implements RecognitionListener 
                     Translator t=engine;
                     // Use installed models before consulting the network. Download requests
                     // may otherwise remain queued indefinitely with Wi-Fi turned off.
+                    translating++;
                     t.translate(v).continueWithTask(first->{
-                            if(first.isSuccessful()||isDestroyed())return first;
+                            if(first.isSuccessful()||isDestroyed()||!probe)return first;
+                            if(getFilesDir().getUsableSpace()<40L*1024*1024){
+                                event("storage",id,"");return first;
+                            }
                             ConnectivityManager cm=getSystemService(ConnectivityManager.class);
                             NetworkCapabilities net=cm.getNetworkCapabilities(cm.getActiveNetwork());
                             if(net==null||!net.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
@@ -229,7 +272,7 @@ public final class MainActivity extends Activity implements RecognitionListener 
                         })
                         .addOnSuccessListener(result->event("translated",id,result))
                         .addOnFailureListener(e->event("unavailable",id,""))
-                        .addOnCompleteListener(task->{if(probe)t.close();});
+                        .addOnCompleteListener(task->{translating--;if(probe)t.close();});
                     break;
             }
         }catch(Exception e){error("failed");}
@@ -268,7 +311,29 @@ public final class MainActivity extends Activity implements RecognitionListener 
         }
         stopMic();voice.stop();
         mic=SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
-        mic.setRecognitionListener(this);busy=true;
+        final int ticket=audioTicket;
+        mic.setRecognitionListener(new RecognitionListener(){
+            public void onResults(Bundle b){
+                if(!busy||ticket!=audioTicket)return;
+                ArrayList<String> rows=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                stopMic();
+                if(rows!=null&&!rows.isEmpty())event("heard","",rows.get(0));else error("speech");
+            }
+            public void onError(int n){
+                if(busy&&ticket==audioTicket){stopMic();error("speech");}
+            }
+            public void onReadyForSpeech(Bundle b){}
+            public void onBeginningOfSpeech(){}
+            public void onRmsChanged(float x){}
+            public void onBufferReceived(byte[] data){}
+            public void onEndOfSpeech(){}
+            public void onPartialResults(Bundle b){}
+            public void onEvent(int n,Bundle b){}
+        });
+        busy=true;
+        main.postDelayed(()->{
+            if(busy&&ticket==audioTicket){stopMic();error("speech");}
+        },15000);
         Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE,lang)
@@ -280,30 +345,18 @@ public final class MainActivity extends Activity implements RecognitionListener 
         busy=false;
         if(mic!=null){mic.cancel();mic.destroy();mic=null;}
     }
-    public void onResults(Bundle b){
-        if(!busy)return;
-        ArrayList<String> rows=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
-        stopMic();
-        if(rows!=null&&!rows.isEmpty())event("heard","",rows.get(0));else error("speech");
-    }
-    public void onError(int n){if(busy){stopMic();error("speech");}}
-    public void onReadyForSpeech(Bundle b){}
-    public void onBeginningOfSpeech(){}
-    public void onRmsChanged(float x){}
-    public void onBufferReceived(byte[] data){}
-    public void onEndOfSpeech(){}
-    public void onPartialResults(Bundle b){}
-    public void onEvent(int n,Bundle b){}
     @Override protected void onStart(){super.onStart();background=false;}
     @Override protected void onStop(){
         super.onStop();
         background=true;commandAfterPermission=null;
         if(testing){stopMic();event("micTest","","cancel");}
         if(busy){stopMic();event("cancelled","","");}
-        voice.stop();
+        voice.stop();event("suspended","","");
         if(active){closeRoom();event("closed","","");}
     }
     @Override protected void onDestroy(){
+        main.removeCallbacksAndMessages(null);
+        getSystemService(AudioManager.class).unregisterAudioDeviceCallback(audioRoute);
         closeRoom();stopMic();voice.shutdown();
         for(Translator t:engines.values())t.close();
         page.destroy();super.onDestroy();

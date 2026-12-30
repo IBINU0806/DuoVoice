@@ -2,6 +2,18 @@
 const langs={vi:'Tiếng Việt',en:'English',ko:'한국어',zh:'简体中文'};
 const locales={vi:'vi-VN',en:'en-US',ko:'ko-KR',zh:'zh-CN'};
 const strings={
+ "swap":["Đổi chiều dịch","Swap languages","언어 전환","交换语言"],
+ "category":["Nhóm câu mẫu","Phrase category","예문 분류","例句分类"],
+ "draftLabel":["Câu gốc","Original text","원문","原文"],
+ "langLabel":["Ngôn ngữ của tôi","My language","내 언어","我的语言"],
+ "cancelSetup":["Dừng kiểm tra","Stop checking","확인 중지","停止检查"],
+ "stopped":["Đã dừng. Gói đang tải có thể tải xong trong nền.","Stopped. The current download may finish in the background.","확인을 중지했습니다. 진행 중인 다운로드는 완료될 수 있습니다.","已停止检查，当前下载可能仍会完成。"],
+ "remove":["Xóa gói","Remove model","모델 삭제","删除模型"],
+ "removeWarning":["Mọi chiều dùng tiếng này sẽ cần tải lại qua Wi-Fi. Xóa gói?","All directions using this language will need Wi-Fi to download it again. Remove model?","이 언어를 사용하는 모든 번역은 Wi-Fi로 다시 받아야 합니다. 삭제할까요?","此语言的所有翻译方向都需通过 Wi-Fi 重新下载。确认删除？"],
+ "deleted":["Đã xóa gói dịch.","Model removed.","모델을 삭제했습니다.","已删除翻译模型。"],
+ "modelFailed":["Không thể quản lý gói. Kiểm tra dung lượng rồi thử lại.","Model operation failed. Check free space and try again.","저장 공간을 확인한 후 다시 시도하세요.","操作失败，请检查存储空间后重试。"],
+ "storage":["Không đủ dung lượng. Giải phóng bộ nhớ rồi thử lại.","Not enough space. Free up storage and retry.","저장 공간을 확보한 후 다시 시도하세요.","存储空间不足，请清理后重试。"],
+ "interrupted":["Đã dừng âm thanh. Kiểm tra tai nghe trước khi thử lại.","Audio stopped. Check your headset before retrying.","오디오가 중지됐습니다. 헤드셋을 확인하세요.","音频已停止，请检查耳机后重试。"],
  "readyTitle":["Chuẩn bị ngoại tuyến","Offline setup","오프라인 준비","离线准备"],
  "readyInfo":["Dùng Wi-Fi để tải gói dịch. Sau khi tải, tắt Internet và thử lại. Kiểm tra từng giọng bằng nút Nghe. Giọng đọc được cài riêng trong hệ điều hành.","Use Wi-Fi to download translation models. Disconnect and retry. Check each voice with Play. Install voices in system settings.","Wi-Fi로 번역 모델을 받고 연결을 끊은 후 다시 확인하세요. 듣기로 각 음성을 확인하세요. 음성은 기기 설정에서 설치합니다.","用 Wi-Fi 下载翻译模型，断网后重新测试。请逐一试听，在系统设置中安装语音。"],
  "prepare":["Tải và thử 12 chiều","Download and test 12 directions","12개 번역 방향 준비 및 확인","下载并测试12个方向"],
@@ -256,6 +268,32 @@ const devices=new Map(), checks=new Map(), jobs=new Map();
 let packRun=0, micTest=false;
 const packStatus=new Map(), probes=new Map();
 const examples={vi:'Tôi làm việc ở đây.',en:'I work here.',ko:'저는 여기서 일합니다.',zh:'我在这里工作。'};
+let removing='',removalPending=false,modelQuery=0;
+function modelList(value){
+  set('modelList','');
+  for(const code of value.split(',')){
+    if(!['vi','ko','zh'].includes(code))continue;
+    const action=button(t('remove')+' · '+langs[code],()=>{
+      if(removalPending||$('prepare').disabled)return;
+      removing=code;
+      set('removeLabel',langs[code]+' · '+t('removeWarning'));
+      $('removePrompt').hidden=false;$('keepModel').focus();
+    });
+    $('modelList').appendChild(action);
+  }
+}
+function refreshModels(){
+  if(!role&&$('readiness').open&&!removalPending)post('models',String(++modelQuery));
+}
+$('readiness').ontoggle=refreshModels;
+$('keepModel').onclick=()=>{removing='';$('removePrompt').hidden=true};
+$('removeModel').onclick=()=>{
+  if(!removing||removalPending||role||$('prepare').disabled)return;
+  removalPending=true;$('removePrompt').hidden=true;
+  $('prepare').disabled=true;set('modelList','');modelQuery++;
+  post('removeModel',removing);
+};
+$('cancelSetup').onclick=()=>{cancelPreparation();set('packProgress',t('stopped'));refreshModels()};
 function readiness(){
   set('voiceList','');
   $('micCheck').hidden=!window.OneVoice;
@@ -271,19 +309,26 @@ function readiness(){
 }
 function cancelPreparation(){
   packRun++;
+  $('cancelSetup').hidden=true;
+  $('removePrompt').hidden=true;
+  if(!removalPending)removing='';
   for(const done of [...probes.values()])done(false);
-  $('prepare').disabled=false;set('prepare',t('prepare'));
+  $('prepare').disabled=removalPending;set('prepare',t('prepare'));
   if(micTest){post('cancel');micTest=false;$('micCheck').disabled=false;set('micStatus','')}
 }
 $('prepare').onclick=async()=>{
+  if(removalPending)return;
   const pass=++packRun;
+  $('removePrompt').hidden=true;removing='';modelQuery++;set('modelList','');
+  $('cancelSetup').hidden=false;set('packProgress','');set('notice','');
   $('prepare').disabled=true;packStatus.clear();readiness();
-  let n=0;
-  for(const src of Object.keys(langs))for(const dst of Object.keys(langs)){
+  let n=0,outOfSpace=false;
+  pairs: for(const src of Object.keys(langs))for(const dst of Object.keys(langs)){
     if(src===dst)continue;
     if(pass!==packRun)return;
     const id='pack-'+pass+'-'+src+dst;
     set('prepare',t('networkWait')+' '+(++n)+'/12');
+    set('packProgress',langs[src]+' → '+langs[dst]+' · '+n+'/12');
     const ok=await new Promise(resolve=>{
       const timer=setTimeout(()=>{if(probes.has(id))probes.get(id)(false)},90000);
       probes.set(id,success=>{clearTimeout(timer);probes.delete(id);resolve(success)});
@@ -291,9 +336,11 @@ $('prepare').onclick=async()=>{
     });
     if(pass!==packRun)return;
     packStatus.set(src+dst,ok?'✓':'×');readiness();
+    if(ok==='storage'){outOfSpace=true;packStatus.set(src+dst,'×');break pairs}
   }
   $('prepare').disabled=false;set('prepare',t('prepare'));
-  if([...packStatus.values()].includes('×'))set('notice',t('unavailable'));
+  $('cancelSetup').hidden=true;set('packProgress','');readiness();refreshModels();
+  if([...packStatus.values()].includes('×'))set('notice',t(outOfSpace?'storage':'unavailable'));
   else set('notice','✓ 12/12');
 };
 $('micCheck').onclick=()=>{
@@ -320,6 +367,7 @@ function phrases(){
 function display(){
   readiness();
   document.documentElement.lang=lang;
+  for(const [id,key] of [['swap','swap'],['group','category'],['lang','langLabel']])$(id).setAttribute('aria-label',t(key));
   document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
   $('lang').value=lang;$('draft').placeholder=t('text');
   const old=$('dst').value, g=$('group').value;
@@ -362,7 +410,7 @@ function begin(mode){
 function leave(){
   cancelPreparation();
   post('stop');channel=null;role='';stopListening();room='';listening=false;chosen=-1;latest=0;
-  devices.clear();checks.clear();jobs.clear();
+  devices.clear();checks.clear();for(const job of jobs.values())clearTimeout(job.timer);jobs.clear();
   $('draft').value='';$('verify').hidden=true;$('ack').hidden=true;
   for(const k of ['notice','conversation','devices','code'])set(k,'');
   display();
@@ -389,7 +437,7 @@ function present(p,dst){
   const title=document.createElement('small'),source=document.createElement('p'),out=document.createElement('b');
   title.textContent=langs[p.src]+' → '+langs[dst];source.textContent=p.text;
   card.append(title,source,out);$('conversation').prepend(card);
-  const old=$('conversation').children[10];if(old){jobs.delete(old.dataset.id);old.remove()}
+  const old=$('conversation').children[10];if(old){clearTimeout(jobs.get(old.dataset.id)?.timer);jobs.delete(old.dataset.id);old.remove()}
   card.dataset.id=id;
   $('conversation').scrollTop=0;
   jobs.set(id,{card,out,dst,src:p.src,input:p.text,auto:$('auto').checked});
@@ -399,11 +447,12 @@ function present(p,dst){
   else if(preset)finish(id,preset,false);
   else{
     out.textContent=t('pending');
+    jobs.get(id).timer=setTimeout(()=>finish(id,'',false),30000);
     post('translate',id,p.text,{src:p.src,dst});
   }
 }
 function finish(id,value,google){
-  const job=jobs.get(id);if(!job)return;
+  const job=jobs.get(id);if(!job)return;clearTimeout(job.timer);
   jobs.delete(id);
   const {card,out,dst,src,input,auto}=job;
   out.textContent=value||t('unavailable');
@@ -428,8 +477,22 @@ function finish(id,value,google){
   }
 }
 function ov(type,id,v){
+  if(type==='models'){
+    if(id===String(modelQuery)&&!role&&!$('prepare').disabled)modelList(v);
+    return;
+  }
+  if(type==='removed'&&removalPending&&id===removing){
+    removalPending=false;removing='';$('prepare').disabled=false;
+    if(v==='ok')for(const pair of [...packStatus.keys()])if(pair.includes(id))packStatus.delete(pair);
+    if(!role){set('notice',t(v==='ok'?'deleted':'modelFailed'));readiness();refreshModels()}
+    return;
+  }
+  if(type==='interrupted'||type==='suspended'){
+    for(const job of jobs.values())job.auto=false;
+    stopListening();cancelPreparation();if(type==='interrupted')set('notice',t('interrupted'));return;
+  }
   if(probes.has(id)){
-    probes.get(id)(type==='translated'&&!!v.trim());return;
+    probes.get(id)(type==='storage'?'storage':type==='translated'&&!!v.trim());return;
   }
   if(type==='micTest'){
     if(!micTest)return;
@@ -480,8 +543,17 @@ $('send').onclick=()=>{
   $('draft').value='';chosen=-1;
 };
 $('draft').oninput=()=>{chosen=-1};
+function cancelTurn(){
+  post('quiet');latest=0;
+  if(listening){post('cancel');stopListening()}
+  for(const job of jobs.values()){clearTimeout(job.timer);job.card.remove()}
+  jobs.clear();
+}
+$('dst').onchange=cancelTurn;
 function language(k){
   if(listening){post('cancel');stopListening()}
+  if(role==='local')cancelTurn();
+  if(!role){cancelPreparation();set('modelList','');set('packProgress','');refreshModels()}
   lang=k;chosen=-1;$('draft').value='';set('notice','');display()
 }
 $('swap').onclick=()=>{const old=lang;language($('dst').value);$('dst').value=old};

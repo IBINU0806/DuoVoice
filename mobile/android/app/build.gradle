@@ -7,9 +7,13 @@ android {
         applicationId 'app.onevoice.work'
         minSdk 26
         targetSdk 35
-        versionCode 2
-        versionName '0.2.0-pilot'
+        versionCode 3
+        versionName '0.3.0-pilot'
         testInstrumentationRunner 'app.onevoice.work.PilotRunner'
+    }
+    buildTypes {
+        debug { versionNameSuffix "-debug" }
+        release { debuggable false }
     }
     sourceSets.main.assets.srcDirs = ['../../web']
     sourceSets.androidTest.assets.srcDirs = ['build/pilot-input']

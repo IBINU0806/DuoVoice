@@ -48,6 +48,12 @@ final class UiProbe {
             p.until("!$('prepare').disabled && packStatus.size===12",90000);
             report.put("packs",p.js("Array.from(packStatus.values()).filter(s=>s==='✓').length"));
             if(!"12".equals(report.getString("packs")))throw new AssertionError("Offline models unavailable");
+            p.until("$('modelList').children.length===3",8000);
+            p.js("$('modelList').firstElementChild.click()");
+            p.until("!$('removePrompt').hidden",1000);
+            p.js("$('keepModel').click()");
+            p.until("$('removePrompt').hidden && $('modelList').children.length===3",1000);
+            report.put("modelManagement",true);
             p.js("$('micCheck').click()");
             p.until("!$('micCheck').disabled",16000);
             report.put("mic",p.js("$('micStatus').textContent"));

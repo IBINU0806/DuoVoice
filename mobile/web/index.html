@@ -15,6 +15,14 @@
 <summary data-t="readyTitle"></summary>
 <p data-t="readyInfo"></p>
 <button class="go" id="prepare" data-t="prepare"></button>
+<button id="cancelSetup" hidden data-t="cancelSetup"></button>
+<p id="packProgress" role="status"></p>
+<div id="modelList"></div>
+<div id="removePrompt" hidden role="group" aria-labelledby="removeLabel">
+  <p id="removeLabel"></p>
+  <button id="keepModel" data-t="cancel"></button>
+  <button id="removeModel" data-t="remove"></button>
+</div>
 <div id="voiceList" aria-live="polite"></div>
 <button id="micCheck" hidden data-t="testMic"></button>
 <p id="micStatus" role="status"></p>
@@ -27,7 +35,7 @@
 <button id="ack" class="go" hidden data-t="ack"></button>
 <div id="compose">
 <div class="line" id="target"><label for="dst" id="to"></label><button id="swap">⇄</button><select id="dst"></select></div>
-<textarea maxlength="420" rows="2" id="draft"></textarea>
+<label id="draftLabel" for="draft" data-t="draftLabel"></label><textarea maxlength="420" rows="2" id="draft"></textarea>
 <div class="line"><button id="mic"></button><button class="go" id="send"></button></div>
 <div class="line"><h2 data-t="book"></h2><select id="group" aria-label="Category"></select></div>
 <div id="phrases"></div>
