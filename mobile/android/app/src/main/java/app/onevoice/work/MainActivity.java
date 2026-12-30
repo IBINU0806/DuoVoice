@@ -35,6 +35,7 @@ public final class MainActivity extends Activity {
     private boolean testing,background;
     private final Handler main=new Handler(Looper.getMainLooper());
     private int translating;
+    private String recordingId="";
     private boolean removing,speaking;
     private final AudioDeviceCallback audioRoute=new AudioDeviceCallback(){
         private boolean initialized;
@@ -78,6 +79,20 @@ public final class MainActivity extends Activity {
         },"OneVoice");
         setContentView(safe);
         voice = new TextToSpeech(this,status->ready=status==TextToSpeech.SUCCESS);
+        voice.setOnUtteranceProgressListener(new UtteranceProgressListener(){
+            private void notifyState(boolean started,boolean failed){
+                runOnUiThread(()->{
+                    if(isDestroyed())return;
+                    speaking=started;
+                    event(started?"speaking":"spoken","","");
+                    if(failed)error("voice");
+                });
+            }
+            @Override public void onStart(String id){notifyState(true,false);}
+            @Override public void onDone(String id){notifyState(false,false);}
+            @Override public void onStop(String id,boolean interrupted){notifyState(false,false);}
+            @Override public void onError(String id){notifyState(false,true);}
+        });
         getSystemService(AudioManager.class).registerAudioDeviceCallback(audioRoute,main);
         page.loadUrl("file:///android_asset/index.html");
     }
@@ -217,10 +232,21 @@ public final class MainActivity extends Activity {
                     if(!offlineVoice(locale)){
                         error("voice");break;
                     }
-                    if(voice.speak(v,TextToSpeech.QUEUE_ADD,null,UUID.randomUUID().toString())==TextToSpeech.ERROR)error("voice");
+                    voice.setSpeechRate("slow".equals(m.optString("rate"))?0.72f:1f);
+                    if(voice.speak(v,TextToSpeech.QUEUE_FLUSH,null,UUID.randomUUID().toString())==TextToSpeech.ERROR)error("voice");
                     break;
                 case "quiet":voice.stop();break;
-                case "mic":if(authorize(raw,true))listen(id);break;
+                case "copy":
+                    android.content.ClipboardManager clipboard=getSystemService(android.content.ClipboardManager.class);
+                    clipboard.setPrimaryClip(android.content.ClipData.newPlainText("OneVoice",v));
+                    event("copied","","");break;
+                case "mic":if(authorize(raw,true))listen(id,v);break;
+                case "finishMic":
+                    if(busy&&recordingId.equals(v))mic.stopListening();
+                    else if(commandAfterPermission!=null){
+                        commandAfterPermission=null;event("cancelled","","");
+                    }
+                    break;
                 case "testMic":if(authorize(raw,true))testMic();break;
                 case "cancel":commandAfterPermission=null;stopMic();break;
                 case "models":
@@ -305,22 +331,28 @@ public final class MainActivity extends Activity {
             runOnUiThread(()->{if(ticket==audioTicket){testing=false;event("micTest","",end);}});
         },"OneVoice-MicCheck").start();
     }
-    private void listen(String lang){
+    private void listen(String lang,String turn){
         if(Build.VERSION.SDK_INT<31||!SpeechRecognizer.isOnDeviceRecognitionAvailable(this)){
             error("speech");return;
         }
         stopMic();voice.stop();
-        mic=SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
+        recordingId=turn;mic=SpeechRecognizer.createOnDeviceSpeechRecognizer(this);
         final int ticket=audioTicket;
         mic.setRecognitionListener(new RecognitionListener(){
             public void onResults(Bundle b){
                 if(!busy||ticket!=audioTicket)return;
                 ArrayList<String> rows=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
                 stopMic();
-                if(rows!=null&&!rows.isEmpty())event("heard","",rows.get(0));else error("speech");
+                if(rows!=null&&!rows.isEmpty())event("heard",turn,rows.get(0));else event("error",turn,"unclear");
             }
             public void onError(int n){
-                if(busy&&ticket==audioTicket){stopMic();error("speech");}
+                if(busy&&ticket==audioTicket){
+                    stopMic();
+                    String key=n==SpeechRecognizer.ERROR_RECOGNIZER_BUSY?"busy":
+                        n==SpeechRecognizer.ERROR_NO_MATCH||n==SpeechRecognizer.ERROR_SPEECH_TIMEOUT?"unclear":
+                        n==SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS?"permission":"speech";
+                    event("error",turn,key);
+                }
             }
             public void onReadyForSpeech(Bundle b){}
             public void onBeginningOfSpeech(){}
@@ -332,7 +364,7 @@ public final class MainActivity extends Activity {
         });
         busy=true;
         main.postDelayed(()->{
-            if(busy&&ticket==audioTicket){stopMic();error("speech");}
+            if(busy&&ticket==audioTicket){stopMic();event("error",turn,"unclear");}
         },15000);
         Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
@@ -341,7 +373,7 @@ public final class MainActivity extends Activity {
         mic.startListening(i);
     }
     private void stopMic(){
-        audioTicket++;testing=false;
+        audioTicket++;testing=false;recordingId="";
         busy=false;
         if(mic!=null){mic.cancel();mic.destroy();mic=null;}
     }

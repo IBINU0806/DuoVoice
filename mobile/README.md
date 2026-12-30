@@ -1,17 +1,17 @@
-# OneVoice Work · bản thử 0.3.0-pilot
+# OneVoice Work · bản thử 0.4.0-pilot
 
 Dành cho người lao động, tổ trưởng và quản lý tại nhà máy, xưởng, kho và công trường. Bản thử dùng khi tất cả thiết bị mở ứng dụng ở tiền cảnh. Xiaomi 17T là máy chính do chủ dự án chọn. Chưa xác nhận phiên bản HyperOS, Android, dung lượng trống hay gói giọng của máy này.
 
 ## Thử Android trên một máy
 
-Bản debug cục bộ là `.local/OneVoice-Work-0.3.0-debug.apk`. Chỉ cài APK ứng dụng. Gói androidTest dùng riêng cho máy ảo. Sau khi cài, chọn **Chuẩn bị ngoại tuyến** trên Wi-Fi, bấm **Tải và thử 12 chiều**, đợi 12/12 rồi ngắt mạng và thử lại. Thử nghe từng giọng và kiểm tra mic 5 giây. Có thể dừng kiểm tra và xóa từng gói đã tải. Gói dùng chung nhiều chiều. Sau khi xóa cần chạy bước chuẩn bị lại. Gói giọng đọc và nhận dạng phụ thuộc hệ điều hành. Câu mẫu dùng được ngay. Chỉ bật Bluetooth và Wi-Fi cho thử phòng gần khi có đủ máy.
+Bản debug cục bộ là `.local/OneVoice-Work-0.4.0-debug.apk`. Chỉ cài APK ứng dụng. Gói androidTest dùng riêng cho máy ảo. Sau khi cài, chọn **Chuẩn bị ngoại tuyến** trên Wi-Fi, bấm **Tải và thử 12 chiều**, đợi 12/12 rồi ngắt mạng và thử lại. Thử nghe từng giọng và kiểm tra mic 5 giây. Có thể dừng kiểm tra và xóa từng gói đã tải. Gói dùng chung nhiều chiều. Sau khi xóa cần chạy bước chuẩn bị lại. Gói giọng đọc và nhận dạng phụ thuộc hệ điều hành. Câu mẫu dùng được ngay. Chỉ bật Bluetooth và Wi-Fi cho thử phòng gần khi có đủ máy.
 
 Khi số hoặc dấu hiệu phủ định thay đổi trong bản dịch tự do, app tạm chặn nghe và nút xác nhận đã hiểu. Đối chiếu với người nói trước khi mở lại. Nếu sai, yêu cầu người gửi sửa và gửi lại. Quy tắc này có thể bỏ sót lỗi hoặc cảnh báo thừa. Người vào phòng muộn không nhận tin cũ.
 
 ## Dùng thử
 
 1. Chọn ngôn ngữ của bạn ở góc phải trên mỗi máy. Ngôn ngữ này dùng cho giao diện, giọng nhập và bản dịch nhận về.
-2. **Dùng chung máy** khi chỉ có một điện thoại. Chọn tiếng đích và chọn câu mẫu hoặc nhập chữ. Nhấn Dịch. Dùng nút ⇄ cho lượt đáp.
+2. **Dùng chung máy** khi chỉ có một điện thoại. Chọn tiếng đích và chạm nút nói có tên ngôn ngữ tương ứng. Chạm lần nữa để kết thúc, hoặc Hủy để bỏ lượt. Kiểm tra câu gốc rồi nhấn Dịch. Nếu không có dịch vụ nhận giọng ngoại tuyến, hãy chọn câu mẫu hoặc gõ. Chạm Sửa câu để khôi phục đúng chiều dịch. Nút Chép bản dịch đưa chữ vào bộ nhớ tạm của điện thoại và nội dung này có thể còn sau khi thoát phòng.
 3. **Tạo phòng đôi** trên máy thứ nhất. Máy thứ hai chọn **Tìm phòng gần đây** và đúng tên OV1-P. Bật Bluetooth, Wi-Fi và các quyền hệ thống theo yêu cầu. So mã xác nhận trực tiếp trên hai màn hình. Chỉ khi trùng mới chấp nhận ở cả hai máy. Mỗi bên có thể gửi câu và nghe bằng tiếng mình.
 4. **Quản lý phát nhóm** mở phòng OV1-C. Người nghe chọn phòng và xác minh từng cặp với quản lý. Người nghe chỉ có thể xác nhận đã hiểu. Quản lý xem số kết nối, máy đã nhận gói và số người đã bấm hiểu cho thông báo mới nhất. Máy nhận gói chưa chắc đã dịch hoặc phát thành công. Chờ xác nhận rồi mới gửi thông báo tiếp theo.
 5. Chạm **Nói**, đọc một câu ngắn, chờ chuyển thành chữ. Kiểm tra số, đơn vị, phủ định và người nhận trước khi bấm gửi. Nếu nhận giọng ngoại tuyến không khả dụng, dùng bàn phím hoặc chọn câu mẫu. Mỗi lượt tối đa 420 ký tự. Tắt tự đọc nếu không muốn phát loa.

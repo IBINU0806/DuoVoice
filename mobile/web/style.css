@@ -34,4 +34,13 @@ input{accent-color:#006958;width:18px;height:18px;vertical-align:middle}
 #voiceList small{display:block;max-width:100%;font-size:13px}
 .card .attention{color:#593000;font-size:16px;background:#fff2cf;padding:10px;border-radius:8px}
 .card .attention+button{float:none;width:100%;margin-top:8px}
+#guide{border-left:4px solid #006958;padding:8px 12px;margin:0 0 14px;background:white}
+#guide summary{font-weight:700;cursor:pointer;padding:5px}
+#talkKeys,.tools{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+#talkKeys button{flex:1 1 105px;color:white;background:#005747}
+#talkKeys #micOther{background:#163d5b}
+#talkKeys button[aria-pressed=true]{background:#922414}
+#turnStatus:not(:empty){padding:8px;font-weight:650}
+.tools button{float:none;margin:0;padding:7px 10px;font-size:14px}
+#readiness{scroll-margin-top:100px}
 [hidden]{display:none!important}

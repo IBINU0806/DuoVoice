@@ -2,6 +2,21 @@
 const langs={vi:'Tiếng Việt',en:'English',ko:'한국어',zh:'简体中文'};
 const locales={vi:'vi-VN',en:'en-US',ko:'ko-KR',zh:'zh-CN'};
 const strings={
+ "firstRun":["Bắt đầu trong 3 bước","Three steps to start","시작하기 · 3단계","三步开始"],
+ "guideText":["Chọn tiếng của bạn. Chuẩn bị gói qua Wi-Fi và bấm Nghe để thử loa. Vào Dùng chung máy, chọn tiếng thứ hai rồi chạm nút nói tương ứng. Có thể gõ thay mic.","Choose your language. Prepare models on Wi-Fi and tap Play to test sound. Share a phone, choose a second language and tap either talk button. You can type instead.","언어를 선택하세요. Wi-Fi로 모델을 받고 듣기로 소리를 확인하세요. 한 기기로 대화에서 상대 언어를 고르고 말하거나 입력하세요.","选择您的语言。使用 Wi-Fi 下载模型并点击播放测试扬声器。选择共用手机和另一种语言，点击相应按钮说话，也可打字。"],
+ "sizeHint":["Ước tính khoảng 30 MB mỗi gói. Dung lượng thực tế có thể khác.","About 30 MB per model. Actual size varies.","모델당 약 30MB이며 실제 크기는 다를 수 있습니다.","每个模型约 30 MB，实际大小可能不同。"],
+ "edit":["Sửa câu","Edit original","원문 수정","编辑原文"],
+ "slow":["Nghe chậm","Play slowly","느리게 듣기","慢速播放"],
+ "copy":["Chép bản dịch","Copy translation","번역 복사","复制译文"],
+ "copied":["Đã chép bản dịch vào bộ nhớ tạm.","Translation copied to clipboard.","번역이 클립보드에 복사되었습니다.","译文已复制到剪贴板。"],
+ "stopMic":["Dừng nói","Finish speaking","말하기 종료","结束说话"],
+ "hearing":["Đang nghe","Listening","듣는 중","正在聆听"],
+ "processing":["Đang nhận dạng…","Recognizing…","인식 중…","正在识别…"],
+ "unclear":["Không nghe rõ. Nói lại gần mic hoặc nhập chữ.","No clear speech. Move closer or type.","잘 들리지 않습니다. 가까이 말하거나 입력하세요.","未听清，请靠近麦克风重试或打字。"],
+ "tooLong":["Câu quá dài. Chia thành các câu dưới 421 ký tự.","Too long. Split into parts of up to 420 characters.","420자 이내로 나눠 주세요.","内容太长，请分成不超过420个字符的短句。"],
+ "busy":["Mic đang bận. Đóng ứng dụng đang dùng mic rồi thử lại.","Microphone busy. Close other audio apps and retry.","마이크 사용 중입니다. 다른 앱을 닫고 다시 시도하세요.","麦克风正忙，请关闭其他录音应用后重试。"],
+ "empty":["Chưa có nội dung. Nói hoặc nhập một câu.","Speak or type a phrase first.","먼저 말하거나 입력하세요.","请先说话或输入文字。"],
+ "reviewDraft":["Kiểm tra câu vừa nghe rồi nhấn Dịch hoặc Gửi.","Check the draft before translating or sending.","인식한 문장을 확인한 후 번역하거나 보내세요.","请核对识别内容后再翻译或发送。"],
  "swap":["Đổi chiều dịch","Swap languages","언어 전환","交换语言"],
  "category":["Nhóm câu mẫu","Phrase category","예문 분류","例句分类"],
  "draftLabel":["Câu gốc","Original text","원문","原文"],
@@ -190,10 +205,10 @@ const strings={
   "等待连接…"
  ],
  "pending": [
-  "Đang dịch hoặc tải gói Wi-Fi…",
-  "Translating or downloading via Wi-Fi…",
-  "번역 또는 Wi-Fi 다운로드 중…",
-  "正在翻译或通过 Wi-Fi 下载…"
+  "Đang dịch…",
+  "Translating…",
+  "번역 중…",
+  "正在翻译…"
  ],
  "permission": [
   "Thiếu quyền. Hãy kiểm tra cài đặt.",
@@ -266,6 +281,11 @@ const $=id=>document.getElementById(id);
 let lang='vi', role='', room='', channel=null, listening=false,chosen=-1, counter=0, latest=0;
 const devices=new Map(), checks=new Map(), jobs=new Map();
 let packRun=0, micTest=false;
+let micSerial=0,recording=null;
+$('setupLink').onclick=()=>{
+  $('guide').open=false;$('readiness').open=true;
+  $('readiness').scrollIntoView({block:'start'});$('prepare').focus();
+};
 const packStatus=new Map(), probes=new Map();
 const examples={vi:'Tôi làm việc ở đây.',en:'I work here.',ko:'저는 여기서 일합니다.',zh:'我在这里工作。'};
 let removing='',removalPending=false,modelQuery=0;
@@ -381,7 +401,7 @@ function display(){
   $('workspace').hidden=!role||role==='join';
   $('target').hidden=role!=='local';
   $('compose').hidden=role==='listen';$('lang').disabled=!!role&&role!=='local';
-  set('send',t(role==='local'?'translate':'sendBtn'));set('mic',t(listening?'cancel':'say'));
+  set('send',t(role==='local'?'translate':'sendBtn'));talkKeys();
   statusLine(channel?channel.state():{count:0});
 }
 function statusLine(s){
@@ -398,7 +418,7 @@ function makeChannel(){
 }
 function begin(mode){
   cancelPreparation();post('quiet');
-  role=mode;
+  role=mode;$('guide').open=false;
   if(role==='pair'||role==='cast'){
     const n=crypto.getRandomValues(new Uint16Array(1))[0]%10000;
     room='OV1-'+(role==='pair'?'P':'C')+'-'+String(n).padStart(4,'0');
@@ -455,9 +475,23 @@ function finish(id,value,google){
   const job=jobs.get(id);if(!job)return;clearTimeout(job.timer);
   jobs.delete(id);
   const {card,out,dst,src,input,auto}=job;
+  const tools=document.createElement('div');tools.className='tools';
+  const action=(key,fn)=>{
+    const b=button(t(key),fn);b.dataset.action=key;tools.appendChild(b);
+  };
+  if(role==='local')action('edit',()=>{
+    language(src);$('dst').value=dst;talkKeys();
+    $('draft').value=input;$('draft').focus();
+  });
+  card.appendChild(tools);
   out.textContent=value||t('unavailable');
   if(!value)return;
   const say=()=>post('speak',locales[dst],value);
+  function playback(){
+    action('play',say);
+    action('slow',()=>post('speak',locales[dst],value,{rate:'slow'}));
+    action('copy',()=>post('copy','',value));
+  }
   if(google){const tag=document.createElement('small');tag.textContent='Translated by Google';card.appendChild(tag)}
   const flags=google?reviewFlags(input,src,value,dst):[];
   if(flags.length){
@@ -465,12 +499,12 @@ function finish(id,value,google){
     alert.className='attention';alert.setAttribute('role','alert');
     alert.textContent=flags.map(t).join(' ');
     const allow=button(t('review'),()=>{
-      allow.remove();card.prepend(button(t('play'),say));
+      allow.remove();playback();
       if(role==='listen'&&Number(id)===latest)$('ack').hidden=false;
     });
     card.append(alert,allow);return;
   }
-  card.prepend(button(t('play'),say));
+  playback();
   if(Number(id)===latest){
     if(auto&&$('auto').checked&&!listening)say();
     if(role==='listen')$('ack').hidden=false;
@@ -515,26 +549,65 @@ function ov(type,id,v){
     case 'translated':finish(id,v,true);break;
     case 'unavailable':finish(id,'',false);break;
     case 'closed':leave();set('notice',t('closed'));break;
-    case 'heard':if(listening){$('draft').value=v.slice(0,420);chosen=-1}stopListening();break;
+    case 'copied':set('notice',t('copied'));break;
+    case 'speaking':if(!listening)set('turnStatus',t('playing'));break;
+    case 'spoken':if(!listening)set('turnStatus','');break;
+    case 'heard':{
+      if(!recording||id!==recording.ticket)break;
+      const {src,dst}=recording;stopListening();
+      if(!v.trim()){set('notice',t('unclear'));break}
+      if(v.length>420){set('notice',t('tooLong'));break}
+      if(role==='local'&&src!==lang){language(src);$('dst').value=dst;talkKeys()}
+      $('draft').value=v;chosen=-1;set('notice',t('reviewDraft'));break;
+    }
     case 'cancelled':stopListening();break;
     case 'error':
-      if(v==='speech'||v==='permission'||v==='failed'||v==='inApp')stopListening();
+      if(id&&(!recording||id!==recording.ticket))break;
+      if(['speech','permission','failed','inApp','unclear','busy'].includes(v))stopListening();
       if(v==='permission'||v==='failed'){micTest=false;$('micCheck').disabled=false;set('micStatus','')}
       set('notice',t(v));$('notice').scrollIntoView({block:'center'});
       if(v==='inApp'){cancelPreparation();for(const k of jobs.keys())finish(k,'',false)}
       break;
   }
 }
-function stopListening(){listening=false;set('mic',t('say'));$('send').disabled=false}
-$('mic').onclick=()=>{
-  if(listening){post('cancel');stopListening();return}
-  set('notice','');listening=true;set('mic',t('cancel'));$('send').disabled=true;post('mic',locales[lang]);
-};
+function talkKeys(){
+  $('micOther').hidden=role!=='local';
+  for(const [id,code] of [['mic',lang],['micOther',$('dst').value]]){
+    const current=recording?.key===id;
+    set(id,(current?t('stopMic'):t('say'))+' · '+langs[code]);
+    $(id).setAttribute('aria-pressed',String(current));
+    $(id).disabled=!!recording&&(!current||recording.finishing);
+  }
+  $('cancelMic').hidden=!listening;
+  $('send').disabled=listening;$('draft').readOnly=listening;
+  $('phrases').hidden=listening;
+}
+function stopListening(){
+  clearTimeout(recording?.timer);recording=null;listening=false;
+  set('turnStatus','');talkKeys();
+}
+function speakFrom(key){
+  if(recording){
+    recording.finishing=true;
+    post('finishMic','',recording.ticket);set('turnStatus',t('processing'));talkKeys();return;
+  }
+  const other=key==='micOther',src=other?$('dst').value:lang,dst=other?lang:$('dst').value;
+  const ticket='voice-'+(++micSerial);
+  recording={ticket,key,src,dst,timer:setTimeout(()=>{
+    if(recording?.ticket===ticket){post('cancel');stopListening();set('notice',t('unclear'))}
+  },20000)};
+  for(const job of jobs.values())job.auto=false;
+  set('notice','');listening=true;talkKeys();set('turnStatus',t('hearing')+' · '+langs[src]);
+  post('mic',locales[src],ticket);
+}
+for(const id of ['mic','micOther'])$(id).onclick=()=>speakFrom(id);
+$('cancelMic').onclick=()=>{post('cancel');stopListening()};
 $('ack').onclick=()=>{channel.ack();$('ack').hidden=true};
 $('quiet').onclick=()=>{for(const job of jobs.values())job.auto=false;post('quiet')};
 $('auto').onchange=()=>{if(!$('auto').checked)post('quiet')};
 $('send').onclick=()=>{
-  const text=$('draft').value.trim();if(!text)return;
+  const text=$('draft').value.trim();
+  if(!text||text.length>420){set('notice',t(text?'tooLong':'empty'));return}
   set('notice','');
   const index=chosen>=0&&WORDS[chosen][lang]===text?chosen:-1;
   if(role==='local')present({text,src:lang,index},$('dst').value);
@@ -549,14 +622,14 @@ function cancelTurn(){
   for(const job of jobs.values()){clearTimeout(job.timer);job.card.remove()}
   jobs.clear();
 }
-$('dst').onchange=cancelTurn;
+$('dst').onchange=()=>{cancelTurn();talkKeys()};
 function language(k){
   if(listening){post('cancel');stopListening()}
   if(role==='local')cancelTurn();
   if(!role){cancelPreparation();set('modelList','');set('packProgress','');refreshModels()}
   lang=k;chosen=-1;$('draft').value='';set('notice','');display()
 }
-$('swap').onclick=()=>{const old=lang;language($('dst').value);$('dst').value=old};
+$('swap').onclick=()=>{const old=lang;language($('dst').value);$('dst').value=old;talkKeys()};
 $('group').onchange=phrases;
 $('lang').onchange=()=>language($('lang').value);
 $('leave').onclick=leave;

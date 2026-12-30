@@ -21,7 +21,7 @@ final class App: UIResponder, UIApplicationDelegate {
 }
 
 final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate,
-    AdvertiserDelegate, DiscovererDelegate, ConnectionManagerDelegate {
+    AdvertiserDelegate, DiscovererDelegate, ConnectionManagerDelegate, AVSpeechSynthesizerDelegate {
     let page = WKWebView()
     let speaker = AVSpeechSynthesizer()
     let location = CLLocationManager()
@@ -35,6 +35,8 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
     var limit = 1
     var speech: SFSpeechRecognitionTask?
     var audio: AVAudioEngine?
+    var captureRequest: SFSpeechAudioBufferRecognitionRequest?
+    var recordingID = ""
     var generation = 0
     var engines = [String: Translator]()
     var removingModel = false
@@ -42,6 +44,7 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        speaker.delegate = self
         view.backgroundColor = .systemBackground
         page.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(page)
@@ -102,9 +105,18 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
             guard audio == nil, let voice = AVSpeechSynthesisVoice(language: id) else { fail("voice"); return }
             let line = AVSpeechUtterance(string: v)
             line.voice = voice
+            if m["rate"] == "slow" { line.rate = AVSpeechUtteranceDefaultSpeechRate * 0.72 }
+            speaker.stopSpeaking(at: .immediate)
             speaker.speak(line)
         case "quiet": speaker.stopSpeaking(at: .immediate)
-        case "mic": listen(id)
+        case "copy":
+            UIPasteboard.general.setItems([["public.utf8-plain-text":v]], options:[.localOnly:true])
+            emit("copied")
+        case "mic": listen(id,v)
+        case "finishMic":
+            guard v == recordingID else { return }
+            if captureRequest == nil { stopMic(); emit("cancelled"); return }
+            finishMic()
         case "cancel": stopMic()
         case "models":
             let stored = ModelManager.modelManager().downloadedTranslateModels
@@ -260,7 +272,17 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
     func connectionManager(_ manager: ConnectionManager, didReceiveTransferUpdate update: TransferUpdate,
                            from id: EndpointID, forPayload payload: PayloadID) {}
 
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) { emit("speaking") }
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) { emit("spoken") }
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) { emit("spoken") }
+    func finishMic() {
+        audio?.stop()
+        captureRequest?.endAudio()
+        captureRequest = nil
+    }
     func stopMic() {
+        recordingID = ""
+        captureRequest = nil
         generation += 1
         speech?.cancel()
         speech = nil
@@ -271,12 +293,13 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
             try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         }
     }
-    func listen(_ lang: String) {
+    func listen(_ lang: String, _ turn: String) {
         stopMic()
+        recordingID = turn
         speaker.stopSpeaking(at:.immediate)
         let ticket = generation
         SFSpeechRecognizer.requestAuthorization { status in
-            guard status == .authorized else { self.fail("permission"); return }
+            guard status == .authorized else { self.emit("error",turn,"permission"); return }
             AVAudioSession.sharedInstance().requestRecordPermission { ok in
                 DispatchQueue.main.async {
                     guard ticket == self.generation else { return }
@@ -304,21 +327,21 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
                 fail("speech");return
             }
             node.installTap(onBus:0, bufferSize:1024, format:format) { buf,_ in input.append(buf) }
+            captureRequest = input
             audio = engine
             try engine.start()
             speech = r.recognitionTask(with:input) { result,error in
                 DispatchQueue.main.async {
                     guard self.generation == ticket else { return }
                     if let result = result, result.isFinal {
-                        self.emit("heard","",result.bestTranscription.formattedString)
+                        self.emit("heard",self.recordingID,result.bestTranscription.formattedString)
                         self.stopMic()
                     } else if error != nil { self.stopMic(); self.fail("speech") }
                 }
             }
             DispatchQueue.main.asyncAfter(deadline:.now()+8) {
                 guard self.generation == ticket else { return }
-                self.audio?.stop()
-                input.endAudio()
+                self.finishMic()
             }
             DispatchQueue.main.asyncAfter(deadline:.now()+14) {
                 if self.generation == ticket { self.stopMic(); self.fail("speech") }

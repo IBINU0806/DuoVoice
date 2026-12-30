@@ -159,6 +159,8 @@ Xem [bản thử G2 và các điều kiện còn mở](g2/README.md).
 
 ### G3 · Tuần 10–14 · MVP Việt ⇄ Anh
 
+[Bản thử hội thoại và kết quả G3](g3/README.md)
+
 **100 giờ · Phụ thuộc** các hợp đồng và nền tảng G2. Mục tiêu là dùng được trong cuộc trò chuyện thật.
 
 - [ ] P16 · Làm luồng lần đầu mở app, chọn Việt và Anh, hiển thị dung lượng tải, xin quyền mic đúng lúc và hướng dẫn kiểm tra loa.

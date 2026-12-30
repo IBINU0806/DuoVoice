@@ -35,6 +35,28 @@ final class UiProbe {
         }while(SystemClock.elapsedRealtime()<end);
         throw new AssertionError("Timeout: "+expression+" "+js("document.body.innerText.slice(0,240)"));
     }
+    void textTrials(JSONObject report) throws Exception {
+        JSONArray rows;
+        try(java.io.InputStream in=driver.getContext().getAssets().open("cases.json")){
+            rows=new JSONArray(new java.util.Scanner(in,"UTF-8").useDelimiter("\\A").next());
+        }
+        JSONObject counts=new JSONObject();
+        report.put("freeText",counts);
+        for(String src:new String[]{"vi","en"}){
+            String dst=src.equals("vi")?"en":"vi";
+            js("language('"+src+"');$('dst').value='"+dst+"';talkKeys()");
+            int count=0;
+            for(int i=0;i<rows.length();i++){
+                JSONArray r=rows.getJSONArray(i);
+                if(!r.getString(0).equals("test600")||!src.equals(r.getString(2))||!dst.equals(r.getString(3)))continue;
+                js("$('draft').value="+JSONObject.quote(r.getString(4))+";$('send').click()");
+                until("jobs.size===0 && document.querySelector('.card b').textContent.trim().length>0 && "+
+                    "document.querySelector('.card b').textContent!==t('unavailable')",12000);
+                counts.put(src+dst,++count);
+            }
+            if(count!=50)throw new AssertionError("Expected 50 cases for "+src);
+        }
+    }
     static void test(Instrumentation driver,JSONObject report) throws Exception {
         if(!Build.PRODUCT.startsWith("sdk_"))throw new IllegalStateException("Emulator only");
         Intent launch=new Intent(driver.getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -66,6 +88,7 @@ final class UiProbe {
             p.until("jobs.size===0",15000);
             report.put("flagged",p.js("!!document.querySelector('.card .attention')"));
             p.until("!!document.querySelector('.card:first-child .attention') && !document.querySelector('.card:first-child > button:first-child')",1000);
+            p.textTrials(report);
             p.js("$('leave').click()");
             p.until("!role && !$('conversation').childElementCount",5000);
             report.put("loops",p.js("(()=>{for(let i=0;i<50;i++){begin('local');leave()}return document.querySelectorAll('.card').length===0 && !role})()"));
