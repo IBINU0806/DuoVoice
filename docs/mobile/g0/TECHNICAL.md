@@ -1,6 +1,6 @@
 # Kiểm kê kỹ thuật · G0
 
-> **Cập nhật G1.** Phạm vi chính đã chuyển sang [OneVoice Work](../../../mobile/README.md) cho nhà máy, xưởng và công trường. Android chuẩn là Xiaomi 17T, chưa đo trên máy thật. Mục tiêu nhóm là 11–30 người nghe. Máy phát triển đã có Android SDK 35 cục bộ. Dữ liệu và ví dụ mua vé bên dưới được giữ để đối chiếu G0. Khi khảo sát, ưu tiên giao ca, đối chiếu 18 và 20 thùng, hỏi lại số lượng và thử xác nhận đã hiểu trong phòng nhóm. Dùng [bộ câu công việc](../../../mobile/data/README.md) cho thử nghiệm mới.
+> **Cập nhật 29/12/2026.** Xem [bản thử](../../../mobile/README.md), [bộ câu công việc](../../../mobile/data/README.md) và [kết quả Android giả lập](../g1/RESULTS.md).
 
 Rà soát ngày 25/12/2026. Các đường dẫn lệnh tính từ thư mục gốc OneVoice trên Windows.
 
@@ -9,9 +9,9 @@ Rà soát ngày 25/12/2026. Các đường dẫn lệnh tính từ thư mục g�
 | Hạng mục | Đã thấy | Hành động tiếp theo |
 | --- | --- | --- |
 | Máy làm việc | Windows NT 10.0.26300, Python 3.12, môi trường DuoVoice có soundfile, sounddevice, NumPy và SciPy | Dùng cho chuẩn bị dữ liệu, lập trình Android và kiểm thử logic |
-| Java | `JAVA_HOME` trỏ đến Java 17.0.17, `java` trên PATH trả về 1.8.0_503 | Chọn JDK tương thích sau khi chốt Flutter, Android Gradle Plugin và Gradle. Kiểm tra lại bản thực dùng bằng `flutter doctor -v` |
-| Android | ADB 37.0.1, danh sách thiết bị trống. Không thấy Flutter và Dart trên PATH, không thấy Android SDK hoặc Android Studio ở đường dẫn Windows mặc định | Xác nhận máy và SDK hiện có trước khi cài. Cần một Android tầm trung hỗ trợ cài bản thử |
-| Apple | Chưa có thông tin Mac và iPhone. Máy Windows hiện tại không xác nhận được môi trường iOS | Theo [hướng dẫn iOS của Flutter](https://docs.flutter.dev/platform-integration/ios/setup), bố trí macOS, Xcode và iPhone thật. Không lưu thông tin đăng nhập trong repo |
+| Java | JDK 17, Gradle 8.11.1 và Android Gradle Plugin 8.9.2 | Ưu tiên JAVA_HOME thay vì Java 8 trên PATH |
+| Android | SDK 35 cục bộ và Android 15 giả lập x86-64, đã build và chạy APK | Đo bổ sung trên Xiaomi 17T và một máy tầm trung |
+| Apple | Có mã Swift. Chưa có Mac và iPhone | Cần macOS, Xcode và iPhone thật để ký, chạy và kiểm tra ghép máy |
 
 **Lịch đề xuất, chưa đặt chỗ.** Tuần 1 chọn hai máy có thể dùng lặp lại tới G6, ưu tiên thiết bị sẵn có. Tuần 2 dành một buổi với Mac và iPhone để kiểm tra Xcode, kết nối và cấu hình ký thử. Tuần 3 dự kiến build ứng dụng thử, kiểm tra cấp quyền mic và phát lại trên cả hai máy. Tuần 5 đo lại sau khi khởi động nguội và bật chế độ máy bay. Ghi riêng từng giọng thực sự phát được ngoại tuyến, tránh suy từ tên ngôn ngữ hiển thị.
 
@@ -51,18 +51,18 @@ Bản chuẩn hóa giải mã theo định dạng thật, lấy trung bình các
 
 ## P05 · Bộ thử nhanh và thu âm
 
-[quick40.csv](quick40.csv) gồm 10 câu gốc mỗi tiếng, một câu mỗi nhóm tình huống. `source` xác định cột gốc. Ba cột còn lại là bản dịch dự kiến. Trường `critical_vi` nêu ý phải giữ. Có thể có nhiều cách dịch đúng. Mỗi câu mang trạng thái `draft` cho đến khi người song ngữ duyệt. Mở CSV theo UTF-8.
+Bộ câu hiện hành ở `.local/work-data/quick40.csv` gồm 10 câu gốc mỗi tiếng. [Bản cũ](quick40.csv) chỉ để đối chiếu. `source` xác định cột gốc. Ba cột còn lại là bản dịch dự kiến. Trường `critical_vi` nêu ý phải giữ. Có thể có nhiều cách dịch đúng. Mỗi câu mang trạng thái `draft` cho đến khi người song ngữ duyệt. Mở CSV theo UTF-8.
 
 ~~~powershell
-.\DuoVoice\myenv\Scripts\python.exe -B tools\mobile_eval\quick_g0.py
+.\DuoVoice\myenv\Scripts\python.exe -B tools\mobile_eval\quick_g0.py --work
 ~~~
 
-Lệnh trên chỉ kiểm tra và tạo lại `.local/mobile-g0/quick120.csv`, không mở mic. Có 10 mẫu mỗi chiều, 120 lượt văn bản mỗi máy. Dùng các mẫu này cho G1, không cộng vào bộ đo độc lập G6. Ghi kết quả duyệt vào `reviews.csv` riêng, không ghi vào tệp sinh tự động.
+Chạy `python -B mobile/data/generate.py` trước. Lệnh trên kiểm tra và tạo lại `.local/mobile-g0/work120.csv`, không mở mic. Có 10 mẫu mỗi chiều, 120 lượt văn bản mỗi máy. Dùng các mẫu này cho G1, không cộng vào bộ đo độc lập G6. Ghi kết quả duyệt vào `work-reviews.csv` riêng, không ghi vào tệp sinh tự động.
 
 **Khi có người đọc đã đồng ý** theo [hướng dẫn thực địa](FIELDWORK.md), chạy ví dụ dưới cho tiếng Việt. Thay `vi` bằng `en`, `ko` hoặc `zh` cho ngôn ngữ khác và thay mã người nói đúng người.
 
 ~~~powershell
-.\DuoVoice\myenv\Scripts\python.exe -B tools\mobile_eval\quick_g0.py --record vi --speaker S01
+.\DuoVoice\myenv\Scripts\python.exe -B tools\mobile_eval\quick_g0.py --work --record vi --speaker S01
 ~~~
 
 Công cụ yêu cầu xác nhận trước khi truy cập mic, thu từng đoạn 8 giây sau khi bấm Enter, phát lại và chỉ lưu khi chọn y. Dùng tai nghe. Nếu sai câu hoặc thiếu âm, thu lại. File đã lưu được bỏ qua ở lần sau. Kết quả ở `.local/mobile-g0/dev/S01/`. Dữ liệu ghi âm không tự mã hóa hoặc tự xóa. Giữ trên máy được kiểm soát, không đồng bộ lên đám mây. Theo dõi hạn xóa trong `speakers.csv`.

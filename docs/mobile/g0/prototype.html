@@ -48,8 +48,8 @@ textarea{resize:vertical;min-height:104px}
 <p>Bản mẫu thử thao tác. Mọi lượt nói, tải gói và phát âm đều được mô phỏng. Trang này không truy cập mic, không lưu hội thoại và không gọi máy chủ.</p>
 <ol>
 <li><b>Chuẩn bị khi có mạng.</b><br>Chọn một cặp, chuẩn bị gói rồi chuyển sang ngoại tuyến.</li>
-<li><b>Hỏi giá vé.</b><br>Thử nói bằng ngôn ngữ thứ nhất, sau đó trả lời bằng ngôn ngữ thứ hai.</li>
-<li><b>Sửa nhầm giá.</b><br>Giá đúng là 80.000 đồng. Sửa số tiền rồi nghe lại chậm. Thử tiếp khi từ chối dùng mic.</li>
+<li><b>Đối chiếu phiếu giao hàng.</b><br>Thử nói bằng ngôn ngữ thứ nhất, sau đó trả lời bằng ngôn ngữ thứ hai.</li>
+<li><b>Sửa số lượng.</b><br>Phiếu ghi 20 thùng. Sửa số lượng rồi nghe lại chậm. Thử tiếp khi từ chối dùng mic.</li>
 </ol>
 <button id="restart">Bắt đầu lại bài thử</button>
 </aside>
@@ -63,8 +63,8 @@ textarea{resize:vertical;min-height:104px}
 <script>
 const names={vi:'Tiếng Việt',en:'English',ko:'한국어',zh:'简体中文'};
 const lines=[
- {vi:'Hai vé hết 80.000 đồng phải không?',en:'Is it 80,000 dong for two tickets?',ko:'표 두 장에 80,000동 맞나요?',zh:'两张票一共是80,000越南盾，对吗？'},
- {vi:'Đúng rồi, hai vé hết 80.000 đồng.',en:'Yes, two tickets cost 80,000 dong.',ko:'네, 표 두 장에 80,000동이에요.',zh:'对，两张票一共80,000越南盾。'}
+ {vi:'Phiếu ghi 20 thùng phải không?',en:'Does the slip say 20 cartons?',ko:'전표에 20상자라고 적혀 있나요?',zh:'单据上写的是20箱吗？'},
+ {vi:'Đúng, phiếu ghi 20 thùng nhưng chỉ nhận được 18 thùng.',en:'Yes, the slip says 20 cartons but we only received 18.',ko:'네, 전표에는 20상자라고 적혀 있지만 실제로는 18상자만 받았어요.',zh:'对，单据上写的是20箱，但实际只收到了18箱。'}
 ];
 const el=id=>document.getElementById(id);
 let pair,online,packs,mode,mic,index,wrong,timer;
@@ -105,12 +105,12 @@ function show(next,msg=''){
  }else if(next==='edit'||next==='type'){
   body='<h2>'+(next==='edit'?'Sửa câu gốc':'Nhập bằng bàn phím')+'</h2>'+
   `<label>Ngôn ngữ nguồn<select id="src">${options(src,pair)}</select></label>
-  <label>Câu mẫu<textarea id="input">${next==='edit'?phrase(src):lines[index][src]}</textarea></label><p class="muted">Bản mẫu chỉ dịch câu có sẵn. Có thể sửa số tiền thành 80.000 hoặc 80,000.</p>`+
+  <label>Câu mẫu<textarea id="input">${next==='edit'?phrase(src):lines[index][src]}</textarea></label><p class="muted">Bản mẫu chỉ dịch câu có sẵn. Đối chiếu số thùng trên phiếu.</p>`+
   button('submit','Dịch câu','primary')+button(next==='edit'?'result':'talk','Quay lại','text');
  }
  el('screen').innerHTML=body;
 }
-function phrase(lang){const s=lines[index][lang];return wrong?s.replace('80','18'):s}
+function phrase(lang){const s=lines[index][lang];return wrong?s.replace('20','18'):s}
 el('screen').onchange=e=>{
  const id=e.target.id;
  if(id==='a'||id==='b'){
@@ -134,8 +134,8 @@ el('screen').onclick=e=>{
  case 'finish':wrong=index===0;return show('result','Đã mô phỏng phát bản dịch.');
  case 'replay':return say('Đọc chậm · '+phrase(pair[1-index]));
  case 'submit':{
-  const clean=s=>s.trim().replace(/[.,，]/g,'');
-  if(clean(el('input').value)!==clean(lines[index][pair[index]]))return say('Hãy giữ câu mẫu và kiểm tra lại số tiền.');
+  const clean=s=>s.trim();
+  if(clean(el('input').value)!==clean(lines[index][pair[index]]))return say('Hãy giữ câu mẫu và kiểm tra lại số thùng.');
   wrong=false;return show('result','Đã cập nhật bản dịch.');
  }
  default:return show(action)
