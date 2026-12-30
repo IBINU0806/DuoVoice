@@ -43,4 +43,17 @@ input{accent-color:#006958;width:18px;height:18px;vertical-align:middle}
 #turnStatus:not(:empty){padding:8px;font-weight:650}
 .tools button{float:none;margin:0;padding:7px 10px;font-size:14px}
 #readiness{scroll-margin-top:100px}
+#preferences{margin:10px 0;background:white;border-radius:14px;padding:8px 12px}
+#preferences summary,#preferences label{display:block;cursor:pointer;padding:10px 0;font-size:16px}
+#preferences summary{font-weight:700}
+#previous{font-size:14px}
+#conversation.facing .card b{transform:rotate(180deg);padding:10px 0}
+#workspace[data-size="125"] .card b{font-size:27px}
+#workspace[data-size="150"] .card b{font-size:32px}
+#workspace[data-size="125"] :is(.card p,textarea){font-size:20px}
+#workspace[data-size="150"] :is(.card p,textarea){font-size:24px}
+#historyList{max-height:36vh;overflow:auto}
+#historyList article{border-bottom:1px solid #9aafbb;padding:10px 0}
+#historyList b{display:block;margin-bottom:8px}
+#suggest{color:#005747;border-color:currentColor}
 [hidden]{display:none!important}

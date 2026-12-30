@@ -187,6 +187,8 @@ Xem [bản thử G2 và các điều kiện còn mở](g2/README.md).
 
 ### G5 · Tuần 21–25 · Trải nghiệm hội thoại
 
+[Xem phạm vi thử G5 và các giới hạn nhận giọng](g5/README.md).
+
 **100 giờ · Phụ thuộc** kết quả G4.
 
 - [ ] P26 · Tự phát hiện ngôn ngữ trong cặp. Dùng ngưỡng tin cậy được đo từ mẫu thật, xử lý câu lẫn tiếng, im lặng, tên riêng và tiếng ngoài cặp.

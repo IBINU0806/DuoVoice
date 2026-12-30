@@ -16,10 +16,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: mobile-ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   js-tests:
     name: JavaScript tests
@@ -64,7 +60,10 @@ jobs:
 
   ios-simulator-build:
     name: iOS simulator build
-    runs-on: macos-15
+    runs-on: macos-latest
+    concurrency:
+      group: mobile-macos-${{ github.ref }}
+      cancel-in-progress: false
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4

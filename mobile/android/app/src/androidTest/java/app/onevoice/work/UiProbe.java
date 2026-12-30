@@ -31,7 +31,7 @@ final class UiProbe {
         long end=SystemClock.elapsedRealtime()+timeout;
         do{
             if("true".equals(js(expression)))return;
-            SystemClock.sleep(120);
+            SystemClock.sleep(45);
         }while(SystemClock.elapsedRealtime()<end);
         throw new AssertionError("Timeout: "+expression+" "+js("document.body.innerText.slice(0,240)"));
     }
@@ -43,12 +43,13 @@ final class UiProbe {
         JSONObject counts=new JSONObject();
         report.put("freeText",counts);
         String[] languages={"vi","en","ko","zh"};
-        JSONObject warnings=new JSONObject();
-        report.put("alerts",warnings);
+        JSONObject warnings=new JSONObject(),memory=new JSONObject(),duration=new JSONObject();
+        report.put("alerts",warnings).put("pssKiB",memory).put("batchMs",duration);
         for(String src:languages)for(String dst:languages){
             if(src.equals(dst))continue;
             js("language('"+src+"');$('dst').value='"+dst+"';talkKeys()");
             int count=0,alerts=0;
+            long started=SystemClock.elapsedRealtime();
             for(int i=0;i<rows.length();i++){
                 JSONArray r=rows.getJSONArray(i);
                 if(!r.getString(0).equals("test600")||!src.equals(r.getString(2))||!dst.equals(r.getString(3)))continue;
@@ -59,6 +60,8 @@ final class UiProbe {
                 counts.put(src+dst,++count);
                 warnings.put(src+dst,alerts);
             }
+            duration.put(src+dst,SystemClock.elapsedRealtime()-started);
+            memory.put(src+dst,Debug.getPss());
             if(count!=50)throw new AssertionError("Expected 50 cases for "+src+dst);
         }
     }

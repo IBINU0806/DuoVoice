@@ -1,12 +1,18 @@
-# OneVoice Work · bản thử 0.5.0-pilot
+# OneVoice Work · bản thử 0.6.0-pilot
 
 Dành cho người lao động, tổ trưởng và quản lý tại nhà máy, xưởng, kho và công trường. Bản thử dùng khi tất cả thiết bị mở ứng dụng ở tiền cảnh. Xiaomi 17T là máy chính do chủ dự án chọn. Chưa xác nhận phiên bản HyperOS, Android, dung lượng trống hay gói giọng của máy này.
 
 ## Thử Android trên một máy
 
-Bản debug cục bộ là `.local/OneVoice-Work-0.5.0-debug.apk`. Chỉ cài APK ứng dụng. Gói androidTest dùng riêng cho máy ảo. Sau khi cài, chọn **Chuẩn bị ngoại tuyến** trên Wi-Fi, bấm **Tải và thử 12 chiều**, đợi 12/12 rồi ngắt mạng và thử lại. Thử nghe từng giọng và kiểm tra mic 5 giây. Nếu chỉ dùng hai tiếng, chọn một trong sáu cặp rồi bấm **Chỉ chuẩn bị cặp đang chọn** và đợi 2/2. Có thể dừng kiểm tra và xóa từng gói đã tải. Gói dùng chung nhiều chiều. Sau khi xóa cần chạy bước chuẩn bị lại. Gói giọng đọc và nhận dạng phụ thuộc hệ điều hành. Câu mẫu dùng được ngay. Chỉ bật Bluetooth và Wi-Fi cho thử phòng gần khi có đủ máy.
+Bản debug cục bộ là `.local/OneVoice-Work-0.6.0-debug.apk`. Chỉ cài APK ứng dụng. Gói androidTest dùng riêng cho máy ảo. Sau khi cài, chọn **Chuẩn bị ngoại tuyến** trên Wi-Fi, bấm **Tải và thử 12 chiều**, đợi 12/12 rồi ngắt mạng và thử lại. Thử nghe từng giọng và kiểm tra mic 5 giây. Nếu chỉ dùng hai tiếng, chọn một trong sáu cặp rồi bấm **Chỉ chuẩn bị cặp đang chọn** và đợi 2/2. Có thể dừng kiểm tra và xóa từng gói đã tải. Gói dùng chung nhiều chiều. Sau khi xóa cần chạy bước chuẩn bị lại. Gói giọng đọc và nhận dạng phụ thuộc hệ điều hành. Câu mẫu dùng được ngay. Chỉ bật Bluetooth và Wi-Fi cho thử phòng gần khi có đủ máy.
 
 Khi số, mã hàng, đơn vị đo hoặc dấu hiệu phủ định thay đổi trong bản dịch tự do, app tạm chặn nghe và nút xác nhận đã hiểu. Đối chiếu với người nói trước khi mở lại. Nếu sai, yêu cầu người gửi sửa và gửi lại. Quy tắc này có thể bỏ sót lỗi hoặc cảnh báo thừa. Người vào phòng muộn không nhận tin cũ.
+
+## Tùy chọn hội thoại
+
+Trong Dùng chung máy, mở **Tùy chọn hội thoại** để xoay bản dịch, đổi cỡ chữ và bật lịch sử tạm nếu cả hai đồng ý. Khi bật, tối đa 20 lượt trong RAM tồn tại qua thao tác Thoát trong 15 phút. Tắt tùy chọn để xóa chúng. Hội thoại phòng nhóm không thêm vào lịch sử. Nút phản hồi chỉ chép mã lỗi và cặp ngôn ngữ vào bộ nhớ tạm.
+
+**Gợi ý tiếng đang nói** là thử nghiệm Android 14+ nếu dịch vụ nhận giọng hỗ trợ. Xem lại ngôn ngữ và nội dung trước khi xác nhận. Các khoảng lặng thử nghiệm 350, 450 và 650 ms tùy thuộc dịch vụ Android. Giữ giá trị Theo máy nếu chưa thử với giọng của mình.
 
 ## Dùng thử
 

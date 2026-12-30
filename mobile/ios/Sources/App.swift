@@ -111,7 +111,7 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
         case "quiet": speaker.stopSpeaking(at: .immediate)
         case "copy":
             UIPasteboard.general.setItems([["public.utf8-plain-text":v]], options:[.localOnly:true])
-            emit("copied")
+            emit("copied",id)
         case "mic": listen(id,v)
         case "finishMic":
             guard v == recordingID else { return }

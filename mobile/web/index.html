@@ -39,6 +39,27 @@
 <div id="verify" hidden><b data-t="check"></b><h1 id="code"></h1><div class="line"><button id="no" data-t="no"></button><button id="yes" data-t="yes" class="go"></button></div></div></section>
 <section id="workspace" hidden>
 <div class="line"><label><input type="checkbox" id="auto" checked> <span data-t="read"></span></label><button id="quiet" data-t="quiet"></button></div>
+<details id="preferences">
+<summary data-t="preferences"></summary>
+<label for="face"><input id="face" type="checkbox"> <span data-t="face"></span></label>
+<div class="line"><label for="fontSize" data-t="fontSize"></label>
+<select id="fontSize"><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option></select></div>
+<div id="speechOptions" hidden>
+<label><input id="detect" type="checkbox"> <span data-t="detect"></span></label>
+<div class="line"><label for="silence" data-t="silence"></label>
+<select id="silence"><option value="0" data-t="standard"></option><option value="350">350 ms</option><option value="450">450 ms</option><option value="650">650 ms</option></select></div>
+<p data-t="experimental"></p>
+</div>
+<label><input type="checkbox" id="keepHistory"> <span data-t="keepHistory"></span></label>
+<p data-t="retention"></p>
+<button id="clearHistory" data-t="clearHistory"></button>
+<div id="historyList"></div>
+<label for="issueType" data-t="issueLabel"></label>
+<select id="issueType"><option value="audio" data-t="audio"></option><option value="translation" data-t="translation"></option><option value="interface" data-t="interface"></option></select>
+<button id="reportIssue" data-t="reportIssue"></button>
+<p data-t="issueNote"></p>
+</details>
+<button id="previous" data-t="previous"></button>
 <div id="conversation" aria-live="polite"></div>
 <button id="ack" class="go" hidden data-t="ack"></button>
 <div id="compose">
@@ -47,6 +68,7 @@
 <div id="talkKeys">
   <button id="mic"></button><button id="micOther" hidden></button>
 </div>
+<button id="suggest" hidden></button>
 <div id="turnStatus" role="status"></div>
 <div class="line"><button id="cancelMic" hidden data-t="cancel"></button><button class="go" id="send"></button></div>
 <div class="line"><h2 data-t="book"></h2><select id="group" aria-label="Category"></select></div>
@@ -54,4 +76,4 @@
 </div></section>
 <p id="warn" data-t="warn"></p>
 <details><summary data-t="about"></summary><p data-t="info"></p></details>
-</main><script src="phrases.js"></script><script src="protocol.js"></script><script src="app.js"></script></body></html>
+</main><script src="phrases.js"></script><script src="protocol.js"></script><script src="options.js"></script><script src="app.js"></script></body></html>

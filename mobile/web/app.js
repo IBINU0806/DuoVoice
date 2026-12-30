@@ -2,6 +2,27 @@
 const langs={vi:'Tiếng Việt',en:'English',ko:'한국어',zh:'简体中文'};
 const locales={vi:'vi-VN',en:'en-US',ko:'ko-KR',zh:'zh-CN'};
 const strings={
+ "preferences":["Tùy chọn hội thoại","Conversation options","대화 설정","对话选项"],
+ "face":["Xoay bản dịch cho người đối diện","Rotate translation for the other person","상대방 쪽으로 번역문 회전","为对面的人旋转译文"],
+ "fontSize":["Cỡ chữ hội thoại","Conversation text size","대화 글자 크기","对话字号"],
+ "previous":["Xem lượt trước","Previous turn","이전 대화","上一条"],
+ "detect":["Gợi ý tiếng đang nói · Android 14+","Suggest spoken language · Android 14+","음성 언어 제안 · Android 14+","建议语音语言 · Android 14+"],
+ "silence":["Khoảng lặng thử nghiệm","Experimental pause","시험용 무음 길이","试验停顿时长"],
+ "standard":["Theo máy","System default","기본값","系统默认"],
+ "experimental":["Tùy dịch vụ trên máy. Gợi ý có thể sai. Nếu chưa rõ, dùng hai nút nói.","Depends on your speech service. Suggestions can be wrong. Use the two buttons if unsure.","기기에 따라 다릅니다. 제안이 틀릴 수 있으니 불확실하면 두 버튼을 사용하세요.","取决于设备服务，建议可能有误。不确定时请使用两个说话按钮。"],
+ "suggest":["Dùng chiều dịch này?","Use this direction?","이 방향으로 번역할까요?","使用此翻译方向？"],
+ "uncertain":["Chưa xác định được tiếng. Kiểm tra chiều dịch trước khi tiếp tục.","Language uncertain. Verify the direction first.","언어가 불확실합니다. 번역 방향을 확인하세요.","语言不确定，请确认翻译方向。"],
+ "keepHistory":["Giữ bản dịch trên máy trong 15 phút","Keep translations for 15 minutes","번역문을 15분간 보관","在本机保留译文15分钟"],
+ "retention":["Tối đa 20 lượt dùng chung máy trong RAM. Xóa khi tắt tùy chọn hoặc đóng tiến trình. Không giữ tin trong phòng.","Up to 20 shared-phone turns in memory. Cleared when disabled or the process ends. No room messages.","한 기기 대화를 최대 20개까지 메모리에 보관합니다. 끄거나 앱을 종료하면 삭제됩니다. 방 메시지는 제외됩니다.","仅在内存中保留最多20条共用手机对话，关闭选项或进程后清除，不含房间消息。"],
+ "clearHistory":["Xóa lịch sử đã giữ","Clear saved history","보관 기록 삭제","清除保留记录"],
+ "forget":["Xóa lượt này","Delete turn","이 항목 삭제","删除此条"],
+ "issueLabel":["Phản hồi","Feedback","피드백","反馈"],
+ "audio":["Âm thanh","Audio","소리","声音"],
+ "translation":["Bản dịch","Translation","번역","翻译"],
+ "interface":["Giao diện","Interface","화면","界面"],
+ "reportIssue":["Chép mã phản hồi","Copy feedback code","피드백 코드 복사","复制反馈代码"],
+ "issueNote":["Chỉ chép nhóm lỗi và cặp ngôn ngữ. Không gửi dữ liệu hoặc kèm hội thoại.","Copies category and language pair only. No messages attached or sent.","문제 유형과 언어 쌍만 복사합니다. 대화 첨부나 전송은 없습니다.","仅复制问题类别和语言对。不会附加或发送对话。"],
+ "feedbackCopied":["Đã chép mã phản hồi.","Feedback code copied.","피드백 코드를 복사했습니다.","已复制反馈代码。"],
  "identifier":["Mã hàng có thể đã thay đổi. Kiểm tra cả chữ và số.","Item ID may have changed. Check letters and digits.","품목 코드의 문자와 숫자를 확인하세요.","物料编码可能已变化，请核对字母和数字。"],
  "unit":["Kiểm tra đơn vị đo hoặc tiền tệ.","Check units or currency.","단위나 통화를 확인하세요.","请核对计量单位或币种。"],
  "pairOnly":["Chỉ chuẩn bị cặp đang chọn","Prepare selected pair","선택한 언어 쌍 준비","仅准备所选语言对"],
@@ -179,10 +200,10 @@ const strings={
   "隐私与模型"
  ],
  "info": [
-  "Câu mẫu có sẵn. Câu tự do cần tải gói Google qua Wi-Fi lần đầu, có thể tốn dữ liệu. SDK Google có thể gửi số liệu sử dụng. Chỉ gửi chữ tới máy đã ghép, không ghi âm vào tệp. Nội dung phiên xóa khi thoát phòng.",
-  "Presets work offline. Free text needs an initial Google model download over Wi-Fi. Google SDKs may send usage metrics. Only text is sent to paired devices. Audio is not saved. Leaving clears the session.",
-  "예문은 오프라인으로 작동합니다. 자유 입력은 처음에 Wi-Fi로 Google 모델을 다운로드합니다. Google SDK가 사용 통계를 보낼 수 있습니다. 연결된 기기에 문자만 보내며 녹음을 저장하지 않습니다. 나가면 대화가 삭제됩니다.",
-  "内置短语可离线使用。自由输入首次需用 Wi-Fi 下载谷歌模型。谷歌 SDK 可能发送使用统计。仅向已配对设备发送文字，不保存录音。退出清空会话。"
+  "Câu mẫu có sẵn. Câu tự do cần tải gói Google qua Wi-Fi lần đầu, có thể tốn dữ liệu. SDK Google có thể gửi số liệu sử dụng. Chỉ gửi chữ tới máy đã ghép, không ghi âm vào tệp. Thoát sẽ xóa hội thoại, trừ lịch sử tự chọn trên máy dùng chung (15 phút).",
+  "Presets work offline. Free text needs an initial Google model download over Wi-Fi. Google SDKs may send usage metrics. Only text is sent to paired devices. Audio is not saved. Leaving clears the conversation except for optional 15-minute shared-phone history.",
+  "예문은 오프라인으로 작동합니다. 자유 입력은 처음에 Wi-Fi로 Google 모델을 다운로드합니다. Google SDK가 사용 통계를 보낼 수 있습니다. 연결된 기기에 문자만 보내며 녹음을 저장하지 않습니다. 나가면 대화가 삭제됩니다. 선택한 한 기기 기록은 15분간 보관됩니다.",
+  "内置短语可离线使用。自由输入首次需用 Wi-Fi 下载谷歌模型。谷歌 SDK 可能发送使用统计。仅向已配对设备发送文字，不保存录音。退出清空会话，共用手机可选保留15分钟记录。"
  ],
  "peers": [
   "Đã kết nối",
@@ -394,12 +415,12 @@ function phrases(){
   const group=Number($('group').value);set('phrases','');
   WORDS.forEach((w,i)=>{
     if(w.group===group)$('phrases').appendChild(button(w[lang],()=>{
-      chosen=i;$('draft').value=w[lang];$('draft').scrollIntoView({block:'center'});
+      hideSuggestion();chosen=i;$('draft').value=w[lang];$('draft').scrollIntoView({block:'center'});
     }));
   });
 }
 function display(){
-  readiness();
+  readiness();options.refresh();
   document.documentElement.lang=lang;
   for(const [id,key] of [['swap','swap'],['group','category'],['lang','langLabel']])$(id).setAttribute('aria-label',t(key));
   document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
@@ -443,7 +464,7 @@ function begin(mode){
 }
 function leave(){
   cancelPreparation();
-  post('stop');channel=null;role='';stopListening();room='';listening=false;chosen=-1;latest=0;
+  $('preferences').open=false;post('stop');channel=null;role='';stopListening();room='';listening=false;chosen=-1;latest=0;
   devices.clear();checks.clear();for(const job of jobs.values())clearTimeout(job.timer);jobs.clear();
   $('draft').value='';$('verify').hidden=true;$('ack').hidden=true;
   for(const k of ['notice','conversation','devices','code'])set(k,'');
@@ -472,9 +493,10 @@ function present(p,dst){
   source.lang=p.src;out.lang=dst;title.textContent=langs[p.src]+' → '+langs[dst];source.textContent=p.text;
   card.append(title,source,out);$('conversation').prepend(card);
   const old=$('conversation').children[10];if(old){clearTimeout(jobs.get(old.dataset.id)?.timer);jobs.delete(old.dataset.id);old.remove()}
-  card.dataset.id=id;
+  card.dataset.id=id;card.tabIndex=-1;
   $('conversation').scrollTop=0;
-  jobs.set(id,{card,out,dst,src:p.src,input:p.text,auto:$('auto').checked});
+  jobs.set(id,{card,out,dst,src:p.src,input:p.text,auto:$('auto').checked,
+               retention:$('keepHistory').checked?options.version():null});
   const preset=p.index>=0?WORDS[p.index][dst]:workTranslation(p.text,p.src,dst,WORDS);
   window.scrollTo(0,0);
   if(p.src===dst)finish(id,p.text,false);
@@ -502,6 +524,7 @@ function finish(id,value,google){
   if(!value)return;
   const say=()=>post('speak',locales[dst],value);
   function playback(){
+    options.retain(job,value);
     action('play',say);
     action('slow',()=>post('speak',locales[dst],value,{rate:'slow'}));
     action('copy',()=>post('copy','',value));
@@ -563,16 +586,33 @@ function ov(type,id,v){
     case 'translated':finish(id,v,true);break;
     case 'unavailable':finish(id,'',false);break;
     case 'closed':leave();set('notice',t('closed'));break;
-    case 'copied':set('notice',t('copied'));break;
+    case 'copied':set('notice',t(id==='feedback'?'feedbackCopied':'copied'));break;
+    case 'detected':
+      if(recording?.ticket===id&&recording.detect){
+        const candidate=[recording.src,recording.dst].find(k=>k===v);
+        recording.mixed=recording.mixed||!candidate||!!(recording.detected&&recording.detected!==candidate);
+        recording.detected=candidate;
+      }
+      break;
     case 'speaking':if(!listening)set('turnStatus',t('playing'));break;
     case 'spoken':if(!listening)set('turnStatus','');break;
     case 'heard':{
       if(!recording||id!==recording.ticket)break;
-      const {src,dst}=recording;stopListening();
+      const {src,dst,detected,mixed,detect}=recording;stopListening();
       if(!v.trim()){set('notice',t('unclear'));break}
       if(v.length>420){set('notice',t('tooLong'));break}
       if(role==='local'&&src!==lang){language(src);$('dst').value=dst;talkKeys()}
-      $('draft').value=v;chosen=-1;set('notice',t('reviewDraft'));break;
+      $('draft').value=v;chosen=-1;
+      set('notice',t(detect&&(mixed||!detected)?'uncertain':'reviewDraft'));
+      if(detect&&!mixed&&detected===dst){
+        set('suggest',t('suggest')+' '+langs[dst]+' → '+langs[src]);
+        $('suggest').hidden=false;
+        $('suggest').onclick=()=>{
+          const text=$('draft').value;
+          $('swap').click();$('draft').value=text;chosen=-1;hideSuggestion();
+        };
+      }
+      break;
     }
     case 'cancelled':stopListening();break;
     case 'error':
@@ -596,7 +636,9 @@ function talkKeys(){
   $('send').disabled=listening;$('draft').readOnly=listening;
   $('phrases').hidden=listening;
 }
+function hideSuggestion(){$('suggest').hidden=true;$('suggest').onclick=null}
 function stopListening(){
+  hideSuggestion();
   clearTimeout(recording?.timer);recording=null;listening=false;
   set('turnStatus','');talkKeys();
 }
@@ -607,12 +649,15 @@ function speakFrom(key){
   }
   const other=key==='micOther',src=other?$('dst').value:lang,dst=other?lang:$('dst').value;
   const ticket='voice-'+(++micSerial);
-  recording={ticket,key,src,dst,timer:setTimeout(()=>{
+  hideSuggestion();
+  const localAndroid=role==='local'&&!!window.OneVoice;
+  const detect=localAndroid&&$('detect').checked;
+  recording={ticket,key,src,dst,detect,timer:setTimeout(()=>{
     if(recording?.ticket===ticket){post('cancel');stopListening();set('notice',t('unclear'))}
   },20000)};
   for(const job of jobs.values())job.auto=false;
   set('notice','');listening=true;talkKeys();set('turnStatus',t('hearing')+' · '+langs[src]);
-  post('mic',locales[src],ticket);
+  post('mic',locales[src],ticket,{detect:detect?locales[dst]:'',pause:localAndroid?$('silence').value:'0'});
 }
 for(const id of ['mic','micOther'])$(id).onclick=()=>speakFrom(id);
 $('cancelMic').onclick=()=>{post('cancel');stopListening()};
@@ -627,10 +672,11 @@ $('send').onclick=()=>{
   if(role==='local')present({text,src:lang,index},$('dst').value);
   else if(!channel||!channel.emit(text,lang,index)){set('notice',t('send'));return}
   else{set('notice','✓ '+text)}
-  $('draft').value='';chosen=-1;
+  $('draft').value='';chosen=-1;hideSuggestion();
 };
-$('draft').oninput=()=>{chosen=-1};
+$('draft').oninput=()=>{chosen=-1;hideSuggestion()};
 function cancelTurn(){
+  hideSuggestion();
   post('quiet');latest=0;
   if(listening){post('cancel');stopListening()}
   for(const job of jobs.values()){clearTimeout(job.timer);job.card.remove()}
@@ -647,6 +693,7 @@ $('swap').onclick=()=>{const old=lang;language($('dst').value);$('dst').value=ol
 $('group').onchange=phrases;
 $('lang').onchange=()=>language($('lang').value);
 $('leave').onclick=leave;
+const options=conversationOptions();
 const codes=Object.keys(langs);
 codes.forEach((k,i)=>{
   option('lang',k,langs[k]);

@@ -239,8 +239,8 @@ public final class MainActivity extends Activity {
                 case "copy":
                     android.content.ClipboardManager clipboard=getSystemService(android.content.ClipboardManager.class);
                     clipboard.setPrimaryClip(android.content.ClipData.newPlainText("OneVoice",v));
-                    event("copied","","");break;
-                case "mic":if(authorize(raw,true))listen(id,v);break;
+                    event("copied",id,"");break;
+                case "mic":if(authorize(raw,true))listen(id,v,m.optString("detect"),m.optInt("pause"));break;
                 case "finishMic":
                     if(busy&&recordingId.equals(v))mic.stopListening();
                     else if(commandAfterPermission!=null){
@@ -331,7 +331,7 @@ public final class MainActivity extends Activity {
             runOnUiThread(()->{if(ticket==audioTicket){testing=false;event("micTest","",end);}});
         },"OneVoice-MicCheck").start();
     }
-    private void listen(String lang,String turn){
+    private void listen(String lang,String turn,String alternative,int pause){
         if(Build.VERSION.SDK_INT<31||!SpeechRecognizer.isOnDeviceRecognitionAvailable(this)){
             error("speech");return;
         }
@@ -354,6 +354,14 @@ public final class MainActivity extends Activity {
                     event("error",turn,key);
                 }
             }
+            @Override public void onLanguageDetection(Bundle result){
+                if(Build.VERSION.SDK_INT<34||!busy||ticket!=audioTicket||alternative.isEmpty())return;
+                int confidence=result.getInt(SpeechRecognizer.LANGUAGE_DETECTION_CONFIDENCE_LEVEL);
+                String detected=result.getString(SpeechRecognizer.DETECTED_LANGUAGE,"");
+                String code=Locale.forLanguageTag(detected).getLanguage();
+                if(confidence>=SpeechRecognizer.LANGUAGE_DETECTION_CONFIDENCE_LEVEL_CONFIDENT)
+                    event("detected",turn,code);
+            }
             public void onReadyForSpeech(Bundle b){}
             public void onBeginningOfSpeech(){}
             public void onRmsChanged(float x){}
@@ -370,6 +378,13 @@ public final class MainActivity extends Activity {
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE,lang)
             .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true);
+        if(Build.VERSION.SDK_INT>=34&&!alternative.isEmpty()){
+            i.putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_DETECTION,true);
+            i.putStringArrayListExtra(RecognizerIntent.EXTRA_LANGUAGE_DETECTION_ALLOWED_LANGUAGES,
+                new ArrayList<>(Arrays.asList(lang,alternative)));
+        }
+        if(pause==350||pause==450||pause==650)
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS,pause);
         mic.startListening(i);
     }
     private void stopMic(){
