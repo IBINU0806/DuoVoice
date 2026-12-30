@@ -215,6 +215,8 @@ Xem [bản thử G2 và các điều kiện còn mở](g2/README.md).
 
 ### G7 · Tuần 30–33 · Beta thực tế
 
+[Kịch bản và công cụ tổng hợp G7](g7/README.md). Chưa tuyển người hoặc triển khai qua kho.
+
 **80 giờ · Phụ thuộc** tài khoản phát hành, ký ứng dụng và phiên bản đã qua G6.
 
 - [ ] P36 · Tuyển 20–30 người, mỗi cặp ít nhất hai người có thể đánh giá hai chiều. Phân bổ Android, iPhone và ít nhất ba môi trường nghe.
