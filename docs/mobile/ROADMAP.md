@@ -229,6 +229,8 @@ Xem [bản thử G2 và các điều kiện còn mở](g2/README.md).
 
 ### G8 · Tuần 34–36 · Phát hành và hỗ trợ
 
+[Kiểm tra bản dựng và quy trình G8](g8/README.md). Bản dựng release cục bộ chưa ký, chưa phát hành.
+
 **60 giờ · Phụ thuộc** bản ứng viên ổn định, tài khoản đã xác minh và các khai báo chính xác.
 
 - [ ] P41 · Ký Android App Bundle và iOS archive, kiểm tra cài mới và nâng cấp, quyền, chữ ký, mã phiên bản, biểu tượng, ảnh chụp và bốn bộ mô tả ứng dụng.
