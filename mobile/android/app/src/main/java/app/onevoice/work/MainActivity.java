@@ -51,7 +51,19 @@ public final class MainActivity extends Activity {
         }
     }
     private String requestedName, commandAfterPermission, requesting;
-    private final Map<String,Translator> engines = new HashMap<>();
+    // Keep the two most recently used directions warm while the room is active.
+    private final LinkedHashMap<String,Translator> engines=new LinkedHashMap<>(4,0.75f,true);
+    private boolean releaseEngines;
+    private void trimEngines(boolean all){
+        releaseEngines|=all;
+        if(translating!=0)return;
+        int keep=releaseEngines?0:2;
+        while(engines.size()>keep){
+            String oldest=engines.keySet().iterator().next();
+            engines.remove(oldest).close();
+        }
+        releaseEngines=false;
+    }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -66,6 +78,9 @@ public final class MainActivity extends Activity {
             return w;
         });
         page.getSettings().setJavaScriptEnabled(true);
+        page.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
+        page.getSettings().setSaveFormData(false);
+        page.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
         page.getSettings().setAllowContentAccess(false);
         page.getSettings().setAllowFileAccess(false);
         page.getSettings().setBlockNetworkLoads(true);
@@ -225,7 +240,7 @@ public final class MainActivity extends Activity {
                     if(verified.contains(id))radio.sendPayload(id,Payload.fromBytes(v.getBytes(UTF_8)))
                         .addOnFailureListener(e->{if(epoch==generation)error("send");});
                     break;
-                case "stop":commandAfterPermission=null;closeRoom();stopMic();voice.stop();break;
+                case "stop":commandAfterPermission=null;closeRoom();stopMic();voice.stop();trimEngines(true);break;
                 case "speak":
                     if(!ready||busy||testing){error("voice");break;}
                     Locale locale=Locale.forLanguageTag(id);
@@ -262,8 +277,7 @@ public final class MainActivity extends Activity {
                         event("removed",id,"failed");break;
                     }
                     removing=true;
-                    for(Translator cached:engines.values())cached.close();
-                    engines.clear();
+                    trimEngines(true);
                     RemoteModelManager.getInstance().deleteDownloadedModel(new TranslateRemoteModel.Builder(id).build())
                         .addOnCompleteListener(task->{
                             removing=false;event("removed",id,task.isSuccessful()?"ok":"failed");
@@ -298,7 +312,7 @@ public final class MainActivity extends Activity {
                         })
                         .addOnSuccessListener(result->event("translated",id,result))
                         .addOnFailureListener(e->event("unavailable",id,""))
-                        .addOnCompleteListener(task->{translating--;if(probe)t.close();});
+                        .addOnCompleteListener(task->{translating--;if(probe)t.close();trimEngines(false);});
                     break;
             }
         }catch(Exception e){error("failed");}
@@ -324,7 +338,7 @@ public final class MainActivity extends Activity {
         event("micTest","","recording");
         new Thread(()->{
             String status="failed";
-            try{status=MicCheck.run(()->ticket==audioTicket,()->
+            try{status=MicCheck.run(this,()->ticket==audioTicket,()->
                 runOnUiThread(()->{if(ticket==audioTicket)event("micTest","","playing");}));}
             catch(Exception ignored){}
             String end=status;
@@ -394,7 +408,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onStart(){super.onStart();background=false;}
     @Override protected void onStop(){
-        super.onStop();
+        super.onStop();trimEngines(true);
         background=true;commandAfterPermission=null;
         if(testing){stopMic();event("micTest","","cancel");}
         if(busy){stopMic();event("cancelled","","");}
@@ -405,7 +419,7 @@ public final class MainActivity extends Activity {
         main.removeCallbacksAndMessages(null);
         getSystemService(AudioManager.class).unregisterAudioDeviceCallback(audioRoute);
         closeRoom();stopMic();voice.shutdown();
-        for(Translator t:engines.values())t.close();
+        trimEngines(true);
         page.destroy();super.onDestroy();
     }
 }

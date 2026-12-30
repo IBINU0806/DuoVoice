@@ -201,6 +201,8 @@ Xem [bản thử G2 và các điều kiện còn mở](g2/README.md).
 
 ### G6 · Tuần 26–29 · Kiểm thử và tối ưu
 
+[Kết quả giả lập và giới hạn](g6/README.md) · [Ma trận máy thật](g6/MATRIX.md)
+
 **80 giờ · Phụ thuộc** bộ dữ liệu kiểm tra riêng và người đánh giá song ngữ đã bố trí từ G0.
 
 - [ ] P31 · Đo bộ kiểm tra ở mục 5 trên hai máy chuẩn. Chạy thêm các tình huống cốt lõi trên Android cấu hình thấp, máy cao cấp và iPhone đời cũ còn hỗ trợ.

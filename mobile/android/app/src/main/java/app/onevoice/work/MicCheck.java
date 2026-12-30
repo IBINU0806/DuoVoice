@@ -8,11 +8,13 @@ import java.util.function.BooleanSupplier;
 final class MicCheck {
     private static final int RATE=16000;
     private static final int FORMAT=AudioFormat.ENCODING_PCM_16BIT;
-    static String run(BooleanSupplier active, Runnable playing) {
+    static String run(android.content.Context app,BooleanSupplier active, Runnable playing) {
         short[] pcm=new short[RATE*5];
         try {
             int size=AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO,FORMAT);
             if(size<=0||!active.getAsBoolean())return "failed";
+            if(app.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
+                    !=android.content.pm.PackageManager.PERMISSION_GRANTED)return "permission";
             AudioRecord input=new AudioRecord(MediaRecorder.AudioSource.MIC,RATE,
                     AudioFormat.CHANNEL_IN_MONO,FORMAT,Math.max(size,8192));
             try {
@@ -46,6 +48,8 @@ final class MicCheck {
                 }
                 return "micDone";
             } finally {output.release();}
+        } catch(SecurityException revoked) {
+            return "permission";
         } finally {Arrays.fill(pcm,(short)0);}
     }
 }

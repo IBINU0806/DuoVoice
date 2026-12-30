@@ -22,7 +22,11 @@ final class App: UIResponder, UIApplicationDelegate {
 
 final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate,
     AdvertiserDelegate, DiscovererDelegate, ConnectionManagerDelegate, AVSpeechSynthesizerDelegate {
-    let page = WKWebView()
+    let page: WKWebView = {
+        let configuration = WKWebViewConfiguration()
+        configuration.websiteDataStore = .nonPersistent()
+        return WKWebView(frame: .zero, configuration: configuration)
+    }()
     let speaker = AVSpeechSynthesizer()
     let location = CLLocationManager()
     var hub: ConnectionManager?
@@ -39,9 +43,18 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
     var recordingID = ""
     var generation = 0
     var engines = [String: Translator]()
+    var recentPairs = [String]()
+    func releaseEngines() {
+        recentPairs.removeAll()
+        engines.removeAll()
+    }
     var removingModel = false
     var translationsInFlight = 0
 
+    override func didReceiveMemoryWarning() {
+        super.didReceiveMemoryWarning()
+        releaseEngines()
+    }
     override func viewDidLoad() {
         super.viewDidLoad()
         speaker.delegate = self
@@ -128,7 +141,7 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
             guard !removingModel, translationsInFlight == 0, ["vi","ko","zh"].contains(id)
                 else { emit("removed",id,"failed"); return }
             removingModel = true
-            engines.removeAll()
+            releaseEngines()
             let model = TranslateRemoteModel.translateRemoteModel(language: TranslateLanguage(rawValue: id))
             ModelManager.modelManager().deleteDownloadedModel(model) { [weak self] error in
                 DispatchQueue.main.async {
@@ -143,7 +156,12 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
             let options = TranslatorOptions(sourceLanguage: TranslateLanguage(rawValue: src),
                                             targetLanguage: TranslateLanguage(rawValue: dst))
             let engine = engines[key] ?? Translator.translator(options: options)
-            if !id.hasPrefix("pack-") { engines[key] = engine }
+            if !id.hasPrefix("pack-") {
+                recentPairs.removeAll { $0 == key }
+                recentPairs.append(key)
+                engines[key] = engine
+                if recentPairs.count > 2 { engines.removeValue(forKey: recentPairs.removeFirst()) }
+            }
             translationsInFlight += 1
             let finish: (String?) -> Void = { [weak self] value in
                 DispatchQueue.main.async {
@@ -204,6 +222,7 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
         }
     }
     func closeRoom() {
+        releaseEngines()
         stopMic()
         speaker.stopSpeaking(at: .immediate)
         advertiser?.stopAdvertising()

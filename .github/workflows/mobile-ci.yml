@@ -30,6 +30,8 @@ jobs:
         id: chrome
       - name: Install browser test dependency
         run: npm install --no-save --no-package-lock playwright-core@1.56.1
+      - name: Check the device trial scorer
+        run: python3 -B tools/mobile_eval/stability.py self-test
       - name: Run JavaScript tests
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
@@ -52,11 +54,14 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-      - name: Install Android SDK 35
-        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
+      - name: Install Android SDK 36
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"'
       - name: Build debug APK
         working-directory: mobile/android
-        run: bash ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest
+        run: bash ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
+
+      - name: Verify APK contents
+        run: python3 -B tools/mobile_eval/check_mobile.py mobile/android/app/build/outputs/apk/debug/app-debug.apk
 
   ios-simulator-build:
     name: iOS simulator build

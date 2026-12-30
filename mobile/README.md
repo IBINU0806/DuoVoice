@@ -1,10 +1,10 @@
-# OneVoice Work · bản thử 0.6.0-pilot
+# OneVoice Work · bản thử 0.7.0-pilot
 
 Dành cho người lao động, tổ trưởng và quản lý tại nhà máy, xưởng, kho và công trường. Bản thử dùng khi tất cả thiết bị mở ứng dụng ở tiền cảnh. Xiaomi 17T là máy chính do chủ dự án chọn. Chưa xác nhận phiên bản HyperOS, Android, dung lượng trống hay gói giọng của máy này.
 
 ## Thử Android trên một máy
 
-Bản debug cục bộ là `.local/OneVoice-Work-0.6.0-debug.apk`. Chỉ cài APK ứng dụng. Gói androidTest dùng riêng cho máy ảo. Sau khi cài, chọn **Chuẩn bị ngoại tuyến** trên Wi-Fi, bấm **Tải và thử 12 chiều**, đợi 12/12 rồi ngắt mạng và thử lại. Thử nghe từng giọng và kiểm tra mic 5 giây. Nếu chỉ dùng hai tiếng, chọn một trong sáu cặp rồi bấm **Chỉ chuẩn bị cặp đang chọn** và đợi 2/2. Có thể dừng kiểm tra và xóa từng gói đã tải. Gói dùng chung nhiều chiều. Sau khi xóa cần chạy bước chuẩn bị lại. Gói giọng đọc và nhận dạng phụ thuộc hệ điều hành. Câu mẫu dùng được ngay. Chỉ bật Bluetooth và Wi-Fi cho thử phòng gần khi có đủ máy.
+Bản debug cục bộ là `.local/OneVoice-Work-0.7.0-debug.apk`. Chỉ cài APK ứng dụng. Gói androidTest dùng riêng cho máy ảo. Sau khi cài, chọn **Chuẩn bị ngoại tuyến** trên Wi-Fi, bấm **Tải và thử 12 chiều**, đợi 12/12 rồi ngắt mạng và thử lại. Thử nghe từng giọng và kiểm tra mic 5 giây. Nếu chỉ dùng hai tiếng, chọn một trong sáu cặp rồi bấm **Chỉ chuẩn bị cặp đang chọn** và đợi 2/2. Có thể dừng kiểm tra và xóa từng gói đã tải. Gói dùng chung nhiều chiều. Sau khi xóa cần chạy bước chuẩn bị lại. Gói giọng đọc và nhận dạng phụ thuộc hệ điều hành. Câu mẫu dùng được ngay. Chỉ bật Bluetooth và Wi-Fi cho thử phòng gần khi có đủ máy.
 
 Khi số, mã hàng, đơn vị đo hoặc dấu hiệu phủ định thay đổi trong bản dịch tự do, app tạm chặn nghe và nút xác nhận đã hiểu. Đối chiếu với người nói trước khi mở lại. Nếu sai, yêu cầu người gửi sửa và gửi lại. Quy tắc này có thể bỏ sót lỗi hoặc cảnh báo thừa. Người vào phòng muộn không nhận tin cũ.
 
@@ -36,7 +36,7 @@ Trong Dùng chung máy, mở **Tùy chọn hội thoại** để xoay bản dị
 
 ## Build từ mã nguồn
 
-**Android.** Dùng Java 17, Android SDK 35, Gradle wrapper trong `mobile/android`. Trong PowerShell từ gốc repo, nếu đã chuẩn bị SDK như máy phát triển hiện tại, chạy như dưới đây.
+**Android.** Dùng Java 17, Android SDK 36, Gradle wrapper trong `mobile/android`. Trong PowerShell từ gốc repo, nếu đã chuẩn bị SDK như máy phát triển hiện tại, chạy như dưới đây.
 
 ~~~powershell
 $env:ANDROID_HOME = "$PWD\.local\g1tools\sdk"

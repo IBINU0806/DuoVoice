@@ -41,6 +41,7 @@ public final class PilotRunner extends Instrumentation {
             if("prepare".equals(phase))prepare();
             else if("offline".equals(phase))translate();
             else if("ui".equals(phase))UiProbe.test(this,report);
+            else if("soak".equals(phase))UiProbe.soak(this,report);
             else if("tiny".equals(phase)||"base".equals(phase))
                 Class.forName("app.onevoice.work.SpeechProbe").getMethod("run",Context.class,
                     Context.class,String.class,JSONObject.class,TextToSpeech.class)

@@ -65,6 +65,40 @@ final class UiProbe {
             if(count!=50)throw new AssertionError("Expected 50 cases for "+src+dst);
         }
     }
+    static void soak(Instrumentation driver,JSONObject report) throws Exception {
+        if(!Build.PRODUCT.startsWith("sdk_"))throw new IllegalStateException("Emulator only");
+        Activity activity=driver.startActivitySync(new Intent(driver.getTargetContext(),MainActivity.class)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try{
+            AtomicReference<WebView> ref=new AtomicReference<>();
+            driver.runOnMainSync(()->{
+                activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                ref.set(find(activity.getWindow().getDecorView()));
+            });
+            UiProbe p=new UiProbe(driver,ref.get());
+            p.until("typeof ov==='function'",20000);
+            p.js("begin('local');$('auto').checked=false");
+            JSONArray samples=new JSONArray();
+            report.put("samples",samples);
+            long start=SystemClock.elapsedRealtime();
+            for(int i=0;i<180;i++){
+                SystemClock.sleep(Math.max(0,start+i*10000L-SystemClock.elapsedRealtime()));
+                long t=SystemClock.elapsedRealtime();
+                p.js("(()=>{const [src,dst]=directions(codes)["+(i%12)+"];language(src);$('dst').value=dst;"+
+                     "$('draft').value=examples[src];$('send').click()})()");
+                p.until("role==='local' && !listening && jobs.size===0 && document.querySelector('.card:first-child b').textContent.trim().length>0 && "+
+                    "document.querySelector('.card:first-child b').textContent!==t('unavailable') && $('conversation').children.length<=10",9000);
+                samples.put(new JSONObject().put("index",i).put("ms",SystemClock.elapsedRealtime()-t).put("pssKiB",Debug.getPss()));
+                if(i%6==5)try(java.io.FileOutputStream out=driver.getTargetContext().openFileOutput("soak-progress.json",0)){
+                    out.write(report.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                }
+            }
+            SystemClock.sleep(Math.max(0,start+1800000L-SystemClock.elapsedRealtime()));
+            p.js("leave()");
+            p.until("!role && !$('conversation').childElementCount && !listening",2000);
+            report.put("elapsedMs",SystemClock.elapsedRealtime()-start);
+        }finally{driver.runOnMainSync(activity::finish);}
+    }
     static void test(Instrumentation driver,JSONObject report) throws Exception {
         if(!Build.PRODUCT.startsWith("sdk_"))throw new IllegalStateException("Emulator only");
         Intent launch=new Intent(driver.getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
