@@ -1,0 +1,13 @@
+﻿id,category,vi,en,ko,zh
+G4-01,quantity,"Tôi cần 3 thùng nhỏ.","I need 3 small boxes.","작은 상자 3개가 필요해요.","我需要3个小箱子."
+G4-02,quantity,"Chuyển 12 chiếc sang bàn số 4.","Move 12 pieces to table 4.","12개를 4번 테이블로 옮겨 주세요.","请把12件移到4号桌."
+G4-03,time,"Ca sáng bắt đầu lúc 7 giờ 30.","The morning shift starts at 7:30.","오전 근무는 7시 30분에 시작해요.","早班7点30分开始."
+G4-04,time,"Cuộc họp kéo dài 45 phút.","The meeting lasts 45 minutes.","회의는 45분 동안 진행돼요.","会议持续45分钟."
+G4-05,date,"Hạn chót là ngày 18 tháng 5 năm 2027.","The deadline is May 18, 2027.","마감일은 2027년 5월 18일이에요.","截止日期是2027年5月18日."
+G4-06,unit,"Khoảng cách là 2.5 mét.","The distance is 2.5 meters.","거리는 2.5미터예요.","距离是2.5米."
+G4-07,unit,"Nhiệt độ tối đa là 30 °C.","The maximum temperature is 30 °C.","최고 온도는 30 °C예요.","最高温度是30 °C."
+G4-08,money,"Chi phí là 1,250,000 đồng.","The cost is 1,250,000 dong.","비용은 1,250,000동이에요.","费用是1,250,000越南盾."
+G4-09,negation,"Không di chuyển khay số 8.","Do not move tray 8.","8번 쟁반은 옮기지 마세요.","请不要移动8号托盘."
+G4-10,negation,"Chưa nhận được đơn hàng 27.","We have not received order 27.","27번 주문을 아직 받지 못했어요.","我们还没有收到27号订单."
+G4-11,id,"Mã tham chiếu là AB-2048.","The reference ID is AB-2048.","참조 ID는 AB-2048이에요.","参考编号是AB-2048."
+G4-12,native_script,"Gửi tin nhắn “Đã xong!” cho nhóm.","Send the message “Done!” to the group.","그룹에 “완료!”라고 메시지를 보내 주세요.","请给群组发送“完成！”这条消息."

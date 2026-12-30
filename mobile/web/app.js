@@ -2,6 +2,10 @@
 const langs={vi:'Tiếng Việt',en:'English',ko:'한국어',zh:'简体中文'};
 const locales={vi:'vi-VN',en:'en-US',ko:'ko-KR',zh:'zh-CN'};
 const strings={
+ "identifier":["Mã hàng có thể đã thay đổi. Kiểm tra cả chữ và số.","Item ID may have changed. Check letters and digits.","품목 코드의 문자와 숫자를 확인하세요.","物料编码可能已变化，请核对字母和数字。"],
+ "unit":["Kiểm tra đơn vị đo hoặc tiền tệ.","Check units or currency.","단위나 통화를 확인하세요.","请核对计量单位或币种。"],
+ "pairOnly":["Chỉ chuẩn bị cặp đang chọn","Prepare selected pair","선택한 언어 쌍 준비","仅准备所选语言对"],
+ "pairChoice":["Chọn cặp ngoại tuyến","Offline language pair","오프라인 언어 쌍","离线语言对"],
  "firstRun":["Bắt đầu trong 3 bước","Three steps to start","시작하기 · 3단계","三步开始"],
  "guideText":["Chọn tiếng của bạn. Chuẩn bị gói qua Wi-Fi và bấm Nghe để thử loa. Vào Dùng chung máy, chọn tiếng thứ hai rồi chạm nút nói tương ứng. Có thể gõ thay mic.","Choose your language. Prepare models on Wi-Fi and tap Play to test sound. Share a phone, choose a second language and tap either talk button. You can type instead.","언어를 선택하세요. Wi-Fi로 모델을 받고 듣기로 소리를 확인하세요. 한 기기로 대화에서 상대 언어를 고르고 말하거나 입력하세요.","选择您的语言。使用 Wi-Fi 下载模型并点击播放测试扬声器。选择共用手机和另一种语言，点击相应按钮说话，也可打字。"],
  "sizeHint":["Ước tính khoảng 30 MB mỗi gói. Dung lượng thực tế có thể khác.","About 30 MB per model. Actual size varies.","모델당 약 30MB이며 실제 크기는 다를 수 있습니다.","每个模型约 30 MB，实际大小可能不同。"],
@@ -310,7 +314,7 @@ $('keepModel').onclick=()=>{removing='';$('removePrompt').hidden=true};
 $('removeModel').onclick=()=>{
   if(!removing||removalPending||role||$('prepare').disabled)return;
   removalPending=true;$('removePrompt').hidden=true;
-  $('prepare').disabled=true;set('modelList','');modelQuery++;
+  setPreparing(true);set('modelList','');modelQuery++;
   post('removeModel',removing);
 };
 $('cancelSetup').onclick=()=>{cancelPreparation();set('packProgress',t('stopped'));refreshModels()};
@@ -333,22 +337,32 @@ function cancelPreparation(){
   $('removePrompt').hidden=true;
   if(!removalPending)removing='';
   for(const done of [...probes.values()])done(false);
-  $('prepare').disabled=removalPending;set('prepare',t('prepare'));
+  setPreparing(false);set('prepare',t('prepare'));
   if(micTest){post('cancel');micTest=false;$('micCheck').disabled=false;set('micStatus','')}
 }
-$('prepare').onclick=async()=>{
-  if(removalPending)return;
+function directions(codes){
+  return codes.flatMap(src=>codes.filter(dst=>dst!==src).map(dst=>[src,dst]));
+}
+function setPreparing(active){
+  for(const control of ['prepare','pairOnly','pairChoice'])$(control).disabled=active||removalPending;
+}
+$('prepare').onclick=()=>prepareModels(Object.keys(langs));
+$('pairOnly').onclick=()=>prepareModels($('pairChoice').value.split('-'));
+async function prepareModels(codes){
+  if(removalPending||$('prepare').disabled)return;
   const pass=++packRun;
   $('removePrompt').hidden=true;removing='';modelQuery++;set('modelList','');
   $('cancelSetup').hidden=false;set('packProgress','');set('notice','');
-  $('prepare').disabled=true;packStatus.clear();readiness();
+  setPreparing(true);
+  const todo=directions(codes);
+  for(const [src,dst] of todo)packStatus.delete(src+dst);
+  readiness();
   let n=0,outOfSpace=false;
-  pairs: for(const src of Object.keys(langs))for(const dst of Object.keys(langs)){
-    if(src===dst)continue;
+  for(const [src,dst] of todo){
     if(pass!==packRun)return;
     const id='pack-'+pass+'-'+src+dst;
-    set('prepare',t('networkWait')+' '+(++n)+'/12');
-    set('packProgress',langs[src]+' → '+langs[dst]+' · '+n+'/12');
+    set('prepare',t('networkWait')+' '+(++n)+'/'+todo.length);
+    set('packProgress',langs[src]+' → '+langs[dst]+' · '+n+'/'+todo.length);
     const ok=await new Promise(resolve=>{
       const timer=setTimeout(()=>{if(probes.has(id))probes.get(id)(false)},90000);
       probes.set(id,success=>{clearTimeout(timer);probes.delete(id);resolve(success)});
@@ -356,12 +370,12 @@ $('prepare').onclick=async()=>{
     });
     if(pass!==packRun)return;
     packStatus.set(src+dst,ok?'✓':'×');readiness();
-    if(ok==='storage'){outOfSpace=true;packStatus.set(src+dst,'×');break pairs}
+    if(ok==='storage'){outOfSpace=true;packStatus.set(src+dst,'×');break}
   }
-  $('prepare').disabled=false;set('prepare',t('prepare'));
+  setPreparing(false);set('prepare',t('prepare'));
   $('cancelSetup').hidden=true;set('packProgress','');readiness();refreshModels();
-  if([...packStatus.values()].includes('×'))set('notice',t(outOfSpace?'storage':'unavailable'));
-  else set('notice','✓ 12/12');
+  if(todo.some(([a,b])=>packStatus.get(a+b)!=='✓'))set('notice',t(outOfSpace?'storage':'unavailable'));
+  else set('notice','✓ '+todo.length+'/'+todo.length);
 };
 $('micCheck').onclick=()=>{
   micTest=true;$('micCheck').disabled=true;set('micStatus','');post('testMic');
@@ -455,7 +469,7 @@ function present(p,dst){
   $('ack').hidden=true;
   const card=document.createElement('article');card.className='card';
   const title=document.createElement('small'),source=document.createElement('p'),out=document.createElement('b');
-  title.textContent=langs[p.src]+' → '+langs[dst];source.textContent=p.text;
+  source.lang=p.src;out.lang=dst;title.textContent=langs[p.src]+' → '+langs[dst];source.textContent=p.text;
   card.append(title,source,out);$('conversation').prepend(card);
   const old=$('conversation').children[10];if(old){clearTimeout(jobs.get(old.dataset.id)?.timer);jobs.delete(old.dataset.id);old.remove()}
   card.dataset.id=id;
@@ -516,7 +530,7 @@ function ov(type,id,v){
     return;
   }
   if(type==='removed'&&removalPending&&id===removing){
-    removalPending=false;removing='';$('prepare').disabled=false;
+    removalPending=false;removing='';setPreparing(false);
     if(v==='ok')for(const pair of [...packStatus.keys()])if(pair.includes(id))packStatus.delete(pair);
     if(!role){set('notice',t(v==='ok'?'deleted':'modelFailed'));readiness();refreshModels()}
     return;
@@ -633,6 +647,10 @@ $('swap').onclick=()=>{const old=lang;language($('dst').value);$('dst').value=ol
 $('group').onchange=phrases;
 $('lang').onchange=()=>language($('lang').value);
 $('leave').onclick=leave;
-Object.keys(langs).forEach(k=>option('lang',k,langs[k]));
+const codes=Object.keys(langs);
+codes.forEach((k,i)=>{
+  option('lang',k,langs[k]);
+  for(const other of codes.slice(i+1))option('pairChoice',k+'-'+other,langs[k]+' ⇄ '+langs[other]);
+});
 document.querySelectorAll('[data-mode]').forEach(n=>n.onclick=()=>begin(n.dataset.mode));
 display();

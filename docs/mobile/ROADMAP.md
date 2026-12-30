@@ -173,6 +173,8 @@ Xem [bản thử G2 và các điều kiện còn mở](g2/README.md).
 
 ### G4 · Tuần 15–20 · Bốn ngôn ngữ và 12 chiều
 
+[Xem ma trận thử và các lỗi cần duyệt](g4/README.md).
+
 **120 giờ · Phụ thuộc** quy trình hai chiều ổn định.
 
 - [ ] P21 · Tuần 15–16, thêm Trung phổ thông và Hàn. Kiểm tra dấu câu CJK, chữ Hàn, cách đọc số, tên riêng, ngày, tiền tệ và khoảng trắng.

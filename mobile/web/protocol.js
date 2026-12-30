@@ -29,11 +29,23 @@ function reviewFlags(source,src,translated,dst) {
   const dozen={vi:/(?:^|\s)một tá(?=$|[\s.,!?])/iu,en:/\bdozen\b/i,ko:/한\s*다스/,zh:/一打/};
   if(numbers(source)!==numbers(translated)||
      dozen[src].test(source.normalize('NFC'))!==dozen[dst].test(translated.normalize('NFC')))flags.push('number');
+  // Compare explicit part codes separately: the same digits can refer to another item.
+  const ids=s=>(s.normalize('NFKC').match(/[A-Za-z]{1,10}[-_][0-9]+(?:[-_][A-Za-z0-9]+)*/g)||[]).join('|');
+  if(ids(source)!==ids(translated))flags.push('identifier');
+  const units={
+    kg:/kg(?![a-z])|키로그램|킬로그램|公斤|千克/i,
+    mm:/mm(?![a-z])|밀리미터|毫米/i,
+    cm:/cm(?![a-z])|센티미터|厘米/i,
+    celsius:/°\s*C|℃|摄氏|섭씨/i,
+    currency:/VND|đồng|越南盾|베트남동|₫/i
+  };
+  if(Object.values(units).some(rx=>rx.test(source.normalize('NFKC'))!==rx.test(translated.normalize('NFKC'))))
+    flags.push('unit');
   const polarity={
     vi: /(^|[\s.,!?])(không|chưa|đừng|chẳng|cấm)(?=$|[\s.,!?])/i,
     en: /\b(no|not|never|none|without|nobody|nothing|cannot)\b|n['’]t\b/i,
     zh: /不|没|无|禁止|未|勿|别再/,
-    ko: /않|없|못|아니|금지|마세요|안\s/
+    ko: /않|없|못|아니|금지|마세요|(?:^|\s)안(?=\s)/
   };
   const negatives=(s,k)=>(s.normalize('NFC').match(new RegExp(polarity[k],'gi'))||[]).length;
   if(negatives(source,src)!==negatives(translated,dst))
