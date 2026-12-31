@@ -306,6 +306,9 @@ const strings={
   "방송 듣기",
   "收听广播"
  ],
+ "search": ["Tìm trong cả 6 nhóm câu","Search all six categories","6개 분류에서 검색","搜索全部六类短语"],
+ "noResults": ["Không tìm thấy câu phù hợp.","No matching phrases.","일치하는 문구가 없습니다.","未找到匹配的短语。"],
+ "clearSearch": ["Xóa","Clear","지우기","清空"],
  "groups": [
   "Trao đổi,Đổi ca,Sản xuất,Kiểm tra,Kho hàng,Công trường",
   "Basics,Shifts,Production,Quality,Warehouse,Site",
@@ -374,7 +377,7 @@ function cancelPreparation(){
   if(micTest){post('cancel');micTest=false;$('micCheck').disabled=false;set('micStatus','')}
 }
 function directions(codes){
-  return codes.flatMap(src=>codes.filter(dst=>dst!==src).map(dst=>[src,dst]));
+  return [].concat(...codes.map(src=>codes.filter(dst=>dst!==src).map(dst=>[src,dst])));
 }
 function setPreparing(active){
   for(const control of ['prepare','pairOnly','pairChoice'])$(control).disabled=active||removalPending;
@@ -416,7 +419,7 @@ $('micCheck').onclick=()=>{
 const t=k=>strings[k][Object.keys(langs).indexOf(lang)];
 const set=(id,s)=>$(id).textContent=s;
 function post(op,id='',value='',extra={}){
-  const m={op,id,value,...extra};
+  const m=Object.assign({op,id,value},extra);
   if(window.OneVoice)window.OneVoice.post(JSON.stringify(m));
   else if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.bridge)webkit.messageHandlers.bridge.postMessage(m);
   else if(!['stop','quiet','cancel'].includes(op))ov('error','','inApp');
@@ -455,14 +458,25 @@ $('insertPattern').onclick=()=>{
   $('builder').open=false;clearNumbers();
   $('draft').scrollIntoView({block:'center'});
 };
+function foldQuery(value){
+  const clean=value.trim().toLowerCase().replace(/\s+/g,' ');
+  return lang==='vi'?clean.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d'):clean.normalize('NFC');
+}
 function phrases(){
+  const query=foldQuery($('phraseSearch').value);
+  $('clearSearch').hidden=!$('phraseSearch').value;
+  $('phraseSearch').placeholder=t('search');
+  $('phraseSearch').setAttribute('aria-label',t('search'));
   const group=Number($('group').value);set('phrases','');
   WORDS.forEach((w,i)=>{
-    if(w.group===group)$('phrases').appendChild(button(w[lang],()=>{
+    if(query?foldQuery(w[lang]).includes(query):w.group===group)$('phrases').appendChild(button(w[lang],()=>{
       hideSuggestion();chosen=i;$('draft').value=w[lang];$('draft').scrollIntoView({block:'center'});
     }));
   });
+  set('searchStatus',query&&!$('phrases').childElementCount?t('noResults'):'');
 }
+$('phraseSearch').oninput=phrases;
+$('clearSearch').onclick=()=>{$('phraseSearch').value='';phrases();$('phraseSearch').focus()};
 function display(){
   readiness();options.refresh();
   document.documentElement.lang=lang;
@@ -517,7 +531,7 @@ function begin(mode){
 function leave(){
   cancelPreparation();
   $('preferences').open=false;$('builder').open=false;post('stop');channel=null;role='';stopListening();room='';listening=false;chosen=-1;latest=0;
-  devices.clear();joinTarget='';clearTimeout(retryTimer);$('retry').disabled=false;
+  $('phraseSearch').value='';devices.clear();joinTarget='';clearTimeout(retryTimer);$('retry').disabled=false;
   for(const check of checks.values())clearTimeout(check.timer);
   checks.clear();$('dispatch').hidden=true;$('again').hidden=true;
   for(const key of ['lastSent','progressLine','repeatLine'])set(key,'');
@@ -560,7 +574,7 @@ function present(p,dst){
   const title=document.createElement('small'),source=document.createElement('p'),out=document.createElement('b');
   source.lang=p.src;out.lang=dst;title.textContent=langs[p.src]+' → '+langs[dst];source.textContent=p.text;
   card.append(title,source,out);$('conversation').prepend(card);
-  const old=$('conversation').children[10];if(old){clearTimeout(jobs.get(old.dataset.id)?.timer);jobs.delete(old.dataset.id);old.remove()}
+  const old=$('conversation').children[10];if(old){clearTimeout((jobs.get(old.dataset.id)||{}).timer);jobs.delete(old.dataset.id);old.remove()}
   card.dataset.id=id;card.tabIndex=-1;
   $('conversation').scrollTop=0;
   jobs.set(id,{card,out,dst,src:p.src,input:p.text,auto:$('auto').checked,
@@ -659,7 +673,7 @@ function ov(type,id,v){
     case 'closed':leave();set('notice',t('closed'));break;
     case 'copied':set('notice',t(id==='feedback'?'feedbackCopied':'copied'));break;
     case 'detected':
-      if(recording?.ticket===id&&recording.detect){
+      if(recording&&recording.ticket===id&&recording.detect){
         const candidate=[recording.src,recording.dst].find(k=>k===v);
         recording.mixed=recording.mixed||!candidate||!!(recording.detected&&recording.detected!==candidate);
         recording.detected=candidate;
@@ -698,19 +712,19 @@ function ov(type,id,v){
 function talkKeys(){
   $('micOther').hidden=role!=='local';
   for(const [id,code] of [['mic',lang],['micOther',$('dst').value]]){
-    const current=recording?.key===id;
+    const current=!!recording&&recording.key===id;
     set(id,(current?t('stopMic'):t('say'))+' · '+langs[code]);
     $(id).setAttribute('aria-pressed',String(current));
     $(id).disabled=!!recording&&(!current||recording.finishing);
   }
   $('cancelMic').hidden=!listening;
   $('send').disabled=listening;$('draft').readOnly=listening;
-  $('phrases').hidden=listening;$('builder').hidden=listening;workPreview();
+  $('lookup').hidden=listening;$('searchStatus').hidden=listening;$('phrases').hidden=listening;$('builder').hidden=listening;workPreview();
 }
 function hideSuggestion(){$('suggest').hidden=true;$('suggest').onclick=null}
 function stopListening(){
   hideSuggestion();
-  clearTimeout(recording?.timer);recording=null;listening=false;
+  clearTimeout(recording&&recording.timer);recording=null;listening=false;
   set('turnStatus','');talkKeys();
 }
 function speakFrom(key){
@@ -724,7 +738,7 @@ function speakFrom(key){
   const localAndroid=role==='local'&&!!window.OneVoice;
   const detect=localAndroid&&$('detect').checked;
   recording={ticket,key,src,dst,detect,timer:setTimeout(()=>{
-    if(recording?.ticket===ticket){post('cancel');stopListening();set('notice',t('unclear'))}
+    if(recording&&recording.ticket===ticket){post('cancel');stopListening();set('notice',t('unclear'))}
   },20000)};
   for(const job of jobs.values())job.auto=false;
   set('notice','');listening=true;talkKeys();set('turnStatus',t('hearing')+' · '+langs[src]);
@@ -767,10 +781,10 @@ function language(k){
   if(listening){post('cancel');stopListening()}
   if(role==='local')cancelTurn();
   if(!role){cancelPreparation();set('modelList','');set('packProgress','');refreshModels()}
-  lang=k;chosen=-1;$('draft').value='';set('notice','');display()
+  $('phraseSearch').value='';lang=k;chosen=-1;$('draft').value='';set('notice','');display()
 }
 $('swap').onclick=()=>{const old=lang;language($('dst').value);$('dst').value=old;talkKeys()};
-$('group').onchange=phrases;
+$('group').onchange=()=>{$('phraseSearch').value='';phrases()};
 $('lang').onchange=()=>language($('lang').value);
 $('leave').onclick=leave;
 const options=conversationOptions();

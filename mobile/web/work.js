@@ -126,7 +126,7 @@ const WorkCards=(()=>{
   for(const src of languages){
     expressions[src]=[];
     for(const [key,p] of Object.entries(patterns)){
-      for(const template of [p[src],...(p.aliases?.[src]||[])]){
+      for(const template of [p[src],...(p.aliases&&p.aliases[src]||[])]){
         const parts=clean(template).split('#').map(s=>s.replace(/[.*+?^{}()|[\]\\$]/g,'\\$&'));
         expressions[src].push([key,new RegExp('^'+parts.join('([0-9]{1,6})')+'$','u')]);
       }

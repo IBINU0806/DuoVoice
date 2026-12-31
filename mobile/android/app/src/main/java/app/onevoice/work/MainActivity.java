@@ -67,16 +67,22 @@ public final class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        radio = Nearby.getConnectionsClient(this);
-        page = new WebView(this);
         FrameLayout safe = new FrameLayout(this);
         safe.setBackgroundColor(0xff10324a);
-        safe.addView(page);
         safe.setOnApplyWindowInsetsListener((v,w) -> {
             v.setPadding(w.getSystemWindowInsetLeft(),w.getSystemWindowInsetTop(),
                          w.getSystemWindowInsetRight(),w.getSystemWindowInsetBottom());
             return w;
         });
+        setContentView(safe);
+        try{
+            if(WebView.getCurrentWebViewPackage()!=null)page=new WebView(this);
+        }catch(android.util.AndroidRuntimeException missingProvider){
+            // Some older Android builds list WebView as installed without a usable provider.
+        }
+        if(page==null){showBook(safe);return;}
+        safe.addView(page);
+        radio = Nearby.getConnectionsClient(this);
         page.getSettings().setJavaScriptEnabled(true);
         page.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
         page.getSettings().setSaveFormData(false);
@@ -85,6 +91,17 @@ public final class MainActivity extends Activity {
         page.getSettings().setAllowFileAccess(false);
         page.getSettings().setBlockNetworkLoads(true);
         page.setWebViewClient(new WebViewClient(){
+            @Override public void onPageFinished(WebView view,String url){
+                if(view!=page||isDestroyed())return;
+                view.evaluateJavascript("typeof ov==='function' && !!document.getElementById('lang').value",ok->{
+                    if(!"true".equals(ok)&&view==page&&!isDestroyed()){
+                        safe.removeView(view);
+                        page=null;
+                        view.destroy();
+                        showBook(safe);
+                    }
+                });
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}
         });
         page.addJavascriptInterface(new Object(){
@@ -92,7 +109,6 @@ public final class MainActivity extends Activity {
                 if(s.length()<8192) runOnUiThread(()->handle(s));
             }
         },"OneVoice");
-        setContentView(safe);
         voice = new TextToSpeech(this,status->ready=status==TextToSpeech.SUCCESS);
         voice.setOnUtteranceProgressListener(new UtteranceProgressListener(){
             private void notifyState(boolean started,boolean failed){
@@ -111,8 +127,18 @@ public final class MainActivity extends Activity {
         getSystemService(AudioManager.class).registerAudioDeviceCallback(audioRoute,main);
         page.loadUrl("file:///android_asset/index.html");
     }
+    private void showBook(FrameLayout safe){
+        try{
+            safe.addView(new Phrasebook(this));
+        }catch(java.io.IOException|JSONException ex){
+            android.widget.TextView error=new android.widget.TextView(this);
+            error.setText("OneVoice · Please reinstall the app.");
+            error.setTextColor(0xffffffff);
+            safe.addView(error);
+        }
+    }
     private void event(String type,String id,String value){
-        if(isDestroyed()) return;
+        if(isDestroyed()||page==null) return;
         page.evaluateJavascript("window.ov&&ov("+JSONObject.quote(type)+","+JSONObject.quote(id)+","+JSONObject.quote(value)+")",null);
     }
     private void error(String key){event("error","",key);}
@@ -409,6 +435,7 @@ public final class MainActivity extends Activity {
     @Override protected void onStart(){super.onStart();background=false;}
     @Override protected void onStop(){
         super.onStop();trimEngines(true);
+        if(voice==null)return;
         background=true;
         if(commandAfterPermission!=null){commandAfterPermission=null;error("permission");}
         if(testing){stopMic();event("micTest","","cancel");}
@@ -418,9 +445,11 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onDestroy(){
         main.removeCallbacksAndMessages(null);
+        if(voice==null){super.onDestroy();return;}
         getSystemService(AudioManager.class).unregisterAudioDeviceCallback(audioRoute);
         closeRoom();stopMic();voice.shutdown();
         trimEngines(true);
-        page.destroy();super.onDestroy();
+        if(page!=null)page.destroy();
+        super.onDestroy();
     }
 }

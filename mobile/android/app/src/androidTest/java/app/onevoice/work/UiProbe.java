@@ -111,6 +111,71 @@ final class UiProbe {
             report.put("elapsedMs",SystemClock.elapsedRealtime()-start);
         }finally{driver.runOnMainSync(activity::finish);}
     }
+    // Fresh installation with no models, accounts or microphone permission.
+    static void smoke(Instrumentation driver,JSONObject report) throws Exception {
+        if(!Build.PRODUCT.startsWith("sdk"))throw new IllegalStateException("Emulator only");
+        Intent launch=new Intent(driver.getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Activity activity=driver.startActivitySync(launch);
+        try{
+            AtomicReference<WebView> ref=new AtomicReference<>();
+            driver.runOnMainSync(()->ref.set(find(activity.getWindow().getDecorView())));
+            UiProbe p=new UiProbe(driver,ref.get());
+            if(ref.get()==null){
+                if(WebView.getCurrentWebViewPackage()!=null)throw new AssertionError("Unexpected missing UI");
+                driver.runOnMainSync(()->{
+                    android.view.ViewGroup content=activity.findViewById(android.R.id.content);
+                    Phrasebook book=(Phrasebook)((ViewGroup)content.getChildAt(0)).getChildAt(0);
+                    int total=book.list.getCount();
+                    if(total!=60)throw new AssertionError("Fallback list size "+total);
+                    android.widget.LinearLayout line=(android.widget.LinearLayout)book.getChildAt(2);
+                    ((android.widget.Spinner)line.getChildAt(0)).setSelection(0);
+                });
+                driver.waitForIdleSync();
+                driver.runOnMainSync(()->{
+                    android.view.ViewGroup content=activity.findViewById(android.R.id.content);
+                    Phrasebook book=(Phrasebook)((ViewGroup)content.getChildAt(0)).getChildAt(0);
+                    android.widget.LinearLayout line=(android.widget.LinearLayout)book.getChildAt(2);
+                    ((android.widget.Spinner)line.getChildAt(2)).setSelection(1);
+                });
+                driver.waitForIdleSync();
+                driver.runOnMainSync(()->{
+                    android.view.ViewGroup content=activity.findViewById(android.R.id.content);
+                    Phrasebook book=(Phrasebook)((ViewGroup)content.getChildAt(0)).getChildAt(0);
+                    book.query.setText("toi chua hieu");
+                    if(book.list.getCount()!=1)throw new AssertionError("Vietnamese search");
+                    ViewGroup cell=(ViewGroup)book.list.getAdapter().getView(0,null,book.list);
+                    if(!((android.widget.TextView)cell.getChildAt(1)).getText().toString().contains("understand"))
+                        throw new AssertionError("Language swap");
+                    book.query.setText("");
+                    if(book.list.getCount()!=60)throw new AssertionError("Clear");
+                });
+                report.put("fallback",true).put("rows",60).put("search",true);
+                return;
+            }
+            report.put("webview",WebView.getCurrentWebViewPackage().versionName);
+            p.until("typeof ov==='function' && document.getElementById('lang').value==='vi'",20000);
+            p.until("document.body.scrollWidth<=window.innerWidth+1",2000);
+            p.js("begin('local');$('auto').checked=false");
+            String[] languages={"vi","en","ko","zh"};
+            int count=0;
+            for(String from:languages)for(String to:languages){
+                if(from.equals(to))continue;
+                p.js("language('"+from+"');$('dst').value='"+to+"';$('phrases').children[0].click();$('send').click()");
+                p.until("document.querySelector('.card b').textContent===WORDS[0][$('dst').value] && jobs.size===0",2000);
+                p.until("document.body.scrollWidth<=window.innerWidth+1",2000);
+                count++;
+            }
+            report.put("presets",count);
+            p.js("language('vi');$('phraseSearch').value='toi chua hieu';$('phraseSearch').oninput()");
+            p.until("$('phrases').children.length===1 && $('phrases').firstChild.textContent===WORDS[0].vi",2000);
+            report.put("search",true);
+            p.js("language('vi');$('dst').value='ko';$('draft').value='Thùng số 003 thuộc đơn nào?';$('send').click()");
+            p.until("document.querySelector('.card').dataset.origin==='work' && document.querySelector('.card b').textContent.includes('003')",2000);
+            p.js("$('leave').click()");
+            p.until("!$('modes').hidden && !$('conversation').children.length && !$('draft').value",2000);
+            report.put("codeAndExit",true);
+        }finally{driver.runOnMainSync(activity::finish);}
+    }
     static void test(Instrumentation driver,JSONObject report) throws Exception {
         if(!Build.PRODUCT.startsWith("sdk_"))throw new IllegalStateException("Emulator only");
         Intent launch=new Intent(driver.getTargetContext(),MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

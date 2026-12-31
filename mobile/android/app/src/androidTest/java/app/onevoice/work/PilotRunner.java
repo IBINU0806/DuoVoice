@@ -40,6 +40,7 @@ public final class PilotRunner extends Instrumentation {
             probeVoices();
             if("prepare".equals(phase))prepare();
             else if("offline".equals(phase))translate();
+            else if("smoke".equals(phase))UiProbe.smoke(this,report);
             else if("ui".equals(phase))UiProbe.test(this,report);
             else if("soak".equals(phase))UiProbe.soak(this,report);
             else if("tiny".equals(phase)||"base".equals(phase))

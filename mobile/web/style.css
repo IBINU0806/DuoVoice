@@ -68,3 +68,8 @@ input{accent-color:#006958;width:18px;height:18px;vertical-align:middle}
 #dispatch{background:white;border:1px solid #b5cacb;border-left:5px solid #007963;padding:14px;border-radius:14px;margin:10px 0}
 #dispatch p{margin:6px 0}#repeatLine{color:#963a00;font-weight:700}
 #again,#retry{width:100%;margin:6px 0}
+
+#lookup{margin:10px 0}
+#phraseSearch{flex:1;min-width:110px;height:48px;font:inherit;color:#113349;padding:0 12px;border-radius:12px;background:white;border:1px solid #77929e}
+#phraseSearch::placeholder{color:#506778}
+#searchStatus:not(:empty){padding:8px 0}
