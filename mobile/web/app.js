@@ -286,6 +286,8 @@ const strings={
   "다시 시도하세요.",
   "操作失败，请重试。"
  ],
+ "retryText":["Dịch lại","Retry translation","다시 번역","重新翻译"],
+ "repairPack":["Tải gói qua Wi-Fi và dịch lại","Get models on Wi-Fi and retry","Wi-Fi로 모델을 받고 다시 번역","使用 Wi-Fi 下载模型并重试"],
  "unavailable": [
   "Chưa có bản dịch. Kiểm tra gói và Wi-Fi.",
   "No translation. Check Wi-Fi and models.",
@@ -390,6 +392,13 @@ function setPreparing(active){
 }
 $('prepare').onclick=()=>prepareModels(Object.keys(langs));
 $('pairOnly').onclick=()=>prepareModels($('pairChoice').value.split('-'));
+function checkModel(id,src,dst){
+  return new Promise(resolve=>{
+    const timer=setTimeout(()=>{if(probes.has(id))probes.get(id)(false)},90000);
+    probes.set(id,success=>{clearTimeout(timer);probes.delete(id);resolve(success)});
+    post('translate',id,examples[src],{src,dst});
+  });
+}
 async function prepareModels(codes){
   if(removalPending||$('prepare').disabled)return;
   const pass=++packRun;
@@ -405,14 +414,10 @@ async function prepareModels(codes){
     const id='pack-'+pass+'-'+src+dst;
     set('prepare',t('networkWait')+' '+(++n)+'/'+todo.length);
     set('packProgress',langs[src]+' → '+langs[dst]+' · '+n+'/'+todo.length);
-    const ok=await new Promise(resolve=>{
-      const timer=setTimeout(()=>{if(probes.has(id))probes.get(id)(false)},90000);
-      probes.set(id,success=>{clearTimeout(timer);probes.delete(id);resolve(success)});
-      post('translate',id,examples[src],{src,dst});
-    });
+    const ok=await checkModel(id,src,dst);
     if(pass!==packRun)return;
-    packStatus.set(src+dst,ok?'✓':'×');readiness();
-    if(ok==='storage'){outOfSpace=true;packStatus.set(src+dst,'×');break}
+    packStatus.set(src+dst,ok===true?'✓':'×');readiness();
+    if(ok==='storage'){outOfSpace=true;break}
   }
   setPreparing(false);set('prepare',t('prepare'));
   $('cancelSetup').hidden=true;set('packProgress','');readiness();refreshModels();
@@ -582,7 +587,12 @@ function present(p,dst){
   const title=document.createElement('small'),source=document.createElement('p'),out=document.createElement('b');
   source.lang=p.src;out.lang=dst;title.textContent=langs[p.src]+' → '+langs[dst];source.textContent=p.text;
   card.append(title,source,out);$('conversation').prepend(card);
-  const old=$('conversation').children[10];if(old){clearTimeout((jobs.get(old.dataset.id)||{}).timer);jobs.delete(old.dataset.id);old.remove()}
+  const old=$('conversation').children[10];
+  if(old){
+    const previous=jobs.get(old.dataset.id);
+    if(previous){clearTimeout(previous.timer);jobs.delete(old.dataset.id)}
+    cancelRepair(old);old.remove();
+  }
   card.dataset.id=id;card.tabIndex=-1;
   $('conversation').scrollTop=0;updatePrevious();
   jobs.set(id,{card,out,dst,src:p.src,input:p.text,auto:$('auto').checked,
@@ -594,11 +604,48 @@ function present(p,dst){
   window.scrollTo(0,0);
   if(p.src===dst)finish(id,p.text,false);
   else if(preset)finish(id,preset,false);
-  else{
-    out.textContent=t('pending');
-    jobs.get(id).timer=setTimeout(()=>finish(id,'',false),30000);
-    post('translate',id,p.text,{src:p.src,dst});
+  else translateCard(id,jobs.get(id));
+}
+function translateCard(id,job){
+  job.out.textContent=t('pending');
+  job.timer=setTimeout(()=>finish(id,'',false),30000);
+  post('translate',id,job.input,{src:job.src,dst:job.dst});
+}
+function cancelRepair(card){
+  const stop=probes.get(card.dataset.probe);
+  if(stop)stop(false);
+}
+function recovery(id,job,tools,action){
+  const {card,out,src,dst}=job;
+  function retry(){
+    if(!card.isConnected||card.dataset.id!==id)return;
+    // Keep the original card and history consent, but use a fresh request id.
+    const next=String(++counter);
+    if(latest===Number(id))latest=counter;
+    tools.remove();card.dataset.id=next;
+    job.auto=false;jobs.set(next,job);translateCard(next,job);
   }
+  action('retryText',retry);
+  action('repairPack',async()=>{
+    if(card.dataset.probe||!card.isConnected||card.dataset.id!==id)return;
+    const key='pack-retry-'+(++counter);
+    card.dataset.probe=key;
+    out.textContent=t('networkWait')+' · '+langs[src]+' → '+langs[dst];
+    const buttons=Array.from(tools.children);
+    for(const b of buttons)b.hidden=true;
+    let stopped=false;
+    const cancel=button(t('cancel'),()=>{stopped=true;cancelRepair(card)});
+    cancel.dataset.action='cancel';tools.appendChild(cancel);
+    const ok=await checkModel(key,src,dst);
+    delete card.dataset.probe;
+    if(!card.isConnected||card.dataset.id!==id)return;
+    cancel.remove();
+    for(const b of buttons)b.hidden=false;
+    if(ok===true){
+      packStatus.set(src+dst,'✓');
+      retry();
+    }else out.textContent=t(stopped?'stopped':ok==='storage'?'storage':'unavailable');
+  });
 }
 function finish(id,value,google){
   const job=jobs.get(id);if(!job)return;clearTimeout(job.timer);
@@ -614,7 +661,7 @@ function finish(id,value,google){
   });
   card.appendChild(tools);
   out.textContent=value||t('unavailable');
-  if(!value)return;
+  if(!value){recovery(id,job,tools,action);return}
   const say=()=>post('speak',locales[dst],value);
   function playback(){
     options.retain(job,value);
@@ -785,6 +832,7 @@ $('draft').oninput=()=>{chosen=-1;hideSuggestion()};
 function cancelTurn(){
   hideSuggestion();
   post('quiet');latest=0;
+  for(const card of $('conversation').children)cancelRepair(card);
   if(listening){post('cancel');stopListening()}
   for(const job of jobs.values()){clearTimeout(job.timer);job.card.remove()}
   jobs.clear();updatePrevious();

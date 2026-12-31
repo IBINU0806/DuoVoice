@@ -210,6 +210,13 @@ final class UiProbe {
             p.until("jobs.size===0",15000);
             p.until("document.querySelector('.card').dataset.origin==='work' && document.querySelector('.card b').textContent.includes('3번')",3000);
             report.put("workCard",true);
+            // Fail the first request synchronously. The repair probe and retry both run on ML Kit.
+            p.js("language('vi');$('dst').value='en';$('draft').value='Tôi làm việc ở đây.';$('send').click();"+
+                "ov('unavailable',String(counter),'');$('draft').value='next';"+
+                "document.querySelector('.card [data-action=repairPack]').click()");
+            p.until("!probes.size && !jobs.size && !!document.querySelector('.card:first-child [data-action=play]')"+
+                " && $('draft').value==='next' && $('conversation').children.length===3",15000);
+            report.put("repairRetry",true);
             // Exercise the review gate independently of changes to downloaded translation models.
             p.js("present({src:'vi',text:'Ghi chú hàng số 003',index:-1},'ko');ov('translated',String(counter),'메모')");
             report.put("flagged",p.js("!!document.querySelector('.card .attention')"));

@@ -1,12 +1,19 @@
-# OneVoice Work · bản thử 0.11.0-pilot
+# OneVoice Work · bản thử 0.12.0-pilot
 
 Dành cho người lao động, tổ trưởng và quản lý tại nhà máy, xưởng, kho và công trường. Bản thử dùng khi tất cả thiết bị mở ứng dụng ở tiền cảnh. Xiaomi 17T là máy chính do chủ dự án chọn. Chưa xác nhận phiên bản HyperOS, Android, dung lượng trống hay gói giọng của máy này.
 
 ## Thử Android trên một máy
 
-Bản debug cục bộ là `.local/OneVoice-Work-0.11.0-debug.apk`. Chỉ cài APK ứng dụng. Gói androidTest dùng riêng cho máy ảo. Sau khi cài, chọn **Chuẩn bị ngoại tuyến** trên Wi-Fi, bấm **Tải và thử 12 chiều**, đợi 12/12 rồi ngắt mạng và thử lại. Thử nghe từng giọng và kiểm tra mic 5 giây. Nếu chỉ dùng hai tiếng, chọn một trong sáu cặp rồi bấm **Chỉ chuẩn bị cặp đang chọn** và đợi 2/2. Có thể dừng kiểm tra và xóa từng gói đã tải. Gói dùng chung nhiều chiều. Sau khi xóa cần chạy bước chuẩn bị lại. Gói giọng đọc và nhận dạng phụ thuộc hệ điều hành. Câu mẫu dùng được ngay. Chỉ bật Bluetooth và Wi-Fi cho thử phòng gần khi có đủ máy.
+Bản debug cục bộ là `.local/OneVoice-Work-0.12.0-debug.apk`. Chỉ cài APK ứng dụng. Gói androidTest dùng riêng cho máy ảo. Sau khi cài, chọn **Chuẩn bị ngoại tuyến** trên Wi-Fi, bấm **Tải và thử 12 chiều**, đợi 12/12 rồi ngắt mạng và thử lại. Thử nghe từng giọng và kiểm tra mic 5 giây. Nếu chỉ dùng hai tiếng, chọn một trong sáu cặp rồi bấm **Chỉ chuẩn bị cặp đang chọn** và đợi 2/2. Có thể dừng kiểm tra và xóa từng gói đã tải. Gói dùng chung nhiều chiều. Sau khi xóa cần chạy bước chuẩn bị lại. Gói giọng đọc và nhận dạng phụ thuộc hệ điều hành. Câu mẫu dùng được ngay. Chỉ bật Bluetooth và Wi-Fi cho thử phòng gần khi có đủ máy.
 
 Khi số, mã hàng, đơn vị đo hoặc dấu hiệu phủ định thay đổi trong bản dịch tự do, app tạm chặn nghe và nút xác nhận đã hiểu. Đối chiếu với người nói trước khi mở lại. Nếu sai, yêu cầu người gửi sửa và gửi lại. Quy tắc này có thể bỏ sót lỗi hoặc cảnh báo thừa. Người vào phòng muộn không nhận tin cũ.
+
+## Dùng khi mất kết nối
+
+- Gõ vài từ ở mục Câu mẫu để tìm trong sáu nhóm. Tiếng Việt có thể bỏ dấu. Chọn câu, kiểm tra rồi mới bấm gửi.
+- Nếu dịch tự do gặp lỗi, bấm **Dịch lại** trên thẻ. Khi có Wi-Fi, có thể chọn tải gói và thử lại ngay tại đó. Nội dung đang soạn được giữ nguyên. Kết quả đến muộn không tự đọc.
+- Nếu Android chỉ hiện sổ câu song ngữ, kiểm tra Android System WebView rồi mở lại ứng dụng. Chế độ dự phòng không có mic hay kết nối phòng.
+- Trong phòng phát, quản lý có thể gửi lại lượt gần nhất cho các máy chưa báo nhận. Người nghe có thể xin nhắc lại. Báo nhận chỉ xác nhận máy đã nhận chữ. Người nghe tự bấm xác nhận đã hiểu.
 
 ## Mẫu điền số
 
