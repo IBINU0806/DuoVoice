@@ -72,8 +72,12 @@ const strings={
  "review":["Tôi đã đối chiếu, cho phép nghe","I checked the original, enable playback","원문 확인 후 듣기 허용","已核对原文，允许播放"],
  "networkWait":["Đang kiểm tra","Checking","확인 중","正在检查"],
  "playServices": ["Cần Google Play services để ghép máy. Thoát rồi chọn Dùng chung máy.", "Pairing needs Google Play services. Exit and share one phone.", "기기 연결에는 Google Play 서비스가 필요합니다. 한 기기로 대화하세요.", "配对需要 Google Play 服务。请退出并选择共用手机。"],
+ "localHint":["Hai người, một máy","Two people, one phone","두 사람, 한 기기","两人一台手机"],
+ "pairHint":["Mỗi người một máy","One phone each","각자 휴대폰으로","每人一台手机"],
+ "castHint":["Một người nói","One speaker","한 사람이 말하기","一人发言"],
+ "joinHint":["Nghe nhóm hoặc ghép đôi","Listen or pair up","방송 듣기 또는 연결","听广播或配对"],
  "how": [
-  "Bạn muốn làm gì?",
+  "Chọn cách trò chuyện",
   "Choose a mode",
   "모드 선택",
   "选择模式"
@@ -91,13 +95,13 @@ const strings={
   "双人房间"
  ],
  "cast": [
-  "Quản lý phát nhóm",
+  "Phát cho nhóm",
   "Broadcast to team",
   "관리자 방송",
   "主管广播"
  ],
  "join": [
-  "Tìm phòng gần đây",
+  "Tìm phòng",
   "Join nearby",
   "주변 방 찾기",
   "附近房间"
@@ -355,6 +359,8 @@ $('removeModel').onclick=()=>{
 };
 $('cancelSetup').onclick=()=>{cancelPreparation();set('packProgress',t('stopped'));refreshModels()};
 function readiness(){
+  const ready=[...packStatus.values()].filter(x=>x==='✓').length;
+  set('modelCount',packStatus.size?ready+'/12':'');
   set('voiceList','');
   $('micCheck').hidden=!window.OneVoice;
   for(const [src,name] of Object.entries(langs)){
@@ -488,11 +494,13 @@ function display(){
   Object.keys(langs).forEach(k=>{if(k!==lang)option('dst',k,langs[k])});
   if(old&&old!==lang)$('dst').value=old;
   t('groups').split(',').forEach((s,i)=>option('group',i,s));if(g)$('group').value=g;
-  set('to',langs[lang]+' →');set('leave',t('leave'));phrases();workPicker();
+  set('to',langs[lang]);set('leave',t('leave'));phrases();workPicker();
+  document.body.classList.toggle('active',!!role);
   $('modes').hidden=!!role;$('leave').hidden=!role;
   $('connection').hidden=!role||role==='local';
   $('workspace').hidden=!role||role==='join';
   $('target').hidden=role!=='local';
+  $('audioBar').hidden=role==='cast';
   $('compose').hidden=role==='listen';$('lang').disabled=!!role&&role!=='local';
   set('send',t(role==='local'?'translate':'sendBtn'));talkKeys();
   statusLine(channel?channel.state():{count:0});
@@ -519,7 +527,7 @@ function makeChannel(){
 }
 function begin(mode){
   cancelPreparation();post('quiet');
-  role=mode;$('guide').open=false;
+  role=mode;$('guide').open=false;window.scrollTo(0,0);
   if(role==='pair'||role==='cast'){
     const n=crypto.getRandomValues(new Uint16Array(1))[0]%10000;
     room='OV1-'+(role==='pair'?'P':'C')+'-'+String(n).padStart(4,'0');
@@ -576,7 +584,7 @@ function present(p,dst){
   card.append(title,source,out);$('conversation').prepend(card);
   const old=$('conversation').children[10];if(old){clearTimeout((jobs.get(old.dataset.id)||{}).timer);jobs.delete(old.dataset.id);old.remove()}
   card.dataset.id=id;card.tabIndex=-1;
-  $('conversation').scrollTop=0;
+  $('conversation').scrollTop=0;updatePrevious();
   jobs.set(id,{card,out,dst,src:p.src,input:p.text,auto:$('auto').checked,
                retention:$('keepHistory').checked?options.version():null});
   const work=p.index<0&&p.src!==dst?WorkCards.translate(p.text,p.src,dst):null;
@@ -714,6 +722,11 @@ function talkKeys(){
   for(const [id,code] of [['mic',lang],['micOther',$('dst').value]]){
     const current=!!recording&&recording.key===id;
     set(id,(current?t('stopMic'):t('say'))+' · '+langs[code]);
+    const ns='http://www.w3.org/2000/svg';
+    const icon=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+    icon.setAttribute('aria-hidden','true');icon.setAttribute('viewBox','0 0 24 24');
+    path.setAttribute('d',current?'M5 5h14v14H5Z':'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10a7 7 0 0 0 14 0m-7 7v5m-4 0h8');
+    icon.appendChild(path);$(id).insertBefore(icon,$(id).firstChild);
     $(id).setAttribute('aria-pressed',String(current));
     $(id).disabled=!!recording&&(!current||recording.finishing);
   }
@@ -774,7 +787,7 @@ function cancelTurn(){
   post('quiet');latest=0;
   if(listening){post('cancel');stopListening()}
   for(const job of jobs.values()){clearTimeout(job.timer);job.card.remove()}
-  jobs.clear();
+  jobs.clear();updatePrevious();
 }
 $('dst').onchange=()=>{cancelTurn();talkKeys()};
 function language(k){

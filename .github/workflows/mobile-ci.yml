@@ -84,4 +84,7 @@ jobs:
         run: pod install --repo-update
       - name: Build for iOS simulator
         working-directory: mobile/ios
-        run: xcodebuild -workspace OneVoice.xcworkspace -scheme OneVoice -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+        run: xcodebuild -workspace OneVoice.xcworkspace -scheme OneVoice -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/OneVoiceDerived" CODE_SIGNING_ALLOWED=NO build
+      - name: Launch on iPhone simulator and verify the native bridge
+        timeout-minutes: 8
+        run: bash mobile/ios/smoke.sh

@@ -19,12 +19,30 @@ const {resolve}=require('node:path');
    assert.notEqual(focused.outline,'none',`${lang}: keyboard focus is not visible`);
    await page.evaluate(()=>{
     const lum=s=>{const v=s.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
-    for(const el of document.querySelectorAll('button.go,.grid button[data-mode="cast"]')){
+    for(const el of document.querySelectorAll('button.go,.grid button,#mic,#micOther')){
      const cs=getComputedStyle(el),bg=cs.backgroundColor,fg=cs.color;
      const contrast=(Math.max(lum(bg),lum(fg))+.05)/(Math.min(lum(bg),lum(fg))+.05);
      if(contrast<4.5)throw Error(`Button contrast ${contrast.toFixed(2)}:1`);
     }
    });
+  }
+  for(const width of [320,360,390,412,768]){
+   await page.setViewportSize({width,height:740});
+   for(const language of ['vi','en','ko','zh']){
+    await page.selectOption('#lang',language);
+    await page.evaluate(()=>{
+      if(document.querySelector('.grid').getBoundingClientRect().bottom>innerHeight)
+        throw Error('Modes require scrolling');
+      begin('local');
+      for(const id of ['mic','micOther','swap','send','leave','phraseSearch']){
+        if($(id).getBoundingClientRect().height<44)throw Error('Small control '+id);
+      }
+      if(!$('previous').hidden)throw Error('Empty history');
+      for(let i=0;i<2;i++){$('phrases').children[i].click();$('send').click()}
+      if($('previous').hidden||document.documentElement.scrollWidth>innerWidth)throw Error('Conversation layout');
+      leave();
+    });
+   }
   }
   console.log('PASS narrow layout, 200% text, keyboard focus and primary button contrast in vi/en/zh/ko');
  }finally{await browser.close()}

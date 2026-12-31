@@ -1,5 +1,6 @@
 'use strict';
 // Retention is opt-in, volatile, limited to this process and never records a room.
+function updatePrevious(){$('previous').hidden=role!=='local'||$('conversation').children.length<2}
 function conversationOptions(){
   const ttl=15*60*1000,items=[];
   let timer,version=0;
@@ -59,7 +60,7 @@ function conversationOptions(){
   };
   function refresh(){
     $('preferences').hidden=role!=='local';
-    $('previous').hidden=role!=='local';
+    updatePrevious();
     $('speechOptions').hidden=!window.OneVoice;
     $('conversation').classList.toggle('facing',role==='local'&&$('face').checked);
     prune();

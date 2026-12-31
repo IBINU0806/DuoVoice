@@ -4,20 +4,25 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; frame-src 'none'; connect-src 'none'; base-uri 'none'">
 <title>OneVoice</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><div class="line"><strong><i>❙❚❙</i> OneVoice</strong><select aria-label="Language" id="lang"></select></div>
-<div class="line"><span id="room"></span><button id="leave" hidden></button></div></header>
+<header><div class="line"><button id="leave" hidden></button><strong><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 10v4m5-9v14M12 2v20M17 6v12m5-9v6"/></svg>OneVoice</strong><select aria-label="Language" id="lang"></select></div>
+<div id="room" role="status"></div></header>
 <main>
 <div id="notice" role="status"></div>
 <section id="modes"><h1 data-t="how"></h1>
-<details id="guide" open>
+<div class="grid">
+<button data-mode="local"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM9 8h6l-2-2m2 7H9l2 2m0 4h2"/></svg><span data-t="local"></span><small data-t="localHint"></small></button>
+<button data-mode="pair"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h11v9H7l-4 3V4ZM17 8h4v12l-4-3h-7"/></svg><span data-t="pair"></span><small data-t="pairHint"></small></button>
+<button data-mode="cast"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h5l11-5v17L9 15H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2ZM9 8v7m-4 0 2 6h4l-2-6"/></svg><span data-t="cast"></span><small data-t="castHint"></small></button>
+<button data-mode="join"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14M8 8a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8M10 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg><span data-t="join"></span><small data-t="joinHint"></small></button>
+</div>
+<p data-t="near"></p>
+<details id="guide">
 <summary data-t="firstRun"></summary>
 <p data-t="guideText"></p>
 <button id="setupLink" data-t="readyTitle"></button>
 </details>
-<div class="grid"><button data-mode="local"><b>⇄</b><span data-t="local"></span></button><button data-mode="pair"><b>1 : 1</b><span data-t="pair"></span></button><button data-mode="cast"><b>1 → N</b><span data-t="cast"></span></button><button data-mode="join"><b>＋</b><span data-t="join"></span></button></div>
-<p data-t="near"></p>
 <details id="readiness">
-<summary data-t="readyTitle"></summary>
+<summary><span data-t="readyTitle"></span> <span id="modelCount"></span></summary>
 <p data-t="readyInfo"></p><p data-t="sizeHint"></p>
 <label for="pairChoice" data-t="pairChoice"></label>
 <select id="pairChoice"></select>
@@ -38,7 +43,7 @@
 <section id="connection" hidden><div id="devices"></div>
 <div id="verify" hidden><b data-t="check"></b><h1 id="code"></h1><div class="line"><button id="no" data-t="no"></button><button id="yes" data-t="yes" class="go"></button></div></div></section>
 <section id="workspace" hidden>
-<div class="line"><label><input type="checkbox" id="auto" checked> <span data-t="read"></span></label><button id="quiet" data-t="quiet"></button></div>
+<div class="line" id="audioBar"><label><input type="checkbox" id="auto" checked> <span data-t="read"></span></label><button id="quiet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4Z"/></svg><span data-t="quiet"></span></button></div>
 <details id="preferences">
 <summary data-t="preferences"></summary>
 <label for="face"><input id="face" type="checkbox"> <span data-t="face"></span></label>
@@ -59,7 +64,7 @@
 <button id="reportIssue" data-t="reportIssue"></button>
 <p data-t="issueNote"></p>
 </details>
-<button id="previous" data-t="previous"></button>
+<button hidden id="previous" data-t="previous"></button>
 <div id="conversation" aria-live="polite"></div>
 <section id="dispatch" hidden>
   <b id="lastSent"></b>
@@ -70,7 +75,7 @@
 <button id="again" hidden data-t="again"></button>
 <button id="ack" class="go" hidden data-t="ack"></button>
 <div id="compose">
-<div class="line" id="target"><label for="dst" id="to"></label><button id="swap">⇄</button><select id="dst"></select></div>
+<div class="line" id="target"><label for="dst" id="to"></label><button id="swap"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h18l-5-5m5 13H3l5 5"/></svg></button><select id="dst"></select></div>
 <details id="builder"><summary data-t="buildWork"></summary>
 <label for="pattern" data-t="patternName"></label><select id="pattern"></select>
 <div class="numbers">
@@ -80,7 +85,7 @@
 <p id="patternPreview" role="status"></p>
 <button id="insertPattern" data-t="insertPattern"></button>
 </details>
-<label id="draftLabel" for="draft" data-t="draftLabel"></label><textarea autocomplete="off" spellcheck="false" autocorrect="off" maxlength="420" rows="2" id="draft"></textarea>
+<label class="sr" id="draftLabel" for="draft" data-t="draftLabel"></label><textarea autocomplete="off" spellcheck="false" autocorrect="off" maxlength="420" rows="2" id="draft"></textarea>
 <div id="talkKeys">
   <button id="mic"></button><button id="micOther" hidden></button>
 </div>

@@ -1,49 +1,63 @@
 *{box-sizing:border-box}body{margin:0;background:#eff4f6;color:#0f293e;font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
 button,select,textarea,summary{touch-action:manipulation} :focus-visible{outline:3px solid #b34800;outline-offset:3px} :focus:not(:focus-visible){outline:none}
-header{background:#10324a;color:white;padding:15px max(16px,calc((100vw - 600px)/2));position:sticky;top:0;z-index:2}
-strong{font-size:21px;letter-spacing:-.6px}i{color:#5be7bc;font-style:normal}
+header{background:#10324a;color:white;padding:10px 16px;padding-inline:max(16px,calc((100vw - 600px)/2));position:sticky;top:0;z-index:2}
+strong{display:flex;align-items:center;font-size:21px;letter-spacing:-.6px}
+svg{display:inline-block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;vertical-align:middle}
+strong svg{color:#5be7bc;margin-right:9px;stroke-width:3;width:26px;height:26px}
+.active strong{display:none}
+#leave::before{content:"‹";font-size:26px;font-weight:400;line-height:1;vertical-align:-1px;margin-right:9px}
+#lang:disabled{opacity:1;color:#c8e3f4;-webkit-text-fill-color:#c8e3f4}
+#leave,#lang{font-size:16px}
+#room:not(:empty){padding:6px 0 2px;font-size:14px;color:#d5f8f1}
 main{max-width:634px;padding:14px 16px 38px;margin:auto}
 h1{font-size:24px;line-height:1.25;margin:6px 0 18px;letter-spacing:-.6px}h2{font-size:17px}
 .line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 button,select,textarea{font:inherit;background:white;color:#113349;border:1px solid #9aafbb;border-radius:13px;padding:10px 13px;min-height:48px;max-width:100%}
 button{cursor:pointer;font-weight:650}button:disabled{opacity:.68}button:active{background:#c9eae2}
 button.go,.grid button[data-mode=cast]{background:#005747;color:white;border-color:#005747}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.grid button{text-align:left;padding:18px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:135px;font-size:17px}
-.grid b{font-size:23px}.grid button[data-mode=join]{background:#163d5b;color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:11px}
+.grid button{display:flex;align-items:flex-start;flex-direction:column;text-align:left;padding:16px 14px;border-radius:18px;border-color:#c0d3dd;box-shadow:0 2px 4px #0f293e08}
+.grid span{font-size:17px;line-height:1.32;letter-spacing:-.25px}
+.grid svg{width:40px;height:40px;padding:7px;background:#d9f5ec;color:#006254;border-radius:13px;margin-bottom:16px}
+.grid small{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:#415c6d;font-weight:450}
+.grid button[data-mode=join]{background:#163d5b;color:white;border-color:#163d5b}
+.grid [data-mode=pair] svg{color:#1d4b75;background:#e0eefb}
+.grid [data-mode=cast] svg,.grid [data-mode=join] svg{color:white;background:#ffffff24}
+.grid [data-mode=cast] small,.grid [data-mode=join] small{color:#e3f7f7}
+.grid button:active{transform:translateY(1px);box-shadow:none}
+#guide,#readiness{border:1px solid #ccdae2;border-radius:14px;padding:0 14px;background:white;color:#13364a;margin:10px 0}
+#guide[open],#readiness[open]{padding-bottom:14px}
+#guide summary,#readiness summary{font-size:16px;font-weight:650;cursor:pointer;padding:13px 0;min-height:50px}
+#modelCount:not(:empty){float:right;color:#006254}
+#guide p,#readiness p{margin:2px 0 10px}
 p,details{font-size:14px;color:#354f60}#warn{border-top:1px solid #a9bdc8;padding-top:14px}
 #notice:not(:empty){background:#fff3cc;border-radius:10px;padding:11px;margin-bottom:12px;color:#684200}
 #connection:not(:empty) button,#ack{margin-bottom:10px}
 #devices button,#phrases button,textarea,#ack{width:100%}
 #verify,.card{background:white;padding:15px;margin:10px 0;border-radius:15px}
 #code{letter-spacing:.16em;color:#005747}#leave,#lang{background:#214760;color:white;border-color:#4c6679}
-#room:not(:empty){margin-top:8px;font-size:14px}#leave{margin-top:6px}
+
 #quiet,#leave{padding:6px 12px}
 input{accent-color:#006958;width:18px;height:18px;vertical-align:middle}
-#target{margin:14px 0 4px}textarea{resize:vertical;margin:8px 0}#send{flex:1}
+#target{margin:10px 0 4px}textarea{resize:vertical;margin:8px 0}#send{flex:1}
 #phrases button{text-align:left;margin-bottom:6px;font-weight:500}
 #conversation{max-height:46vh;overflow:auto}
 .card{border-left:5px solid #007962}.card p{margin:5px 0}.card b{display:block;font-size:21px;margin-bottom:7px}
 .card small{display:block;color:#354f60}.card button{float:right;margin-left:6px}
-#connection:has(#verify:not([hidden])){position:sticky;top:90px;z-index:1}
-#readiness{background:white;border:1px solid #ccdae2;border-radius:14px;padding:14px;color:#13364a}
-#readiness summary{font-size:16px;font-weight:700;cursor:pointer}
+#connection:has(#verify:not([hidden])){position:sticky;top:124px;z-index:1}
 #prepare,#micCheck,#pairOnly,#pairChoice{width:100%;margin-top:6px}
 #voiceList>div{padding:10px 0;border-bottom:1px solid #d7e3e7}
 #voiceList{margin-bottom:12px}
 #voiceList small{display:block;max-width:100%;font-size:13px}
 .card .attention{color:#593000;font-size:16px;background:#fff2cf;padding:10px;border-radius:8px}
 .card .attention+button{float:none;width:100%;margin-top:8px}
-#guide{border-left:4px solid #006958;padding:8px 12px;margin:0 0 14px;background:white}
-#guide summary{font-weight:700;cursor:pointer;padding:5px}
 #talkKeys,.tools{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
-#talkKeys button{flex:1 1 105px;color:white;background:#005747}
-#talkKeys #micOther{background:#163d5b}
+#talkKeys button{flex:1 1 105px;color:white;background:#005747;min-height:56px;padding:9px 6px}
 #talkKeys button[aria-pressed=true]{background:#922414}
 #turnStatus:not(:empty){padding:8px;font-weight:650}
 .tools button{float:none;margin:0;padding:7px 10px;font-size:14px}
 #readiness{scroll-margin-top:100px}
-#preferences{margin:10px 0;background:white;border-radius:14px;padding:8px 12px}
+#preferences{margin:7px 0;background:white;border-radius:12px;padding:0 12px}
 #preferences summary,#preferences label{display:block;cursor:pointer;padding:10px 0;font-size:16px}
 #preferences summary{font-weight:700}
 #previous{font-size:14px}
@@ -73,3 +87,26 @@ input{accent-color:#006958;width:18px;height:18px;vertical-align:middle}
 #phraseSearch{flex:1;min-width:110px;height:48px;font:inherit;color:#113349;padding:0 12px;border-radius:12px;background:white;border:1px solid #77929e}
 #phraseSearch::placeholder{color:#506778}
 #searchStatus:not(:empty){padding:8px 0}
+.sr{position:absolute;clip:rect(0,0,0,0);clip-path:inset(50%);overflow:hidden;white-space:nowrap;width:1px;height:1px}
+#swap{width:48px;padding:0;border-radius:50%;color:#005747;background:#e2f5ef;border-color:#a1cfc2}
+#dst{flex:1;min-width:96px}
+#to{flex:1;font-weight:600}
+#quiet{font-size:15px;color:#234860;border:0;background:transparent}
+#quiet svg{fill:currentColor;width:15px;height:15px;margin-right:7px}
+#audioBar label{display:flex;align-items:center;min-height:48px}
+#audioBar input{margin:0 9px 0 0}
+#preferences summary{min-height:48px;line-height:24px;padding:12px 0;font-size:15px}
+#preferences summary::after{content:"+";float:right;font-size:21px;font-weight:400}
+#preferences[open] summary::after{content:"−"}
+#previous{margin-top:6px}
+#draft{margin:0;display:block;background:white;padding:13px;min-height:86px;line-height:1.45}
+#talkKeys svg{width:20px;height:20px;margin-right:5px}
+#send{min-height:54px;background:#005747}
+#talkKeys button:not([aria-pressed=true]){background:white;color:#005747;border:1px solid #518d80}
+#talkKeys #micOther:not([aria-pressed=true]){color:#163d5b;background:#fff;border-color:#7994a8}
+#phrases button{border-color:#b7c9d3}
+@media(max-width:350px){
+ .grid button{padding:14px 11px}.grid span{font-size:16px}
+ main{padding-left:12px;padding-right:12px}
+ #to{font-size:14px}
+}
