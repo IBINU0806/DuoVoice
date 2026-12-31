@@ -14,6 +14,16 @@ const WorkCards=(()=>{
     station:['Số trạm','Station ID','작업대 번호','工位号'],
     drawing:['Số bản vẽ','Drawing ID','도면 번호','图纸号'],
     rack:['Số kệ','Shelf ID','선반 번호','货架号'],
+    crew:['Số đội','Crew ID','팀 번호','队号'],
+    sample:['Số mẫu','Sample ID','샘플 번호','样品编号'],
+    people:['Số người','People','인원수','人数'],
+    minutes:['Số phút','Minutes','분','分钟数'],
+    excess:['Số chiếc dư','Extra units','초과 수량','超出件数'],
+    deficit:['Số chiếc thiếu','Missing units','부족 수량','短缺件数'],
+    warehouse:['Số kho','Warehouse ID','창고 번호','仓库号'],
+    zone:['Số khu','Zone ID','구역 번호','区号'],
+    line:['Số chuyền','Line ID','라인 번호','生产线号'],
+    batch:['Số lô','Batch ID','로트 번호','批次号'],
     gate:['Số cổng','Gate ID','출입구 번호','门号']
   };
   const languages=['vi','en','ko','zh'];
@@ -108,6 +118,105 @@ const WorkCards=(()=>{
       en:'Who has drawing number #?',
       ko:'#번 도면을 누가 가지고 있나요?',
       zh:'谁拿着#号图纸？'
+    },
+    progress:{
+      title:['Báo cáo tiến độ','Progress report','진행 상황 보고','汇报进度'],
+      fields:['crew'],
+      vi:'Đội # báo cáo tiến độ cho ai?',
+      en:'Who does crew # report progress to?',
+      ko:'#팀은 누구에게 진행 상황을 보고하나요?',
+      zh:'第#队向谁汇报进度？'
+    },
+    sampleColor:{
+      title:['Màu mẫu thử','Sample color','시험 샘플 색상','样品颜色'],
+      fields:['sample'],
+      vi:'Mẫu thử số # có màu gì?',
+      en:'What color is test sample #?',
+      ko:'#번 시험 샘플은 무슨 색인가요?',
+      zh:'#号测试样品是什么颜色的？'
+    },
+    leaveCount:{
+      title:['Nghỉ phép hôm qua','Yesterday’s leave','어제 휴가 인원','昨日请假人数'],
+      fields:['people'],
+      vi:'Hôm qua có # người nghỉ phép.',
+      en:'People on leave yesterday: #.',
+      ko:'어제 #명이 휴가를 냈습니다.',
+      zh:'昨天有#个人请假。',
+      aliases:{en:['Yesterday # people were on leave.']}
+    },
+    shuttle:{
+      title:['Xe đưa đón trễ','Shuttle delay','통근 버스 지연','班车晚点'],
+      fields:['minutes'],
+      vi:'Xe đưa đón đến muộn # phút.',
+      en:'Shuttle arrival delay in minutes: #.',
+      ko:'통근 버스가 #분 늦게 도착했습니다.',
+      zh:'班车晚到了#分钟。',
+      aliases:{en:['The shuttle arrived # minutes late.']}
+    },
+    surplus:{
+      title:['Vượt kế hoạch','Above plan','계획 초과','超出计划'],
+      fields:['excess'],
+      vi:'Số lượng thực tế nhiều hơn kế hoạch # chiếc.',
+      en:'Actual quantity above plan, in units: #.',
+      ko:'실제 수량이 계획보다 #개 많습니다.',
+      zh:'实际数量比计划多#件。',
+      aliases:{en:['The actual quantity exceeds the plan by # units.']}
+    },
+    shortage:{
+      title:['Thiếu so với kế hoạch','Below plan','계획 미달','低于计划'],
+      fields:['deficit'],
+      vi:'Số lượng thực tế ít hơn kế hoạch # chiếc.',
+      en:'Actual quantity below plan, in units: #.',
+      ko:'실제 수량이 계획보다 #개 적습니다.',
+      zh:'实际数量比计划少#件。'
+    },
+    warehouse:{
+      title:['Lô hàng từ hôm qua','Stored since yesterday','어제 입고된 화물','昨日已入库'],
+      fields:['warehouse'],
+      vi:'Lô hàng đã ở kho # từ hôm qua.',
+      en:'The shipment has been in warehouse # since yesterday.',
+      ko:'화물이 어제부터 #번 창고에 있습니다.',
+      zh:'这批货从昨天起就在#号仓库。'
+    },
+    survey:{
+      title:['Vị trí đội khảo sát','Survey team location','측량팀 위치','测量队位置'],
+      fields:['zone'],
+      vi:'Đội khảo sát đang ở khu #.',
+      en:'The survey team is in zone #.',
+      ko:'측량팀은 #구역에 있습니다.',
+      zh:'测量队在#区。'
+    },
+    inspection:{
+      title:['Lô chờ kiểm tra','Batch awaiting inspection','검사 대기 로트','待检批次'],
+      fields:['batch'],
+      vi:'Lô số # đang chờ kiểm tra.',
+      en:'Batch # is awaiting inspection.',
+      ko:'#번 로트는 검사 대기 중입니다.',
+      zh:'第#批货正在等待检验。'
+    },
+    transfer:{
+      title:['Bàn giao chuyền','Line handover','라인 인계','生产线交接'],
+      fields:['line','crew'],
+      vi:'Chuyền số # đã bàn giao cho đội #.',
+      en:'Line # has been handed over to crew #.',
+      ko:'#번 라인을 #팀에 인계했습니다.',
+      zh:'#号生产线已交给第#队。'
+    },
+    packing:{
+      title:['Quy cách đóng thùng','Carton contents','상자 포장 수량','装箱数量'],
+      fields:['carton','count'],
+      vi:'Thùng số # chứa # sản phẩm.',
+      en:'Carton # contains this many items: #.',
+      ko:'#번 상자에는 제품이 #개 들어 있습니다.',
+      zh:'#号箱内有#件产品。'
+    },
+    samples:{
+      title:['Mẫu từ lô hàng','Batch samples','로트 샘플 수량','批次取样数'],
+      fields:['batch','count'],
+      vi:'Lô số # đã lấy # mẫu.',
+      en:'Batch #, samples taken: #.',
+      ko:'#번 로트에서 샘플을 #개 채취했습니다.',
+      zh:'第#批货已取样#件。'
     },
     pending:{
       title:['Bản vẽ chờ duyệt','Unapproved drawing','미승인 도면','待审批图纸'],

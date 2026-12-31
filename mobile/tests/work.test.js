@@ -3,6 +3,24 @@ const assert=require('node:assert/strict');
 const {render,translate,patterns}=require('../web/work');
 const codes=['vi','en','ko','zh'];
 let checked=0;
+assert.equal(Object.keys(patterns).length,24);
+const {fields}=require('../web/work');
+for(const pattern of Object.values(patterns)){
+  assert.equal(pattern.title.length,4);
+  for(const f of pattern.fields)assert(fields[f].length===4&&fields[f].every(Boolean));
+  for(const code of codes){
+    for(const template of [pattern[code],...((pattern.aliases||{})[code]||[])]){
+      assert.equal(template.split('#').length-1,pattern.fields.length);
+    }
+  }
+}
+assert.equal(translate('实际数量比计划多007件。','zh','vi'),'Số lượng thực tế nhiều hơn kế hoạch 007 chiếc.');
+assert.equal(translate('实际数量比计划少007件。','zh','vi'),'Số lượng thực tế ít hơn kế hoạch 007 chiếc.');
+assert.equal(translate('Chuyền số 03 đã bàn giao cho đội 7.','vi','ko'),'03번 라인을 7팀에 인계했습니다.');
+assert.equal(translate('Số lượng thực tế không ít hơn kế hoạch 3 chiếc.','vi','en'),null);
+assert.equal(translate('The shuttle arrived 2.5 minutes late.','en','vi'),null);
+assert.equal(translate('第3队向谁汇报进度？','zh','en'),'Who does crew 3 report progress to?');
+assert.equal(translate('어제 5명이 휴가를 냈습니다.','ko','vi'),'Hôm qua có 5 người nghỉ phép.');
 for(const [key,p] of Object.entries(patterns)){
   for(const args of [['0','1'],['0003','020'],['123456','987654']]){
     for(const src of codes){
