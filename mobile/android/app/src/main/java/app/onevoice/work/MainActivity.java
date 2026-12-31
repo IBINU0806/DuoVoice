@@ -29,7 +29,8 @@ public final class MainActivity extends Activity {
     private WebView page;
     private TextToSpeech voice;
     private SpeechRecognizer mic;
-    private boolean ready, active, busy;
+    private volatile boolean ready, voiceInitialized;
+    private boolean active, busy;
     private int generation, limit;
     private volatile int audioTicket;
     private boolean testing,background;
@@ -109,7 +110,7 @@ public final class MainActivity extends Activity {
                 if(s.length()<8192) runOnUiThread(()->handle(s));
             }
         },"OneVoice");
-        voice = new TextToSpeech(this,status->ready=status==TextToSpeech.SUCCESS);
+        voice = new TextToSpeech(this,status->{ready=status==TextToSpeech.SUCCESS;voiceInitialized=true;});
         voice.setOnUtteranceProgressListener(new UtteranceProgressListener(){
             private void notifyState(boolean started,boolean failed){
                 runOnUiThread(()->{
@@ -276,6 +277,7 @@ public final class MainActivity extends Activity {
                     voice.setSpeechRate("slow".equals(m.optString("rate"))?0.72f:1f);
                     if(voice.speak(v,TextToSpeech.QUEUE_FLUSH,null,UUID.randomUUID().toString())==TextToSpeech.ERROR)error("voice");
                     break;
+                case "audioStatus":audioStatus(id);break;
                 case "quiet":voice.stop();break;
                 case "copy":
                     android.content.ClipboardManager clipboard=getSystemService(android.content.ClipboardManager.class);
@@ -343,14 +345,32 @@ public final class MainActivity extends Activity {
             }
         }catch(Exception e){error("failed");}
     }
+    private static boolean usable(Voice candidate){
+        return candidate!=null&&!candidate.isNetworkConnectionRequired()
+            &&(candidate.getFeatures()==null||
+                !candidate.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED));
+    }
+    private void audioStatus(String id){
+        try{
+            if(!voiceInitialized){event("audioStatus",id,"");return;}
+            Set<String> codes=new TreeSet<>();
+            Set<Voice> voices=ready?voice.getVoices():null;
+            if(voices!=null)for(Voice v:voices)if(usable(v)){
+                String code=v.getLocale().getLanguage();
+                if(Arrays.asList("vi","en","ko","zh").contains(code))codes.add(code);
+            }
+            boolean engine=Build.VERSION.SDK_INT>=31&&SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
+            event("audioStatus",id,new JSONObject().put("voices",new JSONArray(codes)).put("engine",engine).toString());
+        }catch(Exception unavailable){event("audioStatus",id,"");}
+    }
     private boolean offlineVoice(Locale locale){
         int availability=voice.setLanguage(locale);
         Voice current=voice.getVoice();
-        if(availability>=0&&current!=null&&!current.isNetworkConnectionRequired()
+        if(availability>=0&&usable(current)
                 &&current.getLocale().getLanguage().equals(locale.getLanguage()))return true;
         Set<Voice> installed=voice.getVoices();
         if(installed!=null)for(Voice candidate:installed){
-            if(!candidate.isNetworkConnectionRequired()
+            if(usable(candidate)
                 &&candidate.getLocale().getLanguage().equals(locale.getLanguage())
                 &&voice.setVoice(candidate)==TextToSpeech.SUCCESS)return true;
         }

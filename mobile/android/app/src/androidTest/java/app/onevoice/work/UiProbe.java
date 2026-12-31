@@ -198,6 +198,9 @@ final class UiProbe {
             p.js("$('pairChoice').value='ko-zh';$('pairOnly').click()");
             p.until("!$('prepare').disabled && $('notice').textContent.includes('2/2')",12000);
             report.put("pairOnly",true);
+            p.js("$('deviceCheck').click()");
+            p.until("!$('deviceCheck').disabled && $('deviceStatus').innerText.includes(t('audioNote'))",10000);
+            report.put("audioCheck",p.js("$('deviceStatus').textContent"));
             p.js("$('micCheck').click()");
             p.until("!$('micCheck').disabled",16000);
             report.put("mic",p.js("$('micStatus').textContent"));

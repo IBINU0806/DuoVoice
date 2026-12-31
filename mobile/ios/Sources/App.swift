@@ -141,6 +141,16 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
             if captureRequest == nil { stopMic(); emit("cancelled"); return }
             finishMic()
         case "cancel": stopMic()
+        case "audioStatus":
+            let locales = ["vi-VN","en-US","ko-KR","zh-CN"]
+            let voices = locales.filter { AVSpeechSynthesisVoice(language: $0) != nil }
+            let supported = locales.filter {
+                SFSpeechRecognizer(locale: Locale(identifier: $0))?.supportsOnDeviceRecognition == true
+            }
+            let state: [String:Any] = ["voices": voices.map { String($0.prefix(2)) },
+                "engine": !supported.isEmpty, "recognition": supported.map { String($0.prefix(2)) }]
+            let data = try? JSONSerialization.data(withJSONObject: state)
+            emit("audioStatus", id, data.flatMap { String(data: $0, encoding: .utf8) } ?? "")
         case "models":
             let stored = ModelManager.modelManager().downloadedTranslateModels
             let installed = ["vi","ko","zh"].filter { code in

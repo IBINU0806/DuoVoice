@@ -2,6 +2,14 @@
 const langs={vi:'Tiếng Việt',en:'English',ko:'한국어',zh:'简体中文'};
 const locales={vi:'vi-VN',en:'en-US',ko:'ko-KR',zh:'zh-CN'};
 const strings={
+ "checkAudio":["Kiểm tra giọng trên máy","Check device speech","기기 음성 확인","检查设备语音"],
+ "voiceFound":["Có giọng đọc","Voices found","사용 가능한 음성","检测到语音"],
+ "voiceNone":["Chưa tìm thấy giọng đọc","No voices found","사용 가능한 음성 없음","未找到语音"],
+ "asrOff":["Chưa có nhận dạng ngoại tuyến. Hãy gõ hoặc chọn câu.","No on-device recognition. Type or pick a phrase.","오프라인 음성 인식이 없습니다. 직접 입력하거나 예문을 고르세요.","无法离线识别，请输入文字或选择短语。"],
+ "asrTest":["Có dịch vụ nhận dạng. Thử từng ngôn ngữ bằng nút Nói.","Speech service found. Test each language with Speak.","음성 인식 서비스가 있습니다. 말하기로 언어별로 확인하세요.","检测到识别服务，请用说话按钮逐一测试语言。"],
+ "asrLocales":["Hỗ trợ nhận dạng trên máy","On-device recognition support","기기 내 인식 지원","支持设备端识别"],
+ "audioNote":["Hãy ngắt mạng và bấm Nghe để kiểm tra từng giọng. Bước này chưa thử mic.","Disconnect and tap Play to test each voice. Microphone not tested.","인터넷을 끄고 듣기로 각 음성을 확인하세요. 마이크는 아직 확인하지 않았습니다.","请断网后逐一试听。本次尚未测试麦克风。"],
+ "deviceFail":["Chưa kiểm tra được. Hãy thử lại.","Could not check. Try again.","확인할 수 없습니다. 다시 시도하세요.","无法检查，请重试。"],
  "buildWork":["Mẫu điền số","Number templates","번호 입력 예문","数字模板"],
  "patternName":["Tình huống","Situation","상황","场景"],
  "fillNumber":["Nhập từ 1 đến 6 chữ số vào mỗi ô.","Enter 1 to 6 digits per field.","각 칸에 숫자 1~6자리를 입력하세요.","每栏请输入1到6位数字。"],
@@ -327,6 +335,35 @@ let lang='vi', role='', room='', channel=null, listening=false,chosen=-1, counte
 const devices=new Map(), checks=new Map(), jobs=new Map();
 let joinTarget='', retryTimer;
 let packRun=0, micTest=false;
+let audioQuery=0, audioTimer;
+function resetAudioCheck(){
+  clearTimeout(audioTimer);audioQuery++;
+  $('deviceCheck').disabled=false;
+  set('deviceStatus','');
+}
+$('deviceCheck').onclick=()=>{
+  resetAudioCheck();$('deviceCheck').disabled=true;
+  set('deviceStatus',t('networkWait'));
+  const ticket=String(audioQuery);
+  audioTimer=setTimeout(()=>audioResult(ticket,''),8000);
+  post('audioStatus',ticket);
+};
+function audioResult(id,value){
+  if(role||id!==String(audioQuery)||!$('deviceCheck').disabled)return;
+  resetAudioCheck();
+  let state;
+  try{state=JSON.parse(value)}catch(e){}
+  if(!state||!Array.isArray(state.voices)||typeof state.engine!=='boolean'||
+     (state.recognition!==undefined&&!Array.isArray(state.recognition))){
+    set('deviceStatus',t('deviceFail'));return;
+  }
+  const names=list=>Object.keys(langs).filter(k=>list.includes(k)).map(k=>langs[k]).join(', ');
+  const voice=names(state.voices);
+  const recognition=state.recognition?names(state.recognition):'';
+  const lines=[voice?t('voiceFound')+' · '+voice:t('voiceNone'),
+    recognition?t('asrLocales')+' · '+recognition:t(state.engine?'asrTest':'asrOff'),t('audioNote')];
+  set('deviceStatus',lines.join('\n'));
+}
 let micSerial=0,recording=null;
 $('setupLink').onclick=()=>{
   $('guide').open=false;$('readiness').open=true;
@@ -376,7 +413,7 @@ function readiness(){
   }
 }
 function cancelPreparation(){
-  packRun++;
+  resetAudioCheck();packRun++;
   $('cancelSetup').hidden=true;
   $('removePrompt').hidden=true;
   if(!removalPending)removing='';
@@ -688,6 +725,7 @@ function finish(id,value,google){
   }
 }
 function ov(type,id,v){
+  if(type==='audioStatus'){audioResult(id,v);return}
   if(type==='models'){
     if(id===String(modelQuery)&&!role&&!$('prepare').disabled)modelList(v);
     return;

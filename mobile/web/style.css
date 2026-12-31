@@ -110,3 +110,6 @@ input{accent-color:#006958;width:18px;height:18px;vertical-align:middle}
  main{padding-left:12px;padding-right:12px}
  #to{font-size:14px}
 }
+
+#deviceCheck{width:100%;margin-top:10px}
+#deviceStatus:not(:empty){margin:10px 0;padding:12px;background:#e6f4f2;color:#10324a;border-radius:12px;white-space:pre-line;line-height:1.65}
