@@ -49,8 +49,8 @@ def translations(report):
     refs = {(name, r["id"], r["src"], r["dst"]):r
             for name in ("quick120", "test600") for r in rows(name)}
     inputs = {(a,b,c,d):s for a,b,c,d,s in json.loads(
-        (ROOT/"mobile/android/app/build/pilot-input/cases.json").read_text("utf8"))}
-    output = read("offline-latest")["results"]
+        (ROOT/"mobile/android/app/build/pilot-input/cases.json").read_text("utf8")) if a!="holdout"}
+    output = [row for row in read("offline-latest")["results"] if row[0]!="holdout"]
     require(len(inputs)==len(output)==800 and {tuple(r[:4]) for r in output}==set(inputs),
             "Missing or duplicate translation IDs")
     table = []

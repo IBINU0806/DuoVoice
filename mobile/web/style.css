@@ -56,4 +56,11 @@ input{accent-color:#006958;width:18px;height:18px;vertical-align:middle}
 #historyList article{border-bottom:1px solid #9aafbb;padding:10px 0}
 #historyList b{display:block;margin-bottom:8px}
 #suggest{color:#005747;border-color:currentColor}
+#builder{background:#fff;margin:10px 0;padding:0 12px;border:1px solid #b6cbd4;border-radius:12px;color:#113349}
+#builder summary{padding:12px 0;font-size:16px;font-weight:650;cursor:pointer}
+#builder select,#builder button{width:100%;margin:5px 0 12px}
+.numbers{display:flex;gap:10px}
+.numbers label{flex:1;min-width:0}
+.numbers input{width:100%;height:48px;border:1px solid #77929e;border-radius:10px;background:#f7fafb;padding:4px 10px;color:#113349;font-size:20px;display:block;margin:4px 0}
+#patternPreview{font-size:16px;font-weight:600;margin:8px 0;color:#005747}
 [hidden]{display:none!important}

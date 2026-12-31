@@ -2,6 +2,11 @@
 const langs={vi:'Tiếng Việt',en:'English',ko:'한국어',zh:'简体中文'};
 const locales={vi:'vi-VN',en:'en-US',ko:'ko-KR',zh:'zh-CN'};
 const strings={
+ "buildWork":["Mẫu điền số","Number templates","번호 입력 예문","数字模板"],
+ "patternName":["Tình huống","Situation","상황","场景"],
+ "fillNumber":["Nhập từ 1 đến 6 chữ số vào mỗi ô.","Enter 1 to 6 digits per field.","각 칸에 숫자 1~6자리를 입력하세요.","每栏请输入1到6位数字。"],
+ "insertPattern":["Đưa vào câu gốc","Insert into draft","원문에 넣기","填入原文"],
+ "workOrigin":["Mẫu công việc · kiểm tra lại số","Work template · verify numbers","작업 예문 · 숫자 확인","工作模板 · 核对数字"],
  "preferences":["Tùy chọn hội thoại","Conversation options","대화 설정","对话选项"],
  "face":["Xoay bản dịch cho người đối diện","Rotate translation for the other person","상대방 쪽으로 번역문 회전","为对面的人旋转译文"],
  "fontSize":["Cỡ chữ hội thoại","Conversation text size","대화 글자 크기","对话字号"],
@@ -411,6 +416,38 @@ function post(op,id='',value='',extra={}){
 }
 function option(id,k,s){$(id).add(new Option(s,k))}
 function button(s,fn){const b=document.createElement('button');b.textContent=s;b.onclick=fn;return b}
+function workPreview(){
+  const selected=WorkCards.patterns[$('pattern').value];
+  const [a,b]=selected.fields,languageIndex=WorkCards.languages.indexOf(lang);
+  set('numberALabel',WorkCards.fields[a][languageIndex]);
+  $('secondNumber').hidden=!b;
+  set('numberBLabel',b?WorkCards.fields[b][languageIndex]:'');
+  const value=WorkCards.render($('pattern').value,lang,$('numberA').value,$('numberB').value);
+  set('patternPreview',value||t('fillNumber'));
+  $('insertPattern').disabled=!value||listening;
+  return value;
+}
+function clearNumbers(){
+  $('numberA').value='';$('numberB').value='';
+  workPreview();
+}
+function workPicker(){
+  const key=$('pattern').value;
+  set('pattern','');
+  for(const [id,entry] of Object.entries(WorkCards.patterns))
+    option('pattern',id,entry.title[WorkCards.languages.indexOf(lang)]);
+  if(key)$('pattern').value=key;
+  clearNumbers();
+}
+$('pattern').onchange=clearNumbers;
+$('numberA').oninput=$('numberB').oninput=workPreview;
+$('insertPattern').onclick=()=>{
+  const value=workPreview();
+  if(!value||listening)return;
+  hideSuggestion();chosen=-1;$('draft').value=value;
+  $('builder').open=false;clearNumbers();
+  $('draft').scrollIntoView({block:'center'});
+};
 function phrases(){
   const group=Number($('group').value);set('phrases','');
   WORDS.forEach((w,i)=>{
@@ -430,7 +467,7 @@ function display(){
   Object.keys(langs).forEach(k=>{if(k!==lang)option('dst',k,langs[k])});
   if(old&&old!==lang)$('dst').value=old;
   t('groups').split(',').forEach((s,i)=>option('group',i,s));if(g)$('group').value=g;
-  set('to',langs[lang]+' →');set('leave',t('leave'));phrases();
+  set('to',langs[lang]+' →');set('leave',t('leave'));phrases();workPicker();
   $('modes').hidden=!!role;$('leave').hidden=!role;
   $('connection').hidden=!role||role==='local';
   $('workspace').hidden=!role||role==='join';
@@ -464,7 +501,7 @@ function begin(mode){
 }
 function leave(){
   cancelPreparation();
-  $('preferences').open=false;post('stop');channel=null;role='';stopListening();room='';listening=false;chosen=-1;latest=0;
+  $('preferences').open=false;$('builder').open=false;post('stop');channel=null;role='';stopListening();room='';listening=false;chosen=-1;latest=0;
   devices.clear();checks.clear();for(const job of jobs.values())clearTimeout(job.timer);jobs.clear();
   $('draft').value='';$('verify').hidden=true;$('ack').hidden=true;
   for(const k of ['notice','conversation','devices','code'])set(k,'');
@@ -497,7 +534,10 @@ function present(p,dst){
   $('conversation').scrollTop=0;
   jobs.set(id,{card,out,dst,src:p.src,input:p.text,auto:$('auto').checked,
                retention:$('keepHistory').checked?options.version():null});
-  const preset=p.index>=0?WORDS[p.index][dst]:workTranslation(p.text,p.src,dst,WORDS);
+  const work=p.index<0&&p.src!==dst?WorkCards.translate(p.text,p.src,dst):null;
+  const preset=p.index>=0?WORDS[p.index][dst]:work||workTranslation(p.text,p.src,dst,WORDS);
+  card.dataset.origin=p.src===dst?'source':work?'work':preset?'preset':'model';
+  if(work)title.textContent+=' · '+t('workOrigin');
   window.scrollTo(0,0);
   if(p.src===dst)finish(id,p.text,false);
   else if(preset)finish(id,preset,false);
@@ -634,7 +674,7 @@ function talkKeys(){
   }
   $('cancelMic').hidden=!listening;
   $('send').disabled=listening;$('draft').readOnly=listening;
-  $('phrases').hidden=listening;
+  $('phrases').hidden=listening;$('builder').hidden=listening;workPreview();
 }
 function hideSuggestion(){$('suggest').hidden=true;$('suggest').onclick=null}
 function stopListening(){

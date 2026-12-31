@@ -13,6 +13,18 @@ for tag in ("quick120","test600"):
         for row in csv.DictReader(src):
             rows.append([tag,row["id"],row["src"],row["dst"],row["original"]])
 assert len(rows)==720
+with (ROOT / "mobile/data/holdout-v1.csv").open(encoding="utf-8-sig",newline="") as src:
+    holdout = list(csv.DictReader(src))
+codes = ("vi","en","ko","zh")
+if len(holdout)!=24 or len({r["id"] for r in holdout})!=24 or not all(
+        sum(r["source"]==code for r in holdout)==6 for code in codes):
+    raise ValueError("Expected 24 unique holdout IDs, 6 per source")
+for r in holdout:
+    if not all(r[code].strip() for code in codes):
+        raise ValueError("Incomplete holdout row")
+    for dst in codes:
+        if r["source"]!=dst:
+            rows.append(["holdout",r["id"],r["source"],dst,r[r["source"]]])
 for model in ("tiny","base"):
     path = LOCAL / (model+".json")
     if not path.exists():

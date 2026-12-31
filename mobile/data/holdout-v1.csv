@@ -1,0 +1,25 @@
+﻿id,scene,source,vi,en,ko,zh,critical,review
+H01,dispatch,en,"Send the two empty carts to the north entrance.","Send the two empty carts to the north entrance.","빈 카트 두 대를 북쪽 입구로 보내 주세요.","请把两辆空车送到北入口。","Giữ số lượng 2 và hướng bắc.",draft
+H02,inventory,en,"Only the blue labels remain in drawer C.","Chỉ còn nhãn màu xanh trong ngăn kéo C.","C 서랍에는 파란 라벨만 남아 있어요.","C抽屉里只剩蓝色标签。","Giữ ý chỉ còn và vị trí ngăn C.",draft
+H03,location,en,"The spare gloves are beside the wash station.","Găng tay dự phòng ở cạnh bồn rửa.","여분 장갑은 세척대 옆에 있어요.","备用手套在清洗台旁边。","Giữ vị trí cạnh trạm rửa.",draft
+H04,quantity,en,"We counted 14 labels, not 40.","Chúng tôi đếm được 14 nhãn, không phải 40.","라벨은 40개가 아니라 14개로 셌어요.","我们数到的是14张标签，不是40张。","Phân biệt 14 với 40, giữ phủ định.",draft
+H05,time,en,"Please leave the folder here until 2:15.","Vui lòng để tập hồ sơ ở đây đến 2 giờ 15.","폴더를 여기 2시 15분까지 두어 주세요.","请把文件夹留在这里，直到2点15分。","Giữ hạn thời gian 2:15.",draft
+H06,uncertainty,en,"Could the delivery be after lunch, or am I mistaken?","Có phải hàng sẽ đến sau bữa trưa, hay tôi nhớ nhầm?","배송이 점심 이후일까요, 아니면 제가 잘못 알고 있나요?","货会在午饭后到吗，还是我记错了？","Giữ câu hỏi chưa chắc chắn, không khẳng định lịch.",draft
+H07,location,vi,"Để phiếu kiểm đếm ở kệ thấp, phía trong.","Leave the count sheet on the lower shelf, toward the back.","수량 확인표를 낮은 선반 안쪽에 놓아 주세요.","把清点单放在低层架子靠里的位置。","Giữ cả kệ thấp và phía trong.",draft
+H08,quantity,vi,"Tách 6 bộ nhãn khỏi 9 bộ bìa.","Separate 6 label sets from 9 cover sets.","라벨 세트 6개와 표지 세트 9개를 분리해 주세요.","把6套标签和9套封面分开。","Giữ đúng hai số và phân biệt hai nhóm.",draft
+H09,negation,vi,"Đừng ghi mã X7 vào phiếu này.","Do not write code X7 on this form.","이 양식에 X7 코드를 적지 마세요.","不要在这张表上填写X7代码。","Giữ phủ định và mã X7.",draft
+H10,date,vi,"Lịch kiểm kê chuyển sang ngày 6 tháng 11.","The inventory schedule moves to November 6.","재고 조사 일정이 11월 6일로 변경돼요.","盘点安排改到11月6日。","Giữ ngày 6 tháng 11 và ý đổi lịch.",draft
+H11,sequence,vi,"Sau khi cân xong, ghi khối lượng rồi dán nhãn.","After weighing, record the mass, then attach the label.","무게를 잰 뒤 중량을 기록하고 라벨을 붙이세요.","称重后先记录重量，再贴标签。","Giữ thứ tự cân, ghi nhận rồi dán.",draft
+H12,uncertainty,vi,"Có vẻ thùng giấy hơi lệch, bạn thấy vậy không?","The carton seems slightly crooked. Do you see it that way?","상자가 약간 기울어진 것 같은데, 그렇게 보이나요?","纸箱好像有点歪，你也这么觉得吗？","Giữ sắc thái có vẻ và câu hỏi xác nhận.",draft
+H13,quantity,ko,"상자 세 개를 옆 선반으로 옮겨 주세요.","Please move three boxes to the side shelf.","상자 세 개를 옆 선반으로 옮겨 주세요.","请把三个箱子移到旁边的架子上。","Giữ số lượng 3 và kệ bên cạnh.",draft
+H14,time,ko,"점검은 10시 20분쯤 끝날 거예요.","The check should finish around 10:20.","점검은 10시 20분쯤 끝날 거예요.","检查大约会在10点20分结束。","Giữ thời điểm 10:20 và sắc thái ước lượng.",draft
+H15,negation,ko,"이 통은 오늘 비우지 마세요.","Do not empty this container today.","이 통은 오늘 비우지 마세요.","今天不要清空这个容器。","Giữ phủ định và mốc hôm nay.",draft
+H16,location,ko,"회색 상자는 복도 끝 선반에 있어요.","The gray box is on the shelf at the end of the hallway.","회색 상자는 복도 끝 선반에 있어요.","灰色箱子在走廊尽头的架子上。","Giữ màu xám và vị trí cuối hành lang.",draft
+H17,price,ko,"수리 비용은 38,500원으로 적혀 있어요.","The repair cost is listed as 38,500 won.","수리 비용은 38,500원으로 적혀 있어요.","维修费用标为38,500韩元。","Giữ số tiền và đơn vị won.",draft
+H18,uncertainty,ko,"이 줄은 두 번째 상자인가요, 아니면 제가 잘못 봤나요?","Is this row the second box, or did I read it wrong?","이 줄은 두 번째 상자인가요, 아니면 제가 잘못 봤나요?","这一排是第二个箱子吗，还是我看错了？","Giữ lựa chọn chưa chắc chắn, không tự quyết định số thứ tự.",draft
+H19,date,zh,"请把周四的交接记录放进蓝色文件夹。","Put Thursday's handover notes in the blue folder.","목요일 인수인계 기록을 파란색 폴더에 넣어 주세요.","请把周四的交接记录放进蓝色文件夹。","Giữ thứ Năm và màu xanh.",draft
+H20,quantity,zh,"还有七卷胶带没有登记。","Seven rolls of tape have not been logged yet.","테이프 일곱 롤이 아직 기록되지 않았어요.","还有七卷胶带没有登记。","Giữ số lượng 7 và trạng thái chưa ghi nhận.",draft
+H21,place,zh,"会议改在二楼靠窗的小房间。","The meeting moved to the small room by the window on the second floor.","회의가 2층 창가 쪽 작은 방으로 바뀌었어요.","会议改在二楼靠窗的小房间。","Giữ tầng 2 và phòng nhỏ cạnh cửa sổ.",draft
+H22,negation,zh,"这份清单里没有写负责人的名字。","The person in charge is not named on this checklist.","이 점검표에는 담당자 이름이 적혀 있지 않아요.","这份清单里没有写负责人的名字。","Giữ phủ định rằng không có tên người phụ trách.",draft
+H23,sequence,zh,"先核对架位，再把照片编号发给组里。","First check the shelf location, then send the photo number to the team.","먼저 선반 위치를 확인한 다음 사진 번호를 팀에 보내 주세요.","先核对架位，再把照片编号发给组里。","Giữ thứ tự xác nhận rồi gửi số ảnh.",draft
+H24,uncertainty,zh,"这个标签像是写了B12，也可能是R12。","The label looks like B12, though it might be R12.","라벨에 B12라고 적힌 것 같지만 R12일 수도 있어요.","这个标签像是写了B12，也可能是R12。","Giữ hai mã B12/R12 và tính chưa chắc chắn.",draft

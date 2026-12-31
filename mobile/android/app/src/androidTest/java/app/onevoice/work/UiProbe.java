@@ -42,27 +42,39 @@ final class UiProbe {
         }
         JSONObject counts=new JSONObject();
         report.put("freeText",counts);
+        JSONArray evidence=new JSONArray();
+        report.put("trials",evidence);
         String[] languages={"vi","en","ko","zh"};
         JSONObject warnings=new JSONObject(),memory=new JSONObject(),duration=new JSONObject();
         report.put("alerts",warnings).put("pssKiB",memory).put("batchMs",duration);
         for(String src:languages)for(String dst:languages){
             if(src.equals(dst))continue;
             js("language('"+src+"');$('dst').value='"+dst+"';talkKeys()");
-            int count=0,alerts=0;
+            int count=0,alerts=0,holdout=0;
             long started=SystemClock.elapsedRealtime();
             for(int i=0;i<rows.length();i++){
                 JSONArray r=rows.getJSONArray(i);
-                if(!r.getString(0).equals("test600")||!src.equals(r.getString(2))||!dst.equals(r.getString(3)))continue;
+                String suite=r.getString(0);
+                if(!("test600".equals(suite)||"holdout".equals(suite))||
+                    !src.equals(r.getString(2))||!dst.equals(r.getString(3)))continue;
                 js("$('draft').value="+JSONObject.quote(r.getString(4))+";$('send').click()");
                 until("jobs.size===0 && document.querySelector('.card b').textContent.trim().length>0 && "+
                     "document.querySelector('.card b').textContent!==t('unavailable')",12000);
-                if("true".equals(js("!!document.querySelector('.card:first-child .attention')")))alerts++;
+                JSONArray result=new JSONArray(js("(()=>{const c=document.querySelector('.card');"+
+                    "return [c.dataset.origin,c.querySelector('b').textContent,!!c.querySelector('.attention'),"+
+                    "!!c.querySelector('[data-action=play]'),c.querySelector('p').textContent]})()"));
+                if(!result.getString(4).equals(r.getString(4)))throw new AssertionError("Stale card");
+                if(result.getBoolean(2)==result.getBoolean(3))throw new AssertionError("Wrong review gate");
+                evidence.put(new JSONArray().put(suite).put(r.getString(1)).put(src).put(dst)
+                    .put(result.getString(0)).put(result.getString(1)).put(result.getBoolean(2)));
+                if("holdout".equals(suite)){holdout++;continue;}
+                if(result.getBoolean(2))alerts++;
                 counts.put(src+dst,++count);
                 warnings.put(src+dst,alerts);
             }
             duration.put(src+dst,SystemClock.elapsedRealtime()-started);
             memory.put(src+dst,Debug.getPss());
-            if(count!=50)throw new AssertionError("Expected 50 cases for "+src+dst);
+            if(count!=50||holdout!=6)throw new AssertionError("Expected 50 cases for "+src+dst);
         }
     }
     static void soak(Instrumentation driver,JSONObject report) throws Exception {
@@ -131,6 +143,10 @@ final class UiProbe {
             p.until("!!document.querySelector('.card small:nth-last-child(1)') && document.querySelector('.card b').textContent.trim().length>0",1000);
             p.js("$('draft').value='Thùng số 3 thuộc đơn nào?';$('dst').value='ko';$('send').click()");
             p.until("jobs.size===0",15000);
+            p.until("document.querySelector('.card').dataset.origin==='work' && document.querySelector('.card b').textContent.includes('3번')",3000);
+            report.put("workCard",true);
+            // Exercise the review gate independently of changes to downloaded translation models.
+            p.js("present({src:'vi',text:'Ghi chú hàng số 003',index:-1},'ko');ov('translated',String(counter),'메모')");
             report.put("flagged",p.js("!!document.querySelector('.card .attention')"));
             p.until("!!document.querySelector('.card:first-child .attention') && !document.querySelector('.card:first-child > button:first-child')",1000);
             p.textTrials(report);

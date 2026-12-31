@@ -64,6 +64,15 @@
 <button id="ack" class="go" hidden data-t="ack"></button>
 <div id="compose">
 <div class="line" id="target"><label for="dst" id="to"></label><button id="swap">⇄</button><select id="dst"></select></div>
+<details id="builder"><summary data-t="buildWork"></summary>
+<label for="pattern" data-t="patternName"></label><select id="pattern"></select>
+<div class="numbers">
+<label><span id="numberALabel"></span><input type="text" inputmode="numeric" id="numberA" autocomplete="off"></label>
+<label id="secondNumber"><span id="numberBLabel"></span><input type="text" inputmode="numeric" id="numberB" autocomplete="off"></label>
+</div>
+<p id="patternPreview" role="status"></p>
+<button id="insertPattern" data-t="insertPattern"></button>
+</details>
 <label id="draftLabel" for="draft" data-t="draftLabel"></label><textarea autocomplete="off" spellcheck="false" autocorrect="off" maxlength="420" rows="2" id="draft"></textarea>
 <div id="talkKeys">
   <button id="mic"></button><button id="micOther" hidden></button>
@@ -76,4 +85,4 @@
 </div></section>
 <p id="warn" data-t="warn"></p>
 <details><summary data-t="about"></summary><p data-t="info"></p></details>
-</main><script src="phrases.js"></script><script src="protocol.js"></script><script src="options.js"></script><script src="app.js"></script></body></html>
+</main><script src="phrases.js"></script><script src="work.js"></script><script src="protocol.js"></script><script src="options.js"></script><script src="app.js"></script></body></html>
