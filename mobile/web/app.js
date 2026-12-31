@@ -222,6 +222,12 @@ const strings={
   "수신 기기",
   "已送达"
  ],
+ "waiting": ["Chưa báo nhận","No receipt","수신 미확인","未回执"],
+ "retry": ["Gửi lại cho máy chưa báo nhận","Retry missing receipts","수신 미확인 기기에 다시 보내기","重发给未回执的设备"],
+ "again": ["Xin nhắc lại","Please repeat","다시 말씀해 주세요","请再说一遍"],
+ "requests": ["Đề nghị nhắc lại","Repeat requests","반복 요청","请求重复"],
+ "leftRoom": ["Đã rời","Left","퇴장","已离开"],
+ "late": ["Vào sau lượt này","Joined later","나중에 입장","之后加入"],
  "confirmed": [
   "Đã hiểu",
   "Understood",
@@ -310,6 +316,7 @@ const strings={
 const $=id=>document.getElementById(id);
 let lang='vi', role='', room='', channel=null, listening=false,chosen=-1, counter=0, latest=0;
 const devices=new Map(), checks=new Map(), jobs=new Map();
+let joinTarget='', retryTimer;
 let packRun=0, micTest=false;
 let micSerial=0,recording=null;
 $('setupLink').onclick=()=>{
@@ -481,7 +488,15 @@ function statusLine(s){
   if(role&&role!=='local'&&role!=='join'){
     label+=t('peers')+' '+s.count;
     if(s.seq)label+=' · '+t('seen')+' '+s.seen+(role==='cast'?' · '+t('confirmed')+' '+s.confirmed:'');
-    if(s.count)set('notice','');
+    if(s.count&&$('notice').textContent===t('wait'))set('notice','');
+    if(role==='cast'&&s.seq){
+      const d=channel.delivery();
+      $('dispatch').hidden=false;
+      const counts=[['waiting',d.waiting],['leftRoom',d.left],['late',d.late]];
+      set('progressLine',counts.filter(([key,n])=>key==='waiting'||n).map(([key,n])=>t(key)+' '+n).join(' · '));
+      set('repeatLine',d.repeat?t('requests')+' '+d.repeat:'');
+      $('retry').hidden=!d.waiting;
+    }
   }
   set('room',label);
 }
@@ -502,7 +517,11 @@ function begin(mode){
 function leave(){
   cancelPreparation();
   $('preferences').open=false;$('builder').open=false;post('stop');channel=null;role='';stopListening();room='';listening=false;chosen=-1;latest=0;
-  devices.clear();checks.clear();for(const job of jobs.values())clearTimeout(job.timer);jobs.clear();
+  devices.clear();joinTarget='';clearTimeout(retryTimer);$('retry').disabled=false;
+  for(const check of checks.values())clearTimeout(check.timer);
+  checks.clear();$('dispatch').hidden=true;$('again').hidden=true;
+  for(const key of ['lastSent','progressLine','repeatLine'])set(key,'');
+  for(const job of jobs.values())clearTimeout(job.timer);jobs.clear();
   $('draft').value='';$('verify').hidden=true;$('ack').hidden=true;
   for(const k of ['notice','conversation','devices','code'])set(k,'');
   display();
@@ -510,20 +529,32 @@ function leave(){
 function refreshRooms(){
   set('devices','');if(role!=='join'||room)return;
   devices.forEach((name,id)=>$('devices').appendChild(button(name+' · '+t(name.startsWith('OV1-C')?'listen':'pair'),()=>{
-    room=name;refreshRooms();set('room',name);post('connect',id);
+    room=name;joinTarget=id;refreshRooms();set('room',name);post('connect',id);
   })));
+}
+function removeCheck(id){
+  const item=checks.get(id);
+  if(!item)return false;
+  clearTimeout(item.timer);checks.delete(id);checkCode();return true;
+}
+function queueCheck(id,digits){
+  if((role!=='cast'&&role!=='pair'&&!(role==='join'&&id===joinTarget))||
+     checks.has(id)||!digits){return}
+  const timer=setTimeout(()=>{if(removeCheck(id))post('reject',id)},60000);
+  checks.set(id,{digits,timer});checkCode();
 }
 function checkCode(){
   const first=checks.entries().next().value;
   $('verify').hidden=!first;
-  if(!first)return;
-  const [id,digits]=first;set('code',digits);
+  if(!first){set('code','');$('yes').onclick=$('no').onclick=null;return}
+  const [id,{digits}]=first;set('code',digits);
   for(const act of ['yes','no'])$(act).onclick=()=>{
-    checks.delete(id);checkCode();post(act==='yes'?'accept':'reject',id);
+    if(removeCheck(id))post(act==='yes'?'accept':'reject',id);
   };
 }
 function present(p,dst){
   const id=String(++counter);latest=counter;
+  $('again').hidden=role!=='listen';$('again').disabled=false;
   $('ack').hidden=true;
   const card=document.createElement('article');card.className='card';
   const title=document.createElement('small'),source=document.createElement('p'),out=document.createElement('b');
@@ -613,13 +644,13 @@ function ov(type,id,v){
   switch(type){
     case 'found':if(/^OV1-[PC]-\d{4}$/.test(v)){devices.set(id,v);refreshRooms()}break;
     case 'lost':devices.delete(id);refreshRooms();break;
-    case 'verify':if(role){checks.set(id,v);checkCode()}break;
+    case 'verify':queueCheck(id,v);break;
     case 'connected':
-      if(role==='join'){role=room.startsWith('OV1-C')?'listen':'peer';makeChannel();set('devices','');display()}
+      if(role==='join'&&id===joinTarget){role=room.startsWith('OV1-C')?'listen':'peer';makeChannel();set('devices','');display()}
       if(channel)channel.connect(id);break;
     case 'gone':
-      checks.delete(id);checkCode();
-      if(['listen','peer','join'].includes(role)){leave();set('notice',t('closed'))}
+      removeCheck(id);
+      if(id===joinTarget&&['listen','peer','join'].includes(role)){leave();set('notice',t('closed'))}
       else if(channel)channel.drop(id);
       break;
     case 'packet':if(channel)channel.receive(id,v);break;
@@ -701,7 +732,13 @@ function speakFrom(key){
 }
 for(const id of ['mic','micOther'])$(id).onclick=()=>speakFrom(id);
 $('cancelMic').onclick=()=>{post('cancel');stopListening()};
-$('ack').onclick=()=>{channel.ack();$('ack').hidden=true};
+$('again').onclick=()=>{if(channel&&channel.requestRepeat())$('again').disabled=true};
+$('retry').onclick=()=>{
+  if(!channel||!channel.retryMissing())return;
+  $('retry').disabled=true;
+  retryTimer=setTimeout(()=>{$('retry').disabled=false},2000);
+};
+$('ack').onclick=()=>{channel.ack();$('ack').hidden=true;$('again').hidden=true};
 $('quiet').onclick=()=>{for(const job of jobs.values())job.auto=false;post('quiet')};
 $('auto').onchange=()=>{if(!$('auto').checked)post('quiet')};
 $('send').onclick=()=>{
@@ -711,7 +748,10 @@ $('send').onclick=()=>{
   const index=chosen>=0&&WORDS[chosen][lang]===text?chosen:-1;
   if(role==='local')present({text,src:lang,index},$('dst').value);
   else if(!channel||!channel.emit(text,lang,index)){set('notice',t('send'));return}
-  else{set('notice','✓ '+text)}
+  else if(role==='cast'){
+    clearTimeout(retryTimer);$('retry').disabled=false;set('lastSent',text);
+    window.scrollTo(0,0);
+  }else{set('notice','✓ '+text)}
   $('draft').value='';chosen=-1;hideSuggestion();
 };
 $('draft').oninput=()=>{chosen=-1;hideSuggestion()};

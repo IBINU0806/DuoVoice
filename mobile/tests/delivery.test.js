@@ -1,0 +1,72 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {session}=require('../web/protocol');
+const noop=()=>{};
+const packet=(op,seq)=>JSON.stringify({v:1,op,seq});
+const sent=[];
+const counts={};
+let loseReceipt=true,skipFirst=true;
+const host=session('cast',[],(id,p)=>{
+  sent.push([id,p.seq]);
+  if(skipFirst&&id==='d1'){skipFirst=false;return}
+  clients.get(id).receive('h',JSON.stringify(p));
+},()=>assert.fail('host received content'),noop);
+const clients=new Map();
+function join(id){
+  const client=session('listen',[],(_,p)=>{
+    if(id==='d2'&&loseReceipt){loseReceipt=false;return}
+    host.receive(id,JSON.stringify(p));
+  },()=>{counts[id]=(counts[id]||0)+1},noop);
+  client.connect('h');clients.set(id,client);
+  assert(host.connect(id));
+  return client;
+}
+for(let i=1;i<=29;i++)join('d'+i);
+assert.equal(host.retryMissing(),0);
+host.emit('Reminder 1','en',-1);
+assert.equal(host.state().seen,27);
+const late=join('d30');
+assert.equal(host.delivery().invited,29);
+assert.equal(host.delivery().waiting,2);
+assert.equal(host.delivery().late,1);
+assert.equal(host.retryMissing(),2);
+assert.deepEqual(sent.slice(-2),[['d1',1],['d2',1]]);
+assert.equal(host.state().seen,29);
+assert.equal(host.retryMissing(),0);
+assert.equal(counts.d1,1);assert.equal(counts.d2,1);
+assert.equal(counts.d30,undefined);
+host.receive('d30',packet('repeat',1));
+assert.equal(host.delivery().repeat,0);
+assert(!late.requestRepeat());
+const first=clients.get('d1');
+assert(first.requestRepeat());
+assert.equal(host.delivery().repeat,1);
+assert.equal(host.state().confirmed,0);
+first.requestRepeat();assert.equal(host.delivery().repeat,1);
+first.ack();
+assert.equal(host.delivery().repeat,0);
+host.receive('d1',packet('repeat',1));
+assert.equal(host.delivery().repeat,0);
+assert.equal(host.state().confirmed,1);
+host.emit('Reminder 2','en',-1);
+host.receive('d1',packet('ack',1));
+host.receive('d2',packet('repeat',1));
+assert.equal(host.delivery().repeat,0);
+assert.equal(host.delivery().late,0);
+assert.equal(host.state().confirmed,0);
+assert.equal(host.delivery().invited,30);
+clients.get('d2').requestRepeat();
+assert.equal(host.delivery().repeat,1);
+host.drop('d2');
+assert.equal(host.delivery().repeat,0);
+assert.equal(host.delivery().invited,29);
+assert.equal(host.delivery().left,1);
+join('d2');
+assert.equal(host.delivery().late,1);
+assert.equal(host.retryMissing(),0);
+host.emit('Reminder 3','en',-1);
+assert.equal(host.delivery().left,0);
+assert.equal(host.state().seen,30);
+assert.equal(host.delivery().invited,30);
+assert.equal(host.delivery().late,0);
+console.log('PASS 30 listeners, lost message + lost receipt, bounded retry, repeat requests, departure and late join');

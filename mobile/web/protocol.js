@@ -54,23 +54,41 @@ function reviewFlags(source,src,translated,dst) {
 }
 function session(role, words, send, show, changed) {
   const peers=new Set(), last=new Map(), received=new Set(), understood=new Set();
-  const recipients=new Set();
+  const recipients=new Set(),repeat=new Set();
+  let issued=0;
   let seq=0, recent=null, read=0;
   const limit=role==='cast'?30:1;
   function state(){return {count:peers.size,seen:received.size,confirmed:understood.size,seq};}
+  function delivery(){
+    const invited=recipients.size;
+    return {invited,waiting:invited-received.size,repeat:repeat.size,
+            left:issued-invited,late:seq?peers.size-invited:0};
+  }
+  function retryMissing(){
+    if(role!=='cast'||!recent)return 0;
+    const missing=[...recipients].filter(id=>!received.has(id));
+    for(const id of missing)send(id,recent);
+    return missing.length;
+  }
+  function requestRepeat(){
+    if(role!=='listen'||!read||!peers.size)return false;
+    for(const id of peers)send(id,{v:1,op:'repeat',seq:read});
+    return true;
+  }
   function connect(id){
     if(peers.size>=limit||peers.has(id))return false;
     peers.add(id);changed(state());return true;
   }
   function drop(id){
     if(role==='listen'&&peers.has(id))read=0;
-    peers.delete(id);recipients.delete(id);last.delete(id);received.delete(id);understood.delete(id);changed(state());
+    repeat.delete(id);peers.delete(id);recipients.delete(id);last.delete(id);received.delete(id);understood.delete(id);changed(state());
   }
   function emit(text,src,index){
     if(role==='listen'||!peers.size||!text.trim()||text.length>420)return false;
     recent={v:1,op:'msg',seq:++seq,src,text,index};
-    received.clear();understood.clear();recipients.clear();
-    for(const id of peers){recipients.add(id);send(id,recent)}
+    received.clear();understood.clear();recipients.clear();repeat.clear();issued=peers.size;
+    for(const id of peers)recipients.add(id);
+    for(const id of recipients)send(id,recent);
     changed(state());return true;
   }
   function ack(){
@@ -81,9 +99,14 @@ function session(role, words, send, show, changed) {
     if(!peers.has(id)||typeof raw!=='string'||raw.length>4096)return;
     let p;try{p=JSON.parse(raw)}catch(e){return}
     if(!p||p.v!==1||!Number.isSafeInteger(p.seq)||p.seq<=0)return;
-    if(p.op==='seen'||p.op==='ack'){
+    if(p.op==='seen'||p.op==='ack'||(role==='cast'&&p.op==='repeat')){
       if(recent&&p.seq===seq&&recipients.has(id)){
-        received.add(id);if(p.op==='ack')understood.add(id);changed(state());
+        const before=received.size+understood.size;
+        const asked=repeat.size;
+        received.add(id);
+        if(p.op==='ack'){understood.add(id);repeat.delete(id)}
+        if(p.op==='repeat'&&!understood.has(id))repeat.add(id);
+        if(before!==received.size+understood.size||asked!==repeat.size)changed(state());
       }
       return;
     }
@@ -96,6 +119,6 @@ function session(role, words, send, show, changed) {
     if(p.seq===before)return;
     last.set(id,p.seq);read=p.seq;show(p);
   }
-  return {connect,drop,emit,ack,receive,state};
+  return {connect,drop,emit,ack,receive,state,delivery,retryMissing,requestRepeat};
 }
 if(typeof module!=='undefined'){module.exports=Object.assign(session,{session,workTranslation,reviewFlags})}

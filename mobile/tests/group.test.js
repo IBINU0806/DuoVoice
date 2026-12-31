@@ -51,9 +51,49 @@ const {resolve}=require('node:path');
    },answers.flat());
    assert.equal(s.seen,30);assert.equal(s.confirmed,30);
   }
+  // A missing packet and a missing receipt must not cause group-wide replay.
+  const first=await boss.evaluate(()=>{
+    outgoing.length=0;chosen=0;$('draft').value=WORDS[0][lang];$('send').click();
+    return outgoing.filter(m=>m.op==='send');
+  });
+  for(const msg of first.slice(0,29)){
+    const replies=await listeners[Number(msg.id.slice(1))].evaluate(m=>{
+      outgoing.length=0;ov('gone','unrelated','');ov('packet','B',m.value);
+      if($('again').hidden||role!=='listen')throw Error('missing repeat control');
+      if(m.id==='L0')$('again').click();
+      return outgoing.filter(r=>r.op==='send').map(r=>r.value);
+    },msg);
+    if(msg.id!=='L28')await boss.evaluate(([id,list])=>list.forEach(v=>ov('packet',id,v)),[msg.id,replies]);
+  }
+  const retry=await boss.evaluate(()=>{
+    if(!$('repeatLine').textContent.endsWith(' 1')||!$('progressLine').textContent.endsWith(' 2'))throw Error('counts');
+    outgoing.length=0;$('retry').click();$('retry').click();
+    return outgoing.filter(r=>r.op==='send');
+  });
+  assert.deepEqual(retry.map(m=>m.id),['L28','L29']);
+  for(const m of retry){
+   const seen=await listeners[Number(m.id.slice(1))].evaluate(m=>{
+    outgoing.length=0;ov('packet','B',m.value);
+    if(outgoing.filter(r=>r.op==='speak').length!==(m.id==='L29'?1:0))throw Error('duplicate playback');
+    return outgoing.find(r=>r.op==='send').value;
+   },m);
+   await boss.evaluate(([id,v])=>ov('packet',id,v),[m.id,seen]);
+  }
+  assert.equal(await boss.locator('#retry').isHidden(),true);
   const left=await boss.evaluate(()=>{ov('gone','L29','');return channel.state()});
-  assert.equal(left.count,29);assert.equal(left.confirmed,29);
+  assert.equal(left.count,29);assert.equal(left.confirmed,0);
+  await boss.evaluate(()=>{
+    leave();
+    if($('lastSent').textContent||!$('dispatch').hidden)throw Error('retained old message');
+    begin('pair');
+    const original=window.setTimeout,timers=[];
+    window.setTimeout=(cb,delay)=>delay===60000?timers.push(cb):original(cb,delay);
+    ov('verify','pending','3441');ov('verify','next','5213');timers[0]();
+    window.setTimeout=original;
+    if($('code').textContent!=='5213'||outgoing.at(-1).op!=='reject')throw Error('expiration');
+    leave();
+  });
   assert.deepEqual(errors,[]);
-  console.log('PASS simulated native bridge: 31 pages, 4 languages, 90 deliveries, duplicate suppression and ACK, 1 departure');
+  console.log('PASS simulated native bridge: 31 pages, 4 languages, 120 deliveries, repeat, retry, expiration, ACK, 1 departure');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

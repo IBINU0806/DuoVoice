@@ -24,7 +24,7 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 
 public final class MainActivity extends Activity {
     private static final String SERVICE = "app.onevoice.work";
-    private final Set<String> verified = new HashSet<>(), pending = new HashSet<>();
+    private final Set<String> verified = new HashSet<>(), pending = new HashSet<>(), approved = new HashSet<>();
     private ConnectionsClient radio;
     private WebView page;
     private TextToSpeech voice;
@@ -121,7 +121,7 @@ public final class MainActivity extends Activity {
         active=false;
         requestedName=null;
         requesting=null;
-        pending.clear(); verified.clear();
+        pending.clear(); verified.clear(); approved.clear();
         if (nearbyAvailable()) {
             radio.stopAdvertising();radio.stopDiscovery();radio.stopAllEndpoints();
         }
@@ -191,7 +191,7 @@ public final class MainActivity extends Activity {
             public void onConnectionResult(String id,ConnectionResolution result){
                 if(epoch!=generation)return;
                 if(!result.getStatus().isSuccess()){drop(id);return;}
-                if(!pending.remove(id)){radio.disconnectFromEndpoint(id);return;}
+                if(!pending.remove(id)||!approved.remove(id)){radio.disconnectFromEndpoint(id);drop(id);return;}
                 verified.add(id);
                 if(requestedName.isEmpty())radio.stopDiscovery();
                 event("connected",id,"");
@@ -200,7 +200,7 @@ public final class MainActivity extends Activity {
         };
     }
     private void drop(String id){
-        verified.remove(id);pending.remove(id);
+        verified.remove(id);pending.remove(id);approved.remove(id);
         if(id.equals(requesting))requesting=null;
         event("gone",id,"");
     }
@@ -232,7 +232,7 @@ public final class MainActivity extends Activity {
                         if(epoch==generation){drop(id);error("radio");}
                     });break;
                 case "accept":
-                    if(pending.contains(id))radio.acceptConnection(id,payloads).addOnFailureListener(e->{
+                    if(pending.contains(id)&&approved.add(id))radio.acceptConnection(id,payloads).addOnFailureListener(e->{
                         if(epoch==generation)drop(id);
                     });break;
                 case "reject":if(pending.remove(id)){radio.rejectConnection(id);drop(id);}break;
@@ -409,7 +409,8 @@ public final class MainActivity extends Activity {
     @Override protected void onStart(){super.onStart();background=false;}
     @Override protected void onStop(){
         super.onStop();trimEngines(true);
-        background=true;commandAfterPermission=null;
+        background=true;
+        if(commandAfterPermission!=null){commandAfterPermission=null;error("permission");}
         if(testing){stopMic();event("micTest","","cancel");}
         if(busy){stopMic();event("cancelled","","");}
         voice.stop();event("suspended","","");

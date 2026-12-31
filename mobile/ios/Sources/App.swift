@@ -97,8 +97,13 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
         case "connect":
             guard requestID == nil else { return }
             requestID = id
-            finder?.requestConnection(to: id, using: Data("OV1".utf8)) { [weak self] e in
-                if e != nil { self?.fail("radio") }
+            guard let discovery = finder else { emit("gone",id); return }
+            discovery.requestConnection(to: id, using: Data("OV1".utf8)) { [weak self, weak discovery] e in
+                guard e != nil, let self = self, let discovery = discovery,
+                      self.finder === discovery, self.requestID == id, !self.peers.contains(id) else { return }
+                self.requestID = nil
+                self.emit("gone",id)
+                self.fail("radio")
             }
         case "accept":
             if let complete = pending.removeValue(forKey: id) {
@@ -270,6 +275,7 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
             peers.remove(id)
             pending.removeValue(forKey:id)
             approved.remove(id)
+            if requestID == id { requestID = nil }
             emit("gone",id)
         @unknown default: break
         }

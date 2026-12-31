@@ -61,6 +61,13 @@
 </details>
 <button id="previous" data-t="previous"></button>
 <div id="conversation" aria-live="polite"></div>
+<section id="dispatch" hidden>
+  <b id="lastSent"></b>
+  <p id="progressLine" role="status"></p>
+  <p id="repeatLine"></p>
+  <button id="retry" data-t="retry"></button>
+</section>
+<button id="again" hidden data-t="again"></button>
 <button id="ack" class="go" hidden data-t="ack"></button>
 <div id="compose">
 <div class="line" id="target"><label for="dst" id="to"></label><button id="swap">⇄</button><select id="dst"></select></div>
