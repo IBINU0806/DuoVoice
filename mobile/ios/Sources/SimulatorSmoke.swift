@@ -39,6 +39,21 @@ extension WorkController {
             }
         }
         language('vi');
+        $('dst').value='en';
+        const nativePost=post;
+        post=(op,...args)=>{if(op!=='mic')nativePost(op,...args)};
+        $('live').click();
+        for(const source of ['vi','en']){
+            const speechTicket=recording.ticket;
+            ov('detected',speechTicket,source);
+            ov('heard',speechTicket,WORDS[0][source]);
+            const expected=WORDS[0][source==='vi'?'en':'vi'];
+            if(document.querySelector('.card b').textContent!==expected)throw Error('Incorrect automatic direction');
+            await new Promise(done=>setTimeout(done,600));
+            if(!recording||recording.ticket===speechTicket)throw Error('No next turn');
+        }
+        $('live').click();
+        post=nativePost;
         $('phraseSearch').value = 'toi chua hieu';
         $('phraseSearch').oninput();
         if ($('phrases').childElementCount !== 1) throw Error('Search failed');

@@ -41,6 +41,8 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
     var audio: AVAudioEngine?
     var captureRequest: SFSpeechAudioBufferRecognitionRequest?
     var recordingID = ""
+    var speechTurns: [ObjectIdentifier:String] = [:]
+    var bilingual: BilingualCapture?
     var generation = 0
     var engines = [String: Translator]()
     var recentPairs = [String]()
@@ -125,8 +127,11 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
             }
         case "stop": closeRoom()
         case "speak":
-            guard audio == nil, let voice = AVSpeechSynthesisVoice(language: id) else { fail("voice"); return }
+            guard audio == nil, let voice = AVSpeechSynthesisVoice(language: id) else {
+                emit("error",m["turn"] ?? "","voice"); return
+            }
             let line = AVSpeechUtterance(string: v)
+            if let turn = m["turn"] { speechTurns[ObjectIdentifier(line)] = turn }
             line.voice = voice
             if m["rate"] == "slow" { line.rate = AVSpeechUtteranceDefaultSpeechRate * 0.72 }
             speaker.stopSpeaking(at: .immediate)
@@ -135,12 +140,16 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
         case "copy":
             UIPasteboard.general.setItems([["public.utf8-plain-text":v]], options:[.localOnly:true])
             emit("copied",id)
-        case "mic": listen(id,v)
+        case "mic":
+            if m["live"] == "1" { UIApplication.shared.isIdleTimerDisabled = true }
+            listen(id,v,m["live"] == "1" && (m["force"] ?? "").isEmpty ? m["detect"] : nil)
         case "finishMic":
             guard v == recordingID else { return }
             if captureRequest == nil { stopMic(); emit("cancelled"); return }
             finishMic()
-        case "cancel": stopMic()
+        case "cancel":
+            if hub == nil { UIApplication.shared.isIdleTimerDisabled = false }
+            stopMic()
         case "audioStatus":
             let locales = ["vi-VN","en-US","ko-KR","zh-CN"]
             let voices = locales.filter { AVSpeechSynthesisVoice(language: $0) != nil }
@@ -312,15 +321,22 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
     func connectionManager(_ manager: ConnectionManager, didReceiveTransferUpdate update: TransferUpdate,
                            from id: EndpointID, forPayload payload: PayloadID) {}
 
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) { emit("speaking") }
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) { emit("spoken") }
-    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) { emit("spoken") }
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
+        emit("speaking",speechTurns[ObjectIdentifier(utterance)] ?? "")
+    }
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        emit("spoken",speechTurns.removeValue(forKey: ObjectIdentifier(utterance)) ?? "")
+    }
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        emit("spoken",speechTurns.removeValue(forKey: ObjectIdentifier(utterance)) ?? "")
+    }
     func finishMic() {
         audio?.stop()
         captureRequest?.endAudio()
         captureRequest = nil
     }
     func stopMic() {
+        bilingual = nil
         recordingID = ""
         captureRequest = nil
         generation += 1
@@ -333,7 +349,7 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
             try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
         }
     }
-    func listen(_ lang: String, _ turn: String) {
+    func listen(_ lang: String, _ turn: String, _ other: String?) {
         stopMic()
         recordingID = turn
         speaker.stopSpeaking(at:.immediate)
@@ -344,7 +360,9 @@ final class WorkController: UIViewController, WKScriptMessageHandler, WKNavigati
                 DispatchQueue.main.async {
                     guard ticket == self.generation else { return }
                     guard ok else { self.fail("permission"); return }
-                    self.capture(lang, ticket)
+                    if let second = other {
+                        self.startBilingual(lang, second, ticket)
+                    } else { self.capture(lang, ticket) }
                 }
             }
         }

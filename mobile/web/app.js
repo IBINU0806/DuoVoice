@@ -10,6 +10,19 @@ const strings={
  "asrLocales":["Hỗ trợ nhận dạng trên máy","On-device recognition support","기기 내 인식 지원","支持设备端识别"],
  "audioNote":["Hãy ngắt mạng và bấm Nghe để kiểm tra từng giọng. Bước này chưa thử mic.","Disconnect and tap Play to test each voice. Microphone not tested.","인터넷을 끄고 듣기로 각 음성을 확인하세요. 마이크는 아직 확인하지 않았습니다.","请断网后逐一试听。本次尚未测试麦克风。"],
  "deviceFail":["Chưa kiểm tra được. Hãy thử lại.","Could not check. Try again.","확인할 수 없습니다. 다시 시도하세요.","无法检查，请重试。"],
+ "retryVoice":["Nhầm tiếng? Nói lại bằng","Wrong language? Repeat in","언어가 다르면 다시 말하기","识别有误？请选择语言重说"],
+ "readingLive":["Đang đọc","Speaking","읽는 중","正在朗读"],
+ "waitNext":["Chuẩn bị nghe…","Getting ready…","준비 중…","准备中…"],
+ "oneVoice":["Đang nghe","Listening","듣는 중","正在聆听"],
+ "secondLang":["Ngôn ngữ thứ hai","Second language","두 번째 언어","第二种语言"],
+ "manualTitle":["Nhập hoặc nói từng câu","Type or dictate a sentence","입력 또는 한 문장씩 말하기","输入或逐句说话"],
+ "startLive":["Bắt đầu hội thoại","Start conversation","대화 시작","开始对话"],
+ "endLive":["Dừng hội thoại","Stop conversation","대화 종료","停止对话"],
+ "liveHelp":["Tự nhận tiếng và dịch hai chiều. Nói lần lượt, ngắt một nhịp giữa các câu.","Both languages are detected automatically. Take turns and pause between sentences.","두 언어를 자동으로 감지합니다. 한 문장씩 번갈아 말하고 잠시 쉬세요.","自动识别两种语言并双向翻译。请轮流说话，句间稍作停顿。"],
+ "listeningLive":["Đang nghe cả hai tiếng","Listening in both languages","두 언어 듣는 중","正在聆听两种语言"],
+ "liveChoose":["Chưa rõ ngôn ngữ. Chọn chiều dịch cho câu vừa nghe.","Language unclear. Choose the direction for this sentence.","언어가 불분명합니다. 번역 방향을 선택하세요.","语言不确定，请选择翻译方向。"],
+ "liveMissing":["Không có nhận dạng hai chiều. Kiểm tra gói giọng nói hoặc dùng từng nút mic.","Two-way recognition unavailable. Check speech packs or use the individual microphones.","양방향 인식이 불가능합니다. 음성 팩을 확인하거나 개별 마이크를 사용하세요.","无法双向识别，请检查语音包或使用单独的麦克风。"],
+ "liveMuted":["Không phát được tiếng. Vẫn dịch ra chữ.","Voice unavailable. Text translation stays on.","음성 재생 불가. 텍스트 번역을 계속합니다.","无法朗读，继续显示文字翻译。"],
  "buildWork":["Mẫu điền số","Number templates","번호 입력 예문","数字模板"],
  "patternName":["Tình huống","Situation","상황","场景"],
  "fillNumber":["Nhập từ 1 đến 6 chữ số vào mỗi ô.","Enter 1 to 6 digits per field.","각 칸에 숫자 1~6자리를 입력하세요.","每栏请输入1到6位数字。"],
@@ -41,7 +54,7 @@ const strings={
  "pairOnly":["Chỉ chuẩn bị cặp đang chọn","Prepare selected pair","선택한 언어 쌍 준비","仅准备所选语言对"],
  "pairChoice":["Chọn cặp ngoại tuyến","Offline language pair","오프라인 언어 쌍","离线语言对"],
  "firstRun":["Bắt đầu trong 3 bước","Three steps to start","시작하기 · 3단계","三步开始"],
- "guideText":["Chọn tiếng của bạn. Chuẩn bị gói qua Wi-Fi và bấm Nghe để thử loa. Vào Dùng chung máy, chọn tiếng thứ hai rồi chạm nút nói tương ứng. Có thể gõ thay mic.","Choose your language. Prepare models on Wi-Fi and tap Play to test sound. Share a phone, choose a second language and tap either talk button. You can type instead.","언어를 선택하세요. Wi-Fi로 모델을 받고 듣기로 소리를 확인하세요. 한 기기로 대화에서 상대 언어를 고르고 말하거나 입력하세요.","选择您的语言。使用 Wi-Fi 下载模型并点击播放测试扬声器。选择共用手机和另一种语言，点击相应按钮说话，也可打字。"],
+ "guideText":["Tải gói dịch qua Wi-Fi và bấm Nghe để thử loa. Vào Dùng chung máy, chọn hai tiếng rồi bấm Bắt đầu hội thoại. Tắt Đọc bản dịch nếu chỉ cần chữ.","Prepare translation packs over Wi-Fi and test the speaker. Choose Share a phone, select both languages and tap Start conversation. Turn off Read aloud for text only.","Wi-Fi로 번역 팩을 받고 스피커를 확인하세요. 한 기기로 대화에서 두 언어를 선택하고 대화 시작을 누르세요. 글만 보려면 자동 읽기를 끄세요.","用 Wi-Fi 下载翻译包并试听。进入共用手机，选好两种语言后点击开始对话。只看文字时请关闭自动朗读。"],
  "sizeHint":["Ước tính khoảng 30 MB mỗi gói. Dung lượng thực tế có thể khác.","About 30 MB per model. Actual size varies.","모델당 약 30MB이며 실제 크기는 다를 수 있습니다.","每个模型约 30 MB，实际大小可能不同。"],
  "edit":["Sửa câu","Edit original","원문 수정","编辑原文"],
  "slow":["Nghe chậm","Play slowly","느리게 듣기","慢速播放"],
@@ -80,7 +93,7 @@ const strings={
  "review":["Tôi đã đối chiếu, cho phép nghe","I checked the original, enable playback","원문 확인 후 듣기 허용","已核对原文，允许播放"],
  "networkWait":["Đang kiểm tra","Checking","확인 중","正在检查"],
  "playServices": ["Cần Google Play services để ghép máy. Thoát rồi chọn Dùng chung máy.", "Pairing needs Google Play services. Exit and share one phone.", "기기 연결에는 Google Play 서비스가 필요합니다. 한 기기로 대화하세요.", "配对需要 Google Play 服务。请退出并选择共用手机。"],
- "localHint":["Hai người, một máy","Two people, one phone","두 사람, 한 기기","两人一台手机"],
+ "localHint":["Tự nghe và dịch hai chiều","Automatic two-way voice","자동 양방향 통역","自动双向语音翻译"],
  "pairHint":["Mỗi người một máy","One phone each","각자 휴대폰으로","每人一台手机"],
  "castHint":["Một người nói","One speaker","한 사람이 말하기","一人发言"],
  "joinHint":["Nghe nhóm hoặc ghép đôi","Listen or pair up","방송 듣기 또는 연결","听广播或配对"],
@@ -145,7 +158,7 @@ const strings={
   "拒绝"
  ],
  "read": [
-  "Tự đọc",
+  "Đọc bản dịch",
   "Read aloud",
   "자동 읽기",
   "自动朗读"
@@ -536,12 +549,16 @@ function display(){
   Object.keys(langs).forEach(k=>{if(k!==lang)option('dst',k,langs[k])});
   if(old&&old!==lang)$('dst').value=old;
   t('groups').split(',').forEach((s,i)=>option('group',i,s));if(g)$('group').value=g;
-  set('to',langs[lang]);set('leave',t('leave'));phrases();workPicker();
+  document.body.classList.toggle('shared',role==='local');
+  if(role==='local')$('target').insertBefore($('lang'),$('swap'));
+  else document.querySelector('header .line').appendChild($('lang'));
+  $('dst').setAttribute('aria-label',t('secondLang'));set('leave',t('leave'));phrases();workPicker();
   document.body.classList.toggle('active',!!role);
   $('modes').hidden=!!role;$('leave').hidden=!role;
   $('connection').hidden=!role||role==='local';
   $('workspace').hidden=!role||role==='join';
   $('target').hidden=role!=='local';
+  $('livePanel').hidden=$('manualTitle').hidden=role!=='local';refreshLive();
   $('audioBar').hidden=role==='cast';
   $('compose').hidden=role==='listen';$('lang').disabled=!!role&&role!=='local';
   set('send',t(role==='local'?'translate':'sendBtn'));talkKeys();
@@ -579,6 +596,7 @@ function begin(mode){
   if(role!=='local')post('start','',room);
 }
 function leave(){
+  endLive();clearUncertain();
   cancelPreparation();
   $('preferences').open=false;$('builder').open=false;post('stop');channel=null;role='';stopListening();room='';listening=false;chosen=-1;latest=0;
   $('phraseSearch').value='';devices.clear();joinTarget='';clearTimeout(retryTimer);$('retry').disabled=false;
@@ -632,7 +650,7 @@ function present(p,dst){
   }
   card.dataset.id=id;card.tabIndex=-1;
   $('conversation').scrollTop=0;updatePrevious();
-  jobs.set(id,{card,out,dst,src:p.src,input:p.text,auto:$('auto').checked,
+  jobs.set(id,{card,out,dst,src:p.src,input:p.text,auto:$('auto').checked,session:p.session,
                retention:$('keepHistory').checked?options.version():null});
   const work=p.index<0&&p.src!==dst?WorkCards.translate(p.text,p.src,dst):null;
   const preset=p.index>=0?WORDS[p.index][dst]:work||workTranslation(p.text,p.src,dst,WORDS);
@@ -698,7 +716,7 @@ function finish(id,value,google){
   });
   card.appendChild(tools);
   out.textContent=value||t('unavailable');
-  if(!value){recovery(id,job,tools,action);return}
+  if(!value){if(job.session&&job.session===live)endLive();recovery(id,job,tools,action);return}
   const say=()=>post('speak',locales[dst],value);
   function playback(){
     options.retain(job,value);
@@ -716,15 +734,18 @@ function finish(id,value,google){
       allow.remove();playback();
       if(role==='listen'&&Number(id)===latest)$('ack').hidden=false;
     });
-    card.append(alert,allow);return;
+    card.append(alert,allow);
+    if(job.session&&job.session===live)resumeLive();return;
   }
   playback();
   if(Number(id)===latest){
-    if(auto&&$('auto').checked&&!listening)say();
+    if(job.session){if(job.session===live)readLive(id,dst,value)}
+    else if(auto&&$('auto').checked&&!listening&&!live)say();
     if(role==='listen')$('ack').hidden=false;
   }
 }
 function ov(type,id,v){
+  if(liveEvent(type,id,v))return;
   if(type==='audioStatus'){audioResult(id,v);return}
   if(type==='models'){
     if(id===String(modelQuery)&&!role&&!$('prepare').disabled)modelList(v);
@@ -815,6 +836,7 @@ function talkKeys(){
     $(id).setAttribute('aria-pressed',String(current));
     $(id).disabled=!!recording&&(!current||recording.finishing);
   }
+  $('live').disabled=listening&&!live;
   $('cancelMic').hidden=!listening;
   $('send').disabled=listening;$('draft').readOnly=listening;
   $('lookup').hidden=listening;$('searchStatus').hidden=listening;$('phrases').hidden=listening;$('builder').hidden=listening;workPreview();
@@ -851,8 +873,9 @@ $('retry').onclick=()=>{
   retryTimer=setTimeout(()=>{$('retry').disabled=false},2000);
 };
 $('ack').onclick=()=>{channel.ack();$('ack').hidden=true;$('again').hidden=true};
-$('quiet').onclick=()=>{for(const job of jobs.values())job.auto=false;post('quiet')};
-$('auto').onchange=()=>{if(!$('auto').checked)post('quiet')};
+$('live').onclick=()=>live?endLive():startLive();
+$('quiet').onclick=()=>{if(live){muteLive();return}for(const job of jobs.values())job.auto=false;post('quiet')};
+$('auto').onchange=()=>{if(!$('auto').checked){if(live)muteLive();else post('quiet')}};
 $('send').onclick=()=>{
   const text=$('draft').value.trim();
   if(!text||text.length>420){set('notice',t(text?'tooLong':'empty'));return}
@@ -868,6 +891,7 @@ $('send').onclick=()=>{
 };
 $('draft').oninput=()=>{chosen=-1;hideSuggestion()};
 function cancelTurn(){
+  endLive();clearUncertain();
   hideSuggestion();
   post('quiet');latest=0;
   for(const card of $('conversation').children)cancelRepair(card);
@@ -884,7 +908,16 @@ function language(k){
 }
 $('swap').onclick=()=>{const old=lang;language($('dst').value);$('dst').value=old;talkKeys()};
 $('group').onchange=()=>{$('phraseSearch').value='';phrases()};
-$('lang').onchange=()=>language($('lang').value);
+$('lang').onchange=()=>{
+  if(role==='local'&&$('lang').value===$('dst').value)$('swap').click();
+  else language($('lang').value);
+};
+for(const id of ['forceA','forceB'])$(id).onclick=()=>{
+  if(!live)return;
+  clearTimeout(live.timer);live.utterance='';
+  if(recording){post('cancel');stopListening()}
+  post('quiet');listenLive(id==='forceA'?live.src:live.dst);
+};
 $('leave').onclick=leave;
 const options=conversationOptions();
 const codes=Object.keys(langs);

@@ -34,7 +34,21 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def inspect_apk(apk: Path) -> dict:
+def bundled_speech():
+    # Opt-in internal build. Never allow arbitrary model files or recorded audio.
+    root = REPO_ROOT / ".local/g1"
+    models = ("base-decoder.int8.onnx", "base-encoder.int8.onnx", "base-tokens.txt")
+    notices = ("k2-fsa-sherpa-onnx-v1.12.20-LICENSE", "openai-whisper-main-LICENSE",
+               "microsoft-onnxruntime-main-LICENSE", "microsoft-onnxruntime-main-ThirdPartyNotices.txt")
+    files = {"speech/"+name: root/"sherpa-onnx-whisper-base"/name for name in models}
+    for pair in ("enko","envi","enzh","kovi","kozh","vizh"):
+        files["speech/"+pair+".meta"] = root/"live-pairs"/(pair+".meta")
+    for name in notices:
+        files["speech/notices/"+name] = root/"live-notices"/name
+    return files
+
+
+def inspect_apk(apk: Path, live_speech=False) -> dict:
     result = {
         "apk": str(apk),
         "compressed_bytes": apk.stat().st_size,
@@ -74,10 +88,19 @@ def inspect_apk(apk: Path) -> dict:
                 path.relative_to(WEB_ROOT).as_posix(): path
                 for path in WEB_ROOT.rglob("*") if path.is_file()
             }
+            additional = bundled_speech() if live_speech else {}
+            expected.update(additional)
             assets_match = set(asset_entries) == set(expected)
             if assets_match:
                 for relative, source in expected.items():
-                    if archive.read(asset_entries[relative]) != source.read_bytes():
+                    with archive.open(asset_entries[relative]) as entry, source.open("rb") as original:
+                        match = asset_entries[relative].file_size == source.stat().st_size
+                        while match:
+                            block = entry.read(1024*1024)
+                            if not block:
+                                break
+                            match = block == original.read(len(block))
+                    if not match:
                         assets_match = False
                         break
             result["assets_match"] = "PASS" if assets_match else "FAIL"
@@ -87,7 +110,8 @@ def inspect_apk(apk: Path) -> dict:
                 path = PurePosixPath(info.filename)
                 lower_name = info.filename.lower()
                 reasons = []
-                if path.suffix.lower() in FORBIDDEN_SUFFIXES:
+                permitted = assets_match and path.as_posix() in {"assets/"+name for name in additional}
+                if path.suffix.lower() in FORBIDDEN_SUFFIXES and not permitted:
                     reasons.append(f"forbidden file type {path.suffix.lower()}")
                 if any(part in lower_name for part in FORBIDDEN_NAME_PARTS):
                     reasons.append("test data or credential-like filename")
@@ -116,6 +140,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("apk", nargs="+", type=Path, help="one or more Android APK paths")
     parser.add_argument("--json", dest="json_path", type=Path, help="also write a JSON report to this path")
+    parser.add_argument("--live-speech", action="store_true", help="require exact local speech assets and notices")
     args = parser.parse_args()
 
     reports = []
@@ -124,7 +149,7 @@ def main() -> int:
         if not apk.is_file():
             reports.append({"apk": str(apk), "overall": "FAIL", "error": "APK file not found"})
         else:
-            reports.append(inspect_apk(apk))
+            reports.append(inspect_apk(apk,args.live_speech))
 
     for report in reports:
         print(f"APK: {report['apk']}")

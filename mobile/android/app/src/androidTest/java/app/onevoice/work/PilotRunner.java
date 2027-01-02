@@ -38,8 +38,11 @@ public final class PilotRunner extends Instrumentation {
             report.put("playServices",GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(app));
             if(Build.VERSION.SDK_INT>=31)report.put("asr",SpeechRecognizer.isOnDeviceRecognitionAvailable(app));
             probeVoices();
-            if("prepare".equals(phase))prepare();
+            if("live".equals(phase))Class.forName("app.onevoice.work.LiveProbe")
+                .getMethod("run",Instrumentation.class,JSONObject.class).invoke(null,this,report);
+            else if("prepare".equals(phase))prepare();
             else if("offline".equals(phase))translate();
+            else if("conversation".equals(phase))UiProbe.conversation(this,report);
             else if("smoke".equals(phase))UiProbe.smoke(this,report);
             else if("ui".equals(phase))UiProbe.test(this,report);
             else if("soak".equals(phase))UiProbe.soak(this,report);

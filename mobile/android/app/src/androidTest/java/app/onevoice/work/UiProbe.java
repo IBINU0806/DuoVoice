@@ -77,6 +77,41 @@ final class UiProbe {
             if(count!=50||holdout!=6)throw new AssertionError("Expected 50 cases for "+src+dst);
         }
     }
+    static void conversation(Instrumentation driver,JSONObject report) throws Exception {
+        if(!Build.PRODUCT.startsWith("sdk_"))throw new IllegalStateException("Emulator only");
+        Activity activity=driver.startActivitySync(new Intent(driver.getTargetContext(),MainActivity.class)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        try{
+            AtomicReference<WebView> ref=new AtomicReference<>();
+            driver.runOnMainSync(()->ref.set(find(activity.getWindow().getDecorView())));
+            UiProbe p=new UiProbe(driver,ref.get());
+            p.until("typeof ov==='function' && $('lang').value==='vi'",20000);
+            // Exercise a real AudioRecord timeout on a silent emulator before injecting transcripts.
+            p.js("begin('local');$('live').click();window.started=recording.ticket");
+            p.until("live && recording && recording.ticket!==started",14000);
+            p.until("!$('conversation').children.length",1000);
+            p.js("$('live').click()");
+            report.put("silentRearmed",true);
+            // Only the microphone responses are scripted. Keep the real native MT and TTS.
+            p.js("window.nativePost=post;window.voices=[];post=(op,...args)=>{"+
+                 "if(op==='mic')return;if(op==='speak')voices.push(args[0]);nativePost(op,...args)};"+
+                 "$('auto').checked=true;$('live').click()");
+            p.js("window.last=recording.ticket;ov('detected',last,'vi');ov('heard',last,'Tôi làm việc ở đây.')");
+            p.until("recording && recording.ticket!==last && $('auto').checked && voices[0]==='en-US'",18000);
+            p.until("document.querySelector('.card b').innerText.length>0 && !jobs.size",1500);
+            report.put("english",p.js("document.querySelector('.card b').innerText"));
+            p.js("window.last=recording.ticket;ov('detected',last,'en');ov('heard',last,'I work here.')");
+            p.until("recording && recording.ticket!==last && $('auto').checked && voices[1]==='vi-VN'",18000);
+            report.put("vietnamese",p.js("document.querySelector('.card b').innerText"));
+            p.js("$('auto').click();$('forceB').click();window.last=recording.ticket;ov('heard',last,WORDS[0].en)");
+            p.until("recording && recording.ticket!==last && voices.length===2 && "+
+                    "document.querySelector('.card b').innerText===WORDS[0].vi",4000);
+            p.js("window.last=recording.ticket;$('live').click();ov('heard',last,'late')");
+            p.until("!live && !recording && $('conversation').children.length===3",2000);
+            report.put("mutedAndStopped",true);
+        }finally{driver.runOnMainSync(activity::finish);}
+    }
+
     static void soak(Instrumentation driver,JSONObject report) throws Exception {
         if(!Build.PRODUCT.startsWith("sdk_"))throw new IllegalStateException("Emulator only");
         Activity activity=driver.startActivitySync(new Intent(driver.getTargetContext(),MainActivity.class)

@@ -45,7 +45,16 @@
 <section id="connection" hidden><div id="devices"></div>
 <div id="verify" hidden><b data-t="check"></b><h1 id="code"></h1><div class="line"><button id="no" data-t="no"></button><button id="yes" data-t="yes" class="go"></button></div></div></section>
 <section id="workspace" hidden>
-<div class="line" id="audioBar"><label><input type="checkbox" id="auto" checked> <span data-t="read"></span></label><button id="quiet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4Z"/></svg><span data-t="quiet"></span></button></div>
+<div class="line" id="target"><button id="swap"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h18l-5-5m5 13H3l5 5"/></svg></button><select id="dst"></select></div>
+<section id="livePanel" hidden>
+<button id="live" type="button" aria-pressed="false">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m5-9v14M12 2v20M17 6v12m5-9v6"/></svg>
+<span id="liveLabel"></span></button>
+<div id="liveState" role="status"></div>
+<div id="override" hidden><span data-t="retryVoice"></span><div><button id="forceA"></button><button id="forceB"></button></div></div>
+</section>
+<div id="ambiguous" hidden><p id="heardText"></p><div id="directions"></div></div>
+<div class="line" id="audioBar"><label><input type="checkbox" id="auto" role="switch" checked> <span data-t="read"></span></label><button id="quiet"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4Z"/></svg><span data-t="quiet"></span></button></div>
 <details id="preferences">
 <summary data-t="preferences"></summary>
 <label for="face"><input id="face" type="checkbox"> <span data-t="face"></span></label>
@@ -77,7 +86,7 @@
 <button id="again" hidden data-t="again"></button>
 <button id="ack" class="go" hidden data-t="ack"></button>
 <div id="compose">
-<div class="line" id="target"><label for="dst" id="to"></label><button id="swap"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h18l-5-5m5 13H3l5 5"/></svg></button><select id="dst"></select></div>
+<h2 id="manualTitle" data-t="manualTitle"></h2>
 <details id="builder"><summary data-t="buildWork"></summary>
 <label for="pattern" data-t="patternName"></label><select id="pattern"></select>
 <div class="numbers">
@@ -104,4 +113,4 @@
 </div></section>
 <p id="warn" data-t="warn"></p>
 <details><summary data-t="about"></summary><p data-t="info"></p></details>
-</main><script src="phrases.js"></script><script src="work.js"></script><script src="protocol.js"></script><script src="options.js"></script><script src="app.js"></script></body></html>
+</main><script src="phrases.js"></script><script src="work.js"></script><script src="protocol.js"></script><script src="options.js"></script><script src="live.js"></script><script src="app.js"></script></body></html>

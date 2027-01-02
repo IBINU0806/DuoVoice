@@ -90,7 +90,7 @@ input{accent-color:#006958;width:18px;height:18px;vertical-align:middle}
 .sr{position:absolute;clip:rect(0,0,0,0);clip-path:inset(50%);overflow:hidden;white-space:nowrap;width:1px;height:1px}
 #swap{width:48px;padding:0;border-radius:50%;color:#005747;background:#e2f5ef;border-color:#a1cfc2}
 #dst{flex:1;min-width:96px}
-#to{flex:1;font-weight:600}
+#target #lang,#dst{flex:1 1 0;min-width:0;padding:9px 6px;font-weight:600}
 #quiet{font-size:15px;color:#234860;border:0;background:transparent}
 #quiet svg{fill:currentColor;width:15px;height:15px;margin-right:7px}
 #audioBar label{display:flex;align-items:center;min-height:48px}
@@ -108,8 +108,37 @@ input{accent-color:#006958;width:18px;height:18px;vertical-align:middle}
 @media(max-width:350px){
  .grid button{padding:14px 11px}.grid span{font-size:16px}
  main{padding-left:12px;padding-right:12px}
- #to{font-size:14px}
+ #target #lang,#dst{font-size:14px}
 }
 
 #deviceCheck{width:100%;margin-top:10px}
 #deviceStatus:not(:empty){margin:10px 0;padding:12px;background:#e6f4f2;color:#10324a;border-radius:12px;white-space:pre-line;line-height:1.65}
+
+#livePanel{margin:12px 0 0;padding:12px;background:#e1f3ee;border-radius:19px}
+#live{display:flex;gap:12px;width:100%;min-height:60px;align-items:center;justify-content:center;background:#005747;color:white;font-size:18px;border:0}
+#live svg{stroke-width:2.8}
+#live[aria-pressed=true]{background:#a62c21}
+#live[aria-pressed=true] svg{display:none}
+#live[aria-pressed=true]::before{content:"";width:15px;height:15px;border-radius:3px;background:currentColor}
+#liveState{font-size:14px;line-height:1.45;color:#16483f;text-align:center;margin:10px 2px 0}
+#manualTitle{margin:18px 0 6px}
+#ambiguous{padding:14px;border-radius:14px;background:white}
+#heardText{font-size:18px;margin-top:0}
+#directions button{width:100%;margin:4px 0}
+.handsfree #compose,.handsfree #preferences,.handsfree .card .tools,.handsfree .card>button,.handsfree #previous{display:none}
+.handsfree #liveState{font-weight:650;font-size:16px}
+.handsfree .card p:not(.attention){font-size:17px}
+.handsfree #conversation{max-height:53vh}
+#auto{width:44px;height:26px;appearance:none;-webkit-appearance:none;border-radius:20px;background:#657783;border:2px solid transparent;cursor:pointer}
+#auto:checked{background:#006653}
+#auto::before{display:block;content:"";margin:1px;width:20px;height:20px;background:white;border-radius:50%}
+#auto:checked::before{transform:translateX(18px)}
+
+#override{margin-top:10px;color:#15463e;text-align:center;font-size:13px}
+#override>div{display:flex;gap:8px;margin-top:5px}
+#override button{flex:1;background:white;border-color:#77a8a1;color:#005747;font-size:15px}
+#target select:disabled{color:#134437;-webkit-text-fill-color:#134437;opacity:1}
+
+.shared header strong{display:flex;font-size:19px}
+#target #lang{color:#10324a;background:white;border-color:#9aafbb}
+#target #lang:disabled{-webkit-text-fill-color:#134437;opacity:1}

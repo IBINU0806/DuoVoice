@@ -1,5 +1,18 @@
 plugins { id 'com.android.application' version '8.9.2' }
 
+def withSpeech = project.hasProperty('liveSpeech')
+def speechAssets = tasks.register('prepareSpeechAssets', Sync) {
+    from('../../../.local/g1/sherpa-onnx-whisper-base') {
+        include 'base-encoder.int8.onnx', 'base-decoder.int8.onnx', 'base-tokens.txt'
+    }
+    from('../../../.local/g1/live-pairs') { include '*.meta' }
+    from('../../../.local/g1/live-notices') { into 'notices' }
+    into layout.buildDirectory.dir('live-assets/speech')
+    doFirst {
+        if (source.files.size() != 13) throw new GradleException('Expected Whisper Base assets, six language pairs and four third-party notices')
+    }
+}
+
 android {
     namespace 'app.onevoice.work'
     compileSdk 36
@@ -7,8 +20,8 @@ android {
         applicationId 'app.onevoice.work'
         minSdk 26
         targetSdk 36
-        versionCode 14
-        versionName '0.14.0-pilot'
+        versionCode 15
+        versionName '0.15.0-pilot'
         testInstrumentationRunner 'app.onevoice.work.PilotRunner'
     }
     buildTypes {
@@ -16,6 +29,13 @@ android {
         release { debuggable false }
     }
     sourceSets.main.assets.srcDirs = ['../../web']
+    sourceSets.main.java.srcDir(withSpeech ? 'src/live/java' : 'src/platform/java')
+    if (withSpeech) {
+        sourceSets.main.assets.srcDir 'build/live-assets'
+        sourceSets.androidTest.java.srcDir 'src/liveTest/java'
+        androidResources.noCompress += 'onnx'
+        tasks.named('preBuild').configure { dependsOn speechAssets }
+    }
     sourceSets.androidTest.assets.srcDirs = ['build/pilot-input']
     if (project.hasProperty('pilotAsr')) {
         sourceSets.androidTest.java.srcDir 'src/pilotAsr/java'
@@ -27,6 +47,7 @@ android {
 }
 
 dependencies {
+    if (withSpeech) implementation files('../../../.local/g1/sherpa.aar')
     if (project.hasProperty('pilotAsr')) {
         androidTestImplementation files('../../../.local/g1/sherpa.aar')
     }

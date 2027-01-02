@@ -29,6 +29,8 @@ public final class MainActivity extends Activity {
     private WebView page;
     private TextToSpeech voice;
     private SpeechRecognizer mic;
+    private final LocalSpeech localSpeech=new LocalSpeech();
+    private String liveSpeechId="";
     private volatile boolean ready, voiceInitialized;
     private boolean active, busy;
     private int generation, limit;
@@ -112,18 +114,21 @@ public final class MainActivity extends Activity {
         },"OneVoice");
         voice = new TextToSpeech(this,status->{ready=status==TextToSpeech.SUCCESS;voiceInitialized=true;});
         voice.setOnUtteranceProgressListener(new UtteranceProgressListener(){
-            private void notifyState(boolean started,boolean failed){
+            private void notifyState(String id,boolean started,boolean failed){
                 runOnUiThread(()->{
                     if(isDestroyed())return;
+                    boolean live=id.startsWith("speech-");
+                    if(live&&!id.equals(liveSpeechId))return;
                     speaking=started;
-                    event(started?"speaking":"spoken","","");
-                    if(failed)error("voice");
+                    if(live&&!started)liveSpeechId="";
+                    if(failed)event("error",live?id:"","voice");
+                    else event(started?"speaking":"spoken",live?id:"","");
                 });
             }
-            @Override public void onStart(String id){notifyState(true,false);}
-            @Override public void onDone(String id){notifyState(false,false);}
-            @Override public void onStop(String id,boolean interrupted){notifyState(false,false);}
-            @Override public void onError(String id){notifyState(false,true);}
+            @Override public void onStart(String id){notifyState(id,true,false);}
+            @Override public void onDone(String id){notifyState(id,false,false);}
+            @Override public void onStop(String id,boolean interrupted){notifyState(id,false,false);}
+            @Override public void onError(String id){notifyState(id,false,true);}
         });
         getSystemService(AudioManager.class).registerAudioDeviceCallback(audioRoute,main);
         page.loadUrl("file:///android_asset/index.html");
@@ -267,31 +272,38 @@ public final class MainActivity extends Activity {
                     if(verified.contains(id))radio.sendPayload(id,Payload.fromBytes(v.getBytes(UTF_8)))
                         .addOnFailureListener(e->{if(epoch==generation)error("send");});
                     break;
-                case "stop":commandAfterPermission=null;closeRoom();stopMic();voice.stop();trimEngines(true);break;
+                case "stop":commandAfterPermission=null;localSpeech.unload();closeRoom();stopMic();voice.stop();trimEngines(true);break;
                 case "speak":
-                    if(!ready||busy||testing){error("voice");break;}
+                    liveSpeechId=m.optString("turn");
+                    if(!ready||busy||testing){event("error",liveSpeechId,"voice");break;}
                     Locale locale=Locale.forLanguageTag(id);
                     if(!offlineVoice(locale)){
-                        error("voice");break;
+                        event("error",liveSpeechId,"voice");break;
                     }
                     voice.setSpeechRate("slow".equals(m.optString("rate"))?0.72f:1f);
-                    if(voice.speak(v,TextToSpeech.QUEUE_FLUSH,null,UUID.randomUUID().toString())==TextToSpeech.ERROR)error("voice");
+                    if(voice.speak(v,TextToSpeech.QUEUE_FLUSH,null,liveSpeechId.isEmpty()?UUID.randomUUID().toString():liveSpeechId)==TextToSpeech.ERROR)event("error",liveSpeechId,"voice");
                     break;
                 case "audioStatus":audioStatus(id);break;
-                case "quiet":voice.stop();break;
+                case "quiet":liveSpeechId="";speaking=false;voice.stop();break;
                 case "copy":
                     android.content.ClipboardManager clipboard=getSystemService(android.content.ClipboardManager.class);
                     clipboard.setPrimaryClip(android.content.ClipData.newPlainText("OneVoice",v));
                     event("copied",id,"");break;
-                case "mic":if(authorize(raw,true))listen(id,v,m.optString("detect"),m.optInt("pause"));break;
+                case "mic":
+                    if(authorize(raw,true))listen(id,v,m.optString("detect"),m.optInt("pause"),"1".equals(m.optString("live")),m.optString("force"));
+                    break;
                 case "finishMic":
-                    if(busy&&recordingId.equals(v))mic.stopListening();
+                    if(busy&&recordingId.equals(v)){
+                        if(mic!=null)mic.stopListening();else localSpeech.finish();
+                    }
                     else if(commandAfterPermission!=null){
                         commandAfterPermission=null;event("cancelled","","");
                     }
                     break;
                 case "testMic":if(authorize(raw,true))testMic();break;
-                case "cancel":commandAfterPermission=null;stopMic();break;
+                case "cancel":
+                    if(!active)getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                    commandAfterPermission=null;stopMic();break;
                 case "models":
                     RemoteModelManager.getInstance().getDownloadedModels(TranslateRemoteModel.class)
                         .addOnSuccessListener(models->{
@@ -359,7 +371,7 @@ public final class MainActivity extends Activity {
                 String code=v.getLocale().getLanguage();
                 if(Arrays.asList("vi","en","ko","zh").contains(code))codes.add(code);
             }
-            boolean engine=Build.VERSION.SDK_INT>=31&&SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
+            boolean engine=LocalSpeech.INCLUDED||Build.VERSION.SDK_INT>=31&&SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
             event("audioStatus",id,new JSONObject().put("voices",new JSONArray(codes)).put("engine",engine).toString());
         }catch(Exception unavailable){event("audioStatus",id,"");}
     }
@@ -391,7 +403,29 @@ public final class MainActivity extends Activity {
             runOnUiThread(()->{if(ticket==audioTicket){testing=false;event("micTest","",end);}});
         },"OneVoice-MicCheck").start();
     }
-    private void listen(String lang,String turn,String alternative,int pause){
+    private void listen(String lang,String turn,String other,int pause,boolean live,String force){
+        String alternative=force.isEmpty()?other:"";
+        if(live)getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        boolean fallback=!live&&LocalSpeech.INCLUDED&&
+                (Build.VERSION.SDK_INT<31||!SpeechRecognizer.isOnDeviceRecognitionAvailable(this));
+        if((live||fallback)&&LocalSpeech.INCLUDED){
+            String a=Locale.forLanguageTag(lang).getLanguage();
+            String b=Locale.forLanguageTag(other).getLanguage();
+            if(fallback&&b.isEmpty())b=a.equals("en")?"vi":"en";
+            List<String> codes=Arrays.asList("vi","en","ko","zh");
+            if(!codes.contains(a)||!codes.contains(b)||a.equals(b)){event("error",turn,"liveMissing");return;}
+            stopMic();voice.stop();busy=true;recordingId=turn;
+            final int current=audioTicket;
+            localSpeech.start(getApplicationContext(),a,b,fallback?a:force,(code,text,error)->runOnUiThread(()->{
+                if(isDestroyed()||current!=audioTicket||!busy)return;
+                stopMic();
+                if(!error.isEmpty()){event("error",turn,error);return;}
+                if(!code.isEmpty())event("detected",turn,code);
+                event("heard",turn,text);
+            }));
+            return;
+        }
+        if(live&&force.isEmpty()&&Build.VERSION.SDK_INT<34){event("error",turn,"liveMissing");return;}
         if(Build.VERSION.SDK_INT<31||!SpeechRecognizer.isOnDeviceRecognitionAvailable(this)){
             error("speech");return;
         }
@@ -419,6 +453,11 @@ public final class MainActivity extends Activity {
                 int confidence=result.getInt(SpeechRecognizer.LANGUAGE_DETECTION_CONFIDENCE_LEVEL);
                 String detected=result.getString(SpeechRecognizer.DETECTED_LANGUAGE,"");
                 String code=Locale.forLanguageTag(detected).getLanguage();
+                int switched=result.getInt(SpeechRecognizer.LANGUAGE_SWITCH_RESULT,0);
+                if(live&&(switched==SpeechRecognizer.LANGUAGE_SWITCH_RESULT_SKIPPED_NO_MODEL||
+                        switched==SpeechRecognizer.LANGUAGE_SWITCH_RESULT_FAILED)){
+                    event("detected",turn,"");return;
+                }
                 if(confidence>=SpeechRecognizer.LANGUAGE_DETECTION_CONFIDENCE_LEVEL_CONFIDENT)
                     event("detected",turn,code);
             }
@@ -439,6 +478,11 @@ public final class MainActivity extends Activity {
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE,lang)
             .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,true);
         if(Build.VERSION.SDK_INT>=34&&!alternative.isEmpty()){
+            if(live){
+                i.putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_SWITCH,RecognizerIntent.LANGUAGE_SWITCH_BALANCED);
+                i.putStringArrayListExtra(RecognizerIntent.EXTRA_LANGUAGE_SWITCH_ALLOWED_LANGUAGES,
+                    new ArrayList<>(Arrays.asList(lang,alternative)));
+            }
             i.putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_DETECTION,true);
             i.putStringArrayListExtra(RecognizerIntent.EXTRA_LANGUAGE_DETECTION_ALLOWED_LANGUAGES,
                 new ArrayList<>(Arrays.asList(lang,alternative)));
@@ -448,7 +492,7 @@ public final class MainActivity extends Activity {
         mic.startListening(i);
     }
     private void stopMic(){
-        audioTicket++;testing=false;recordingId="";
+        audioTicket++;localSpeech.cancel();testing=false;recordingId="";
         busy=false;
         if(mic!=null){mic.cancel();mic.destroy();mic=null;}
     }
@@ -456,6 +500,8 @@ public final class MainActivity extends Activity {
     @Override protected void onStop(){
         super.onStop();trimEngines(true);
         if(voice==null)return;
+        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        localSpeech.unload();
         background=true;
         if(commandAfterPermission!=null){commandAfterPermission=null;error("permission");}
         if(testing){stopMic();event("micTest","","cancel");}
@@ -465,6 +511,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onDestroy(){
         main.removeCallbacksAndMessages(null);
+        localSpeech.release();
         if(voice==null){super.onDestroy();return;}
         getSystemService(AudioManager.class).unregisterAudioDeviceCallback(audioRoute);
         closeRoom();stopMic();voice.shutdown();
