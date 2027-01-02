@@ -42,6 +42,8 @@ extension WorkController {
         $('dst').value='en';
         const nativePost=post;
         post=(op,...args)=>{if(op!=='mic')nativePost(op,...args)};
+        // This simulator test supplies transcripts and uses built-in phrases, without downloads.
+        livePacks=new Set(['vi','ko','zh']);
         $('live').click();
         for(const source of ['vi','en']){
             const speechTicket=recording.ticket;

@@ -1,4 +1,4 @@
-# OneVoice Work · bản thử 0.15.0-pilot
+# OneVoice Work · bản thử 0.15.1-pilot
 
 Dành cho người lao động, tổ trưởng và quản lý tại nhà máy, xưởng, kho và công trường. Bản thử dùng khi tất cả thiết bị mở ứng dụng ở tiền cảnh. Xiaomi 17T là máy chính do chủ dự án chọn. Chưa xác nhận phiên bản HyperOS, Android, dung lượng trống hay gói giọng của máy này.
 
@@ -8,11 +8,11 @@ Bản thử đã có [mẫu câu và kết quả đo](../docs/mobile/iterations/
 
 Chọn **Dùng chung máy**, chọn cặp tiếng ở hai ô trên cùng rồi bấm **Bắt đầu hội thoại**. Nói từng câu, ngắt khoảng một giây. Khi thấy Đang nghe, người tiếp theo có thể nói một trong hai tiếng. **Đọc bản dịch** chỉ điều khiển loa. Nếu nhận nhầm, chọn tiếng muốn nói lại cho riêng lượt tới. Nhấn **Dừng hội thoại** khi xong.
 
-Bản Android 0.15.0 cục bộ kèm Whisper Base. Bộ dịch cần chuẩn bị trên Wi-Fi một lần. Mã nguồn có thêm bản nhẹ dùng nhận dạng của hệ điều hành. Xem [cách build và giới hạn kiểm thử](../docs/mobile/iterations/15.md).
+Bản Android 0.15.1 cục bộ kèm Whisper Base. Nếu máy chưa có gói dịch cho cặp vừa chọn, nút **Tải gói và bắt đầu** cho phép chuẩn bị hai chiều qua Wi-Fi và mở mic khi kiểm tra thành công. Bộ dịch cần chuẩn bị trên Wi-Fi một lần. Mã nguồn có thêm bản nhẹ dùng nhận dạng của hệ điều hành. Xem [cách build và giới hạn kiểm thử](../docs/mobile/iterations/15.md).
 
 ## Thử Android trên một máy
 
-Bản debug cục bộ là `.local/OneVoice-Work-0.15.0-debug.apk`. Chỉ cài APK ứng dụng. Gói androidTest dùng riêng cho máy ảo. Sau khi cài, chọn **Chuẩn bị ngoại tuyến** trên Wi-Fi, bấm **Tải và thử 12 chiều**, đợi 12/12 rồi ngắt mạng và thử lại. Bấm **Kiểm tra giọng trên máy** để xem giọng đọc và khả năng nhận dạng. Thử nghe từng giọng và kiểm tra mic 5 giây. Nếu chỉ dùng hai tiếng, chọn một trong sáu cặp rồi bấm **Chỉ chuẩn bị cặp đang chọn** và đợi 2/2. Có thể dừng kiểm tra và xóa từng gói đã tải. Gói dùng chung nhiều chiều. Sau khi xóa cần chạy bước chuẩn bị lại. Gói giọng đọc và nhận dạng phụ thuộc hệ điều hành. Câu mẫu dùng được ngay. Chỉ bật Bluetooth và Wi-Fi cho thử phòng gần khi có đủ máy.
+Bản debug cục bộ là `.local/OneVoice-Work-0.15.1-debug.apk`. Chỉ cài APK ứng dụng. Gói androidTest dùng riêng cho máy ảo. Sau khi cài, chọn **Chuẩn bị ngoại tuyến** trên Wi-Fi, bấm **Tải và thử 12 chiều**, đợi 12/12 rồi ngắt mạng và thử lại. Bấm **Kiểm tra giọng trên máy** để xem giọng đọc và khả năng nhận dạng. Thử nghe từng giọng và kiểm tra mic 5 giây. Nếu chỉ dùng hai tiếng, chọn một trong sáu cặp rồi bấm **Chỉ chuẩn bị cặp đang chọn** và đợi 2/2. Có thể dừng kiểm tra và xóa từng gói đã tải. Gói dùng chung nhiều chiều. Sau khi xóa cần chạy bước chuẩn bị lại. Gói giọng đọc và nhận dạng phụ thuộc hệ điều hành. Câu mẫu dùng được ngay. Chỉ bật Bluetooth và Wi-Fi cho thử phòng gần khi có đủ máy.
 
 Khi số, mã hàng, đơn vị đo hoặc dấu hiệu phủ định thay đổi trong bản dịch tự do, app tạm chặn nghe và nút xác nhận đã hiểu. Đối chiếu với người nói trước khi mở lại. Nếu sai, yêu cầu người gửi sửa và gửi lại. Quy tắc này có thể bỏ sót lỗi hoặc cảnh báo thừa. Người vào phòng muộn không nhận tin cũ.
 

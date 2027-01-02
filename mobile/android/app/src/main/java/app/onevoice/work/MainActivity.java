@@ -416,7 +416,10 @@ public final class MainActivity extends Activity {
             if(!codes.contains(a)||!codes.contains(b)||a.equals(b)){event("error",turn,"liveMissing");return;}
             stopMic();voice.stop();busy=true;recordingId=turn;
             final int current=audioTicket;
-            localSpeech.start(getApplicationContext(),a,b,fallback?a:force,(code,text,error)->runOnUiThread(()->{
+            localSpeech.start(getApplicationContext(),a,b,fallback?a:force,
+                    ()->runOnUiThread(()->{
+                        if(current==audioTicket&&busy)event("processing",turn,"");
+                    }),(code,text,error)->runOnUiThread(()->{
                 if(isDestroyed()||current!=audioTicket||!busy)return;
                 stopMic();
                 if(!error.isEmpty()){event("error",turn,error);return;}

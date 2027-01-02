@@ -16,6 +16,9 @@ const strings={
  "oneVoice":["Đang nghe","Listening","듣는 중","正在聆听"],
  "secondLang":["Ngôn ngữ thứ hai","Second language","두 번째 언어","第二种语言"],
  "manualTitle":["Nhập hoặc nói từng câu","Type or dictate a sentence","입력 또는 한 문장씩 말하기","输入或逐句说话"],
+ "startWithPacks":["Tải gói và bắt đầu","Download and start","다운로드 후 시작","下载并开始"],
+ "needLivePair":["Cần Wi-Fi để tải gói lần đầu. Máy sẽ nghe sau khi kiểm tra cả hai chiều.","Wi-Fi required for the first download. Listening starts after both directions are checked.","첫 다운로드에는 Wi-Fi가 필요합니다. 양방향 확인 후 듣기를 시작합니다.","首次下载需要 Wi-Fi。确认双向翻译后开始聆听。"],
+ "prepareLive":["Đang chuẩn bị","Preparing","준비 중","正在准备"],
  "startLive":["Bắt đầu hội thoại","Start conversation","대화 시작","开始对话"],
  "endLive":["Dừng hội thoại","Stop conversation","대화 종료","停止对话"],
  "liveHelp":["Tự nhận tiếng và dịch hai chiều. Nói lần lượt, ngắt một nhịp giữa các câu.","Both languages are detected automatically. Take turns and pause between sentences.","두 언어를 자동으로 감지합니다. 한 문장씩 번갈아 말하고 잠시 쉬세요.","自动识别两种语言并双向翻译。请轮流说话，句间稍作停顿。"],
@@ -594,9 +597,10 @@ function begin(mode){
   }
   set('notice',role==='local'?'':t('wait'));display();
   if(role!=='local')post('start','',room);
+  else loadLiveInventory();
 }
 function leave(){
-  endLive();clearUncertain();
+  endLive();clearUncertain();livePacks=null;
   cancelPreparation();
   $('preferences').open=false;$('builder').open=false;post('stop');channel=null;role='';stopListening();room='';listening=false;chosen=-1;latest=0;
   $('phraseSearch').value='';devices.clear();joinTarget='';clearTimeout(retryTimer);$('retry').disabled=false;
@@ -711,7 +715,7 @@ function finish(id,value,google){
     const b=button(t(key),fn);b.dataset.action=key;tools.appendChild(b);
   };
   if(role==='local')action('edit',()=>{
-    language(src);$('dst').value=dst;talkKeys();
+    language(src);$('dst').value=dst;refreshLive();talkKeys();
     $('draft').value=input;$('draft').focus();
   });
   card.appendChild(tools);
@@ -745,7 +749,14 @@ function finish(id,value,google){
   }
 }
 function ov(type,id,v){
-  if(liveEvent(type,id,v))return;
+  if(type==='models'&&id.startsWith('local-')){
+    if(role==='local'&&id===inventoryId){
+      livePacks=new Set(v.split(','));
+      if(!live)refreshLive();
+    }
+    return;
+  }
+  if(!probes.has(id)&&liveEvent(type,id,v))return;
   if(type==='audioStatus'){audioResult(id,v);return}
   if(type==='models'){
     if(id===String(modelQuery)&&!role&&!$('prepare').disabled)modelList(v);
@@ -800,7 +811,7 @@ function ov(type,id,v){
       const {src,dst,detected,mixed,detect}=recording;stopListening();
       if(!v.trim()){set('notice',t('unclear'));break}
       if(v.length>420){set('notice',t('tooLong'));break}
-      if(role==='local'&&src!==lang){language(src);$('dst').value=dst;talkKeys()}
+      if(role==='local'&&src!==lang){language(src);$('dst').value=dst;refreshLive();talkKeys()}
       $('draft').value=v;chosen=-1;
       set('notice',t(detect&&(mixed||!detected)?'uncertain':'reviewDraft'));
       if(detect&&!mixed&&detected===dst){
@@ -899,14 +910,14 @@ function cancelTurn(){
   for(const job of jobs.values()){clearTimeout(job.timer);job.card.remove()}
   jobs.clear();updatePrevious();
 }
-$('dst').onchange=()=>{cancelTurn();talkKeys()};
+$('dst').onchange=()=>{cancelTurn();refreshLive();talkKeys()};
 function language(k){
   if(listening){post('cancel');stopListening()}
   if(role==='local')cancelTurn();
   if(!role){cancelPreparation();set('modelList','');set('packProgress','');refreshModels()}
   $('phraseSearch').value='';lang=k;chosen=-1;$('draft').value='';set('notice','');display()
 }
-$('swap').onclick=()=>{const old=lang;language($('dst').value);$('dst').value=old;talkKeys()};
+$('swap').onclick=()=>{const old=lang;language($('dst').value);$('dst').value=old;refreshLive();talkKeys()};
 $('group').onchange=()=>{$('phraseSearch').value='';phrases()};
 $('lang').onchange=()=>{
   if(role==='local'&&$('lang').value===$('dst').value)$('swap').click();

@@ -1,12 +1,38 @@
 'use strict';
 // A local conversation has a single owner of the microphone and the speaker.
 // Each listen and each utterance has its own ticket, even across stop/start.
-let live=null;
+let live=null, livePacks=null, inventoryId='';
+function loadLiveInventory(){
+  inventoryId='local-'+(++modelQuery);
+  if(window.OneVoice||window.webkit)post('models',inventoryId);
+}
+function needsPair(){
+  return livePacks&&[lang,$('dst').value].some(code=>code!=='en'&&!livePacks.has(code));
+}
+async function prepareLivePair(session){
+  session.phase='setup';
+  set('liveLabel',t('cancel'));
+  let i=0;
+  for(const [src,dst] of directions([session.src,session.dst])){
+    const key='pack-live-'+(++packRun)+'-'+src+dst;
+    session.probe=key;
+    set('liveState',t('prepareLive')+' '+(++i)+'/2 · '+langs[src]+' → '+langs[dst]);
+    const ok=await checkModel(key,src,dst);
+    if(live!==session)return;
+    session.probe='';
+    if(ok!==true){
+      endLive();set('notice',t(ok==='storage'?'storage':'unavailable'));return;
+    }
+    packStatus.set(src+dst,'✓');
+  }
+  livePacks.add(session.src);livePacks.add(session.dst);
+  set('liveLabel',t('endLive'));listenLive();
+}
 function refreshLive(){
   document.body.classList.toggle('handsfree',!!live);
   $('live').setAttribute('aria-pressed',String(!!live));
-  set('liveLabel',t(live?'endLive':'startLive'));
-  set('liveState',t(live?'listeningLive':'liveHelp'));
+  set('liveLabel',t(live?'endLive':needsPair()?'startWithPacks':'startLive'));
+  set('liveState',t(live?'listeningLive':needsPair()?'needLivePair':'liveHelp'));
   $('override').hidden=true;
   for(const key of ['dst','swap'])$(key).disabled=!!live;
   if(role==='local')$('lang').disabled=!!live;
@@ -22,10 +48,13 @@ function startLive(){
   $('preferences').open=false;
   set('notice','');
   live={src:lang,dst:$('dst').value,busy:0,timer:null,utterance:'',phase:'ready'};
-  refreshLive();window.scrollTo(0,0);listenLive();
+  refreshLive();window.scrollTo(0,0);
+  if(needsPair())prepareLivePair(live);else listenLive();
 }
 function endLive(){
   if(!live)return;
+  const probe=probes.get(live.probe);
+  if(probe)probe(false);
   clearTimeout(live.timer);live=null;
   post('cancel');post('quiet');stopListening();refreshLive();
 }
@@ -98,6 +127,12 @@ function liveEvent(type,id,value){
       stopListening();resumeLive(value==='busy'?1000:400);return true;
     }
     endLive();set('notice',type==='cancelled'?'':t(value));return true;
+  }
+  if(type==='processing'){
+    if(recording&&id===recording.ticket){
+      set('liveState',t('processing'));$('override').hidden=true;
+    }
+    return true;
   }
   if(type!=='heard')return false;
   if(!recording||recording.ticket!==id||recording.key!=='live')return true;

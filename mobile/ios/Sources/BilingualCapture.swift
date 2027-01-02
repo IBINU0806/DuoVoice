@@ -72,6 +72,7 @@ extension WorkController {
                     if samples.isEmpty {
                         self.emit("error",self.recordingID,"unclear"); self.stopMic(); return
                     }
+                    self.emit("processing",self.recordingID)
                     self.recognizePair(samples, session, ticket)
                 }
             }

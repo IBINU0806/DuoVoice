@@ -75,7 +75,7 @@ final class LocalSpeech {
             return new String[]{code,result.getText().trim()};
         }finally{stream.release();}
     }
-    void start(Context context,String first,String second,String force,Callback cb){
+    void start(Context context,String first,String second,String force,Runnable processing,Callback cb){
         final int ticket=epoch.incrementAndGet();
         worker.execute(()->{
             try{
@@ -83,6 +83,7 @@ final class LocalSpeech {
                 float[] samples=capture(ticket);
                 if(epoch.get()!=ticket)return;
                 if(samples==null){cb.result("","","unclear");return;}
+                processing.run();
                 String[] answer=decode(context,samples,first,second,force);
                 if(epoch.get()!=ticket)return;
                 String language=answer[0];

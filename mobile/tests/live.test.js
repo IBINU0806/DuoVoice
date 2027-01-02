@@ -72,6 +72,30 @@ const {resolve}=require('node:path');
       await page.evaluate(()=>ov('suspended','',''));
       await say(late,'zh',word.zh);
       assert(await page.evaluate(()=>!live&&!recording));
+      // New installations can get just this pair, then listen with no extra tap.
+      await page.evaluate(()=>{
+        language('vi');$('dst').value='en';
+        ov('models',inventoryId,'');
+        if($('liveLabel').textContent!==t('startWithPacks'))throw Error('First-run affordance');
+        $('live').click();
+        const probe=sent.at(-1);
+        if(probe.op!=='translate'||!probe.id.startsWith('pack-live-')||recording)throw Error('Premature mic');
+        $('live').click();
+        ov('translated',probe.id,'late');
+      });
+      await page.evaluate(async()=>{
+        if(live||recording||probes.size)throw Error('Cancelled setup restarted');
+        $('live').click();ov('storage',sent.at(-1).id,'');await Promise.resolve();
+        if(live||$('notice').textContent!==t('storage'))throw Error('No space');
+        $('live').click();
+        for(const [src,dst] of [['vi','en'],['en','vi']]){
+          const probe=sent.at(-1);
+          if(probe.src!==src||probe.dst!==dst||recording)throw Error('Wrong setup order');
+          ov('translated',probe.id,'OK');await Promise.resolve();
+        }
+        if(!live||!recording||sent.at(-1).op!=='mic')throw Error('Did not start');
+        $('live').click();
+      });
       await page.locator('#leave').click();
       await page.locator('[data-mode=pair]').click();
       assert(await page.locator('#live').isHidden());
